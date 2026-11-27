@@ -1,0 +1,5 @@
+#!/bin/sh
+# Forward local syslog to the central collector before anything else logs.
+[ -n "$SYSLOG_TARGET" ] && syslogd -R "$SYSLOG_TARGET"
+[ "$NODE_ROLE" = "host" ] && exec sleep infinity
+exec /usr/lib/frr/docker-start

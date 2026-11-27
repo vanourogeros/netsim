@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+"""Bring the emulated Clos (oracle N) up and down.
+
+  ./lab up [--scenario FILE] [--seed N] [--duration S] [--wait]
+  ./lab down            stop the active run (finalises ground truth, destroys the lab)
+  ./lab status
+  ./lab check [RUN_DIR] validate telemetry against the shared schema
+"""
+import argparse
+import json
+import os
+import signal
+import subprocess
+import sys
+import time
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, ROOT)
+from netsim import schema                     # noqa: E402
+from netsim.emu import run as emu, topo       # noqa: E402
+
+ACTIVE = f"{ROOT}/runs/.active"
+
+
+def state(run_dir):
+    try:
+        with open(f"{run_dir}/state.json") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {"phase": "starting", "pid": None, "error": None}
+
+
+def alive(pid):
+    try:
+        os.kill(pid, 0)
+        return True
+    except (OSError, TypeError):
+        return False
+
+
+def active():
+    """Run dir of the live run, or None. A run whose controller died is cleaned up."""
+    try:
+        with open(ACTIVE) as f:
+            d = f.read().strip()
+    except OSError:
+        return None
+    st = state(d)
+    if st["phase"] in ("done", "failed"):
+        return None
+    if st["pid"] is None and time.time() - os.path.getmtime(ACTIVE) < 15:
+        return d                      # controller still starting
+    if alive(st["pid"]):
+        return d
+    print(f"controller of {os.path.relpath(d)} is gone; cleaning up its lab")
+    emu.abort(d)
+    return None
+
+
+def follow(run_dir, until):
+    last = None
+    while True:
+        st = state(run_dir)
+        if st["phase"] != last:
+            last = st["phase"]
+            print(f"  {last}" + (f": {st['error']}" if st["error"] else ""), flush=True)
+        if last in until or last in ("done", "failed"):
+            return st
+        time.sleep(0.5)
+
+
+def up(a):
+    if active():
+        sys.exit(f"a run is already active: {active()} (./lab down first)")
+    if subprocess.run(["sudo", "-n", "docker", "image", "inspect", topo.IMAGE],
+                      capture_output=True).returncode:
+        print(f"building {topo.IMAGE} ...")
+        subprocess.run(["sudo", "-n", "docker", "build", "-q", "-t", topo.IMAGE, f"{ROOT}/docker"], check=True)
+    run_dir = emu.prepare(a.scenario, a.seed, a.duration, a.run_id)
+    with open(ACTIVE, "w") as f:
+        f.write(run_dir)
+    # Double fork: the controller is re-parented to init, so it survives this
+    # command, the shell and the SSH session that started it.
+    if os.fork() == 0:
+        os.setsid()
+        log = open(f"{run_dir}/run.log", "a")
+        subprocess.Popen([sys.executable, "-m", "netsim.emu.run", run_dir], cwd=ROOT,
+                         stdin=subprocess.DEVNULL, stdout=log, stderr=log)
+        os._exit(0)
+    os.wait()
+    print(f"run: {os.path.relpath(run_dir)}")
+    st = follow(run_dir, ("running",))
+    if st["phase"] == "running" and a.wait:
+        print(f"  waiting {a.duration:.0f}s ..." if a.duration else "  waiting (Ctrl-C leaves it running)")
+        st = follow(run_dir, ())
+    if st["phase"] == "failed":
+        sys.exit(f"failed, see {run_dir}/run.log")
+    if st["phase"] == "done":
+        check(argparse.Namespace(run_dir=run_dir))
+
+
+def down(a):
+    d = active()
+    if not d:
+        sys.exit("no active run")
+    while state(d)["pid"] is None:
+        time.sleep(0.2)
+    os.kill(state(d)["pid"], signal.SIGTERM)
+    print(f"stopping {os.path.relpath(d)}")
+    follow(d, ())
+    check(argparse.Namespace(run_dir=d))
+
+
+def status(a):
+    d = active()
+    if not d:
+        print("no active run")
+        return
+    with open(f"{d}/ground_truth.json") as f:
+        gt = json.load(f)
+    print(f"{os.path.relpath(d)}: {state(d)['phase']}")
+    for k in schema.STREAMS:
+        p = f"{d}/telemetry/{k}.jsonl"
+        print(f"  {k:9s} {sum(1 for _ in open(p)) if os.path.exists(p) else 0} records")
+    for name, n in gt["topology"]["nodes"].items():
+        print(f"  {name:8s} {n['role']:5s} mgmt {n['mgmt_ip']:16s} {n.get('loopback') or n.get('ip')}")
+
+
+def check(a):
+    d = a.run_dir
+    if not d:
+        runs = sorted(x for x in os.listdir(f"{ROOT}/runs") if not x.startswith("."))
+        d = f"{ROOT}/runs/{runs[-1]}" if runs else sys.exit("no runs")
+    bad = False
+    print(f"check {os.path.relpath(d)}")
+    for kind, s in schema.check_run(d).items():
+        span = f"{s['t_max'] - s['t_min']:.0f}s" if s["t_min"] else "-"
+        flag = "" if s["records"] and not s["invalid"] else "  <-- " + (s["first_error"] or "EMPTY")
+        bad |= bool(flag)
+        print(f"  {kind:9s} {s['records']:7d} records  {s['invalid']} invalid  span {span}{flag}")
+    sys.exit(1 if bad else 0)
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("up")
+    p.add_argument("--scenario", default=f"{ROOT}/scenarios/clos-2s4l4h.json")
+    p.add_argument("--seed", type=int, default=1)
+    p.add_argument("--duration", type=float, default=None, help="seconds of traffic, then tear down (default: until ./lab down)")
+    p.add_argument("--run-id")
+    p.add_argument("--wait", action="store_true", help="block until the run ends")
+    p.set_defaults(fn=up)
+    sub.add_parser("down").set_defaults(fn=down)
+    sub.add_parser("status").set_defaults(fn=status)
+    p = sub.add_parser("check")
+    p.add_argument("run_dir", nargs="?")
+    p.set_defaults(fn=check)
+    a = ap.parse_args()
+    a.fn(a)

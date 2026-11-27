@@ -1,0 +1,152 @@
+{"ts":1795794396.18449,"node":"leaf4","facility":3,"severity":4,"program":"bgpd","pid":30,"msg":"[YTHK0-FSPPJ][EC 33554500] sendmsg_nexthop: zclient_send_message() failed"}
+{"ts":1795794396.184619,"node":"leaf4","facility":3,"severity":4,"program":"bgpd","pid":30,"msg":"[YTHK0-FSPPJ][EC 33554500] sendmsg_nexthop: zclient_send_message() failed"}
+{"ts":1795794396.184647,"node":"leaf4","facility":3,"severity":6,"program":"bgpd","pid":30,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1795794396.185302,"node":"leaf4","facility":3,"severity":6,"program":"staticd","pid":35,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1795794396.340557,"node":"leaf2","facility":3,"severity":6,"program":"staticd","pid":35,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1795794396.340663,"node":"leaf2","facility":3,"severity":4,"program":"bgpd","pid":30,"msg":"[YTHK0-FSPPJ][EC 33554500] sendmsg_nexthop: zclient_send_message() failed"}
+{"ts":1795794396.340683,"node":"leaf2","facility":3,"severity":4,"program":"bgpd","pid":30,"msg":"[YTHK0-FSPPJ][EC 33554500] sendmsg_nexthop: zclient_send_message() failed"}
+{"ts":1795794396.340714,"node":"leaf2","facility":3,"severity":6,"program":"bgpd","pid":30,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1795794396.451895,"node":"leaf1","facility":3,"severity":6,"program":"staticd","pid":37,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1795794396.451987,"node":"leaf1","facility":3,"severity":6,"program":"bgpd","pid":30,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1795794396.499539,"node":"leaf3","facility":3,"severity":6,"program":"staticd","pid":35,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1795794396.500538,"node":"leaf3","facility":3,"severity":4,"program":"bgpd","pid":30,"msg":"[YTHK0-FSPPJ][EC 33554500] sendmsg_nexthop: zclient_send_message() failed"}
+{"ts":1795794396.50072,"node":"leaf3","facility":3,"severity":4,"program":"bgpd","pid":30,"msg":"[YTHK0-FSPPJ][EC 33554500] sendmsg_nexthop: zclient_send_message() failed"}
+{"ts":1795794396.500863,"node":"leaf3","facility":3,"severity":6,"program":"bgpd","pid":30,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1795794396.609164,"node":"spine2","facility":3,"severity":4,"program":"bgpd","pid":30,"msg":"[YTHK0-FSPPJ][EC 33554500] sendmsg_nexthop: zclient_send_message() failed"}
+{"ts":1795794396.609254,"node":"spine2","facility":3,"severity":6,"program":"staticd","pid":35,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1795794396.609273,"node":"spine2","facility":3,"severity":6,"program":"bgpd","pid":30,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1795794396.66557,"node":"spine1","facility":3,"severity":4,"program":"bgpd","pid":30,"msg":"[YTHK0-FSPPJ][EC 33554500] sendmsg_nexthop: zclient_send_message() failed"}
+{"ts":1795794396.665673,"node":"spine1","facility":3,"severity":6,"program":"staticd","pid":35,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1795794396.665694,"node":"spine1","facility":3,"severity":6,"program":"bgpd","pid":30,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1795794397.12478,"node":"leaf4","facility":3,"severity":4,"program":"zebra","pid":25,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1795794397.125103,"node":"leaf4","facility":3,"severity":5,"program":"zebra","pid":25,"msg":"[V98V0-MTWPF] client 31 says hello and bids fair to announce only bgp routes vrf=0"}
+{"ts":1795794397.151635,"node":"leaf4","facility":3,"severity":4,"program":"zebra","pid":25,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1795794397.151752,"node":"leaf4","facility":3,"severity":4,"program":"zebra","pid":25,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1795794397.152087,"node":"leaf4","facility":3,"severity":5,"program":"zebra","pid":25,"msg":"[V98V0-MTWPF] client 36 says hello and bids fair to announce only bgp routes vrf=0"}
+{"ts":1795794397.152347,"node":"leaf4","facility":3,"severity":5,"program":"zebra","pid":25,"msg":"[V98V0-MTWPF] client 39 says hello and bids fair to announce only vnc routes vrf=0"}
+{"ts":1795794397.168855,"node":"leaf4","facility":3,"severity":4,"program":"zebra","pid":25,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1795794397.16919,"node":"leaf4","facility":3,"severity":5,"program":"zebra","pid":25,"msg":"[V98V0-MTWPF] client 46 says hello and bids fair to announce only static routes vrf=0"}
+{"ts":1795794397.280711,"node":"leaf2","facility":3,"severity":4,"program":"zebra","pid":25,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1795794397.281051,"node":"leaf2","facility":3,"severity":5,"program":"zebra","pid":25,"msg":"[V98V0-MTWPF] client 36 says hello and bids fair to announce only bgp routes vrf=0"}
+{"ts":1795794397.306638,"node":"leaf2","facility":3,"severity":4,"program":"zebra","pid":25,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1795794397.306736,"node":"leaf2","facility":3,"severity":4,"program":"zebra","pid":25,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1795794397.307004,"node":"leaf2","facility":3,"severity":5,"program":"zebra","pid":25,"msg":"[V98V0-MTWPF] client 41 says hello and bids fair to announce only bgp routes vrf=0"}
+{"ts":1795794397.307335,"node":"leaf2","facility":3,"severity":5,"program":"zebra","pid":25,"msg":"[V98V0-MTWPF] client 44 says hello and bids fair to announce only vnc routes vrf=0"}
+{"ts":1795794397.388183,"node":"leaf1","facility":3,"severity":4,"program":"zebra","pid":25,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1795794397.388548,"node":"leaf1","facility":3,"severity":5,"program":"zebra","pid":25,"msg":"[V98V0-MTWPF] client 46 says hello and bids fair to announce only bgp routes vrf=0"}
+{"ts":1795794397.438345,"node":"leaf3","facility":3,"severity":4,"program":"zebra","pid":25,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1795794397.438694,"node":"leaf3","facility":3,"severity":5,"program":"zebra","pid":25,"msg":"[V98V0-MTWPF] client 31 says hello and bids fair to announce only bgp routes vrf=0"}
+{"ts":1795794397.465048,"node":"leaf3","facility":3,"severity":4,"program":"zebra","pid":25,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1795794397.465147,"node":"leaf3","facility":3,"severity":4,"program":"zebra","pid":25,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1795794397.465401,"node":"leaf3","facility":3,"severity":5,"program":"zebra","pid":25,"msg":"[V98V0-MTWPF] client 36 says hello and bids fair to announce only bgp routes vrf=0"}
+{"ts":1795794397.465729,"node":"leaf3","facility":3,"severity":5,"program":"zebra","pid":25,"msg":"[V98V0-MTWPF] client 39 says hello and bids fair to announce only vnc routes vrf=0"}
+{"ts":1795794397.481829,"node":"leaf3","facility":3,"severity":4,"program":"zebra","pid":25,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1795794397.482073,"node":"leaf3","facility":3,"severity":5,"program":"zebra","pid":25,"msg":"[V98V0-MTWPF] client 46 says hello and bids fair to announce only static routes vrf=0"}
+{"ts":1795794397.54944,"node":"spine2","facility":3,"severity":4,"program":"zebra","pid":25,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1795794397.549922,"node":"spine2","facility":3,"severity":5,"program":"zebra","pid":25,"msg":"[V98V0-MTWPF] client 31 says hello and bids fair to announce only bgp routes vrf=0"}
+{"ts":1795794397.576222,"node":"spine2","facility":3,"severity":4,"program":"zebra","pid":25,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1795794397.576324,"node":"spine2","facility":3,"severity":4,"program":"zebra","pid":25,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1795794397.576749,"node":"spine2","facility":3,"severity":5,"program":"zebra","pid":25,"msg":"[V98V0-MTWPF] client 36 says hello and bids fair to announce only bgp routes vrf=0"}
+{"ts":1795794397.577183,"node":"spine2","facility":3,"severity":5,"program":"zebra","pid":25,"msg":"[V98V0-MTWPF] client 39 says hello and bids fair to announce only vnc routes vrf=0"}
+{"ts":1795794397.593695,"node":"spine2","facility":3,"severity":4,"program":"zebra","pid":25,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1795794397.59407,"node":"spine2","facility":3,"severity":5,"program":"zebra","pid":25,"msg":"[V98V0-MTWPF] client 46 says hello and bids fair to announce only static routes vrf=0"}
+{"ts":1795794397.605721,"node":"spine1","facility":3,"severity":4,"program":"zebra","pid":25,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1795794397.60626,"node":"spine1","facility":3,"severity":5,"program":"zebra","pid":25,"msg":"[V98V0-MTWPF] client 31 says hello and bids fair to announce only bgp routes vrf=0"}
+{"ts":1795794397.611486,"node":"spine2","facility":3,"severity":6,"program":"bgpd","pid":30,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.1.2.1(leaf1) in vrf default Up"}
+{"ts":1795794397.611551,"node":"spine2","facility":3,"severity":6,"program":"bgpd","pid":30,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.1.2.3(leaf2) in vrf default Up"}
+{"ts":1795794397.61157,"node":"spine2","facility":3,"severity":6,"program":"bgpd","pid":30,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.1.2.5(leaf3) in vrf default Up"}
+{"ts":1795794397.611671,"node":"spine2","facility":3,"severity":6,"program":"bgpd","pid":30,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.1.2.7(leaf4) in vrf default Up"}
+{"ts":1795794397.61179,"node":"leaf1","facility":3,"severity":6,"program":"bgpd","pid":30,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.1.2.0(spine2) in vrf default Up"}
+{"ts":1795794397.611918,"node":"leaf3","facility":3,"severity":6,"program":"bgpd","pid":30,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.1.2.4(spine2) in vrf default Up"}
+{"ts":1795794397.611959,"node":"leaf2","facility":3,"severity":6,"program":"bgpd","pid":30,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.1.2.2(spine2) in vrf default Up"}
+{"ts":1795794397.61202,"node":"leaf4","facility":3,"severity":6,"program":"bgpd","pid":30,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.1.2.6(spine2) in vrf default Up"}
+{"ts":1795794397.632414,"node":"spine1","facility":3,"severity":4,"program":"zebra","pid":25,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1795794397.632502,"node":"spine1","facility":3,"severity":4,"program":"zebra","pid":25,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1795794397.632955,"node":"spine1","facility":3,"severity":5,"program":"zebra","pid":25,"msg":"[V98V0-MTWPF] client 36 says hello and bids fair to announce only bgp routes vrf=0"}
+{"ts":1795794397.633351,"node":"spine1","facility":3,"severity":5,"program":"zebra","pid":25,"msg":"[V98V0-MTWPF] client 39 says hello and bids fair to announce only vnc routes vrf=0"}
+{"ts":1795794397.64926,"node":"spine1","facility":3,"severity":4,"program":"zebra","pid":25,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1795794397.649636,"node":"spine1","facility":3,"severity":5,"program":"zebra","pid":25,"msg":"[V98V0-MTWPF] client 46 says hello and bids fair to announce only static routes vrf=0"}
+{"ts":1795794397.667813,"node":"spine1","facility":3,"severity":6,"program":"bgpd","pid":30,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.1.1.1(leaf1) in vrf default Up"}
+{"ts":1795794397.667883,"node":"spine1","facility":3,"severity":6,"program":"bgpd","pid":30,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.1.1.3(leaf2) in vrf default Up"}
+{"ts":1795794397.667902,"node":"spine1","facility":3,"severity":6,"program":"bgpd","pid":30,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.1.1.5(leaf3) in vrf default Up"}
+{"ts":1795794397.66804,"node":"spine1","facility":3,"severity":6,"program":"bgpd","pid":30,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.1.1.7(leaf4) in vrf default Up"}
+{"ts":1795794397.668076,"node":"leaf1","facility":3,"severity":6,"program":"bgpd","pid":30,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.1.1.0(spine1) in vrf default Up"}
+{"ts":1795794397.668149,"node":"leaf2","facility":3,"severity":6,"program":"bgpd","pid":30,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.1.1.2(spine1) in vrf default Up"}
+{"ts":1795794397.668185,"node":"leaf3","facility":3,"severity":6,"program":"bgpd","pid":30,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.1.1.4(spine1) in vrf default Up"}
+{"ts":1795794397.668313,"node":"leaf4","facility":3,"severity":6,"program":"bgpd","pid":30,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.1.1.6(spine1) in vrf default Up"}
+{"ts":1795794398.761905,"node":"spine1","facility":3,"severity":6,"program":"bgpd","pid":30,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.1.1.1 in vrf default"}
+{"ts":1795794398.762001,"node":"spine2","facility":3,"severity":6,"program":"bgpd","pid":30,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.1.2.1 in vrf default"}
+{"ts":1795794398.76202,"node":"spine2","facility":3,"severity":6,"program":"bgpd","pid":30,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.1.2.5 in vrf default"}
+{"ts":1795794398.762039,"node":"spine1","facility":3,"severity":6,"program":"bgpd","pid":30,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.1.1.5 in vrf default"}
+{"ts":1795794398.762055,"node":"spine2","facility":3,"severity":6,"program":"bgpd","pid":30,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.1.2.3 in vrf default"}
+{"ts":1795794398.762066,"node":"spine2","facility":3,"severity":6,"program":"bgpd","pid":30,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.1.2.7 in vrf default"}
+{"ts":1795794398.762183,"node":"spine1","facility":3,"severity":6,"program":"bgpd","pid":30,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.1.1.3 in vrf default"}
+{"ts":1795794398.762261,"node":"spine1","facility":3,"severity":6,"program":"bgpd","pid":30,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.1.1.7 in vrf default"}
+{"ts":1795794398.811764,"node":"leaf3","facility":3,"severity":6,"program":"bgpd","pid":30,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.1.2.4 in vrf default"}
+{"ts":1795794398.811846,"node":"leaf2","facility":3,"severity":6,"program":"bgpd","pid":30,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.1.2.2 in vrf default"}
+{"ts":1795794398.811875,"node":"leaf4","facility":3,"severity":6,"program":"bgpd","pid":30,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.1.2.6 in vrf default"}
+{"ts":1795794398.811889,"node":"leaf1","facility":3,"severity":6,"program":"bgpd","pid":30,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.1.2.0 in vrf default"}
+{"ts":1795794398.868031,"node":"leaf4","facility":3,"severity":6,"program":"bgpd","pid":30,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.1.1.6 in vrf default"}
+{"ts":1795794398.868108,"node":"leaf1","facility":3,"severity":6,"program":"bgpd","pid":30,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.1.1.0 in vrf default"}
+{"ts":1795794398.868124,"node":"leaf3","facility":3,"severity":6,"program":"bgpd","pid":30,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.1.1.4 in vrf default"}
+{"ts":1795794398.868136,"node":"leaf2","facility":3,"severity":6,"program":"bgpd","pid":30,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.1.1.2 in vrf default"}
+{"ts":1795794399.806102,"node":"spine1","facility":3,"severity":5,"program":"softflowd","pid":122,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1795794399.806206,"node":"spine1","facility":3,"severity":5,"program":"softflowd","pid":122,"msg":"Exporting flows from eth1 to [192.168.250.1]:2055"}
+{"ts":1795794400.311951,"node":"spine1","facility":3,"severity":5,"program":"softflowd","pid":124,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1795794400.312049,"node":"spine1","facility":3,"severity":5,"program":"softflowd","pid":124,"msg":"Exporting flows from eth2 to [192.168.250.1]:2055"}
+{"ts":1795794400.817969,"node":"spine1","facility":3,"severity":5,"program":"softflowd","pid":127,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1795794400.818068,"node":"spine1","facility":3,"severity":5,"program":"softflowd","pid":127,"msg":"Exporting flows from eth3 to [192.168.250.1]:2055"}
+{"ts":1795794401.327931,"node":"spine1","facility":3,"severity":5,"program":"softflowd","pid":129,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1795794401.328027,"node":"spine1","facility":3,"severity":5,"program":"softflowd","pid":129,"msg":"Exporting flows from eth4 to [192.168.250.1]:2055"}
+{"ts":1795794401.878964,"node":"spine2","facility":3,"severity":5,"program":"softflowd","pid":116,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1795794401.879058,"node":"spine2","facility":3,"severity":5,"program":"softflowd","pid":116,"msg":"Exporting flows from eth1 to [192.168.250.1]:2055"}
+{"ts":1795794402.401988,"node":"spine2","facility":3,"severity":5,"program":"softflowd","pid":120,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1795794402.402078,"node":"spine2","facility":3,"severity":5,"program":"softflowd","pid":120,"msg":"Exporting flows from eth2 to [192.168.250.1]:2055"}
+{"ts":1795794402.915962,"node":"spine2","facility":3,"severity":5,"program":"softflowd","pid":134,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1795794402.916062,"node":"spine2","facility":3,"severity":5,"program":"softflowd","pid":134,"msg":"Exporting flows from eth3 to [192.168.250.1]:2055"}
+{"ts":1795794403.416939,"node":"spine2","facility":3,"severity":5,"program":"softflowd","pid":136,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1795794403.417044,"node":"spine2","facility":3,"severity":5,"program":"softflowd","pid":136,"msg":"Exporting flows from eth4 to [192.168.250.1]:2055"}
+{"ts":1795794403.981004,"node":"leaf1","facility":3,"severity":5,"program":"softflowd","pid":123,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1795794403.981092,"node":"leaf1","facility":3,"severity":5,"program":"softflowd","pid":123,"msg":"Exporting flows from eth1 to [192.168.250.1]:2055"}
+{"ts":1795794404.495987,"node":"leaf1","facility":3,"severity":5,"program":"softflowd","pid":125,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1795794404.496095,"node":"leaf1","facility":3,"severity":5,"program":"softflowd","pid":125,"msg":"Exporting flows from eth2 to [192.168.250.1]:2055"}
+{"ts":1795794405.006949,"node":"leaf1","facility":3,"severity":5,"program":"softflowd","pid":127,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1795794405.007026,"node":"leaf1","facility":3,"severity":5,"program":"softflowd","pid":127,"msg":"Exporting flows from eth3 to [192.168.250.1]:2055"}
+{"ts":1795794405.564987,"node":"leaf2","facility":3,"severity":5,"program":"softflowd","pid":123,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1795794405.565088,"node":"leaf2","facility":3,"severity":5,"program":"softflowd","pid":123,"msg":"Exporting flows from eth1 to [192.168.250.1]:2055"}
+{"ts":1795794406.071998,"node":"leaf2","facility":3,"severity":5,"program":"softflowd","pid":125,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1795794406.0721,"node":"leaf2","facility":3,"severity":5,"program":"softflowd","pid":125,"msg":"Exporting flows from eth2 to [192.168.250.1]:2055"}
+{"ts":1795794406.577899,"node":"leaf2","facility":3,"severity":5,"program":"softflowd","pid":127,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1795794406.577975,"node":"leaf2","facility":3,"severity":5,"program":"softflowd","pid":127,"msg":"Exporting flows from eth3 to [192.168.250.1]:2055"}
+{"ts":1795794407.130005,"node":"leaf3","facility":3,"severity":5,"program":"softflowd","pid":123,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1795794407.130091,"node":"leaf3","facility":3,"severity":5,"program":"softflowd","pid":123,"msg":"Exporting flows from eth1 to [192.168.250.1]:2055"}
+{"ts":1795794407.64198,"node":"leaf3","facility":3,"severity":5,"program":"softflowd","pid":136,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1795794407.642078,"node":"leaf3","facility":3,"severity":5,"program":"softflowd","pid":136,"msg":"Exporting flows from eth2 to [192.168.250.1]:2055"}
+{"ts":1795794408.152958,"node":"leaf3","facility":3,"severity":5,"program":"softflowd","pid":138,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1795794408.153061,"node":"leaf3","facility":3,"severity":5,"program":"softflowd","pid":138,"msg":"Exporting flows from eth3 to [192.168.250.1]:2055"}
+{"ts":1795794408.706016,"node":"leaf4","facility":3,"severity":5,"program":"softflowd","pid":135,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1795794408.706121,"node":"leaf4","facility":3,"severity":5,"program":"softflowd","pid":135,"msg":"Exporting flows from eth1 to [192.168.250.1]:2055"}
+{"ts":1795794409.210995,"node":"leaf4","facility":3,"severity":5,"program":"softflowd","pid":137,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1795794409.211096,"node":"leaf4","facility":3,"severity":5,"program":"softflowd","pid":137,"msg":"Exporting flows from eth2 to [192.168.250.1]:2055"}
+{"ts":1795794409.716012,"node":"leaf4","facility":3,"severity":5,"program":"softflowd","pid":139,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1795794409.716096,"node":"leaf4","facility":3,"severity":5,"program":"softflowd","pid":139,"msg":"Exporting flows from eth3 to [192.168.250.1]:2055"}
+{"ts":1795794530.401252,"node":"spine1","facility":3,"severity":4,"program":"softflowd","pid":122,"msg":"Shutting down on user request"}
+{"ts":1795794530.401439,"node":"spine1","facility":3,"severity":4,"program":"softflowd","pid":124,"msg":"Shutting down on user request"}
+{"ts":1795794530.401469,"node":"spine1","facility":3,"severity":4,"program":"softflowd","pid":127,"msg":"Shutting down on user request"}
+{"ts":1795794530.401559,"node":"spine1","facility":3,"severity":4,"program":"softflowd","pid":129,"msg":"Shutting down on user request"}
+{"ts":1795794530.463882,"node":"spine2","facility":3,"severity":4,"program":"softflowd","pid":116,"msg":"Shutting down on user request"}
+{"ts":1795794530.464049,"node":"spine2","facility":3,"severity":4,"program":"softflowd","pid":120,"msg":"Shutting down on user request"}
+{"ts":1795794530.464072,"node":"spine2","facility":3,"severity":4,"program":"softflowd","pid":134,"msg":"Shutting down on user request"}
+{"ts":1795794530.46409,"node":"spine2","facility":3,"severity":4,"program":"softflowd","pid":136,"msg":"Shutting down on user request"}
+{"ts":1795794530.515538,"node":"leaf1","facility":3,"severity":4,"program":"softflowd","pid":123,"msg":"Shutting down on user request"}
+{"ts":1795794530.51579,"node":"leaf1","facility":3,"severity":4,"program":"softflowd","pid":125,"msg":"Shutting down on user request"}
+{"ts":1795794530.515814,"node":"leaf1","facility":3,"severity":4,"program":"softflowd","pid":127,"msg":"Shutting down on user request"}
+{"ts":1795794530.569625,"node":"leaf2","facility":3,"severity":4,"program":"softflowd","pid":123,"msg":"Shutting down on user request"}
+{"ts":1795794530.569797,"node":"leaf2","facility":3,"severity":4,"program":"softflowd","pid":125,"msg":"Shutting down on user request"}
+{"ts":1795794530.569841,"node":"leaf2","facility":3,"severity":4,"program":"softflowd","pid":127,"msg":"Shutting down on user request"}
+{"ts":1795794530.615092,"node":"leaf3","facility":3,"severity":4,"program":"softflowd","pid":123,"msg":"Shutting down on user request"}
+{"ts":1795794530.615317,"node":"leaf3","facility":3,"severity":4,"program":"softflowd","pid":136,"msg":"Shutting down on user request"}
+{"ts":1795794530.615334,"node":"leaf3","facility":3,"severity":4,"program":"softflowd","pid":138,"msg":"Shutting down on user request"}
+{"ts":1795794530.666466,"node":"leaf4","facility":3,"severity":4,"program":"softflowd","pid":135,"msg":"Shutting down on user request"}
+{"ts":1795794530.666612,"node":"leaf4","facility":3,"severity":4,"program":"softflowd","pid":137,"msg":"Shutting down on user request"}
+{"ts":1795794530.666659,"node":"leaf4","facility":3,"severity":4,"program":"softflowd","pid":139,"msg":"Shutting down on user request"}

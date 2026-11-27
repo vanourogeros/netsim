@@ -1,0 +1,21 @@
+{
+  "name": "clos-2s4l4h",
+  "spines": 2,
+  "leaves": 4,
+  "hosts_per_leaf": 1,
+  "mgmt_subnet": "192.168.250.0/24",
+  "link": {"mtu": 1500, "rate_mbit": 100, "delay_ms": 0, "queue_pkts": 200},
+  "counters": {"interval_s": 5},
+  "flows": {"sampling": 100, "active_timeout_s": 15, "idle_timeout_s": 10},
+  "probes": {"interval_ms": 1000, "timeout_ms": 500, "targets": ["hosts", "loopbacks"]},
+  "traffic": {
+    "arrival_rate_per_s": 0.5,
+    "mean_duration_s": 10,
+    "min_duration_s": 2,
+    "max_duration_s": 60,
+    "rates_mbit": [1, 2, 5, 10, 20, 40],
+    "udp_fraction": 0.2,
+    "server_ports": 8
+  },
+  "faults": []
+}
