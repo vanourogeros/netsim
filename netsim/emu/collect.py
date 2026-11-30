@@ -35,7 +35,30 @@ class Collectors:
                 if key in n:
                     self.addr_owner[n[key]] = name
         self.stop = threading.Event()
+        self.silent = set()          # (node, stream) muted by telemetry faults
+        self.frozen = set()          # nodes whose counters are frozen
+        self.freeze_at = {}          # (node, if) -> counter record at freeze time
+        self.last = {}               # (node, if) -> last real counter record
         self.threads, self.procs, self.socks = [], [], []
+
+    def set_masks(self, faults):
+        """Recompute telemetry masks from the active telemetry faults."""
+        silent, frozen = set(), set()
+        for f in faults:
+            node = f["target"].split(":")[0]
+            if f["type"] == "telemetry_silence":
+                silent |= {(node, s) for s in f.get("params", {}).get("streams", self.out)}
+            elif f["type"] == "counters_freeze":
+                frozen.add(node)
+        self.freeze_at = {k: v for k, v in self.freeze_at.items() if k[0] in frozen}
+        for k, rec in self.last.items():
+            if k[0] in frozen and k not in self.freeze_at:
+                self.freeze_at[k] = rec
+        self.silent, self.frozen = silent, frozen
+
+    def _emit(self, kind, node, rec):
+        if (node, kind) not in self.silent:
+            self.out[kind].write(rec)
 
     def _spawn(self, fn, *a):
         t = threading.Thread(target=self._guard, args=(fn, *a), daemon=True)
@@ -79,7 +102,7 @@ class Collectors:
         if not m:
             return
         pri = int(m.group(1))
-        self.out["syslog"].write({
+        self._emit("syslog", node, {
             "ts": round(ts, 6), "node": node, "facility": pri >> 3, "severity": pri & 7,
             "program": m.group(2), "pid": int(m.group(3)) if m.group(3) else None,
             "msg": m.group(4)})
@@ -101,7 +124,7 @@ class Collectors:
             ifname = f"eth{in_if}"
             if ifname not in ifs:
                 continue
-            self.out["flows"].write({
+            self._emit("flows", node, {
                 "ts": round(ts, 6), "node": node, "in_if": ifname,
                 "src": socket.inet_ntoa(src), "dst": socket.inet_ntoa(dst),
                 "sport": sport, "dport": dport, "proto": proto,
@@ -161,12 +184,16 @@ class Collectors:
             if ifn not in self.topo["nodes"][name]["interfaces"]:
                 continue   # skip lo and the management interface
             q = qd.get(ifn, {})
-            self.out["counters"].write({
+            rec = {
                 "ts": round(ts, 3), "node": name, "if": ifn,
                 "oper": "up" if oper.get(ifn) == "up" else "down",
                 "rx_bytes": v[0], "rx_packets": v[1], "rx_errors": v[2], "rx_dropped": v[3],
                 "tx_bytes": v[8], "tx_packets": v[9], "tx_errors": v[10], "tx_dropped": v[11],
-                "tx_discards": q.get("drops", 0), "tx_backlog_bytes": q.get("backlog", 0)})
+                "tx_discards": q.get("drops", 0), "tx_backlog_bytes": q.get("backlog", 0)}
+            self.last[(name, ifn)] = rec
+            if name in self.frozen:          # stale values, fresh timestamp
+                rec = dict(self.freeze_at.get((name, ifn), rec), ts=rec["ts"])
+            self._emit("counters", name, rec)
 
     def _counters(self):
         interval = self.sc["counters"]["interval_s"]
@@ -193,7 +220,7 @@ class Collectors:
             m = FPING_RE.match(line)
             if m:
                 rtt = float(m.group(4)) if m.group(4) else None
-                self.out["probes"].write({
+                self._emit("probes", src, {
                     "ts": float(m.group(1)), "src": src,
                     "dst": self.addr_owner.get(m.group(2), m.group(2)), "dst_ip": m.group(2),
                     "seq": int(m.group(3)), "ok": rtt is not None, "rtt_ms": rtt})

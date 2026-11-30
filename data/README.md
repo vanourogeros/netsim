@@ -9,3 +9,5 @@ network it works on. It is git-ignored: it is operational data, so committing it
 | `otto/10_wan_ticket_analysis_2.md` | Otto's WAN ticket playbook (prompt): parsing, investigation protocol, anti-patterns, output format |
 | `otto/otto_reasoning_errors_anonymized_4.pdf` | Deck "What we measured, and what we found": Otto's reasoning errors over ten cases |
 | `otto/otto_traces_anonymized_2.zip` | The ten cases' full traces; extracted under `otto/traces/` (ticket, trace, final answer per case) |
+
+`related/frr_scenario_corpus_note.md`: a colleague's FRR scenario corpus and agent results (93% solved; failures attributed to environment and access, not reasoning).

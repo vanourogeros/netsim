@@ -15,6 +15,7 @@ import time
 import traceback
 
 from . import topo as T
+from . import faults as F
 from .collect import Collectors
 from .traffic import Traffic
 from .util import dexec, run, write_json
@@ -31,7 +32,7 @@ class Run:
         self.sc, self.seed, self.topo = self.gt["scenario"], self.gt["seed"], self.gt["topology"]
         self.logf = open(f"{run_dir}/run.log", "a", buffering=1)
         self.stop = threading.Event()
-        self.col = self.traffic = None
+        self.col = self.traffic = self.inj = None
         self.deployed = False
 
     def log(self, msg):
@@ -137,6 +138,9 @@ class Run:
             self.traffic.start_servers()
             self.traffic.start()
             self.stamp("traffic_start")
+            self.inj = F.Injector(self.topo, self.sc, self.gt, self.col, self.log,
+                                  lambda: write_json(self.gt_path, self.gt))
+            self.inj.start(self.traffic.t0)
             self.phase("running")
             self.stop.wait(self.gt["duration_s"])
         except Exception as e:
@@ -152,7 +156,8 @@ class Run:
                     check=False, timeout=300, cwd=f"{self.dir}/lab")
                 run(["chown", "-R", f"{os.getuid()}:{os.getgid()}", f"{self.dir}/lab"], check=False)
             run(["docker", "network", "rm", self.topo["mgmt"]["network"]], check=False)
-        steps = [("traffic", lambda: self.traffic and self.gt["counts"].update(
+        steps = [("faults", lambda: self.inj and self.inj.shutdown()),
+                 ("traffic", lambda: self.traffic and self.gt["counts"].update(
                       traffic_flows=self.traffic.shutdown())),
                  ("collectors", lambda: self.col and self.gt["counts"].update(self.col.shutdown())),
                  ("destroy", destroy)]
@@ -197,8 +202,6 @@ def prepare(scenario_path, seed, duration, run_id=None):
     """Create runs/<id>/ with ground truth and lab files. Returns run dir."""
     with open(scenario_path) as f:
         sc = json.load(f)
-    if sc.get("faults"):
-        sys.exit("fault injection is not implemented yet; scenario 'faults' must be []")
     now = time.time()
     run_id = run_id or f"{time.strftime('%Y%m%dT%H%M%SZ', time.gmtime(now))}-{sc['name']}-s{seed}"
     run_dir = f"{ROOT}/runs/{run_id}"
@@ -207,6 +210,7 @@ def prepare(scenario_path, seed, duration, run_id=None):
     os.makedirs(f"{run_dir}/lab")
     os.makedirs(f"{run_dir}/ground_truth")
     topo = T.build(sc)
+    F.validate(sc.get("faults", []), topo)
     rng = random.Random(f"ecmp-{seed}")
     for n in topo["nodes"].values():
         if n["role"] != "host":
@@ -224,9 +228,9 @@ def prepare(scenario_path, seed, duration, run_id=None):
         "seed": seed, "duration_s": duration,
         "scenario": sc,
         "topology": topo,
-        # Baseline runs have no fault; injected faults are appended here with
-        # {type, target, params, t_start, t_end}.
-        "faults": sc.get("faults", []),
+        # Scenario faults; the controller adds t_applied/t_reverted and the
+        # commands it ran. Empty for a baseline run.
+        "faults": [dict(f, index=i) for i, f in enumerate(sc.get("faults", []))],
         "placement": {
             "hosts": {k: {"leaf": n["leaf"], "leaf_if": n["interfaces"]["eth1"]["peer_if"], "ip": n["ip"]}
                       for k, n in hosts.items()},

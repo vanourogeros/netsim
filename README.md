@@ -36,4 +36,24 @@ ECMP, numbered /31 fabric links, 100 Mbit/s links (netem), MTU 1500. Addressing 
 Collectors listen only on the lab management bridge (192.168.250.1), not on a public address.
 The traffic schedule and ECMP hash seeds are a function of (scenario, seed).
 
-Not yet implemented: fault injection (`faults` in the scenario must be `[]`).
+## Faults
+
+A scenario's `faults` list schedules faults relative to traffic start (`netsim/emu/faults.py`):
+
+    {"type": "link_loss", "target": "leaf1:eth1", "at_s": 15, "duration_s": 30, "params": {"loss_pct": 10}}
+
+`duration_s: null` keeps the fault until the run ends. Network faults change what the network does;
+telemetry faults change only what an observer sees.
+
+| type | target | params | effect |
+|---|---|---|---|
+| `link_loss` / `link_delay` / `link_rate` | `node:if` | `loss_pct` / `delay_ms`, `jitter_ms` / `rate_mbit` | gray failure on that interface's egress (netem) |
+| `link_down` | `node:if` | | interface admin down; peer loses carrier |
+| `bgp_session_shutdown` | `node:peer` | | `neighbor shutdown` on node |
+| `daemon_freeze` | `node` | `daemon` (bgpd) | SIGSTOP: daemon alive but hung; sessions die at hold timer |
+| `route_blackhole` | `node` | `prefix` | kernel blackhole route not visible in BGP |
+| `telemetry_silence` | `node` | `streams` | that node's streams stop arriving |
+| `counters_freeze` | `node` | | counters keep arriving with stale values |
+
+Ground truth records, per fault, when it was applied and reverted and the commands run (`apply_ok`).
+`scenarios/clos-2s4l4h-faultdemo.json` exercises each type once (run `runs/faultdemo2`).
