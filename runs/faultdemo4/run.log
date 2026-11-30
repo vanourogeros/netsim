@@ -1,0 +1,21 @@
+2026-11-30T12:43:43 phase: network
+2026-11-30T12:43:43 phase: deploy
+2026-11-30T12:43:44 phase: configure
+2026-11-30T12:43:46 phase: converge
+2026-11-30T12:43:47 phase: running
+2026-11-30T12:44:02 fault 0 link_loss leaf1:eth1 applied: [{'node': 'leaf1', 'cmd': 'tc qdisc change dev eth1 root netem loss 10% rate 100mbit limit 200', 'rc': 0, 'err': None}]
+2026-11-30T12:44:17 fault 1 bgp_session_shutdown spine2:leaf3 applied: [{'node': 'spine2', 'cmd': "vtysh -c 'conf t' -c 'router bgp 65000' -c 'neighbor 10.1.2.5 shutdown'", 'rc': 0, 'err': None}]
+2026-11-30T12:44:32 fault 0 link_loss leaf1:eth1 reverted: [{'node': 'leaf1', 'cmd': 'tc qdisc change dev eth1 root netem rate 100mbit limit 200', 'rc': 0, 'err': None}]
+2026-11-30T12:44:37 fault 1 bgp_session_shutdown spine2:leaf3 reverted: [{'node': 'spine2', 'cmd': "vtysh -c 'conf t' -c 'router bgp 65000' -c 'no neighbor 10.1.2.5 shutdown'", 'rc': 0, 'err': None}]
+2026-11-30T12:44:37 fault 2 daemon_freeze spine1 applied: [{'node': 'spine1', 'cmd': 'kill -STOP $(cat /var/run/frr/bgpd.pid)', 'rc': 0, 'err': None}]
+2026-11-30T12:44:47 fault 3 telemetry_silence leaf2 applied: []
+2026-11-30T12:44:57 fault 2 daemon_freeze spine1 reverted: [{'node': 'spine1', 'cmd': 'kill -CONT $(cat /var/run/frr/bgpd.pid)', 'rc': 0, 'err': None}]
+2026-11-30T12:44:57 fault 4 counters_freeze leaf4 applied: []
+2026-11-30T12:45:07 fault 3 telemetry_silence leaf2 reverted: []
+2026-11-30T12:45:07 fault 5 route_blackhole leaf3 applied: [{'node': 'leaf3', 'cmd': 'ip route add blackhole 10.20.1.0/25 proto static metric 0', 'rc': 0, 'err': None}]
+2026-11-30T12:45:17 fault 4 counters_freeze leaf4 reverted: []
+2026-11-30T12:45:22 fault 5 route_blackhole leaf3 reverted: [{'node': 'leaf3', 'cmd': 'ip route del blackhole 10.20.1.0/25 proto static metric 0', 'rc': 0, 'err': None}]
+2026-11-30T12:45:22 fault 6 link_down spine2:eth4 applied: [{'node': 'spine2', 'cmd': 'ip link set dev eth4 down', 'rc': 0, 'err': None}]
+2026-11-30T12:45:37 fault 6 link_down spine2:eth4 reverted: [{'node': 'spine2', 'cmd': 'ip link set dev eth4 up', 'rc': 0, 'err': None}]
+2026-11-30T12:45:47 phase: stopping
+2026-11-30T12:45:50 phase: done

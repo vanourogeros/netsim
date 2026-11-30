@@ -13,6 +13,7 @@ import sys
 import threading
 import time
 import traceback
+from concurrent.futures import ThreadPoolExecutor
 
 from . import topo as T
 from . import faults as F
@@ -63,50 +64,29 @@ class Run:
         self.stamp("deploy_done")
 
     def configure(self):
-        link = self.sc["link"]
-        netem = f"rate {link['rate_mbit']}mbit limit {link['queue_pkts']}"
-        if link.get("delay_ms"):
-            netem = f"delay {link['delay_ms']}ms " + netem
-        for name, n in self.topo["nodes"].items():
-            cmds = []
-            for ifn in n["interfaces"]:
-                # no segmentation offload: counters and samples see real packets
-                cmds += [f"ip link set {ifn} mtu {link['mtu']}",
-                         f"ethtool -K {ifn} tso off gso off gro off >/dev/null",
-                         f"tc qdisc replace dev {ifn} root netem {netem}"]
-            if n["role"] == "host":
-                cmds += [f"ip addr add {n['interfaces']['eth1']['ip']} dev eth1",
-                         f"ip route add 10.0.0.0/8 via {n['gateway']}"]
-            else:
-                cmds += ["sysctl -qw net.ipv4.ip_forward=1 net.ipv4.fib_multipath_hash_policy=1 "
-                         "net.ipv4.conf.all.rp_filter=0",
-                         f"sysctl -qw net.ipv4.fib_multipath_hash_seed={n['ecmp_hash_seed']} || true"]
-            dexec(self.topo, name, " && ".join(cmds))
+        """Run every node's boot script (generated, in /etc/netsim) in parallel."""
+        names = list(self.topo["nodes"])
+        with ThreadPoolExecutor(len(names)) as pool:
+            res = list(pool.map(lambda n: dexec(self.topo, n, "sh /etc/netsim/boot.sh",
+                                                check=False, timeout=120), names))
+        bad = [(n, r.stderr.strip()[-300:]) for n, r in zip(names, res) if r.returncode]
+        if bad:
+            raise RuntimeError(f"boot failed: {bad}")
 
     def converge(self, timeout=120):
-        routers = {k: n for k, n in self.topo["nodes"].items() if n["role"] != "host"}
-        hosts = [n for n in self.topo["nodes"].values() if n["role"] == "host"]
+        """Converged when every host reaches every other host (and, for BGP
+        fabrics, every configured session is up)."""
+        hosts = {k: n for k, n in self.topo["nodes"].items() if n["role"] == "host"}
         deadline = time.time() + timeout
         while time.time() < deadline and not self.stop.is_set():
-            ok = True
-            for name, n in routers.items():
-                p = dexec(self.topo, name, "vtysh -c 'show bgp ipv4 unicast summary json'", check=False)
-                try:
-                    peers = json.loads(p.stdout).get("peers", {})
-                except ValueError:
-                    peers = {}
-                want = sum(1 for i in n["interfaces"].values() if i["kind"] == "fabric")
-                if sum(1 for q in peers.values() if q.get("state") == "Established") != want:
-                    ok = False
-                    break
+            ok = all(dexec(self.topo, h, "fping -q -r 1 -t 300 " + " ".join(
+                         x["ip"] for k, x in hosts.items() if k != h), check=False).returncode == 0
+                     for h in hosts)
             if ok:
-                first = next(k for k, n in self.topo["nodes"].items() if n["role"] == "host")
-                ips = " ".join(h["ip"] for h in hosts[1:])
-                if dexec(self.topo, first, f"fping -q -r 1 {ips}", check=False).returncode == 0:
-                    self.stamp("converged")
-                    return
+                self.stamp("converged")
+                return
             time.sleep(1)
-        raise RuntimeError("BGP did not converge")
+        raise RuntimeError("network did not converge (hosts cannot reach each other)")
 
     def snapshot_rib(self):
         rib = {}
@@ -133,7 +113,6 @@ class Run:
             self.phase("converge")
             self.converge()
             self.snapshot_rib()
-            self.col.start_exporters()
             self.traffic = Traffic(self.topo, self.sc, self.seed, self.dir, self.log)
             self.traffic.start_servers()
             self.traffic.start()
@@ -213,9 +192,9 @@ def prepare(scenario_path, seed, duration, run_id=None):
     F.validate(sc.get("faults", []), topo)
     rng = random.Random(f"ecmp-{seed}")
     for n in topo["nodes"].values():
-        if n["role"] != "host":
+        if n["role"] in ("spine", "leaf"):
             n["ecmp_hash_seed"] = rng.getrandbits(31)
-    clab = T.write_lab(topo, f"{run_dir}/lab")
+    clab = T.write_lab(topo, sc, f"{run_dir}/lab")
 
     def out(cmd):
         try:
@@ -232,12 +211,13 @@ def prepare(scenario_path, seed, duration, run_id=None):
         # commands it ran. Empty for a baseline run.
         "faults": [dict(f, index=i) for i, f in enumerate(sc.get("faults", []))],
         "placement": {
-            "hosts": {k: {"leaf": n["leaf"], "leaf_if": n["interfaces"]["eth1"]["peer_if"], "ip": n["ip"]}
+            "hosts": {k: {"site": n.get("site"), "ip": n["ip"],
+                          "attached_to": [[i["peer"], i["peer_if"]] for i in n["interfaces"].values()]}
                       for k, n in hosts.items()},
             "collector": {"address": topo["mgmt"]["gateway"], "syslog_udp": T.SYSLOG_PORT,
                           "netflow_udp": T.NETFLOW_PORT, "network": "management (out of band)"},
-            "flow_exporters": {k: sorted(n["interfaces"]) for k, n in topo["nodes"].items()
-                               if n["role"] != "host"},
+            "flow_exporters": {k: sorted(T.link_ifs(n)) for k, n in topo["nodes"].items()
+                               if n.get("exports_flows")},
             "flow_direction": "ingress", "flow_sampling": sc["flows"]["sampling"],
             "counter_nodes": sorted(topo["nodes"]),
             "probe_sources": sorted(hosts), "probe_targets": sc["probes"]["targets"],

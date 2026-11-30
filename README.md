@@ -15,26 +15,44 @@ The cheap model N̂ will emit the same telemetry schema (`netsim/schema.py`).
 The run controller is detached, so a run survives the shell or SSH session that started it.
 One run at a time. `sudo -n` must work for docker and containerlab.
 
+## Topologies
+
+`kind` in the scenario picks the builder:
+
+- `clos` (`scenarios/clos-2s4l4h.json`, `netsim/emu/clos.py`): 2 spines, 4 leaves, 4 hosts, eBGP with ECMP.
+- `sdwan` (`scenarios/sdwan-4site.json`, `netsim/emu/sdwan.py`): modelled on the production estate in
+  `data/otto/network_overview_for_simulation.md`. Sites have one gateway or an HA pair (`<site>-1` primary,
+  `<site>-2` secondary, VRRP via keepalived on the LAN); each gateway has its own ISP line(s) to an `inet`
+  node; GRE tunnels per VPN partition (hub-and-spoke or mesh) carry OSPF, and only the HA master forms
+  adjacencies (the standby's tunnels stay up but passive). A provisioned-but-inactive line gives
+  permanently down tunnels as background. 12 nodes: 7 gateways, `inet`, 4 site hosts.
+
+Every node's setup is a generated `/etc/netsim/boot.sh` (from `runs/<id>/lab/config/<node>/`), so a
+power-cycled node comes back the way a real one would.
+
 ## What a run is
 
-Default scenario `scenarios/clos-2s4l4h.json`: 2 spines, 4 leaves, 4 hosts (10 nodes), eBGP with
-ECMP, numbered /31 fabric links, 100 Mbit/s links (netem), MTU 1500. Addressing is in
-`netsim/emu/topo.py`.
-
     runs/<id>/
-      ground_truth.json         scenario, seed, topology, placement, faults, timestamps, versions
+      ground_truth.json         scenario (incl. ticket), seed, topology (sites, tunnels, lines), placement,
+                                faults with apply/revert times, timestamps, versions
       ground_truth/traffic.jsonl  every iperf3 flow: 5-tuple, rate, duration, start time
       ground_truth/rib.json     routing tables at convergence
-      telemetry/counters.jsonl  per-interface counters from every node, every 5 s
-      telemetry/flows.jsonl     1-in-100 sampled flows, softflowd on every router interface (ingress)
-      telemetry/syslog.jsonl    FRR and softflowd logs from all routers
-      telemetry/probes.jsonl    fping, 1/s, every host to every other host and every loopback
+      telemetry/counters.jsonl  per-interface counters (incl. tunnels) from every node, every 5 s
+      telemetry/metrics.jsonl   device metrics every 5 s: daemon_up, ha_state, ospf_neighbor, bgp_peer_up,
+                                route_total{proto,table=rib|fib}, kernel_route_total, tunnel_status/loss/rtt,
+                                line_probe_up/rtt (names in netsim/schema.py)
+      telemetry/flows.jsonl     1-in-100 sampled flows, softflowd on every router link interface (ingress)
+      telemetry/syslog.jsonl    FRR, keepalived and softflowd logs from all routers
+      telemetry/probes.jsonl    fping, 1/s, every host to every other host
       traffic_results.jsonl     iperf3 outcome per flow (bytes, retransmits, loss)
-      lab/                      generated containerlab topology and FRR configs
+      lab/                      generated containerlab topology and node configs
       run.log, state.json
 
 Collectors listen only on the lab management bridge (192.168.250.1), not on a public address.
 The traffic schedule and ECMP hash seeds are a function of (scenario, seed).
+
+    scripts/timeline.py runs/<id> [node ...]   # faults, HA roles, OSPF states, RIB/FIB, probe loss per 10 s
+    python3 tests/check_offline.py             # all scenarios build; every fault yields commands
 
 ## Faults
 
@@ -49,6 +67,10 @@ telemetry faults change only what an observer sees.
 |---|---|---|---|
 | `link_loss` / `link_delay` / `link_rate` | `node:if` | `loss_pct` / `delay_ms`, `jitter_ms` / `rate_mbit` | gray failure on that interface's egress (netem) |
 | `link_down` | `node:if` | | interface admin down; peer loses carrier |
+| `if_mtu` | `node:if` (incl. tunnels) | `mtu`, `persist`, `staged` | MTU change; `staged` only edits the boot config, so it bites at the next reboot |
+| `node_down` | `node` | | power off (daemons stop, tunnels vanish, links down, telemetry silent); revert = power on and boot |
+| `daemon_kill` | `node` | `daemon` | daemon dies and watchfrr does not restart it (`vtysh`: "ospfd is not running") |
+| `fib_install_block` | `node` | `proto`, `route_map` | zebra keeps the routes in the RIB, installs none in the FIB |
 | `bgp_session_shutdown` | `node:peer` | | `neighbor shutdown` on node |
 | `daemon_freeze` | `node` | `daemon` (bgpd) | SIGSTOP: daemon alive but hung; sessions die at hold timer |
 | `route_blackhole` | `node` | `prefix` | kernel blackhole route not visible in BGP |
@@ -56,4 +78,14 @@ telemetry faults change only what an observer sees.
 | `counters_freeze` | `node` | | counters keep arriving with stale values |
 
 Ground truth records, per fault, when it was applied and reverted and the commands run (`apply_ok`).
-`scenarios/clos-2s4l4h-faultdemo.json` exercises each type once (run `runs/faultdemo2`).
+`scenarios/clos-2s4l4h-faultdemo.json` exercises the Clos-applicable types once (run `runs/faultdemo4`).
+
+## Replicated incidents
+
+Scenarios that replay a real incident carry `replicates` (source and mechanism) and `ticket` (what the
+troubleshooting agent is given, and when). They are compositions of the general faults above.
+
+| scenario | Otto case | run | what the telemetry shows |
+|---|---|---|---|
+| `sdwan-case01-ha-exstart` | 01 Four Peers, Two Pairs | `runs/case01-c` | staged tunnel-MTU change; after a power outage the active gateway's adjacencies stick in ExStart/Exchange while its standby and the peer standbys have none; the site is unreachable |
+| `sdwan-case03-ha-restored-routing-dead` | 03 HA Restored, Routing Dead | `runs/case03-a` | three primary reboots with failover and failback; at the end HA looks healthy but ospfd is dead on the secondary and the primary has 21 OSPF routes in the RIB, 0 in the FIB; the site is cut off |

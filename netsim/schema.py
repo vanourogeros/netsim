@@ -37,6 +37,15 @@ SCHEMA = {
         "program": str, "pid": (int, type(None)),
         "msg": str,
     },
+    # Device metrics, Prometheus-style samples polled with the counters:
+    # daemon_up{daemon}, ha_state{state}, ospf_neighbor{neighbor_id,iface,state,peer_host},
+    # ospf_neighbors_total, bgp_peer_up{peer}, route_total{proto,table=rib|fib} (as zebra
+    # reports it), kernel_route_total{proto} (the kernel FIB), tunnel_status{tunnel,...}
+    # (0 up, 1 slow: loss > 20%, 3 down), tunnel_loss_pct, tunnel_rtt_ms,
+    # line_probe_up{line_id,iface,target}, line_probe_rtt_ms.
+    "metrics": {
+        "ts": NUM, "node": str, "name": str, "labels": dict, "value": NUM,
+    },
     # Active probes: one record per echo request (reply or timeout).
     "probes": {
         "ts": NUM, "src": str, "dst": str, "dst_ip": str,

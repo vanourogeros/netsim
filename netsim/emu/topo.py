@@ -1,106 +1,122 @@
-"""Clos topology: addressing plan, FRR configs, containerlab topology file.
+"""Topology dispatch and lab writer.
 
-Addressing (deterministic, so the simulator can rebuild it from the scenario):
-  spine s loopback   10.255.0.s/32      ASN 65000
-  leaf  l loopback   10.255.1.l/32      ASN 65100+l
-  spine s -- leaf l  10.1.s.2(l-1)/31   (spine even, leaf odd)
-  host  k subnet     10.20.k.0/24       (leaf .1, host .2), k global 1-based
-Interfaces: spine ethL -> leaf L; leaf ethS -> spine S, then host ports.
+A builder (clos.py, sdwan.py) turns a scenario into a topology dict, which is
+stored verbatim in ground_truth.json:
+
+  nodes: {name: {role, mgmt_ip, interfaces: {ifname: {ip, peer, peer_if, kind, ...}}, ...}}
+  links: [{a, a_if, b, b_if, kind, subnet}]          (containerlab veth links)
+
+and per-node files (FRR config, boot script, HA config), which are written
+under runs/<id>/lab/config/<node>/ and bind-mounted into the container.
+Interfaces of kind "tunnel" exist only inside a node; every other kind is a
+veth link.
 """
+import importlib
 import ipaddress
 import json
 import os
 
 IMAGE = "netsim-node:frr10.5.0"
-SPINE_ASN = 65000
 SYSLOG_PORT = 5514
 NETFLOW_PORT = 2055
 MTU = 1500          # containerlab defaults to 9500; use a normal Ethernet MTU
 
-DAEMONS = """bgpd=yes
-vtysh_enable=yes
-zebra_options="  -A 127.0.0.1 -s 90000000"
-mgmtd_options="  -A 127.0.0.1"
-bgpd_options="   -A 127.0.0.1"
-staticd_options="-A 127.0.0.1"
-"""
+
+class Builder:
+    """Shared bookkeeping for topology builders."""
+
+    def __init__(self, sc, lab="netsim"):
+        self.sc = sc
+        self.mgmt = ipaddress.ip_network(sc["mgmt_subnet"])
+        self.nodes, self.links = {}, []
+        self.lab = lab
+
+    def node(self, name, role, **kw):
+        self.nodes[name] = {"role": role, "mgmt_ip": str(self.mgmt[10 + len(self.nodes) + 1]),
+                            "interfaces": {}, **kw}
+        return self.nodes[name]
+
+    def link(self, a, a_if, a_ip, b, b_if, b_ip, kind, **extra):
+        self.nodes[a]["interfaces"][a_if] = {"ip": a_ip, "peer": b, "peer_if": b_if, "kind": kind}
+        self.nodes[b]["interfaces"][b_if] = {"ip": b_ip, "peer": a, "peer_if": a_if, "kind": kind}
+        ip = a_ip or b_ip
+        self.links.append({"a": a, "a_if": a_if, "b": b, "b_if": b_if, "kind": kind,
+                           "subnet": str(ipaddress.ip_interface(ip).network) if ip else None, **extra})
+
+    def next_if(self, name):
+        used = [int(i[3:]) for i in self.nodes[name]["interfaces"] if i.startswith("eth")]
+        return f"eth{max(used, default=0) + 1}"
+
+    def topo(self, **extra):
+        return {"lab": self.lab, "kind": self.sc.get("kind", "clos"),
+                "mgmt": {"network": f"{self.lab}-mgmt", "subnet": str(self.mgmt),
+                         "gateway": str(self.mgmt[1])},
+                "mtu": MTU, "nodes": self.nodes, "links": self.links, **extra}
+
+
+def builder_module(kind):
+    if kind not in ("clos", "sdwan"):
+        raise ValueError(f"unknown topology kind {kind!r}")
+    return importlib.import_module(f"netsim.emu.{kind}")
 
 
 def build(sc):
-    S, L, H = sc["spines"], sc["leaves"], sc["hosts_per_leaf"]
-    mgmt = ipaddress.ip_network(sc["mgmt_subnet"])
-    gw = str(mgmt[1])
-    nodes, links = {}, []
-
-    def node(name, role, **kw):
-        nodes[name] = {"role": role, "mgmt_ip": str(mgmt[10 + len(nodes) + 1]),
-                       "interfaces": {}, **kw}
-
-    def link(a, a_if, a_ip, b, b_if, b_ip, kind):
-        nodes[a]["interfaces"][a_if] = {"ip": a_ip, "peer": b, "peer_if": b_if, "kind": kind}
-        nodes[b]["interfaces"][b_if] = {"ip": b_ip, "peer": a, "peer_if": a_if, "kind": kind}
-        links.append({"a": a, "a_if": a_if, "b": b, "b_if": b_if, "kind": kind,
-                      "subnet": str(ipaddress.ip_interface(a_ip).network)})
-
-    for s in range(1, S + 1):
-        node(f"spine{s}", "spine", asn=SPINE_ASN, loopback=f"10.255.0.{s}")
-    for l in range(1, L + 1):
-        node(f"leaf{l}", "leaf", asn=65100 + l, loopback=f"10.255.1.{l}")
-    for s in range(1, S + 1):
-        for l in range(1, L + 1):
-            link(f"spine{s}", f"eth{l}", f"10.1.{s}.{2 * (l - 1)}/31",
-                 f"leaf{l}", f"eth{s}", f"10.1.{s}.{2 * (l - 1) + 1}/31", "fabric")
-    k = 0
-    for l in range(1, L + 1):
-        for h in range(1, H + 1):
-            k += 1
-            node(f"host{k}", "host", ip=f"10.20.{k}.2", gateway=f"10.20.{k}.1", leaf=f"leaf{l}")
-            link(f"leaf{l}", f"eth{S + h}", f"10.20.{k}.1/24",
-                 f"host{k}", "eth1", f"10.20.{k}.2/24", "access")
-    return {"lab": "netsim", "mgmt": {"network": "netsim-mgmt", "subnet": str(mgmt), "gateway": gw},
-            "mtu": MTU, "nodes": nodes, "links": links}
+    return builder_module(sc.get("kind", "clos")).build(sc)
 
 
-def frr_conf(name, n, topo):
-    out = ["frr defaults datacenter", f"hostname {name}", "log syslog informational",
-           "service integrated-vtysh-config", "!",
-           "interface lo", f" ip address {n['loopback']}/32", "!"]
-    nets = [f"{n['loopback']}/32"]
-    nbrs = []
-    for ifn, i in n["interfaces"].items():
-        out += [f"interface {ifn}", f" description {i['peer']}:{i['peer_if']}",
-                f" ip address {i['ip']}", "!"]
-        if i["kind"] == "fabric":
-            peer = topo["nodes"][i["peer"]]
-            peer_ip = peer["interfaces"][i["peer_if"]]["ip"].split("/")[0]
-            nbrs.append((peer_ip, peer["asn"], i["peer"]))
-        else:
-            nets.append(str(ipaddress.ip_interface(i["ip"]).network))
-    out += [f"router bgp {n['asn']}", f" bgp router-id {n['loopback']}",
-            " no bgp ebgp-requires-policy", " bgp bestpath as-path multipath-relax",
-            " bgp log-neighbor-changes", " timers bgp 3 9"]
-    for ip, asn, peer in nbrs:
-        out += [f" neighbor {ip} remote-as {asn}", f" neighbor {ip} description {peer}"]
-    out += [" address-family ipv4 unicast"] + [f"  network {p}" for p in nets]
-    out += ["  maximum-paths 16", " exit-address-family", "!"]
-    return "\n".join(out) + "\n"
+def link_ifs(n):
+    return [i for i, x in n["interfaces"].items() if x["kind"] != "tunnel"]
 
 
-def write_lab(topo, lab_dir):
-    """Write FRR configs and the containerlab topology; return its path."""
+def boot_script(name, n, topo, sc, extra):
+    """Idempotent node setup, run once links exist and again after power-on."""
+    link = sc["link"]
+    netem = f"rate {link['rate_mbit']}mbit limit {link['queue_pkts']}"
+    if link.get("delay_ms"):
+        netem = f"delay {link['delay_ms']}ms " + netem
+    ifs = link_ifs(n)
+    lines = ["#!/bin/sh", f"# boot script for {name} (generated)", "mkdir -p /run/netsim",
+             f"for i in {' '.join(ifs)}; do",
+             "  n=0; while [ ! -e /sys/class/net/$i ] && [ $n -lt 300 ]; do sleep 0.2; n=$((n+1)); done",
+             # no segmentation offload: counters and flow samples see real packets
+             "  ethtool -K $i tso off gso off gro off >/dev/null 2>&1",
+             f"  ip link set dev $i mtu {MTU}",
+             f"  tc qdisc replace dev $i root netem {netem}",
+             "done"]
+    lines += extra
+    if n.get("exports_flows"):
+        f = sc["flows"]
+        tmo = " ".join(f"-t {k}={v}" for k, v in (
+            ("maxlife", f["active_timeout_s"]), ("expint", 5), ("tcp", f["idle_timeout_s"]),
+            ("udp", f["idle_timeout_s"]), ("icmp", f["idle_timeout_s"]),
+            ("general", f["idle_timeout_s"]), ("tcp.fin", 5), ("tcp.rst", 5)))
+        dest = f"{topo['mgmt']['gateway']}:{NETFLOW_PORT}"
+        # one softflowd per interface, ingress only: a flow is reported once per hop
+        lines += ["pkill -x softflowd; sleep 0.2"]
+        lines += [f"softflowd -i {i[3:]}:{i} -n {dest} -v 5 -s {f['sampling']} {tmo} "
+                  f"-p /run/softflowd.{i}.pid -c /run/softflowd.{i}.ctl inbound" for i in ifs]
+    lines.append("true")
+    return "\n".join(lines) + "\n"
+
+
+def write_lab(topo, sc, lab_dir):
+    """Write node files and the containerlab topology; return its path."""
+    files = builder_module(topo["kind"]).files(topo, sc)
     cnodes = {}
     target = f"{topo['mgmt']['gateway']}:{SYSLOG_PORT}"
     for name, n in topo["nodes"].items():
-        c = {"mgmt-ipv4": n["mgmt_ip"], "env": {"NODE_ROLE": n["role"]}}
-        if n["role"] != "host":
-            d = os.path.join(lab_dir, "config", name)
-            os.makedirs(d, exist_ok=True)
-            for fn, text in (("frr.conf", frr_conf(name, n, topo)), ("daemons", DAEMONS),
-                             ("vtysh.conf", "service integrated-vtysh-config\n")):
-                with open(os.path.join(d, fn), "w") as f:
-                    f.write(text)
-            c["binds"] = [f"{os.path.abspath(d)}:/etc/frr"]
-            c["env"]["SYSLOG_TARGET"] = target
+        nf = files.get(name, {})
+        nf["netsim/boot.sh"] = boot_script(name, n, topo, sc, nf.pop("boot", []))
+        d = os.path.abspath(os.path.join(lab_dir, "config", name))
+        for rel, text in nf.items():
+            p = os.path.join(d, rel)
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            with open(p, "w") as fh:
+                fh.write(text)
+        c = {"mgmt-ipv4": n["mgmt_ip"], "env": {"NODE_ROLE": n["role"], "SYSLOG_TARGET": target},
+             "binds": [f"{d}/netsim:/etc/netsim"]}
+        if any(k.startswith("frr/") for k in nf):
+            c["binds"].append(f"{d}/frr:/etc/frr")
         cnodes[name] = c
     clab = {
         "name": topo["lab"],
@@ -112,7 +128,7 @@ def write_lab(topo, lab_dir):
                       for l in topo["links"]],
         },
     }
-    path = os.path.join(lab_dir, "netsim.clab.yml")
+    path = os.path.join(lab_dir, f"{topo['lab']}.clab.yml")
     with open(path, "w") as f:
         json.dump(clab, f, indent=1)   # JSON is valid YAML
     return path

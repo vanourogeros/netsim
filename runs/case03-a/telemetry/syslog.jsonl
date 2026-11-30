@@ -1,0 +1,792 @@
+{"ts":1796042248.212364,"node":"host4","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796042248.212471,"node":"host4","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796042248.212505,"node":"host4","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796042248.212521,"node":"host4","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796042248.212534,"node":"host4","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[YFT0P-5Q5YX] Forked background command [pid 20]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796042248.228696,"node":"host2","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796042248.228918,"node":"host2","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796042248.228941,"node":"host2","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796042248.228961,"node":"host2","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796042248.228975,"node":"host2","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[YFT0P-5Q5YX] Forked background command [pid 20]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796042248.23424,"node":"aac-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796042248.234433,"node":"aac-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796042248.234474,"node":"aac-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796042248.234493,"node":"aac-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] ospfd state -> down : initial connection attempt failed"}
+{"ts":1796042248.234508,"node":"aac-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796042248.23452,"node":"aac-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[YFT0P-5Q5YX] Forked background command [pid 17]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796042248.363546,"node":"host2","facility":3,"severity":4,"program":"watchfrr.sh","pid":null,"msg":"/etc/frr/frr.conf does not exist; skipping config apply"}
+{"ts":1796042248.363655,"node":"host4","facility":3,"severity":4,"program":"watchfrr.sh","pid":null,"msg":"/etc/frr/frr.conf does not exist; skipping config apply"}
+{"ts":1796042248.364025,"node":"host2","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796042248.364115,"node":"host2","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796042248.364134,"node":"host2","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796042248.364148,"node":"host2","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796042248.364161,"node":"host4","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796042248.364172,"node":"host4","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796042248.364184,"node":"host4","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796042248.364202,"node":"host4","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796042248.370324,"node":"hq-2","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796042248.370417,"node":"hq-2","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796042248.370441,"node":"hq-2","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796042248.370456,"node":"hq-2","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] ospfd state -> down : initial connection attempt failed"}
+{"ts":1796042248.370467,"node":"hq-2","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796042248.37048,"node":"hq-2","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[YFT0P-5Q5YX] Forked background command [pid 17]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796042248.401067,"node":"aac-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796042248.402873,"node":"aac-1","facility":3,"severity":6,"program":"staticd","pid":35,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796042248.408142,"node":"aac-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796042248.412053,"node":"inet","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796042248.412204,"node":"inet","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796042248.412225,"node":"inet","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796042248.412239,"node":"inet","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796042248.412253,"node":"inet","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[YFT0P-5Q5YX] Forked background command [pid 20]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796042248.501722,"node":"aac-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796042248.501821,"node":"aac-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796042248.50184,"node":"aac-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] ospfd state -> up : connect succeeded"}
+{"ts":1796042248.501854,"node":"aac-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796042248.501867,"node":"aac-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796042248.524488,"node":"inet","facility":3,"severity":4,"program":"watchfrr.sh","pid":null,"msg":"/etc/frr/frr.conf does not exist; skipping config apply"}
+{"ts":1796042248.526432,"node":"inet","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796042248.526527,"node":"inet","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796042248.526546,"node":"inet","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796042248.52656,"node":"inet","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796042248.530021,"node":"aab-2","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796042248.53023,"node":"aab-2","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796042248.530242,"node":"aab-2","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796042248.530254,"node":"aab-2","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] ospfd state -> down : initial connection attempt failed"}
+{"ts":1796042248.530264,"node":"aab-2","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796042248.530276,"node":"aab-2","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[YFT0P-5Q5YX] Forked background command [pid 17]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796042248.536017,"node":"hq-2","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796042248.536822,"node":"hq-2","facility":3,"severity":6,"program":"staticd","pid":36,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796042248.544983,"node":"hq-2","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796042248.546949,"node":"hq-2","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796042248.547006,"node":"hq-2","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796042248.547026,"node":"hq-2","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] ospfd state -> up : connect succeeded"}
+{"ts":1796042248.54704,"node":"hq-2","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796042248.547057,"node":"hq-2","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796042248.548471,"node":"host1","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796042248.548566,"node":"host1","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796042248.548598,"node":"host1","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796042248.548613,"node":"host1","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796042248.548626,"node":"host1","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[YFT0P-5Q5YX] Forked background command [pid 20]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796042248.569669,"node":"hq-2","facility":3,"severity":3,"program":"mgmtd","pid":26,"msg":"[HD3VA-5FCFX] mgmt_ds_lock: ERROR: lock already taken on DS:running by session-id 0"}
+{"ts":1796042248.569731,"node":"hq-2","facility":3,"severity":3,"program":"mgmtd","pid":26,"msg":"[VNSS1-Q9XX7] XXX txn in progress, retry init"}
+{"ts":1796042248.67086,"node":"aaa-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796042248.670993,"node":"aaa-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796042248.671014,"node":"aaa-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796042248.671034,"node":"aaa-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] ospfd state -> down : initial connection attempt failed"}
+{"ts":1796042248.671046,"node":"aaa-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796042248.671058,"node":"aaa-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[YFT0P-5Q5YX] Forked background command [pid 17]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796042248.683725,"node":"aab-2","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796042248.686496,"node":"aab-2","facility":3,"severity":6,"program":"staticd","pid":35,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796042248.691483,"node":"aab-2","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796042248.714945,"node":"host1","facility":3,"severity":4,"program":"watchfrr.sh","pid":null,"msg":"/etc/frr/frr.conf does not exist; skipping config apply"}
+{"ts":1796042248.715619,"node":"host1","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796042248.715733,"node":"host1","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796042248.715768,"node":"host1","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796042248.715797,"node":"host1","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796042248.738518,"node":"aab-2","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796042248.738607,"node":"aab-2","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796042248.738627,"node":"aab-2","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] ospfd state -> up : connect succeeded"}
+{"ts":1796042248.738641,"node":"aab-2","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796042248.738654,"node":"aab-2","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796042248.840205,"node":"aaa-2","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796042248.840378,"node":"aaa-2","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796042248.840407,"node":"aaa-2","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796042248.840422,"node":"aaa-2","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] ospfd state -> down : initial connection attempt failed"}
+{"ts":1796042248.840433,"node":"aaa-2","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796042248.840446,"node":"aaa-2","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[YFT0P-5Q5YX] Forked background command [pid 17]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796042248.850508,"node":"aaa-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796042248.853455,"node":"aaa-1","facility":3,"severity":6,"program":"staticd","pid":35,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796042248.85832,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796042248.86013,"node":"aaa-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796042248.860185,"node":"aaa-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796042248.860203,"node":"aaa-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] ospfd state -> up : connect succeeded"}
+{"ts":1796042248.860217,"node":"aaa-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796042248.860229,"node":"aaa-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796042248.884788,"node":"aaa-1","facility":3,"severity":3,"program":"mgmtd","pid":26,"msg":"[HD3VA-5FCFX] mgmt_ds_lock: ERROR: lock already taken on DS:running by session-id 0"}
+{"ts":1796042248.884842,"node":"aaa-1","facility":3,"severity":3,"program":"mgmtd","pid":26,"msg":"[VNSS1-Q9XX7] XXX txn in progress, retry init"}
+{"ts":1796042248.913776,"node":"host3","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796042248.913858,"node":"host3","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796042248.913878,"node":"host3","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796042248.913893,"node":"host3","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796042248.913906,"node":"host3","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[YFT0P-5Q5YX] Forked background command [pid 20]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796042248.939906,"node":"hq-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796042248.940045,"node":"hq-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796042248.940065,"node":"hq-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796042248.940079,"node":"hq-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] ospfd state -> down : initial connection attempt failed"}
+{"ts":1796042248.940091,"node":"hq-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796042248.940103,"node":"hq-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[YFT0P-5Q5YX] Forked background command [pid 17]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796042248.972991,"node":"aab-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796042248.973097,"node":"aab-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796042248.973124,"node":"aab-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796042248.97314,"node":"aab-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] ospfd state -> down : initial connection attempt failed"}
+{"ts":1796042248.973154,"node":"aab-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796042248.973166,"node":"aab-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[YFT0P-5Q5YX] Forked background command [pid 17]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796042248.9882,"node":"aaa-2","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796042248.991138,"node":"aaa-2","facility":3,"severity":6,"program":"staticd","pid":36,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796042248.996136,"node":"aaa-2","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796042248.997783,"node":"aaa-2","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796042248.99784,"node":"aaa-2","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796042248.997858,"node":"aaa-2","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] ospfd state -> up : connect succeeded"}
+{"ts":1796042248.997872,"node":"aaa-2","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796042248.997884,"node":"aaa-2","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796042249.045051,"node":"host3","facility":3,"severity":4,"program":"watchfrr.sh","pid":null,"msg":"/etc/frr/frr.conf does not exist; skipping config apply"}
+{"ts":1796042249.045577,"node":"host3","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796042249.045686,"node":"host3","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796042249.045705,"node":"host3","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796042249.04572,"node":"host3","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796042249.082924,"node":"hq-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796042249.083351,"node":"hq-1","facility":3,"severity":6,"program":"staticd","pid":36,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796042249.091463,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796042249.093435,"node":"hq-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796042249.093493,"node":"hq-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796042249.093513,"node":"hq-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] ospfd state -> up : connect succeeded"}
+{"ts":1796042249.093526,"node":"hq-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796042249.093538,"node":"hq-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796042249.111902,"node":"aab-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796042249.113661,"node":"aab-1","facility":3,"severity":6,"program":"staticd","pid":36,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796042249.118673,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796042249.120447,"node":"aab-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796042249.120484,"node":"aab-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796042249.120504,"node":"aab-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] ospfd state -> up : connect succeeded"}
+{"ts":1796042249.120529,"node":"aab-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796042249.12054,"node":"aab-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796042249.365993,"node":"aac-1","facility":3,"severity":4,"program":"zebra","pid":28,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796042249.366333,"node":"aac-1","facility":3,"severity":5,"program":"zebra","pid":28,"msg":"[V98V0-MTWPF] client 31 says hello and bids fair to announce only ospf routes vrf=0"}
+{"ts":1796042249.38358,"node":"aac-1","facility":3,"severity":4,"program":"zebra","pid":28,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796042249.383979,"node":"aac-1","facility":3,"severity":5,"program":"zebra","pid":28,"msg":"[V98V0-MTWPF] client 36 says hello and bids fair to announce only static routes vrf=0"}
+{"ts":1796042249.554691,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":104,"msg":"Starting Keepalived v2.3.1 (05/24,2024)"}
+{"ts":1796042249.554796,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":104,"msg":"Running on Linux 7.0.0-1018-aws #19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026 (built for Linux 6.14.2)"}
+{"ts":1796042249.554817,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":104,"msg":"Command line: 'keepalived' '-f' '/etc/netsim/keepalived.conf' '-p' '/run/netsim/keepalived.pid' '-r'"}
+{"ts":1796042249.55484,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":104,"msg":"              '/run/netsim/vrrp.pid' '--log-facility=3'"}
+{"ts":1796042249.554852,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":104,"msg":"Configuration file /etc/netsim/keepalived.conf"}
+{"ts":1796042249.555056,"node":"aab-2","facility":19,"severity":6,"program":"Keepalived","pid":103,"msg":"Starting Keepalived v2.3.1 (05/24,2024)"}
+{"ts":1796042249.55515,"node":"aab-2","facility":19,"severity":6,"program":"Keepalived","pid":103,"msg":"Running on Linux 7.0.0-1018-aws #19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026 (built for Linux 6.14.2)"}
+{"ts":1796042249.555171,"node":"aab-2","facility":19,"severity":6,"program":"Keepalived","pid":103,"msg":"Command line: 'keepalived' '-f' '/etc/netsim/keepalived.conf' '-p' '/run/netsim/keepalived.pid' '-r'"}
+{"ts":1796042249.555187,"node":"aab-2","facility":19,"severity":6,"program":"Keepalived","pid":103,"msg":"              '/run/netsim/vrrp.pid' '--log-facility=3'"}
+{"ts":1796042249.5552,"node":"aab-2","facility":19,"severity":6,"program":"Keepalived","pid":103,"msg":"Configuration file /etc/netsim/keepalived.conf"}
+{"ts":1796042249.555213,"node":"aaa-1","facility":19,"severity":6,"program":"Keepalived","pid":104,"msg":"Starting Keepalived v2.3.1 (05/24,2024)"}
+{"ts":1796042249.555224,"node":"aaa-1","facility":19,"severity":6,"program":"Keepalived","pid":104,"msg":"Running on Linux 7.0.0-1018-aws #19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026 (built for Linux 6.14.2)"}
+{"ts":1796042249.555235,"node":"aaa-1","facility":19,"severity":6,"program":"Keepalived","pid":104,"msg":"Command line: 'keepalived' '-f' '/etc/netsim/keepalived.conf' '-p' '/run/netsim/keepalived.pid' '-r'"}
+{"ts":1796042249.555246,"node":"aaa-1","facility":19,"severity":6,"program":"Keepalived","pid":104,"msg":"              '/run/netsim/vrrp.pid' '--log-facility=3'"}
+{"ts":1796042249.555258,"node":"aaa-1","facility":19,"severity":6,"program":"Keepalived","pid":104,"msg":"Configuration file /etc/netsim/keepalived.conf"}
+{"ts":1796042249.55534,"node":"aaa-2","facility":19,"severity":6,"program":"Keepalived","pid":105,"msg":"Starting Keepalived v2.3.1 (05/24,2024)"}
+{"ts":1796042249.55544,"node":"aaa-2","facility":19,"severity":6,"program":"Keepalived","pid":105,"msg":"Running on Linux 7.0.0-1018-aws #19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026 (built for Linux 6.14.2)"}
+{"ts":1796042249.555461,"node":"aaa-2","facility":19,"severity":6,"program":"Keepalived","pid":105,"msg":"Command line: 'keepalived' '-f' '/etc/netsim/keepalived.conf' '-p' '/run/netsim/keepalived.pid' '-r'"}
+{"ts":1796042249.555481,"node":"aaa-2","facility":19,"severity":6,"program":"Keepalived","pid":105,"msg":"              '/run/netsim/vrrp.pid' '--log-facility=3'"}
+{"ts":1796042249.555497,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":105,"msg":"NOTICE: setting config option max_auto_priority should result in better keepalived performance"}
+{"ts":1796042249.555509,"node":"aaa-2","facility":19,"severity":6,"program":"Keepalived","pid":105,"msg":"Configuration file /etc/netsim/keepalived.conf"}
+{"ts":1796042249.555521,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":105,"msg":"Starting VRRP child process, pid=107"}
+{"ts":1796042249.555737,"node":"aab-2","facility":19,"severity":6,"program":"Keepalived","pid":104,"msg":"NOTICE: setting config option max_auto_priority should result in better keepalived performance"}
+{"ts":1796042249.555838,"node":"aaa-1","facility":19,"severity":6,"program":"Keepalived","pid":105,"msg":"NOTICE: setting config option max_auto_priority should result in better keepalived performance"}
+{"ts":1796042249.555858,"node":"aab-2","facility":19,"severity":6,"program":"Keepalived","pid":104,"msg":"Starting VRRP child process, pid=106"}
+{"ts":1796042249.555888,"node":"aaa-2","facility":19,"severity":6,"program":"Keepalived","pid":106,"msg":"NOTICE: setting config option max_auto_priority should result in better keepalived performance"}
+{"ts":1796042249.555912,"node":"aaa-1","facility":19,"severity":6,"program":"Keepalived","pid":105,"msg":"Starting VRRP child process, pid=107"}
+{"ts":1796042249.556083,"node":"aaa-2","facility":19,"severity":6,"program":"Keepalived","pid":106,"msg":"Starting VRRP child process, pid=108"}
+{"ts":1796042249.556214,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":107,"msg":"SECURITY VIOLATION - scripts are being executed but script_security not enabled."}
+{"ts":1796042249.556262,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":105,"msg":"Startup complete"}
+{"ts":1796042249.556289,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":107,"msg":"(LAN) Entering BACKUP STATE (init)"}
+{"ts":1796042249.556617,"node":"aaa-1","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":107,"msg":"SECURITY VIOLATION - scripts are being executed but script_security not enabled."}
+{"ts":1796042249.556716,"node":"aab-2","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":106,"msg":"SECURITY VIOLATION - scripts are being executed but script_security not enabled."}
+{"ts":1796042249.556737,"node":"aaa-1","facility":19,"severity":6,"program":"Keepalived","pid":105,"msg":"Startup complete"}
+{"ts":1796042249.556751,"node":"aaa-1","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":107,"msg":"(LAN) Entering BACKUP STATE (init)"}
+{"ts":1796042249.556764,"node":"aab-2","facility":19,"severity":6,"program":"Keepalived","pid":104,"msg":"Startup complete"}
+{"ts":1796042249.556777,"node":"aab-2","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":106,"msg":"(LAN) Entering BACKUP STATE (init)"}
+{"ts":1796042249.556788,"node":"aaa-2","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":108,"msg":"SECURITY VIOLATION - scripts are being executed but script_security not enabled."}
+{"ts":1796042249.556827,"node":"aaa-2","facility":19,"severity":6,"program":"Keepalived","pid":106,"msg":"Startup complete"}
+{"ts":1796042249.556875,"node":"aaa-2","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":108,"msg":"(LAN) Entering BACKUP STATE (init)"}
+{"ts":1796042249.557488,"node":"aab-1","facility":1,"severity":5,"program":"ha","pid":null,"msg":"VRRP instance LAN: this node is now backup"}
+{"ts":1796042249.557976,"node":"aaa-1","facility":1,"severity":5,"program":"ha","pid":null,"msg":"VRRP instance LAN: this node is now backup"}
+{"ts":1796042249.558065,"node":"aaa-2","facility":1,"severity":5,"program":"ha","pid":null,"msg":"VRRP instance LAN: this node is now backup"}
+{"ts":1796042249.558165,"node":"aab-2","facility":1,"severity":5,"program":"ha","pid":null,"msg":"VRRP instance LAN: this node is now backup"}
+{"ts":1796042249.568948,"node":"hq-1","facility":19,"severity":6,"program":"Keepalived","pid":113,"msg":"Starting Keepalived v2.3.1 (05/24,2024)"}
+{"ts":1796042249.569043,"node":"hq-1","facility":19,"severity":6,"program":"Keepalived","pid":113,"msg":"Running on Linux 7.0.0-1018-aws #19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026 (built for Linux 6.14.2)"}
+{"ts":1796042249.569064,"node":"hq-1","facility":19,"severity":6,"program":"Keepalived","pid":113,"msg":"Command line: 'keepalived' '-f' '/etc/netsim/keepalived.conf' '-p' '/run/netsim/keepalived.pid' '-r'"}
+{"ts":1796042249.569085,"node":"hq-1","facility":19,"severity":6,"program":"Keepalived","pid":113,"msg":"              '/run/netsim/vrrp.pid' '--log-facility=3'"}
+{"ts":1796042249.569101,"node":"hq-1","facility":19,"severity":6,"program":"Keepalived","pid":113,"msg":"Configuration file /etc/netsim/keepalived.conf"}
+{"ts":1796042249.569571,"node":"hq-1","facility":19,"severity":6,"program":"Keepalived","pid":114,"msg":"NOTICE: setting config option max_auto_priority should result in better keepalived performance"}
+{"ts":1796042249.56977,"node":"hq-1","facility":19,"severity":6,"program":"Keepalived","pid":114,"msg":"Starting VRRP child process, pid=116"}
+{"ts":1796042249.569888,"node":"hq-2","facility":19,"severity":6,"program":"Keepalived","pid":113,"msg":"Starting Keepalived v2.3.1 (05/24,2024)"}
+{"ts":1796042249.569983,"node":"hq-2","facility":19,"severity":6,"program":"Keepalived","pid":113,"msg":"Running on Linux 7.0.0-1018-aws #19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026 (built for Linux 6.14.2)"}
+{"ts":1796042249.570004,"node":"hq-2","facility":19,"severity":6,"program":"Keepalived","pid":113,"msg":"Command line: 'keepalived' '-f' '/etc/netsim/keepalived.conf' '-p' '/run/netsim/keepalived.pid' '-r'"}
+{"ts":1796042249.570019,"node":"hq-2","facility":19,"severity":6,"program":"Keepalived","pid":113,"msg":"              '/run/netsim/vrrp.pid' '--log-facility=3'"}
+{"ts":1796042249.570032,"node":"hq-2","facility":19,"severity":6,"program":"Keepalived","pid":113,"msg":"Configuration file /etc/netsim/keepalived.conf"}
+{"ts":1796042249.570338,"node":"hq-1","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":116,"msg":"SECURITY VIOLATION - scripts are being executed but script_security not enabled."}
+{"ts":1796042249.570393,"node":"hq-1","facility":19,"severity":6,"program":"Keepalived","pid":114,"msg":"Startup complete"}
+{"ts":1796042249.570409,"node":"hq-2","facility":19,"severity":6,"program":"Keepalived","pid":114,"msg":"NOTICE: setting config option max_auto_priority should result in better keepalived performance"}
+{"ts":1796042249.570422,"node":"hq-1","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":116,"msg":"(LAN) Entering BACKUP STATE (init)"}
+{"ts":1796042249.57062,"node":"hq-2","facility":19,"severity":6,"program":"Keepalived","pid":114,"msg":"Starting VRRP child process, pid=116"}
+{"ts":1796042249.571191,"node":"hq-2","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":116,"msg":"SECURITY VIOLATION - scripts are being executed but script_security not enabled."}
+{"ts":1796042249.57126,"node":"hq-2","facility":19,"severity":6,"program":"Keepalived","pid":114,"msg":"Startup complete"}
+{"ts":1796042249.571293,"node":"hq-2","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":116,"msg":"(LAN) Entering BACKUP STATE (init)"}
+{"ts":1796042249.57157,"node":"hq-1","facility":1,"severity":5,"program":"ha","pid":null,"msg":"VRRP instance LAN: this node is now backup"}
+{"ts":1796042249.572469,"node":"hq-2","facility":1,"severity":5,"program":"ha","pid":null,"msg":"VRRP instance LAN: this node is now backup"}
+{"ts":1796042249.651503,"node":"aab-2","facility":3,"severity":4,"program":"zebra","pid":28,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796042249.651905,"node":"aab-2","facility":3,"severity":5,"program":"zebra","pid":28,"msg":"[V98V0-MTWPF] client 31 says hello and bids fair to announce only ospf routes vrf=0"}
+{"ts":1796042249.667525,"node":"aab-2","facility":3,"severity":4,"program":"zebra","pid":28,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796042249.668055,"node":"aab-2","facility":3,"severity":5,"program":"zebra","pid":28,"msg":"[V98V0-MTWPF] client 36 says hello and bids fair to announce only static routes vrf=0"}
+{"ts":1796042249.818532,"node":"aaa-1","facility":3,"severity":4,"program":"zebra","pid":28,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796042249.819054,"node":"aaa-1","facility":3,"severity":5,"program":"zebra","pid":28,"msg":"[V98V0-MTWPF] client 36 says hello and bids fair to announce only ospf routes vrf=0"}
+{"ts":1796042250.072848,"node":"aac-1","facility":3,"severity":5,"program":"softflowd","pid":117,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796042250.072919,"node":"aac-1","facility":3,"severity":5,"program":"softflowd","pid":117,"msg":"Exporting flows from eth1 to [192.168.250.1]:2055"}
+{"ts":1796042250.258913,"node":"aab-1","facility":3,"severity":5,"program":"softflowd","pid":117,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796042250.259014,"node":"aab-1","facility":3,"severity":5,"program":"softflowd","pid":117,"msg":"Exporting flows from eth1 to [192.168.250.1]:2055"}
+{"ts":1796042250.259688,"node":"aaa-2","facility":3,"severity":5,"program":"softflowd","pid":117,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796042250.259777,"node":"aaa-2","facility":3,"severity":5,"program":"softflowd","pid":117,"msg":"Exporting flows from eth1 to [192.168.250.1]:2055"}
+{"ts":1796042250.263667,"node":"aaa-1","facility":3,"severity":5,"program":"softflowd","pid":117,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796042250.263765,"node":"aaa-1","facility":3,"severity":5,"program":"softflowd","pid":117,"msg":"Exporting flows from eth1 to [192.168.250.1]:2055"}
+{"ts":1796042250.271749,"node":"aab-2","facility":3,"severity":5,"program":"softflowd","pid":118,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796042250.271794,"node":"aab-2","facility":3,"severity":5,"program":"softflowd","pid":118,"msg":"Exporting flows from eth1 to [192.168.250.1]:2055"}
+{"ts":1796042250.289831,"node":"hq-1","facility":3,"severity":5,"program":"softflowd","pid":126,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796042250.289921,"node":"hq-1","facility":3,"severity":5,"program":"softflowd","pid":126,"msg":"Exporting flows from eth1 to [192.168.250.1]:2055"}
+{"ts":1796042250.29652,"node":"hq-2","facility":3,"severity":5,"program":"softflowd","pid":125,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796042250.296541,"node":"hq-2","facility":3,"severity":5,"program":"softflowd","pid":125,"msg":"Exporting flows from eth1 to [192.168.250.1]:2055"}
+{"ts":1796042250.583899,"node":"aac-1","facility":3,"severity":5,"program":"softflowd","pid":120,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796042250.583991,"node":"aac-1","facility":3,"severity":5,"program":"softflowd","pid":120,"msg":"Exporting flows from eth2 to [192.168.250.1]:2055"}
+{"ts":1796042250.767895,"node":"aaa-2","facility":3,"severity":5,"program":"softflowd","pid":120,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796042250.767997,"node":"aaa-2","facility":3,"severity":5,"program":"softflowd","pid":120,"msg":"Exporting flows from eth2 to [192.168.250.1]:2055"}
+{"ts":1796042250.768181,"node":"aab-1","facility":3,"severity":5,"program":"softflowd","pid":119,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796042250.768275,"node":"aab-1","facility":3,"severity":5,"program":"softflowd","pid":119,"msg":"Exporting flows from eth2 to [192.168.250.1]:2055"}
+{"ts":1796042250.780756,"node":"aaa-1","facility":3,"severity":5,"program":"softflowd","pid":120,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796042250.780833,"node":"aaa-1","facility":3,"severity":5,"program":"softflowd","pid":120,"msg":"Exporting flows from eth2 to [192.168.250.1]:2055"}
+{"ts":1796042250.787679,"node":"aab-2","facility":3,"severity":5,"program":"softflowd","pid":120,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796042250.787777,"node":"aab-2","facility":3,"severity":5,"program":"softflowd","pid":120,"msg":"Exporting flows from eth2 to [192.168.250.1]:2055"}
+{"ts":1796042250.802695,"node":"hq-1","facility":3,"severity":5,"program":"softflowd","pid":128,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796042250.80274,"node":"hq-1","facility":3,"severity":5,"program":"softflowd","pid":128,"msg":"Exporting flows from eth2 to [192.168.250.1]:2055"}
+{"ts":1796042250.822845,"node":"hq-2","facility":3,"severity":5,"program":"softflowd","pid":128,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796042250.822942,"node":"hq-2","facility":3,"severity":5,"program":"softflowd","pid":128,"msg":"Exporting flows from eth2 to [192.168.250.1]:2055"}
+{"ts":1796042252.970993,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":107,"msg":"(LAN) Entering MASTER STATE"}
+{"ts":1796042252.971338,"node":"aaa-1","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":107,"msg":"(LAN) Entering MASTER STATE"}
+{"ts":1796042252.972128,"node":"aab-1","facility":1,"severity":5,"program":"ha","pid":null,"msg":"VRRP instance LAN: this node is now master"}
+{"ts":1796042252.972203,"node":"aaa-1","facility":1,"severity":5,"program":"ha","pid":null,"msg":"VRRP instance LAN: this node is now master"}
+{"ts":1796042252.984726,"node":"hq-1","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":116,"msg":"(LAN) Entering MASTER STATE"}
+{"ts":1796042252.986256,"node":"hq-1","facility":1,"severity":5,"program":"ha","pid":null,"msg":"VRRP instance LAN: this node is now master"}
+{"ts":1796042253.314146,"node":"aaa-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.1, NbrIP 10.100.0.2 (default) on gre1:10.100.0.3: Down -> Init (HelloReceived)"}
+{"ts":1796042253.315601,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.11 (default) on gre5:10.100.0.10: Down -> Init (HelloReceived)"}
+{"ts":1796042253.329234,"node":"aab-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.1, NbrIP 10.100.0.10 (default) on gre5:10.100.0.11: Down -> Init (HelloReceived)"}
+{"ts":1796042253.329348,"node":"aab-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.1, NbrIP 10.100.0.10 (default) on gre5:10.100.0.11: Init -> ExStart (2-WayReceived)"}
+{"ts":1796042253.329368,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[K9Q2W-82MY9] default: Initializing [DD]: 10.255.0.1 with seqnum:b9a3bb , flags:7"}
+{"ts":1796042253.329383,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.1 DB Desc send with seqnum:b9a3bb , flags:7"}
+{"ts":1796042253.3305,"node":"aaa-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.23 (default) on gre11:10.100.0.22: Down -> Init (HelloReceived)"}
+{"ts":1796042253.331299,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.5 state is Init, seq_num:0xb9a3bb, local:0x0"}
+{"ts":1796042253.331338,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.11 (default) on gre5:10.100.0.10: Init -> ExStart (2-WayReceived)"}
+{"ts":1796042253.331367,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[K9Q2W-82MY9] default: Initializing [DD]: 10.255.0.5 with seqnum:603da65c , flags:7"}
+{"ts":1796042253.331381,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.5 DB Desc send with seqnum:603da65c , flags:7"}
+{"ts":1796042253.331392,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[QY7PX-A76VE] Packet[DD]: Neighbor 10.255.0.5 Negotiation done (Slave)."}
+{"ts":1796042253.331404,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.11 (default) on gre5:10.100.0.10: ExStart -> Exchange (NegotiationDone)"}
+{"ts":1796042253.331416,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.5 DB Desc send with seqnum:b9a3bb , flags:0"}
+{"ts":1796042253.333457,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.1 state is ExStart, seq_num:0x603da65c, local:0xb9a3bb"}
+{"ts":1796042253.333485,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[MJPRP-6G4WM] Packet[DD]: Neighbor 10.255.0.1: Initial DBD from Slave, ignoring."}
+{"ts":1796042253.333498,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.1 state is ExStart, seq_num:0xb9a3bb, local:0xb9a3bb"}
+{"ts":1796042253.333509,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S5PCG-77H23] Packet[DD]: Neighbor 10.255.0.1 Negotiation done (Master)."}
+{"ts":1796042253.33352,"node":"aab-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.1, NbrIP 10.100.0.10 (default) on gre5:10.100.0.11: ExStart -> Exchange (NegotiationDone)"}
+{"ts":1796042253.333531,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.1 DB Desc send with seqnum:b9a3bc , flags:1"}
+{"ts":1796042253.335625,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.5 state is Exchange, seq_num:0xb9a3bc, local:0xb9a3bb"}
+{"ts":1796042253.33565,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.5 DB Desc send with seqnum:b9a3bc , flags:0"}
+{"ts":1796042253.335662,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.11 (default) on gre5:10.100.0.10: Exchange -> Loading (ExchangeDone)"}
+{"ts":1796042253.337772,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.1 state is Exchange, seq_num:0xb9a3bc, local:0xb9a3bc"}
+{"ts":1796042253.337801,"node":"aab-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.1, NbrIP 10.100.0.10 (default) on gre5:10.100.0.11: Exchange -> Full (ExchangeDone)"}
+{"ts":1796042253.33785,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S3578-FNEB0] nsm_change_state:[10.255.0.1:default], Exchange -> Full): scheduling new router-LSA origination"}
+{"ts":1796042253.340013,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.11 (default) on gre5:10.100.0.10: Loading -> Full (LoadingDone)"}
+{"ts":1796042253.340043,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S3578-FNEB0] nsm_change_state:[10.255.0.5:default], Loading -> Full): scheduling new router-LSA origination"}
+{"ts":1796042253.34485,"node":"aac-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.1, NbrIP 10.100.0.18 (default) on gre9:10.100.0.19: Down -> Init (HelloReceived)"}
+{"ts":1796042253.370341,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.7, NbrIP 10.100.0.19 (default) on gre9:10.100.0.18: Down -> Init (HelloReceived)"}
+{"ts":1796042253.370393,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.7, NbrIP 10.100.0.19 (default) on gre9:10.100.0.18: Init -> ExStart (2-WayReceived)"}
+{"ts":1796042253.370407,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[K9Q2W-82MY9] default: Initializing [DD]: 10.255.0.7 with seqnum:390bfc01 , flags:7"}
+{"ts":1796042253.370418,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.7 DB Desc send with seqnum:390bfc01 , flags:7"}
+{"ts":1796042253.372437,"node":"aac-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.1 state is Init, seq_num:0x390bfc01, local:0x0"}
+{"ts":1796042253.372452,"node":"aac-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.1, NbrIP 10.100.0.18 (default) on gre9:10.100.0.19: Init -> ExStart (2-WayReceived)"}
+{"ts":1796042253.372463,"node":"aac-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[K9Q2W-82MY9] default: Initializing [DD]: 10.255.0.1 with seqnum:2c077e9f , flags:7"}
+{"ts":1796042253.372474,"node":"aac-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.1 DB Desc send with seqnum:2c077e9f , flags:7"}
+{"ts":1796042253.372484,"node":"aac-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[MJPRP-6G4WM] Packet[DD]: Neighbor 10.255.0.1: Initial DBD from Slave, ignoring."}
+{"ts":1796042253.374555,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.7 state is ExStart, seq_num:0x2c077e9f, local:0x390bfc01"}
+{"ts":1796042253.374571,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[QY7PX-A76VE] Packet[DD]: Neighbor 10.255.0.7 Negotiation done (Slave)."}
+{"ts":1796042253.374581,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.7, NbrIP 10.100.0.19 (default) on gre9:10.100.0.18: ExStart -> Exchange (NegotiationDone)"}
+{"ts":1796042253.374606,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.7 DB Desc send with seqnum:2c077e9f , flags:0"}
+{"ts":1796042253.376657,"node":"aac-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.1 state is ExStart, seq_num:0x2c077e9f, local:0x2c077e9f"}
+{"ts":1796042253.376675,"node":"aac-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S5PCG-77H23] Packet[DD]: Neighbor 10.255.0.1 Negotiation done (Master)."}
+{"ts":1796042253.376685,"node":"aac-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.1, NbrIP 10.100.0.18 (default) on gre9:10.100.0.19: ExStart -> Exchange (NegotiationDone)"}
+{"ts":1796042253.376696,"node":"aac-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.1 DB Desc send with seqnum:2c077ea0 , flags:1"}
+{"ts":1796042253.378803,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.7 state is Exchange, seq_num:0x2c077ea0, local:0x2c077e9f"}
+{"ts":1796042253.378827,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.7 DB Desc send with seqnum:2c077ea0 , flags:0"}
+{"ts":1796042253.378837,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.7, NbrIP 10.100.0.19 (default) on gre9:10.100.0.18: Exchange -> Loading (ExchangeDone)"}
+{"ts":1796042253.380918,"node":"aac-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.1 state is Exchange, seq_num:0x2c077ea0, local:0x2c077ea0"}
+{"ts":1796042253.380932,"node":"aac-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.1, NbrIP 10.100.0.18 (default) on gre9:10.100.0.19: Exchange -> Loading (ExchangeDone)"}
+{"ts":1796042253.380981,"node":"aac-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.1, NbrIP 10.100.0.18 (default) on gre9:10.100.0.19: Loading -> Full (LoadingDone)"}
+{"ts":1796042253.381031,"node":"aac-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S3578-FNEB0] nsm_change_state:[10.255.0.1:default], Loading -> Full): scheduling new router-LSA origination"}
+{"ts":1796042253.38308,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.7, NbrIP 10.100.0.19 (default) on gre9:10.100.0.18: Loading -> Full (LoadingDone)"}
+{"ts":1796042253.383096,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S3578-FNEB0] nsm_change_state:[10.255.0.7:default], Loading -> Full): scheduling new router-LSA origination"}
+{"ts":1796042253.82313,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.3, NbrIP 10.100.0.3 (default) on gre1:10.100.0.2: Down -> Init (HelloReceived)"}
+{"ts":1796042253.823196,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.3, NbrIP 10.100.0.3 (default) on gre1:10.100.0.2: Init -> ExStart (2-WayReceived)"}
+{"ts":1796042253.82321,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[K9Q2W-82MY9] default: Initializing [DD]: 10.255.0.3 with seqnum:65a73640 , flags:7"}
+{"ts":1796042253.823221,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.3 DB Desc send with seqnum:65a73640 , flags:7"}
+{"ts":1796042253.823233,"node":"aab-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.3, NbrIP 10.100.0.22 (default) on gre11:10.100.0.23: Down -> Init (HelloReceived)"}
+{"ts":1796042253.823245,"node":"aab-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.3, NbrIP 10.100.0.22 (default) on gre11:10.100.0.23: Init -> ExStart (2-WayReceived)"}
+{"ts":1796042253.823256,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[K9Q2W-82MY9] default: Initializing [DD]: 10.255.0.3 with seqnum:1bfd796f , flags:7"}
+{"ts":1796042253.823268,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.3 DB Desc send with seqnum:1bfd796f , flags:7"}
+{"ts":1796042253.825294,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.1 state is Init, seq_num:0x65a73640, local:0x0"}
+{"ts":1796042253.825382,"node":"aaa-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.1, NbrIP 10.100.0.2 (default) on gre1:10.100.0.3: Init -> ExStart (2-WayReceived)"}
+{"ts":1796042253.825398,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[K9Q2W-82MY9] default: Initializing [DD]: 10.255.0.1 with seqnum:1c70e843 , flags:7"}
+{"ts":1796042253.825412,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.1 DB Desc send with seqnum:1c70e843 , flags:7"}
+{"ts":1796042253.825423,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[MJPRP-6G4WM] Packet[DD]: Neighbor 10.255.0.1: Initial DBD from Slave, ignoring."}
+{"ts":1796042253.82544,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.5 state is Init, seq_num:0x1bfd796f, local:0x0"}
+{"ts":1796042253.825454,"node":"aaa-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.23 (default) on gre11:10.100.0.22: Init -> ExStart (2-WayReceived)"}
+{"ts":1796042253.825475,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[K9Q2W-82MY9] default: Initializing [DD]: 10.255.0.5 with seqnum:5ebe236f , flags:7"}
+{"ts":1796042253.825485,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.5 DB Desc send with seqnum:5ebe236f , flags:7"}
+{"ts":1796042253.825496,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[QY7PX-A76VE] Packet[DD]: Neighbor 10.255.0.5 Negotiation done (Slave)."}
+{"ts":1796042253.825507,"node":"aaa-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.23 (default) on gre11:10.100.0.22: ExStart -> Exchange (NegotiationDone)"}
+{"ts":1796042253.825519,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.5 DB Desc send with seqnum:1bfd796f , flags:0"}
+{"ts":1796042253.827451,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.3 state is ExStart, seq_num:0x1c70e843, local:0x65a73640"}
+{"ts":1796042253.827476,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.3 state is ExStart, seq_num:0x5ebe236f, local:0x1bfd796f"}
+{"ts":1796042253.827487,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[QY7PX-A76VE] Packet[DD]: Neighbor 10.255.0.3 Negotiation done (Slave)."}
+{"ts":1796042253.827497,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[MJPRP-6G4WM] Packet[DD]: Neighbor 10.255.0.3: Initial DBD from Slave, ignoring."}
+{"ts":1796042253.827509,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.3, NbrIP 10.100.0.3 (default) on gre1:10.100.0.2: ExStart -> Exchange (NegotiationDone)"}
+{"ts":1796042253.827521,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.3 state is ExStart, seq_num:0x1bfd796f, local:0x1bfd796f"}
+{"ts":1796042253.827531,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S5PCG-77H23] Packet[DD]: Neighbor 10.255.0.3 Negotiation done (Master)."}
+{"ts":1796042253.827543,"node":"aab-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.3, NbrIP 10.100.0.22 (default) on gre11:10.100.0.23: ExStart -> Exchange (NegotiationDone)"}
+{"ts":1796042253.827554,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.3 DB Desc send with seqnum:1bfd7970 , flags:1"}
+{"ts":1796042253.827565,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.3 DB Desc send with seqnum:1c70e843 , flags:0"}
+{"ts":1796042253.82969,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.5 state is Exchange, seq_num:0x1bfd7970, local:0x1bfd796f"}
+{"ts":1796042253.829717,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.5 DB Desc send with seqnum:1bfd7970 , flags:0"}
+{"ts":1796042253.829729,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.1 state is ExStart, seq_num:0x1c70e843, local:0x1c70e843"}
+{"ts":1796042253.829739,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S5PCG-77H23] Packet[DD]: Neighbor 10.255.0.1 Negotiation done (Master)."}
+{"ts":1796042253.82975,"node":"aaa-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.1, NbrIP 10.100.0.2 (default) on gre1:10.100.0.3: ExStart -> Exchange (NegotiationDone)"}
+{"ts":1796042253.829766,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.1 DB Desc send with seqnum:1c70e844 , flags:1"}
+{"ts":1796042253.829779,"node":"aaa-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.23 (default) on gre11:10.100.0.22: Exchange -> Loading (ExchangeDone)"}
+{"ts":1796042253.831908,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.3 state is Exchange, seq_num:0x1bfd7970, local:0x1bfd7970"}
+{"ts":1796042253.832008,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.3 state is Exchange, seq_num:0x1c70e844, local:0x1c70e843"}
+{"ts":1796042253.832024,"node":"aab-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.3, NbrIP 10.100.0.22 (default) on gre11:10.100.0.23: Exchange -> Full (ExchangeDone)"}
+{"ts":1796042253.832039,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.3 DB Desc send with seqnum:1c70e844 , flags:0"}
+{"ts":1796042253.832053,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.3, NbrIP 10.100.0.3 (default) on gre1:10.100.0.2: Exchange -> Loading (ExchangeDone)"}
+{"ts":1796042253.832065,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S3578-FNEB0] nsm_change_state:[10.255.0.3:default], Exchange -> Full): scheduling new router-LSA origination"}
+{"ts":1796042253.833982,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.1 state is Exchange, seq_num:0x1c70e844, local:0x1c70e844"}
+{"ts":1796042253.834009,"node":"aaa-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.1, NbrIP 10.100.0.2 (default) on gre1:10.100.0.3: Exchange -> Loading (ExchangeDone)"}
+{"ts":1796042253.834049,"node":"aaa-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.1, NbrIP 10.100.0.2 (default) on gre1:10.100.0.3: Loading -> Full (LoadingDone)"}
+{"ts":1796042253.834105,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.3, NbrIP 10.100.0.3 (default) on gre1:10.100.0.2: Loading -> Full (LoadingDone)"}
+{"ts":1796042253.834132,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S3578-FNEB0] nsm_change_state:[10.255.0.1:default], Loading -> Full): scheduling new router-LSA origination"}
+{"ts":1796042253.834144,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S3578-FNEB0] nsm_change_state:[10.255.0.3:default], Loading -> Full): scheduling new router-LSA origination"}
+{"ts":1796042258.83324,"node":"aaa-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.23 (default) on gre11:10.100.0.22: Loading -> Full (LoadingDone)"}
+{"ts":1796042258.833353,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S3578-FNEB0] nsm_change_state:[10.255.0.5:default], Loading -> Full): scheduling new router-LSA origination"}
+{"ts":1796042288.585046,"node":"aab-2","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":106,"msg":"(LAN) Entering MASTER STATE"}
+{"ts":1796042288.587078,"node":"aab-2","facility":1,"severity":5,"program":"ha","pid":null,"msg":"VRRP instance LAN: this node is now master"}
+{"ts":1796042289.338824,"node":"aab-2","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.1, NbrIP 10.100.0.12 (default) on gre6:10.100.0.13: Down -> Init (HelloReceived)"}
+{"ts":1796042289.665085,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.6, NbrIP 10.100.0.13 (default) on gre6:10.100.0.12: Down -> Init (HelloReceived)"}
+{"ts":1796042289.665166,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.6, NbrIP 10.100.0.13 (default) on gre6:10.100.0.12: Init -> ExStart (2-WayReceived)"}
+{"ts":1796042289.665181,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[K9Q2W-82MY9] default: Initializing [DD]: 10.255.0.6 with seqnum:3106dca5 , flags:7"}
+{"ts":1796042289.665194,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.6 DB Desc send with seqnum:3106dca5 , flags:7"}
+{"ts":1796042289.665207,"node":"aaa-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.6, NbrIP 10.100.0.25 (default) on gre12:10.100.0.24: Down -> Init (HelloReceived)"}
+{"ts":1796042289.667186,"node":"aab-2","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.1 state is Init, seq_num:0x3106dca5, local:0x0"}
+{"ts":1796042289.667205,"node":"aab-2","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.1, NbrIP 10.100.0.12 (default) on gre6:10.100.0.13: Init -> ExStart (2-WayReceived)"}
+{"ts":1796042289.667216,"node":"aab-2","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[K9Q2W-82MY9] default: Initializing [DD]: 10.255.0.1 with seqnum:5ebe236f , flags:7"}
+{"ts":1796042289.667226,"node":"aab-2","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.1 DB Desc send with seqnum:5ebe236f , flags:7"}
+{"ts":1796042289.667237,"node":"aab-2","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[MJPRP-6G4WM] Packet[DD]: Neighbor 10.255.0.1: Initial DBD from Slave, ignoring."}
+{"ts":1796042289.669299,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.6 state is ExStart, seq_num:0x5ebe236f, local:0x3106dca5"}
+{"ts":1796042289.669315,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[QY7PX-A76VE] Packet[DD]: Neighbor 10.255.0.6 Negotiation done (Slave)."}
+{"ts":1796042289.669331,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.6, NbrIP 10.100.0.13 (default) on gre6:10.100.0.12: ExStart -> Exchange (NegotiationDone)"}
+{"ts":1796042289.669342,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.6 DB Desc send with seqnum:5ebe236f , flags:0"}
+{"ts":1796042289.671433,"node":"aab-2","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.1 state is ExStart, seq_num:0x5ebe236f, local:0x5ebe236f"}
+{"ts":1796042289.671454,"node":"aab-2","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S5PCG-77H23] Packet[DD]: Neighbor 10.255.0.1 Negotiation done (Master)."}
+{"ts":1796042289.671465,"node":"aab-2","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.1, NbrIP 10.100.0.12 (default) on gre6:10.100.0.13: ExStart -> Exchange (NegotiationDone)"}
+{"ts":1796042289.671476,"node":"aab-2","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.1 DB Desc send with seqnum:5ebe2370 , flags:1"}
+{"ts":1796042289.673596,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.6 state is Exchange, seq_num:0x5ebe2370, local:0x5ebe236f"}
+{"ts":1796042289.673619,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.6 DB Desc send with seqnum:5ebe2370 , flags:0"}
+{"ts":1796042289.673633,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.6, NbrIP 10.100.0.13 (default) on gre6:10.100.0.12: Exchange -> Loading (ExchangeDone)"}
+{"ts":1796042289.675723,"node":"aab-2","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.1 state is Exchange, seq_num:0x5ebe2370, local:0x5ebe2370"}
+{"ts":1796042289.675745,"node":"aab-2","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.1, NbrIP 10.100.0.12 (default) on gre6:10.100.0.13: Exchange -> Loading (ExchangeDone)"}
+{"ts":1796042289.675797,"node":"aab-2","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.1, NbrIP 10.100.0.12 (default) on gre6:10.100.0.13: Loading -> Full (LoadingDone)"}
+{"ts":1796042289.675855,"node":"aab-2","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S3578-FNEB0] nsm_change_state:[10.255.0.1:default], Loading -> Full): scheduling new router-LSA origination"}
+{"ts":1796042289.677904,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.6, NbrIP 10.100.0.13 (default) on gre6:10.100.0.12: Loading -> Full (LoadingDone)"}
+{"ts":1796042289.677978,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S3578-FNEB0] nsm_change_state:[10.255.0.6:default], Loading -> Full): scheduling new router-LSA origination"}
+{"ts":1796042289.824635,"node":"aab-2","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.3, NbrIP 10.100.0.24 (default) on gre12:10.100.0.25: Down -> Init (HelloReceived)"}
+{"ts":1796042289.824703,"node":"aab-2","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.3, NbrIP 10.100.0.24 (default) on gre12:10.100.0.25: Init -> ExStart (2-WayReceived)"}
+{"ts":1796042289.824716,"node":"aab-2","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[K9Q2W-82MY9] default: Initializing [DD]: 10.255.0.3 with seqnum:361fe968 , flags:7"}
+{"ts":1796042289.824728,"node":"aab-2","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.3 DB Desc send with seqnum:361fe968 , flags:7"}
+{"ts":1796042289.826738,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.6 state is Init, seq_num:0x361fe968, local:0x0"}
+{"ts":1796042289.826753,"node":"aaa-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.6, NbrIP 10.100.0.25 (default) on gre12:10.100.0.24: Init -> ExStart (2-WayReceived)"}
+{"ts":1796042289.826764,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[K9Q2W-82MY9] default: Initializing [DD]: 10.255.0.6 with seqnum:5c2d47ac , flags:7"}
+{"ts":1796042289.826802,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.6 DB Desc send with seqnum:5c2d47ac , flags:7"}
+{"ts":1796042289.826813,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[QY7PX-A76VE] Packet[DD]: Neighbor 10.255.0.6 Negotiation done (Slave)."}
+{"ts":1796042289.826824,"node":"aaa-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.6, NbrIP 10.100.0.25 (default) on gre12:10.100.0.24: ExStart -> Exchange (NegotiationDone)"}
+{"ts":1796042289.826837,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.6 DB Desc send with seqnum:361fe968 , flags:0"}
+{"ts":1796042289.828894,"node":"aab-2","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.3 state is ExStart, seq_num:0x5c2d47ac, local:0x361fe968"}
+{"ts":1796042289.828914,"node":"aab-2","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[MJPRP-6G4WM] Packet[DD]: Neighbor 10.255.0.3: Initial DBD from Slave, ignoring."}
+{"ts":1796042289.828925,"node":"aab-2","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.3 state is ExStart, seq_num:0x361fe968, local:0x361fe968"}
+{"ts":1796042289.828935,"node":"aab-2","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S5PCG-77H23] Packet[DD]: Neighbor 10.255.0.3 Negotiation done (Master)."}
+{"ts":1796042289.828956,"node":"aab-2","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.3, NbrIP 10.100.0.24 (default) on gre12:10.100.0.25: ExStart -> Exchange (NegotiationDone)"}
+{"ts":1796042289.828966,"node":"aab-2","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.3 DB Desc send with seqnum:361fe969 , flags:1"}
+{"ts":1796042289.831029,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.6 state is Exchange, seq_num:0x361fe969, local:0x361fe968"}
+{"ts":1796042289.831048,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.6 DB Desc send with seqnum:361fe969 , flags:0"}
+{"ts":1796042289.831058,"node":"aaa-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.6, NbrIP 10.100.0.25 (default) on gre12:10.100.0.24: Exchange -> Loading (ExchangeDone)"}
+{"ts":1796042289.833136,"node":"aab-2","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.3 state is Exchange, seq_num:0x361fe969, local:0x361fe969"}
+{"ts":1796042289.833149,"node":"aab-2","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.3, NbrIP 10.100.0.24 (default) on gre12:10.100.0.25: Exchange -> Loading (ExchangeDone)"}
+{"ts":1796042291.322341,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.11 (default) on gre5:10.100.0.10: Full -> Deleted (InactivityTimer)"}
+{"ts":1796042291.322454,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S3578-FNEB0] nsm_change_state:[10.255.0.5:default], Full -> Deleted): scheduling new router-LSA origination"}
+{"ts":1796042291.331296,"node":"aaa-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.23 (default) on gre11:10.100.0.22: Full -> Deleted (InactivityTimer)"}
+{"ts":1796042291.331409,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S3578-FNEB0] nsm_change_state:[10.255.0.5:default], Full -> Deleted): scheduling new router-LSA origination"}
+{"ts":1796042291.334114,"node":"aab-2","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.3, NbrIP 10.100.0.24 (default) on gre12:10.100.0.25: Loading -> Full (LoadingDone)"}
+{"ts":1796042291.334229,"node":"aab-2","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S3578-FNEB0] nsm_change_state:[10.255.0.3:default], Loading -> Full): scheduling new router-LSA origination"}
+{"ts":1796042291.336203,"node":"aaa-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.6, NbrIP 10.100.0.25 (default) on gre12:10.100.0.24: Loading -> Full (LoadingDone)"}
+{"ts":1796042291.336253,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S3578-FNEB0] nsm_change_state:[10.255.0.6:default], Loading -> Full): scheduling new router-LSA origination"}
+{"ts":1796042300.11278,"node":"aab-1","facility":3,"severity":5,"program":"watchfrr","pid":723,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796042300.11317,"node":"aab-1","facility":3,"severity":6,"program":"watchfrr","pid":723,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796042300.113191,"node":"aab-1","facility":3,"severity":6,"program":"watchfrr","pid":723,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796042300.113207,"node":"aab-1","facility":3,"severity":6,"program":"watchfrr","pid":723,"msg":"[ZCJ3S-SPH5S] ospfd state -> down : initial connection attempt failed"}
+{"ts":1796042300.113219,"node":"aab-1","facility":3,"severity":6,"program":"watchfrr","pid":723,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796042300.11324,"node":"aab-1","facility":3,"severity":6,"program":"watchfrr","pid":723,"msg":"[YFT0P-5Q5YX] Forked background command [pid 724]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796042300.25392,"node":"aab-1","facility":3,"severity":6,"program":"watchfrr","pid":723,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796042300.262947,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":740,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796042300.355663,"node":"aab-1","facility":3,"severity":5,"program":"watchfrr","pid":723,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796042300.355735,"node":"aab-1","facility":3,"severity":5,"program":"watchfrr","pid":723,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796042300.355749,"node":"aab-1","facility":3,"severity":5,"program":"watchfrr","pid":723,"msg":"[QDG3Y-BY5TN] ospfd state -> up : connect succeeded"}
+{"ts":1796042300.35576,"node":"aab-1","facility":3,"severity":5,"program":"watchfrr","pid":723,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796042300.355773,"node":"aab-1","facility":3,"severity":5,"program":"watchfrr","pid":723,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796042300.624859,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":807,"msg":"Starting Keepalived v2.3.1 (05/24,2024)"}
+{"ts":1796042300.624973,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":807,"msg":"Running on Linux 7.0.0-1018-aws #19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026 (built for Linux 6.14.2)"}
+{"ts":1796042300.624994,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":807,"msg":"Command line: 'keepalived' '-f' '/etc/netsim/keepalived.conf' '-p' '/run/netsim/keepalived.pid' '-r'"}
+{"ts":1796042300.625009,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":807,"msg":"              '/run/netsim/vrrp.pid' '--log-facility=3'"}
+{"ts":1796042300.625023,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":807,"msg":"Configuration file /etc/netsim/keepalived.conf"}
+{"ts":1796042300.625035,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":807,"msg":"Remove a zombie pid file /run/netsim/keepalived.pid"}
+{"ts":1796042300.625046,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":807,"msg":"Remove a zombie pid file /run/netsim/vrrp.pid"}
+{"ts":1796042300.62553,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":808,"msg":"NOTICE: setting config option max_auto_priority should result in better keepalived performance"}
+{"ts":1796042300.625698,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":808,"msg":"Starting VRRP child process, pid=810"}
+{"ts":1796042300.626361,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":810,"msg":"SECURITY VIOLATION - scripts are being executed but script_security not enabled."}
+{"ts":1796042300.626437,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":808,"msg":"Startup complete"}
+{"ts":1796042300.62704,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":810,"msg":"(LAN) Entering BACKUP STATE (init)"}
+{"ts":1796042300.628565,"node":"aab-1","facility":1,"severity":5,"program":"ha","pid":null,"msg":"VRRP instance LAN: this node is now backup"}
+{"ts":1796042301.340892,"node":"aab-1","facility":3,"severity":5,"program":"softflowd","pid":871,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796042301.341005,"node":"aab-1","facility":3,"severity":5,"program":"softflowd","pid":871,"msg":"Exporting flows from eth1 to [192.168.250.1]:2055"}
+{"ts":1796042301.592452,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":810,"msg":"(LAN) received lower priority (100) advert from 172.16.3.3 - discarding"}
+{"ts":1796042301.850984,"node":"aab-1","facility":3,"severity":5,"program":"softflowd","pid":876,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796042301.851093,"node":"aab-1","facility":3,"severity":5,"program":"softflowd","pid":876,"msg":"Exporting flows from eth2 to [192.168.250.1]:2055"}
+{"ts":1796042302.588513,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":810,"msg":"(LAN) received lower priority (100) advert from 172.16.3.3 - discarding"}
+{"ts":1796042303.588485,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":810,"msg":"(LAN) received lower priority (100) advert from 172.16.3.3 - discarding"}
+{"ts":1796042304.041413,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":810,"msg":"(LAN) Entering MASTER STATE"}
+{"ts":1796042304.043506,"node":"aab-1","facility":1,"severity":5,"program":"ha","pid":null,"msg":"VRRP instance LAN: this node is now master"}
+{"ts":1796042304.043627,"node":"aab-2","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":106,"msg":"(LAN) Master received advert from 172.16.3.2 with higher priority 150, ours 100"}
+{"ts":1796042304.043649,"node":"aab-2","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":106,"msg":"(LAN) Entering BACKUP STATE"}
+{"ts":1796042304.04518,"node":"aab-2","facility":1,"severity":5,"program":"ha","pid":null,"msg":"VRRP instance LAN: this node is now backup"}
+{"ts":1796042304.38634,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.11 (default) on gre5:10.100.0.10: Down -> Init (HelloReceived)"}
+{"ts":1796042304.400636,"node":"aaa-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.23 (default) on gre11:10.100.0.22: Down -> Init (HelloReceived)"}
+{"ts":1796042305.329461,"node":"aab-1","facility":3,"severity":5,"program":"ospfd","pid":740,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.1, NbrIP 10.100.0.10 (default) on gre5:10.100.0.11: Down -> Init (HelloReceived)"}
+{"ts":1796042305.329568,"node":"aab-1","facility":3,"severity":5,"program":"ospfd","pid":740,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.1, NbrIP 10.100.0.10 (default) on gre5:10.100.0.11: Init -> ExStart (2-WayReceived)"}
+{"ts":1796042305.329601,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":740,"msg":"[K9Q2W-82MY9] default: Initializing [DD]: 10.255.0.1 with seqnum:7b36fd42 , flags:7"}
+{"ts":1796042305.329618,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":740,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.1 DB Desc send with seqnum:7b36fd42 , flags:7"}
+{"ts":1796042305.331668,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.5 state is Init, seq_num:0x7b36fd42, local:0x0"}
+{"ts":1796042305.33178,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.11 (default) on gre5:10.100.0.10: Init -> ExStart (2-WayReceived)"}
+{"ts":1796042305.3318,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[K9Q2W-82MY9] default: Initializing [DD]: 10.255.0.5 with seqnum:19d8e3af , flags:7"}
+{"ts":1796042305.331815,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.5 DB Desc send with seqnum:19d8e3af , flags:7"}
+{"ts":1796042305.331828,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[QY7PX-A76VE] Packet[DD]: Neighbor 10.255.0.5 Negotiation done (Slave)."}
+{"ts":1796042305.331841,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.11 (default) on gre5:10.100.0.10: ExStart -> Exchange (NegotiationDone)"}
+{"ts":1796042305.331852,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.5 DB Desc send with seqnum:7b36fd42 , flags:0"}
+{"ts":1796042305.333769,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":740,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.1 state is ExStart, seq_num:0x19d8e3af, local:0x7b36fd42"}
+{"ts":1796042305.333817,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":740,"msg":"[MJPRP-6G4WM] Packet[DD]: Neighbor 10.255.0.1: Initial DBD from Slave, ignoring."}
+{"ts":1796042305.333833,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":740,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.1 state is ExStart, seq_num:0x7b36fd42, local:0x7b36fd42"}
+{"ts":1796042305.333844,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":740,"msg":"[S5PCG-77H23] Packet[DD]: Neighbor 10.255.0.1 Negotiation done (Master)."}
+{"ts":1796042305.333854,"node":"aab-1","facility":3,"severity":5,"program":"ospfd","pid":740,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.1, NbrIP 10.100.0.10 (default) on gre5:10.100.0.11: ExStart -> Exchange (NegotiationDone)"}
+{"ts":1796042305.333867,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":740,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.1 DB Desc send with seqnum:7b36fd43 , flags:1"}
+{"ts":1796042305.335925,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.5 state is Exchange, seq_num:0x7b36fd43, local:0x7b36fd42"}
+{"ts":1796042305.335953,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.5 DB Desc send with seqnum:7b36fd43 , flags:0"}
+{"ts":1796042305.335964,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.11 (default) on gre5:10.100.0.10: Exchange -> Full (ExchangeDone)"}
+{"ts":1796042305.336002,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S3578-FNEB0] nsm_change_state:[10.255.0.5:default], Exchange -> Full): scheduling new router-LSA origination"}
+{"ts":1796042305.338089,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":740,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.1 state is Exchange, seq_num:0x7b36fd43, local:0x7b36fd43"}
+{"ts":1796042305.338116,"node":"aab-1","facility":3,"severity":5,"program":"ospfd","pid":740,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.1, NbrIP 10.100.0.10 (default) on gre5:10.100.0.11: Exchange -> Loading (ExchangeDone)"}
+{"ts":1796042305.33818,"node":"aab-1","facility":3,"severity":5,"program":"ospfd","pid":740,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.1, NbrIP 10.100.0.10 (default) on gre5:10.100.0.11: Loading -> Full (LoadingDone)"}
+{"ts":1796042305.338245,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":740,"msg":"[S3578-FNEB0] nsm_change_state:[10.255.0.1:default], Loading -> Full): scheduling new router-LSA origination"}
+{"ts":1796042305.825311,"node":"aab-1","facility":3,"severity":5,"program":"ospfd","pid":740,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.3, NbrIP 10.100.0.22 (default) on gre11:10.100.0.23: Down -> Init (HelloReceived)"}
+{"ts":1796042305.825376,"node":"aab-1","facility":3,"severity":5,"program":"ospfd","pid":740,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.3, NbrIP 10.100.0.22 (default) on gre11:10.100.0.23: Init -> ExStart (2-WayReceived)"}
+{"ts":1796042305.825387,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":740,"msg":"[K9Q2W-82MY9] default: Initializing [DD]: 10.255.0.3 with seqnum:69fe6fc2 , flags:7"}
+{"ts":1796042305.825399,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":740,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.3 DB Desc send with seqnum:69fe6fc2 , flags:7"}
+{"ts":1796042305.827533,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.5 state is Init, seq_num:0x69fe6fc2, local:0x0"}
+{"ts":1796042305.827664,"node":"aaa-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.23 (default) on gre11:10.100.0.22: Init -> ExStart (2-WayReceived)"}
+{"ts":1796042305.827684,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[K9Q2W-82MY9] default: Initializing [DD]: 10.255.0.5 with seqnum:537a4e6c , flags:7"}
+{"ts":1796042305.827712,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.5 DB Desc send with seqnum:537a4e6c , flags:7"}
+{"ts":1796042305.827726,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[QY7PX-A76VE] Packet[DD]: Neighbor 10.255.0.5 Negotiation done (Slave)."}
+{"ts":1796042305.827738,"node":"aaa-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.23 (default) on gre11:10.100.0.22: ExStart -> Exchange (NegotiationDone)"}
+{"ts":1796042305.827764,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.5 DB Desc send with seqnum:69fe6fc2 , flags:0"}
+{"ts":1796042305.829636,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":740,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.3 state is ExStart, seq_num:0x537a4e6c, local:0x69fe6fc2"}
+{"ts":1796042305.829663,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":740,"msg":"[MJPRP-6G4WM] Packet[DD]: Neighbor 10.255.0.3: Initial DBD from Slave, ignoring."}
+{"ts":1796042305.829676,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":740,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.3 state is ExStart, seq_num:0x69fe6fc2, local:0x69fe6fc2"}
+{"ts":1796042305.829686,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":740,"msg":"[S5PCG-77H23] Packet[DD]: Neighbor 10.255.0.3 Negotiation done (Master)."}
+{"ts":1796042305.829697,"node":"aab-1","facility":3,"severity":5,"program":"ospfd","pid":740,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.3, NbrIP 10.100.0.22 (default) on gre11:10.100.0.23: ExStart -> Exchange (NegotiationDone)"}
+{"ts":1796042305.829708,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":740,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.3 DB Desc send with seqnum:69fe6fc3 , flags:1"}
+{"ts":1796042305.831782,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.5 state is Exchange, seq_num:0x69fe6fc3, local:0x69fe6fc2"}
+{"ts":1796042305.831812,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.5 DB Desc send with seqnum:69fe6fc3 , flags:0"}
+{"ts":1796042305.831824,"node":"aaa-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.23 (default) on gre11:10.100.0.22: Exchange -> Full (ExchangeDone)"}
+{"ts":1796042305.831836,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S3578-FNEB0] nsm_change_state:[10.255.0.5:default], Exchange -> Full): scheduling new router-LSA origination"}
+{"ts":1796042305.833894,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":740,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.3 state is Exchange, seq_num:0x69fe6fc3, local:0x69fe6fc3"}
+{"ts":1796042305.833919,"node":"aab-1","facility":3,"severity":5,"program":"ospfd","pid":740,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.3, NbrIP 10.100.0.22 (default) on gre11:10.100.0.23: Exchange -> Loading (ExchangeDone)"}
+{"ts":1796042310.33305,"node":"aab-1","facility":3,"severity":5,"program":"ospfd","pid":740,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.3, NbrIP 10.100.0.22 (default) on gre11:10.100.0.23: Loading -> Full (LoadingDone)"}
+{"ts":1796042310.333159,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":740,"msg":"[S3578-FNEB0] nsm_change_state:[10.255.0.3:default], Loading -> Full): scheduling new router-LSA origination"}
+{"ts":1796042311.338202,"node":"aab-2","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.1, NbrIP 10.100.0.12 (default) on gre6:10.100.0.13: Full -> Deleted (InactivityTimer)"}
+{"ts":1796042311.338314,"node":"aab-2","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S3578-FNEB0] nsm_change_state:[10.255.0.1:default], Full -> Deleted): scheduling new router-LSA origination"}
+{"ts":1796042311.665218,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.6, NbrIP 10.100.0.13 (default) on gre6:10.100.0.12: Full -> Deleted (InactivityTimer)"}
+{"ts":1796042311.665334,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S3578-FNEB0] nsm_change_state:[10.255.0.6:default], Full -> Deleted): scheduling new router-LSA origination"}
+{"ts":1796042311.665354,"node":"aaa-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.6, NbrIP 10.100.0.25 (default) on gre12:10.100.0.24: Full -> Deleted (InactivityTimer)"}
+{"ts":1796042311.665369,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S3578-FNEB0] nsm_change_state:[10.255.0.6:default], Full -> Deleted): scheduling new router-LSA origination"}
+{"ts":1796042311.824852,"node":"aab-2","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.3, NbrIP 10.100.0.24 (default) on gre12:10.100.0.25: Full -> Deleted (InactivityTimer)"}
+{"ts":1796042311.824954,"node":"aab-2","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S3578-FNEB0] nsm_change_state:[10.255.0.3:default], Full -> Deleted): scheduling new router-LSA origination"}
+{"ts":1796042328.654759,"node":"aab-2","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":106,"msg":"(LAN) Entering MASTER STATE"}
+{"ts":1796042328.656842,"node":"aab-2","facility":1,"severity":5,"program":"ha","pid":null,"msg":"VRRP instance LAN: this node is now master"}
+{"ts":1796042329.33842,"node":"aab-2","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.1, NbrIP 10.100.0.12 (default) on gre6:10.100.0.13: Down -> Init (HelloReceived)"}
+{"ts":1796042329.672815,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.6, NbrIP 10.100.0.13 (default) on gre6:10.100.0.12: Down -> Init (HelloReceived)"}
+{"ts":1796042329.672881,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.6, NbrIP 10.100.0.13 (default) on gre6:10.100.0.12: Init -> ExStart (2-WayReceived)"}
+{"ts":1796042329.672902,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[K9Q2W-82MY9] default: Initializing [DD]: 10.255.0.6 with seqnum:76433321 , flags:7"}
+{"ts":1796042329.67293,"node":"aaa-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.6, NbrIP 10.100.0.25 (default) on gre12:10.100.0.24: Down -> Init (HelloReceived)"}
+{"ts":1796042329.672944,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.6 DB Desc send with seqnum:76433321 , flags:7"}
+{"ts":1796042329.675008,"node":"aab-2","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.1 state is Init, seq_num:0x76433321, local:0x0"}
+{"ts":1796042329.67509,"node":"aab-2","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.1, NbrIP 10.100.0.12 (default) on gre6:10.100.0.13: Init -> ExStart (2-WayReceived)"}
+{"ts":1796042329.675107,"node":"aab-2","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[K9Q2W-82MY9] default: Initializing [DD]: 10.255.0.1 with seqnum:f401e7a , flags:7"}
+{"ts":1796042329.675122,"node":"aab-2","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.1 DB Desc send with seqnum:f401e7a , flags:7"}
+{"ts":1796042329.675134,"node":"aab-2","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[MJPRP-6G4WM] Packet[DD]: Neighbor 10.255.0.1: Initial DBD from Slave, ignoring."}
+{"ts":1796042329.677134,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.6 state is ExStart, seq_num:0xf401e7a, local:0x76433321"}
+{"ts":1796042329.677197,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[QY7PX-A76VE] Packet[DD]: Neighbor 10.255.0.6 Negotiation done (Slave)."}
+{"ts":1796042329.677216,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.6, NbrIP 10.100.0.13 (default) on gre6:10.100.0.12: ExStart -> Exchange (NegotiationDone)"}
+{"ts":1796042329.677231,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.6 DB Desc send with seqnum:f401e7a , flags:0"}
+{"ts":1796042329.679257,"node":"aab-2","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.1 state is ExStart, seq_num:0xf401e7a, local:0xf401e7a"}
+{"ts":1796042329.679283,"node":"aab-2","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S5PCG-77H23] Packet[DD]: Neighbor 10.255.0.1 Negotiation done (Master)."}
+{"ts":1796042329.679295,"node":"aab-2","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.1, NbrIP 10.100.0.12 (default) on gre6:10.100.0.13: ExStart -> Exchange (NegotiationDone)"}
+{"ts":1796042329.679308,"node":"aab-2","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.1 DB Desc send with seqnum:f401e7b , flags:1"}
+{"ts":1796042329.68141,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.6 state is Exchange, seq_num:0xf401e7b, local:0xf401e7a"}
+{"ts":1796042329.681435,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.6 DB Desc send with seqnum:f401e7b , flags:0"}
+{"ts":1796042329.681447,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.6, NbrIP 10.100.0.13 (default) on gre6:10.100.0.12: Exchange -> Loading (ExchangeDone)"}
+{"ts":1796042329.683543,"node":"aab-2","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.1 state is Exchange, seq_num:0xf401e7b, local:0xf401e7b"}
+{"ts":1796042329.683576,"node":"aab-2","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.1, NbrIP 10.100.0.12 (default) on gre6:10.100.0.13: Exchange -> Loading (ExchangeDone)"}
+{"ts":1796042329.683604,"node":"aab-2","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.1, NbrIP 10.100.0.12 (default) on gre6:10.100.0.13: Loading -> Full (LoadingDone)"}
+{"ts":1796042329.683694,"node":"aab-2","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S3578-FNEB0] nsm_change_state:[10.255.0.1:default], Loading -> Full): scheduling new router-LSA origination"}
+{"ts":1796042329.685819,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.6, NbrIP 10.100.0.13 (default) on gre6:10.100.0.12: Loading -> Full (LoadingDone)"}
+{"ts":1796042329.685883,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S3578-FNEB0] nsm_change_state:[10.255.0.6:default], Loading -> Full): scheduling new router-LSA origination"}
+{"ts":1796042329.825924,"node":"aab-2","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.3, NbrIP 10.100.0.24 (default) on gre12:10.100.0.25: Down -> Init (HelloReceived)"}
+{"ts":1796042329.826006,"node":"aab-2","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.3, NbrIP 10.100.0.24 (default) on gre12:10.100.0.25: Init -> ExStart (2-WayReceived)"}
+{"ts":1796042329.826022,"node":"aab-2","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[K9Q2W-82MY9] default: Initializing [DD]: 10.255.0.3 with seqnum:19c4b456 , flags:7"}
+{"ts":1796042329.826036,"node":"aab-2","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.3 DB Desc send with seqnum:19c4b456 , flags:7"}
+{"ts":1796042329.827997,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.6 state is Init, seq_num:0x19c4b456, local:0x0"}
+{"ts":1796042329.828015,"node":"aaa-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.6, NbrIP 10.100.0.25 (default) on gre12:10.100.0.24: Init -> ExStart (2-WayReceived)"}
+{"ts":1796042329.828026,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[K9Q2W-82MY9] default: Initializing [DD]: 10.255.0.6 with seqnum:6389b280 , flags:7"}
+{"ts":1796042329.828037,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.6 DB Desc send with seqnum:6389b280 , flags:7"}
+{"ts":1796042329.828048,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[QY7PX-A76VE] Packet[DD]: Neighbor 10.255.0.6 Negotiation done (Slave)."}
+{"ts":1796042329.828058,"node":"aaa-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.6, NbrIP 10.100.0.25 (default) on gre12:10.100.0.24: ExStart -> Exchange (NegotiationDone)"}
+{"ts":1796042329.828069,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.6 DB Desc send with seqnum:19c4b456 , flags:0"}
+{"ts":1796042329.830172,"node":"aab-2","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.3 state is ExStart, seq_num:0x6389b280, local:0x19c4b456"}
+{"ts":1796042329.830191,"node":"aab-2","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[MJPRP-6G4WM] Packet[DD]: Neighbor 10.255.0.3: Initial DBD from Slave, ignoring."}
+{"ts":1796042329.830202,"node":"aab-2","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.3 state is ExStart, seq_num:0x19c4b456, local:0x19c4b456"}
+{"ts":1796042329.830213,"node":"aab-2","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S5PCG-77H23] Packet[DD]: Neighbor 10.255.0.3 Negotiation done (Master)."}
+{"ts":1796042329.830223,"node":"aab-2","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.3, NbrIP 10.100.0.24 (default) on gre12:10.100.0.25: ExStart -> Exchange (NegotiationDone)"}
+{"ts":1796042329.830233,"node":"aab-2","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.3 DB Desc send with seqnum:19c4b457 , flags:1"}
+{"ts":1796042329.832323,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.6 state is Exchange, seq_num:0x19c4b457, local:0x19c4b456"}
+{"ts":1796042329.832338,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.6 DB Desc send with seqnum:19c4b457 , flags:0"}
+{"ts":1796042329.832348,"node":"aaa-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.6, NbrIP 10.100.0.25 (default) on gre12:10.100.0.24: Exchange -> Loading (ExchangeDone)"}
+{"ts":1796042329.834443,"node":"aab-2","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.3 state is Exchange, seq_num:0x19c4b457, local:0x19c4b457"}
+{"ts":1796042329.834474,"node":"aab-2","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.3, NbrIP 10.100.0.24 (default) on gre12:10.100.0.25: Exchange -> Loading (ExchangeDone)"}
+{"ts":1796042332.386525,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.11 (default) on gre5:10.100.0.10: Full -> Deleted (InactivityTimer)"}
+{"ts":1796042332.386631,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S3578-FNEB0] nsm_change_state:[10.255.0.5:default], Full -> Deleted): scheduling new router-LSA origination"}
+{"ts":1796042332.388949,"node":"aab-2","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.3, NbrIP 10.100.0.24 (default) on gre12:10.100.0.25: Loading -> Full (LoadingDone)"}
+{"ts":1796042332.389016,"node":"aab-2","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S3578-FNEB0] nsm_change_state:[10.255.0.3:default], Loading -> Full): scheduling new router-LSA origination"}
+{"ts":1796042332.3913,"node":"aaa-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.6, NbrIP 10.100.0.25 (default) on gre12:10.100.0.24: Loading -> Full (LoadingDone)"}
+{"ts":1796042332.39133,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S3578-FNEB0] nsm_change_state:[10.255.0.6:default], Loading -> Full): scheduling new router-LSA origination"}
+{"ts":1796042332.400568,"node":"aaa-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.23 (default) on gre11:10.100.0.22: Full -> Deleted (InactivityTimer)"}
+{"ts":1796042332.400615,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S3578-FNEB0] nsm_change_state:[10.255.0.5:default], Full -> Deleted): scheduling new router-LSA origination"}
+{"ts":1796042340.125827,"node":"aab-1","facility":3,"severity":5,"program":"watchfrr","pid":1311,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796042340.126112,"node":"aab-1","facility":3,"severity":6,"program":"watchfrr","pid":1311,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796042340.126135,"node":"aab-1","facility":3,"severity":6,"program":"watchfrr","pid":1311,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796042340.126149,"node":"aab-1","facility":3,"severity":6,"program":"watchfrr","pid":1311,"msg":"[ZCJ3S-SPH5S] ospfd state -> down : initial connection attempt failed"}
+{"ts":1796042340.126161,"node":"aab-1","facility":3,"severity":6,"program":"watchfrr","pid":1311,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796042340.126177,"node":"aab-1","facility":3,"severity":6,"program":"watchfrr","pid":1311,"msg":"[YFT0P-5Q5YX] Forked background command [pid 1312]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796042340.267179,"node":"aab-1","facility":3,"severity":6,"program":"watchfrr","pid":1311,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796042340.275043,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":1328,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:01"}
+{"ts":1796042340.369185,"node":"aab-1","facility":3,"severity":5,"program":"watchfrr","pid":1311,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796042340.369263,"node":"aab-1","facility":3,"severity":5,"program":"watchfrr","pid":1311,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796042340.369278,"node":"aab-1","facility":3,"severity":5,"program":"watchfrr","pid":1311,"msg":"[QDG3Y-BY5TN] ospfd state -> up : connect succeeded"}
+{"ts":1796042340.36929,"node":"aab-1","facility":3,"severity":5,"program":"watchfrr","pid":1311,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796042340.369302,"node":"aab-1","facility":3,"severity":5,"program":"watchfrr","pid":1311,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796042340.638245,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":1395,"msg":"Starting Keepalived v2.3.1 (05/24,2024)"}
+{"ts":1796042340.638315,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":1395,"msg":"Running on Linux 7.0.0-1018-aws #19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026 (built for Linux 6.14.2)"}
+{"ts":1796042340.638347,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":1395,"msg":"Command line: 'keepalived' '-f' '/etc/netsim/keepalived.conf' '-p' '/run/netsim/keepalived.pid' '-r'"}
+{"ts":1796042340.638362,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":1395,"msg":"              '/run/netsim/vrrp.pid' '--log-facility=3'"}
+{"ts":1796042340.638383,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":1395,"msg":"Configuration file /etc/netsim/keepalived.conf"}
+{"ts":1796042340.638394,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":1395,"msg":"Remove a zombie pid file /run/netsim/keepalived.pid"}
+{"ts":1796042340.638433,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":1395,"msg":"Remove a zombie pid file /run/netsim/vrrp.pid"}
+{"ts":1796042340.638962,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":1396,"msg":"NOTICE: setting config option max_auto_priority should result in better keepalived performance"}
+{"ts":1796042340.63913,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":1396,"msg":"Starting VRRP child process, pid=1398"}
+{"ts":1796042340.639967,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":1398,"msg":"SECURITY VIOLATION - scripts are being executed but script_security not enabled."}
+{"ts":1796042340.640073,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":1396,"msg":"Startup complete"}
+{"ts":1796042340.640092,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":1398,"msg":"(LAN) Entering BACKUP STATE (init)"}
+{"ts":1796042340.641407,"node":"aab-1","facility":1,"severity":5,"program":"ha","pid":null,"msg":"VRRP instance LAN: this node is now backup"}
+{"ts":1796042341.363062,"node":"aab-1","facility":3,"severity":5,"program":"softflowd","pid":1459,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796042341.363168,"node":"aab-1","facility":3,"severity":5,"program":"softflowd","pid":1459,"msg":"Exporting flows from eth1 to [192.168.250.1]:2055"}
+{"ts":1796042341.66189,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":1398,"msg":"(LAN) received lower priority (100) advert from 172.16.3.3 - discarding"}
+{"ts":1796042341.881939,"node":"aab-1","facility":3,"severity":5,"program":"softflowd","pid":1464,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796042341.882042,"node":"aab-1","facility":3,"severity":5,"program":"softflowd","pid":1464,"msg":"Exporting flows from eth2 to [192.168.250.1]:2055"}
+{"ts":1796042342.657915,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":1398,"msg":"(LAN) received lower priority (100) advert from 172.16.3.3 - discarding"}
+{"ts":1796042343.657948,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":1398,"msg":"(LAN) received lower priority (100) advert from 172.16.3.3 - discarding"}
+{"ts":1796042344.054415,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":1398,"msg":"(LAN) Entering MASTER STATE"}
+{"ts":1796042344.0562,"node":"aab-1","facility":1,"severity":5,"program":"ha","pid":null,"msg":"VRRP instance LAN: this node is now master"}
+{"ts":1796042344.056556,"node":"aab-2","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":106,"msg":"(LAN) Master received advert from 172.16.3.2 with higher priority 150, ours 100"}
+{"ts":1796042344.056683,"node":"aab-2","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":106,"msg":"(LAN) Entering BACKUP STATE"}
+{"ts":1796042344.058565,"node":"aab-2","facility":1,"severity":5,"program":"ha","pid":null,"msg":"VRRP instance LAN: this node is now backup"}
+{"ts":1796042344.399435,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.11 (default) on gre5:10.100.0.10: Down -> Init (HelloReceived)"}
+{"ts":1796042344.414144,"node":"aaa-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.23 (default) on gre11:10.100.0.22: Down -> Init (HelloReceived)"}
+{"ts":1796042345.329656,"node":"aab-1","facility":3,"severity":5,"program":"ospfd","pid":1328,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.1, NbrIP 10.100.0.10 (default) on gre5:10.100.0.11: Down -> Init (HelloReceived)"}
+{"ts":1796042345.329762,"node":"aab-1","facility":3,"severity":5,"program":"ospfd","pid":1328,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.1, NbrIP 10.100.0.10 (default) on gre5:10.100.0.11: Init -> ExStart (2-WayReceived)"}
+{"ts":1796042345.329779,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":1328,"msg":"[K9Q2W-82MY9] default: Initializing [DD]: 10.255.0.1 with seqnum:2694487d , flags:7"}
+{"ts":1796042345.329806,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":1328,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.1 DB Desc send with seqnum:2694487d , flags:7"}
+{"ts":1796042345.331962,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.5 state is Init, seq_num:0x2694487d, local:0x0"}
+{"ts":1796042345.332073,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.11 (default) on gre5:10.100.0.10: Init -> ExStart (2-WayReceived)"}
+{"ts":1796042345.332093,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[K9Q2W-82MY9] default: Initializing [DD]: 10.255.0.5 with seqnum:4303d396 , flags:7"}
+{"ts":1796042345.332107,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.5 DB Desc send with seqnum:4303d396 , flags:7"}
+{"ts":1796042345.332119,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[QY7PX-A76VE] Packet[DD]: Neighbor 10.255.0.5 Negotiation done (Slave)."}
+{"ts":1796042345.332131,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.11 (default) on gre5:10.100.0.10: ExStart -> Exchange (NegotiationDone)"}
+{"ts":1796042345.332142,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.5 DB Desc send with seqnum:2694487d , flags:0"}
+{"ts":1796042345.334077,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":1328,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.1 state is ExStart, seq_num:0x4303d396, local:0x2694487d"}
+{"ts":1796042345.334104,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":1328,"msg":"[MJPRP-6G4WM] Packet[DD]: Neighbor 10.255.0.1: Initial DBD from Slave, ignoring."}
+{"ts":1796042345.334116,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":1328,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.1 state is ExStart, seq_num:0x2694487d, local:0x2694487d"}
+{"ts":1796042345.334127,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":1328,"msg":"[S5PCG-77H23] Packet[DD]: Neighbor 10.255.0.1 Negotiation done (Master)."}
+{"ts":1796042345.334139,"node":"aab-1","facility":3,"severity":5,"program":"ospfd","pid":1328,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.1, NbrIP 10.100.0.10 (default) on gre5:10.100.0.11: ExStart -> Exchange (NegotiationDone)"}
+{"ts":1796042345.334151,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":1328,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.1 DB Desc send with seqnum:2694487e , flags:1"}
+{"ts":1796042345.336341,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.5 state is Exchange, seq_num:0x2694487e, local:0x2694487d"}
+{"ts":1796042345.336366,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.5 DB Desc send with seqnum:2694487e , flags:0"}
+{"ts":1796042345.336378,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.11 (default) on gre5:10.100.0.10: Exchange -> Loading (ExchangeDone)"}
+{"ts":1796042345.338452,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":1328,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.1 state is Exchange, seq_num:0x2694487e, local:0x2694487e"}
+{"ts":1796042345.338485,"node":"aab-1","facility":3,"severity":5,"program":"ospfd","pid":1328,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.1, NbrIP 10.100.0.10 (default) on gre5:10.100.0.11: Exchange -> Loading (ExchangeDone)"}
+{"ts":1796042345.338537,"node":"aab-1","facility":3,"severity":5,"program":"ospfd","pid":1328,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.1, NbrIP 10.100.0.10 (default) on gre5:10.100.0.11: Loading -> Full (LoadingDone)"}
+{"ts":1796042345.338595,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":1328,"msg":"[S3578-FNEB0] nsm_change_state:[10.255.0.1:default], Loading -> Full): scheduling new router-LSA origination"}
+{"ts":1796042345.340657,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.11 (default) on gre5:10.100.0.10: Loading -> Full (LoadingDone)"}
+{"ts":1796042345.340765,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S3578-FNEB0] nsm_change_state:[10.255.0.5:default], Loading -> Full): scheduling new router-LSA origination"}
+{"ts":1796042345.826082,"node":"aab-1","facility":3,"severity":5,"program":"ospfd","pid":1328,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.3, NbrIP 10.100.0.22 (default) on gre11:10.100.0.23: Down -> Init (HelloReceived)"}
+{"ts":1796042345.826161,"node":"aab-1","facility":3,"severity":5,"program":"ospfd","pid":1328,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.3, NbrIP 10.100.0.22 (default) on gre11:10.100.0.23: Init -> ExStart (2-WayReceived)"}
+{"ts":1796042345.826178,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":1328,"msg":"[K9Q2W-82MY9] default: Initializing [DD]: 10.255.0.3 with seqnum:686d9f66 , flags:7"}
+{"ts":1796042345.82619,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":1328,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.3 DB Desc send with seqnum:686d9f66 , flags:7"}
+{"ts":1796042345.828284,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.5 state is Init, seq_num:0x686d9f66, local:0x0"}
+{"ts":1796042345.828396,"node":"aaa-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.23 (default) on gre11:10.100.0.22: Init -> ExStart (2-WayReceived)"}
+{"ts":1796042345.828413,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[K9Q2W-82MY9] default: Initializing [DD]: 10.255.0.5 with seqnum:514337fe , flags:7"}
+{"ts":1796042345.828429,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.5 DB Desc send with seqnum:514337fe , flags:7"}
+{"ts":1796042345.828441,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[QY7PX-A76VE] Packet[DD]: Neighbor 10.255.0.5 Negotiation done (Slave)."}
+{"ts":1796042345.828452,"node":"aaa-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.23 (default) on gre11:10.100.0.22: ExStart -> Exchange (NegotiationDone)"}
+{"ts":1796042345.828464,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.5 DB Desc send with seqnum:686d9f66 , flags:0"}
+{"ts":1796042345.830377,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":1328,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.3 state is ExStart, seq_num:0x514337fe, local:0x686d9f66"}
+{"ts":1796042345.830406,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":1328,"msg":"[MJPRP-6G4WM] Packet[DD]: Neighbor 10.255.0.3: Initial DBD from Slave, ignoring."}
+{"ts":1796042345.830419,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":1328,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.3 state is ExStart, seq_num:0x686d9f66, local:0x686d9f66"}
+{"ts":1796042345.83043,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":1328,"msg":"[S5PCG-77H23] Packet[DD]: Neighbor 10.255.0.3 Negotiation done (Master)."}
+{"ts":1796042345.83044,"node":"aab-1","facility":3,"severity":5,"program":"ospfd","pid":1328,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.3, NbrIP 10.100.0.22 (default) on gre11:10.100.0.23: ExStart -> Exchange (NegotiationDone)"}
+{"ts":1796042345.830465,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":1328,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.3 DB Desc send with seqnum:686d9f67 , flags:1"}
+{"ts":1796042345.832537,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.5 state is Exchange, seq_num:0x686d9f67, local:0x686d9f66"}
+{"ts":1796042345.832563,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.5 DB Desc send with seqnum:686d9f67 , flags:0"}
+{"ts":1796042345.832574,"node":"aaa-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.23 (default) on gre11:10.100.0.22: Exchange -> Loading (ExchangeDone)"}
+{"ts":1796042345.834677,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":1328,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.3 state is Exchange, seq_num:0x686d9f67, local:0x686d9f67"}
+{"ts":1796042345.834703,"node":"aab-1","facility":3,"severity":5,"program":"ospfd","pid":1328,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.3, NbrIP 10.100.0.22 (default) on gre11:10.100.0.23: Exchange -> Loading (ExchangeDone)"}
+{"ts":1796042350.111287,"node":"aab-2","facility":3,"severity":4,"program":"zebra","pid":28,"msg":"[M7R0J-VQ66A][EC 4043309121] Client 31 'ospf' (session id 0) encountered an error and is shutting down."}
+{"ts":1796042350.111968,"node":"aab-2","facility":3,"severity":5,"program":"zebra","pid":28,"msg":"[JPSA8-5KYEA] client 31 disconnected 21 ospf routes removed from the rib"}
+{"ts":1796042350.111999,"node":"aab-2","facility":3,"severity":5,"program":"zebra","pid":28,"msg":"[S929C-NZR3N] client 31 disconnected 0 ospf nhgs removed from the rib"}
+{"ts":1796042350.344674,"node":"aab-1","facility":3,"severity":5,"program":"ospfd","pid":1328,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.3, NbrIP 10.100.0.22 (default) on gre11:10.100.0.23: Loading -> Full (LoadingDone)"}
+{"ts":1796042350.344789,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":1328,"msg":"[S3578-FNEB0] nsm_change_state:[10.255.0.3:default], Loading -> Full): scheduling new router-LSA origination"}
+{"ts":1796042350.344922,"node":"aaa-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.23 (default) on gre11:10.100.0.22: Loading -> Full (LoadingDone)"}
+{"ts":1796042350.345029,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S3578-FNEB0] nsm_change_state:[10.255.0.5:default], Loading -> Full): scheduling new router-LSA origination"}
+{"ts":1796042351.673215,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.6, NbrIP 10.100.0.13 (default) on gre6:10.100.0.12: Full -> Deleted (InactivityTimer)"}
+{"ts":1796042351.673331,"node":"aaa-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.6, NbrIP 10.100.0.25 (default) on gre12:10.100.0.24: Full -> Deleted (InactivityTimer)"}
+{"ts":1796042351.67335,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S3578-FNEB0] nsm_change_state:[10.255.0.6:default], Full -> Deleted): scheduling new router-LSA origination"}
+{"ts":1796042351.673364,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S3578-FNEB0] nsm_change_state:[10.255.0.6:default], Full -> Deleted): scheduling new router-LSA origination"}
+{"ts":1796042368.667641,"node":"aab-2","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":106,"msg":"(LAN) Entering MASTER STATE"}
+{"ts":1796042368.669667,"node":"aab-2","facility":1,"severity":5,"program":"ha","pid":null,"msg":"VRRP instance LAN: this node is now master"}
+{"ts":1796042372.400031,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.11 (default) on gre5:10.100.0.10: Full -> Deleted (InactivityTimer)"}
+{"ts":1796042372.400132,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S3578-FNEB0] nsm_change_state:[10.255.0.5:default], Full -> Deleted): scheduling new router-LSA origination"}
+{"ts":1796042372.414248,"node":"aaa-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.23 (default) on gre11:10.100.0.22: Full -> Deleted (InactivityTimer)"}
+{"ts":1796042372.414351,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S3578-FNEB0] nsm_change_state:[10.255.0.5:default], Full -> Deleted): scheduling new router-LSA origination"}
+{"ts":1796042380.117945,"node":"aab-1","facility":3,"severity":5,"program":"watchfrr","pid":1898,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796042380.118244,"node":"aab-1","facility":3,"severity":6,"program":"watchfrr","pid":1898,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796042380.118266,"node":"aab-1","facility":3,"severity":6,"program":"watchfrr","pid":1898,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796042380.11828,"node":"aab-1","facility":3,"severity":6,"program":"watchfrr","pid":1898,"msg":"[ZCJ3S-SPH5S] ospfd state -> down : initial connection attempt failed"}
+{"ts":1796042380.118293,"node":"aab-1","facility":3,"severity":6,"program":"watchfrr","pid":1898,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796042380.118315,"node":"aab-1","facility":3,"severity":6,"program":"watchfrr","pid":1898,"msg":"[YFT0P-5Q5YX] Forked background command [pid 1899]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796042380.258926,"node":"aab-1","facility":3,"severity":6,"program":"watchfrr","pid":1898,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796042380.267549,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":1915,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:01"}
+{"ts":1796042380.360486,"node":"aab-1","facility":3,"severity":5,"program":"watchfrr","pid":1898,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796042380.360609,"node":"aab-1","facility":3,"severity":5,"program":"watchfrr","pid":1898,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796042380.36063,"node":"aab-1","facility":3,"severity":5,"program":"watchfrr","pid":1898,"msg":"[QDG3Y-BY5TN] ospfd state -> up : connect succeeded"}
+{"ts":1796042380.360644,"node":"aab-1","facility":3,"severity":5,"program":"watchfrr","pid":1898,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796042380.360657,"node":"aab-1","facility":3,"severity":5,"program":"watchfrr","pid":1898,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796042380.629179,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":1982,"msg":"Starting Keepalived v2.3.1 (05/24,2024)"}
+{"ts":1796042380.62923,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":1982,"msg":"Running on Linux 7.0.0-1018-aws #19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026 (built for Linux 6.14.2)"}
+{"ts":1796042380.629258,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":1982,"msg":"Command line: 'keepalived' '-f' '/etc/netsim/keepalived.conf' '-p' '/run/netsim/keepalived.pid' '-r'"}
+{"ts":1796042380.629271,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":1982,"msg":"              '/run/netsim/vrrp.pid' '--log-facility=3'"}
+{"ts":1796042380.629282,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":1982,"msg":"Configuration file /etc/netsim/keepalived.conf"}
+{"ts":1796042380.629334,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":1982,"msg":"Remove a zombie pid file /run/netsim/keepalived.pid"}
+{"ts":1796042380.629369,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":1982,"msg":"Remove a zombie pid file /run/netsim/vrrp.pid"}
+{"ts":1796042380.629826,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":1983,"msg":"NOTICE: setting config option max_auto_priority should result in better keepalived performance"}
+{"ts":1796042380.629977,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":1983,"msg":"Starting VRRP child process, pid=1985"}
+{"ts":1796042380.630826,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":1985,"msg":"SECURITY VIOLATION - scripts are being executed but script_security not enabled."}
+{"ts":1796042380.630924,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":1983,"msg":"Startup complete"}
+{"ts":1796042380.630943,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":1985,"msg":"(LAN) Entering BACKUP STATE (init)"}
+{"ts":1796042380.632167,"node":"aab-1","facility":1,"severity":5,"program":"ha","pid":null,"msg":"VRRP instance LAN: this node is now backup"}
+{"ts":1796042381.35182,"node":"aab-1","facility":3,"severity":5,"program":"softflowd","pid":2047,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796042381.351881,"node":"aab-1","facility":3,"severity":5,"program":"softflowd","pid":2047,"msg":"Exporting flows from eth1 to [192.168.250.1]:2055"}
+{"ts":1796042381.674926,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":1985,"msg":"(LAN) received lower priority (100) advert from 172.16.3.3 - discarding"}
+{"ts":1796042381.858004,"node":"aab-1","facility":3,"severity":5,"program":"softflowd","pid":2051,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796042381.858107,"node":"aab-1","facility":3,"severity":5,"program":"softflowd","pid":2051,"msg":"Exporting flows from eth2 to [192.168.250.1]:2055"}
+{"ts":1796042382.671001,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":1985,"msg":"(LAN) received lower priority (100) advert from 172.16.3.3 - discarding"}
+{"ts":1796042383.671,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":1985,"msg":"(LAN) received lower priority (100) advert from 172.16.3.3 - discarding"}
+{"ts":1796042384.045273,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":1985,"msg":"(LAN) Entering MASTER STATE"}
+{"ts":1796042384.047098,"node":"aab-1","facility":1,"severity":5,"program":"ha","pid":null,"msg":"VRRP instance LAN: this node is now master"}
+{"ts":1796042384.047429,"node":"aab-2","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":106,"msg":"(LAN) Master received advert from 172.16.3.2 with higher priority 150, ours 100"}
+{"ts":1796042384.047535,"node":"aab-2","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":106,"msg":"(LAN) Entering BACKUP STATE"}
+{"ts":1796042384.049688,"node":"aab-2","facility":1,"severity":5,"program":"ha","pid":null,"msg":"VRRP instance LAN: this node is now backup"}
+{"ts":1796042384.390958,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.11 (default) on gre5:10.100.0.10: Down -> Init (HelloReceived)"}
+{"ts":1796042384.405115,"node":"aaa-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.23 (default) on gre11:10.100.0.22: Down -> Init (HelloReceived)"}
+{"ts":1796042385.335264,"node":"aab-1","facility":3,"severity":5,"program":"ospfd","pid":1915,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.1, NbrIP 10.100.0.10 (default) on gre5:10.100.0.11: Down -> Init (HelloReceived)"}
+{"ts":1796042385.335416,"node":"aab-1","facility":3,"severity":5,"program":"ospfd","pid":1915,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.1, NbrIP 10.100.0.10 (default) on gre5:10.100.0.11: Init -> ExStart (2-WayReceived)"}
+{"ts":1796042385.33546,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":1915,"msg":"[K9Q2W-82MY9] default: Initializing [DD]: 10.255.0.1 with seqnum:51f193b9 , flags:7"}
+{"ts":1796042385.335476,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":1915,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.1 DB Desc send with seqnum:51f193b9 , flags:7"}
+{"ts":1796042385.337477,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.5 state is Init, seq_num:0x51f193b9, local:0x0"}
+{"ts":1796042385.337565,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.11 (default) on gre5:10.100.0.10: Init -> ExStart (2-WayReceived)"}
+{"ts":1796042385.337583,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[K9Q2W-82MY9] default: Initializing [DD]: 10.255.0.5 with seqnum:4910ca8a , flags:7"}
+{"ts":1796042385.337616,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.5 DB Desc send with seqnum:4910ca8a , flags:7"}
+{"ts":1796042385.337628,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[QY7PX-A76VE] Packet[DD]: Neighbor 10.255.0.5 Negotiation done (Slave)."}
+{"ts":1796042385.337639,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.11 (default) on gre5:10.100.0.10: ExStart -> Exchange (NegotiationDone)"}
+{"ts":1796042385.337651,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.5 DB Desc send with seqnum:51f193b9 , flags:0"}
+{"ts":1796042385.339603,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":1915,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.1 state is ExStart, seq_num:0x4910ca8a, local:0x51f193b9"}
+{"ts":1796042385.339662,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":1915,"msg":"[MJPRP-6G4WM] Packet[DD]: Neighbor 10.255.0.1: Initial DBD from Slave, ignoring."}
+{"ts":1796042385.339697,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":1915,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.1 state is ExStart, seq_num:0x51f193b9, local:0x51f193b9"}
+{"ts":1796042385.33972,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":1915,"msg":"[S5PCG-77H23] Packet[DD]: Neighbor 10.255.0.1 Negotiation done (Master)."}
+{"ts":1796042385.339731,"node":"aab-1","facility":3,"severity":5,"program":"ospfd","pid":1915,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.1, NbrIP 10.100.0.10 (default) on gre5:10.100.0.11: ExStart -> Exchange (NegotiationDone)"}
+{"ts":1796042385.339762,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":1915,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.1 DB Desc send with seqnum:51f193ba , flags:1"}
+{"ts":1796042385.341914,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.5 state is Exchange, seq_num:0x51f193ba, local:0x51f193b9"}
+{"ts":1796042385.34194,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.5 DB Desc send with seqnum:51f193ba , flags:0"}
+{"ts":1796042385.341951,"node":"hq-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.11 (default) on gre5:10.100.0.10: Exchange -> Full (ExchangeDone)"}
+{"ts":1796042385.341988,"node":"hq-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S3578-FNEB0] nsm_change_state:[10.255.0.5:default], Exchange -> Full): scheduling new router-LSA origination"}
+{"ts":1796042385.34405,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":1915,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.1 state is Exchange, seq_num:0x51f193ba, local:0x51f193ba"}
+{"ts":1796042385.344185,"node":"aab-1","facility":3,"severity":5,"program":"ospfd","pid":1915,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.1, NbrIP 10.100.0.10 (default) on gre5:10.100.0.11: Exchange -> Loading (ExchangeDone)"}
+{"ts":1796042385.344203,"node":"aab-1","facility":3,"severity":5,"program":"ospfd","pid":1915,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.1, NbrIP 10.100.0.10 (default) on gre5:10.100.0.11: Loading -> Full (LoadingDone)"}
+{"ts":1796042385.344232,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":1915,"msg":"[S3578-FNEB0] nsm_change_state:[10.255.0.1:default], Loading -> Full): scheduling new router-LSA origination"}
+{"ts":1796042385.82923,"node":"aab-1","facility":3,"severity":5,"program":"ospfd","pid":1915,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.3, NbrIP 10.100.0.22 (default) on gre11:10.100.0.23: Down -> Init (HelloReceived)"}
+{"ts":1796042385.829339,"node":"aab-1","facility":3,"severity":5,"program":"ospfd","pid":1915,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.3, NbrIP 10.100.0.22 (default) on gre11:10.100.0.23: Init -> ExStart (2-WayReceived)"}
+{"ts":1796042385.829358,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":1915,"msg":"[K9Q2W-82MY9] default: Initializing [DD]: 10.255.0.3 with seqnum:66dccf09 , flags:7"}
+{"ts":1796042385.829372,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":1915,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.3 DB Desc send with seqnum:66dccf09 , flags:7"}
+{"ts":1796042385.831342,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.5 state is Init, seq_num:0x66dccf09, local:0x0"}
+{"ts":1796042385.831361,"node":"aaa-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.23 (default) on gre11:10.100.0.22: Init -> ExStart (2-WayReceived)"}
+{"ts":1796042385.831372,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[K9Q2W-82MY9] default: Initializing [DD]: 10.255.0.5 with seqnum:29e80bf2 , flags:7"}
+{"ts":1796042385.831383,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.5 DB Desc send with seqnum:29e80bf2 , flags:7"}
+{"ts":1796042385.831393,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[QY7PX-A76VE] Packet[DD]: Neighbor 10.255.0.5 Negotiation done (Slave)."}
+{"ts":1796042385.831404,"node":"aaa-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.23 (default) on gre11:10.100.0.22: ExStart -> Exchange (NegotiationDone)"}
+{"ts":1796042385.831415,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.5 DB Desc send with seqnum:66dccf09 , flags:0"}
+{"ts":1796042385.833458,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":1915,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.3 state is ExStart, seq_num:0x29e80bf2, local:0x66dccf09"}
+{"ts":1796042385.833474,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":1915,"msg":"[MJPRP-6G4WM] Packet[DD]: Neighbor 10.255.0.3: Initial DBD from Slave, ignoring."}
+{"ts":1796042385.833485,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":1915,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.3 state is ExStart, seq_num:0x66dccf09, local:0x66dccf09"}
+{"ts":1796042385.833495,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":1915,"msg":"[S5PCG-77H23] Packet[DD]: Neighbor 10.255.0.3 Negotiation done (Master)."}
+{"ts":1796042385.833506,"node":"aab-1","facility":3,"severity":5,"program":"ospfd","pid":1915,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.3, NbrIP 10.100.0.22 (default) on gre11:10.100.0.23: ExStart -> Exchange (NegotiationDone)"}
+{"ts":1796042385.833516,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":1915,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.3 DB Desc send with seqnum:66dccf0a , flags:1"}
+{"ts":1796042385.835597,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.5 state is Exchange, seq_num:0x66dccf0a, local:0x66dccf09"}
+{"ts":1796042385.835616,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[YPCA4-JHA8Q] default:Packet[DD]: 10.255.0.5 DB Desc send with seqnum:66dccf0a , flags:0"}
+{"ts":1796042385.835639,"node":"aaa-1","facility":3,"severity":5,"program":"ospfd","pid":33,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.5, NbrIP 10.100.0.23 (default) on gre11:10.100.0.22: Exchange -> Full (ExchangeDone)"}
+{"ts":1796042385.835666,"node":"aaa-1","facility":3,"severity":6,"program":"ospfd","pid":33,"msg":"[S3578-FNEB0] nsm_change_state:[10.255.0.5:default], Exchange -> Full): scheduling new router-LSA origination"}
+{"ts":1796042385.837704,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":1915,"msg":"[SXPB9-WR7E3] default:Packet[DD]: Neighbor 10.255.0.3 state is Exchange, seq_num:0x66dccf0a, local:0x66dccf0a"}
+{"ts":1796042385.837731,"node":"aab-1","facility":3,"severity":5,"program":"ospfd","pid":1915,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.3, NbrIP 10.100.0.22 (default) on gre11:10.100.0.23: Exchange -> Loading (ExchangeDone)"}
+{"ts":1796042390.339073,"node":"aab-1","facility":3,"severity":5,"program":"ospfd","pid":1915,"msg":"[Y05P2-YJVXY] AdjChg: Nbr 10.255.0.3, NbrIP 10.100.0.22 (default) on gre11:10.100.0.23: Loading -> Full (LoadingDone)"}
+{"ts":1796042390.339185,"node":"aab-1","facility":3,"severity":6,"program":"ospfd","pid":1915,"msg":"[S3578-FNEB0] nsm_change_state:[10.255.0.3:default], Loading -> Full): scheduling new router-LSA origination"}
+{"ts":1796042445.491208,"node":"hq-1","facility":3,"severity":4,"program":"softflowd","pid":126,"msg":"Shutting down on user request"}
+{"ts":1796042445.491315,"node":"hq-1","facility":3,"severity":4,"program":"softflowd","pid":128,"msg":"Shutting down on user request"}
+{"ts":1796042445.534225,"node":"hq-2","facility":3,"severity":4,"program":"softflowd","pid":125,"msg":"Shutting down on user request"}
+{"ts":1796042445.583205,"node":"aaa-1","facility":3,"severity":4,"program":"softflowd","pid":117,"msg":"Shutting down on user request"}
+{"ts":1796042445.583322,"node":"aaa-1","facility":3,"severity":4,"program":"softflowd","pid":120,"msg":"Shutting down on user request"}
+{"ts":1796042445.630353,"node":"aaa-2","facility":3,"severity":4,"program":"softflowd","pid":117,"msg":"Shutting down on user request"}
+{"ts":1796042445.675246,"node":"aab-1","facility":3,"severity":4,"program":"softflowd","pid":2047,"msg":"Shutting down on user request"}
+{"ts":1796042445.722174,"node":"aab-2","facility":3,"severity":4,"program":"softflowd","pid":118,"msg":"Shutting down on user request"}
+{"ts":1796042445.722281,"node":"aab-2","facility":3,"severity":4,"program":"softflowd","pid":120,"msg":"Shutting down on user request"}
+{"ts":1796042445.774427,"node":"aac-1","facility":3,"severity":4,"program":"softflowd","pid":117,"msg":"Shutting down on user request"}
+{"ts":1796042445.774535,"node":"aac-1","facility":3,"severity":4,"program":"softflowd","pid":120,"msg":"Shutting down on user request"}

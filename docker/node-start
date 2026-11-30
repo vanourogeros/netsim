@@ -1,5 +1,9 @@
 #!/bin/sh
-# Forward local syslog to the central collector before anything else logs.
+# Container entrypoint. Node setup lives in /etc/netsim/boot.sh, which the run
+# controller executes once links exist (and netsim-power re-executes on power-on).
+mkdir -p /run/netsim
 [ -n "$SYSLOG_TARGET" ] && syslogd -R "$SYSLOG_TARGET"
-[ "$NODE_ROLE" = "host" ] && exec sleep infinity
-exec /usr/lib/frr/docker-start
+if [ -s /etc/frr/daemons ]; then
+  /usr/lib/frr/frrinit.sh start
+fi
+exec sleep infinity

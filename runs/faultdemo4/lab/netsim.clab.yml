@@ -1,0 +1,207 @@
+{
+ "name": "netsim",
+ "mgmt": {
+  "network": "netsim-mgmt",
+  "ipv4-subnet": "192.168.250.0/24"
+ },
+ "topology": {
+  "defaults": {
+   "kind": "linux",
+   "image": "netsim-node:frr10.5.0"
+  },
+  "nodes": {
+   "spine1": {
+    "mgmt-ipv4": "192.168.250.11",
+    "env": {
+     "NODE_ROLE": "spine",
+     "SYSLOG_TARGET": "192.168.250.1:5514"
+    },
+    "binds": [
+     "/home/ioannis/netsim/runs/faultdemo4/lab/config/spine1/netsim:/etc/netsim",
+     "/home/ioannis/netsim/runs/faultdemo4/lab/config/spine1/frr:/etc/frr"
+    ]
+   },
+   "spine2": {
+    "mgmt-ipv4": "192.168.250.12",
+    "env": {
+     "NODE_ROLE": "spine",
+     "SYSLOG_TARGET": "192.168.250.1:5514"
+    },
+    "binds": [
+     "/home/ioannis/netsim/runs/faultdemo4/lab/config/spine2/netsim:/etc/netsim",
+     "/home/ioannis/netsim/runs/faultdemo4/lab/config/spine2/frr:/etc/frr"
+    ]
+   },
+   "leaf1": {
+    "mgmt-ipv4": "192.168.250.13",
+    "env": {
+     "NODE_ROLE": "leaf",
+     "SYSLOG_TARGET": "192.168.250.1:5514"
+    },
+    "binds": [
+     "/home/ioannis/netsim/runs/faultdemo4/lab/config/leaf1/netsim:/etc/netsim",
+     "/home/ioannis/netsim/runs/faultdemo4/lab/config/leaf1/frr:/etc/frr"
+    ]
+   },
+   "leaf2": {
+    "mgmt-ipv4": "192.168.250.14",
+    "env": {
+     "NODE_ROLE": "leaf",
+     "SYSLOG_TARGET": "192.168.250.1:5514"
+    },
+    "binds": [
+     "/home/ioannis/netsim/runs/faultdemo4/lab/config/leaf2/netsim:/etc/netsim",
+     "/home/ioannis/netsim/runs/faultdemo4/lab/config/leaf2/frr:/etc/frr"
+    ]
+   },
+   "leaf3": {
+    "mgmt-ipv4": "192.168.250.15",
+    "env": {
+     "NODE_ROLE": "leaf",
+     "SYSLOG_TARGET": "192.168.250.1:5514"
+    },
+    "binds": [
+     "/home/ioannis/netsim/runs/faultdemo4/lab/config/leaf3/netsim:/etc/netsim",
+     "/home/ioannis/netsim/runs/faultdemo4/lab/config/leaf3/frr:/etc/frr"
+    ]
+   },
+   "leaf4": {
+    "mgmt-ipv4": "192.168.250.16",
+    "env": {
+     "NODE_ROLE": "leaf",
+     "SYSLOG_TARGET": "192.168.250.1:5514"
+    },
+    "binds": [
+     "/home/ioannis/netsim/runs/faultdemo4/lab/config/leaf4/netsim:/etc/netsim",
+     "/home/ioannis/netsim/runs/faultdemo4/lab/config/leaf4/frr:/etc/frr"
+    ]
+   },
+   "host1": {
+    "mgmt-ipv4": "192.168.250.17",
+    "env": {
+     "NODE_ROLE": "host",
+     "SYSLOG_TARGET": "192.168.250.1:5514"
+    },
+    "binds": [
+     "/home/ioannis/netsim/runs/faultdemo4/lab/config/host1/netsim:/etc/netsim"
+    ]
+   },
+   "host2": {
+    "mgmt-ipv4": "192.168.250.18",
+    "env": {
+     "NODE_ROLE": "host",
+     "SYSLOG_TARGET": "192.168.250.1:5514"
+    },
+    "binds": [
+     "/home/ioannis/netsim/runs/faultdemo4/lab/config/host2/netsim:/etc/netsim"
+    ]
+   },
+   "host3": {
+    "mgmt-ipv4": "192.168.250.19",
+    "env": {
+     "NODE_ROLE": "host",
+     "SYSLOG_TARGET": "192.168.250.1:5514"
+    },
+    "binds": [
+     "/home/ioannis/netsim/runs/faultdemo4/lab/config/host3/netsim:/etc/netsim"
+    ]
+   },
+   "host4": {
+    "mgmt-ipv4": "192.168.250.20",
+    "env": {
+     "NODE_ROLE": "host",
+     "SYSLOG_TARGET": "192.168.250.1:5514"
+    },
+    "binds": [
+     "/home/ioannis/netsim/runs/faultdemo4/lab/config/host4/netsim:/etc/netsim"
+    ]
+   }
+  },
+  "links": [
+   {
+    "endpoints": [
+     "spine1:eth1",
+     "leaf1:eth1"
+    ],
+    "mtu": 1500
+   },
+   {
+    "endpoints": [
+     "spine1:eth2",
+     "leaf2:eth1"
+    ],
+    "mtu": 1500
+   },
+   {
+    "endpoints": [
+     "spine1:eth3",
+     "leaf3:eth1"
+    ],
+    "mtu": 1500
+   },
+   {
+    "endpoints": [
+     "spine1:eth4",
+     "leaf4:eth1"
+    ],
+    "mtu": 1500
+   },
+   {
+    "endpoints": [
+     "spine2:eth1",
+     "leaf1:eth2"
+    ],
+    "mtu": 1500
+   },
+   {
+    "endpoints": [
+     "spine2:eth2",
+     "leaf2:eth2"
+    ],
+    "mtu": 1500
+   },
+   {
+    "endpoints": [
+     "spine2:eth3",
+     "leaf3:eth2"
+    ],
+    "mtu": 1500
+   },
+   {
+    "endpoints": [
+     "spine2:eth4",
+     "leaf4:eth2"
+    ],
+    "mtu": 1500
+   },
+   {
+    "endpoints": [
+     "leaf1:eth3",
+     "host1:eth1"
+    ],
+    "mtu": 1500
+   },
+   {
+    "endpoints": [
+     "leaf2:eth3",
+     "host2:eth1"
+    ],
+    "mtu": 1500
+   },
+   {
+    "endpoints": [
+     "leaf3:eth3",
+     "host3:eth1"
+    ],
+    "mtu": 1500
+   },
+   {
+    "endpoints": [
+     "leaf4:eth3",
+     "host4:eth1"
+    ],
+    "mtu": 1500
+   }
+  ]
+ }
+}

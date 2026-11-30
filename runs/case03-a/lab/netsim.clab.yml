@@ -1,0 +1,249 @@
+{
+ "name": "netsim",
+ "mgmt": {
+  "network": "netsim-mgmt",
+  "ipv4-subnet": "192.168.250.0/24"
+ },
+ "topology": {
+  "defaults": {
+   "kind": "linux",
+   "image": "netsim-node:frr10.5.0"
+  },
+  "nodes": {
+   "hq-1": {
+    "mgmt-ipv4": "192.168.250.11",
+    "env": {
+     "NODE_ROLE": "gateway",
+     "SYSLOG_TARGET": "192.168.250.1:5514"
+    },
+    "binds": [
+     "/home/ioannis/netsim/runs/case03-a/lab/config/hq-1/netsim:/etc/netsim",
+     "/home/ioannis/netsim/runs/case03-a/lab/config/hq-1/frr:/etc/frr"
+    ]
+   },
+   "hq-2": {
+    "mgmt-ipv4": "192.168.250.12",
+    "env": {
+     "NODE_ROLE": "gateway",
+     "SYSLOG_TARGET": "192.168.250.1:5514"
+    },
+    "binds": [
+     "/home/ioannis/netsim/runs/case03-a/lab/config/hq-2/netsim:/etc/netsim",
+     "/home/ioannis/netsim/runs/case03-a/lab/config/hq-2/frr:/etc/frr"
+    ]
+   },
+   "aaa-1": {
+    "mgmt-ipv4": "192.168.250.13",
+    "env": {
+     "NODE_ROLE": "gateway",
+     "SYSLOG_TARGET": "192.168.250.1:5514"
+    },
+    "binds": [
+     "/home/ioannis/netsim/runs/case03-a/lab/config/aaa-1/netsim:/etc/netsim",
+     "/home/ioannis/netsim/runs/case03-a/lab/config/aaa-1/frr:/etc/frr"
+    ]
+   },
+   "aaa-2": {
+    "mgmt-ipv4": "192.168.250.14",
+    "env": {
+     "NODE_ROLE": "gateway",
+     "SYSLOG_TARGET": "192.168.250.1:5514"
+    },
+    "binds": [
+     "/home/ioannis/netsim/runs/case03-a/lab/config/aaa-2/netsim:/etc/netsim",
+     "/home/ioannis/netsim/runs/case03-a/lab/config/aaa-2/frr:/etc/frr"
+    ]
+   },
+   "aab-1": {
+    "mgmt-ipv4": "192.168.250.15",
+    "env": {
+     "NODE_ROLE": "gateway",
+     "SYSLOG_TARGET": "192.168.250.1:5514"
+    },
+    "binds": [
+     "/home/ioannis/netsim/runs/case03-a/lab/config/aab-1/netsim:/etc/netsim",
+     "/home/ioannis/netsim/runs/case03-a/lab/config/aab-1/frr:/etc/frr"
+    ]
+   },
+   "aab-2": {
+    "mgmt-ipv4": "192.168.250.16",
+    "env": {
+     "NODE_ROLE": "gateway",
+     "SYSLOG_TARGET": "192.168.250.1:5514"
+    },
+    "binds": [
+     "/home/ioannis/netsim/runs/case03-a/lab/config/aab-2/netsim:/etc/netsim",
+     "/home/ioannis/netsim/runs/case03-a/lab/config/aab-2/frr:/etc/frr"
+    ]
+   },
+   "aac-1": {
+    "mgmt-ipv4": "192.168.250.17",
+    "env": {
+     "NODE_ROLE": "gateway",
+     "SYSLOG_TARGET": "192.168.250.1:5514"
+    },
+    "binds": [
+     "/home/ioannis/netsim/runs/case03-a/lab/config/aac-1/netsim:/etc/netsim",
+     "/home/ioannis/netsim/runs/case03-a/lab/config/aac-1/frr:/etc/frr"
+    ]
+   },
+   "inet": {
+    "mgmt-ipv4": "192.168.250.18",
+    "env": {
+     "NODE_ROLE": "isp",
+     "SYSLOG_TARGET": "192.168.250.1:5514"
+    },
+    "binds": [
+     "/home/ioannis/netsim/runs/case03-a/lab/config/inet/netsim:/etc/netsim"
+    ]
+   },
+   "host1": {
+    "mgmt-ipv4": "192.168.250.19",
+    "env": {
+     "NODE_ROLE": "host",
+     "SYSLOG_TARGET": "192.168.250.1:5514"
+    },
+    "binds": [
+     "/home/ioannis/netsim/runs/case03-a/lab/config/host1/netsim:/etc/netsim"
+    ]
+   },
+   "host2": {
+    "mgmt-ipv4": "192.168.250.20",
+    "env": {
+     "NODE_ROLE": "host",
+     "SYSLOG_TARGET": "192.168.250.1:5514"
+    },
+    "binds": [
+     "/home/ioannis/netsim/runs/case03-a/lab/config/host2/netsim:/etc/netsim"
+    ]
+   },
+   "host3": {
+    "mgmt-ipv4": "192.168.250.21",
+    "env": {
+     "NODE_ROLE": "host",
+     "SYSLOG_TARGET": "192.168.250.1:5514"
+    },
+    "binds": [
+     "/home/ioannis/netsim/runs/case03-a/lab/config/host3/netsim:/etc/netsim"
+    ]
+   },
+   "host4": {
+    "mgmt-ipv4": "192.168.250.22",
+    "env": {
+     "NODE_ROLE": "host",
+     "SYSLOG_TARGET": "192.168.250.1:5514"
+    },
+    "binds": [
+     "/home/ioannis/netsim/runs/case03-a/lab/config/host4/netsim:/etc/netsim"
+    ]
+   }
+  },
+  "links": [
+   {
+    "endpoints": [
+     "hq-1:eth1",
+     "host1:eth1"
+    ],
+    "mtu": 1500
+   },
+   {
+    "endpoints": [
+     "hq-2:eth1",
+     "host1:eth2"
+    ],
+    "mtu": 1500
+   },
+   {
+    "endpoints": [
+     "aaa-1:eth1",
+     "host2:eth1"
+    ],
+    "mtu": 1500
+   },
+   {
+    "endpoints": [
+     "aaa-2:eth1",
+     "host2:eth2"
+    ],
+    "mtu": 1500
+   },
+   {
+    "endpoints": [
+     "aab-1:eth1",
+     "host3:eth1"
+    ],
+    "mtu": 1500
+   },
+   {
+    "endpoints": [
+     "aab-2:eth1",
+     "host3:eth2"
+    ],
+    "mtu": 1500
+   },
+   {
+    "endpoints": [
+     "aac-1:eth1",
+     "host4:eth1"
+    ],
+    "mtu": 1500
+   },
+   {
+    "endpoints": [
+     "hq-1:eth2",
+     "inet:eth1"
+    ],
+    "mtu": 1500
+   },
+   {
+    "endpoints": [
+     "hq-2:eth2",
+     "inet:eth2"
+    ],
+    "mtu": 1500
+   },
+   {
+    "endpoints": [
+     "aaa-1:eth2",
+     "inet:eth3"
+    ],
+    "mtu": 1500
+   },
+   {
+    "endpoints": [
+     "aaa-2:eth2",
+     "inet:eth4"
+    ],
+    "mtu": 1500
+   },
+   {
+    "endpoints": [
+     "aab-1:eth2",
+     "inet:eth5"
+    ],
+    "mtu": 1500
+   },
+   {
+    "endpoints": [
+     "aab-2:eth2",
+     "inet:eth6"
+    ],
+    "mtu": 1500
+   },
+   {
+    "endpoints": [
+     "aac-1:eth2",
+     "inet:eth7"
+    ],
+    "mtu": 1500
+   },
+   {
+    "endpoints": [
+     "aac-1:eth3",
+     "inet:eth8"
+    ],
+    "mtu": 1500
+   }
+  ]
+ }
+}

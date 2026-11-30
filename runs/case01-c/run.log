@@ -1,0 +1,15 @@
+2026-11-30T12:34:33 phase: network
+2026-11-30T12:34:33 phase: deploy
+2026-11-30T12:34:35 phase: configure
+2026-11-30T12:34:37 phase: converge
+2026-11-30T12:34:47 phase: running
+2026-11-30T12:35:07 fault 0 if_mtu aaa-1:gre1 applied: [{'node': 'aaa-1', 'cmd': "true; echo 'ip link set dev gre1 mtu 1400 # local change 0' >> /etc/netsim/boot.sh", 'rc': 0, 'err': None}]
+2026-11-30T12:35:07 fault 1 if_mtu aaa-1:gre3 applied: [{'node': 'aaa-1', 'cmd': "true; echo 'ip link set dev gre3 mtu 1400 # local change 1' >> /etc/netsim/boot.sh", 'rc': 0, 'err': None}]
+2026-11-30T12:35:07 fault 2 if_mtu aaa-1:gre11 applied: [{'node': 'aaa-1', 'cmd': "true; echo 'ip link set dev gre11 mtu 1400 # local change 2' >> /etc/netsim/boot.sh", 'rc': 0, 'err': None}]
+2026-11-30T12:35:07 fault 3 if_mtu aaa-1:gre12 applied: [{'node': 'aaa-1', 'cmd': "true; echo 'ip link set dev gre12 mtu 1400 # local change 3' >> /etc/netsim/boot.sh", 'rc': 0, 'err': None}]
+2026-11-30T12:35:27 fault 4 node_down aaa-1 applied: [{'node': 'aaa-1', 'cmd': 'netsim-power off', 'rc': 0, 'err': None}]
+2026-11-30T12:35:28 fault 5 node_down aaa-2 applied: [{'node': 'aaa-2', 'cmd': 'netsim-power off', 'rc': 0, 'err': None}]
+2026-11-30T12:35:49 fault 4 node_down aaa-1 reverted: [{'node': 'aaa-1', 'cmd': 'netsim-power on', 'rc': 0, 'err': None}]
+2026-11-30T12:35:59 fault 5 node_down aaa-2 reverted: [{'node': 'aaa-2', 'cmd': 'netsim-power on', 'rc': 0, 'err': None}]
+2026-11-30T12:37:17 phase: stopping
+2026-11-30T12:37:21 phase: done

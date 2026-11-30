@@ -1,0 +1,173 @@
+{
+  "name": "sdwan-case01-ha-exstart",
+  "kind": "sdwan",
+  "mgmt_subnet": "192.168.250.0/24",
+  "sites": [
+    {
+      "name": "hq",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "aaa",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "aab",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "aac",
+      "ha": false,
+      "lines": 2,
+      "inactive_lines": [
+        2
+      ]
+    }
+  ],
+  "partitions": [
+    {
+      "name": "regional-primary",
+      "shape": "hub_spoke",
+      "hubs": [
+        "hq"
+      ],
+      "spokes": [
+        "aaa",
+        "aab",
+        "aac"
+      ],
+      "line": 1,
+      "cost": 100
+    },
+    {
+      "name": "spoke-mesh",
+      "shape": "mesh",
+      "sites": [
+        "aaa",
+        "aab"
+      ],
+      "line": 1,
+      "cost": 150
+    },
+    {
+      "name": "regional-secondary",
+      "shape": "hub_spoke",
+      "hubs": [
+        "hq"
+      ],
+      "spokes": [
+        "aac"
+      ],
+      "line": 2,
+      "cost": 200
+    }
+  ],
+  "ospf": {
+    "hello_s": 2,
+    "dead_s": 8
+  },
+  "ha": {
+    "advert_s": 1
+  },
+  "link": {
+    "rate_mbit": 100,
+    "delay_ms": 1,
+    "queue_pkts": 200
+  },
+  "counters": {
+    "interval_s": 5
+  },
+  "flows": {
+    "sampling": 100,
+    "active_timeout_s": 15,
+    "idle_timeout_s": 10
+  },
+  "probes": {
+    "interval_ms": 1000,
+    "timeout_ms": 500,
+    "targets": [
+      "hosts"
+    ]
+  },
+  "traffic": {
+    "arrival_rate_per_s": 0.3,
+    "mean_duration_s": 10,
+    "min_duration_s": 2,
+    "max_duration_s": 60,
+    "rates_mbit": [
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "udp_fraction": 0.2,
+    "server_ports": 8
+  },
+  "faults": [
+    {
+      "type": "if_mtu",
+      "target": "aaa-1:gre1",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "mtu": 1400,
+        "staged": true
+      }
+    },
+    {
+      "type": "if_mtu",
+      "target": "aaa-1:gre3",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "mtu": 1400,
+        "staged": true
+      }
+    },
+    {
+      "type": "if_mtu",
+      "target": "aaa-1:gre11",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "mtu": 1400,
+        "staged": true
+      }
+    },
+    {
+      "type": "if_mtu",
+      "target": "aaa-1:gre12",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "mtu": 1400,
+        "staged": true
+      }
+    },
+    {
+      "type": "node_down",
+      "target": "aaa-1",
+      "at_s": 40,
+      "duration_s": 20
+    },
+    {
+      "type": "node_down",
+      "target": "aaa-2",
+      "at_s": 40,
+      "duration_s": 30
+    }
+  ],
+  "replicates": {
+    "source": "Otto case 01 (Four Peers, Two Pairs)",
+    "what": "after a power outage the active spoke gateway cannot bring OSPF to Full (tunnel MTU changed earlier, bites on re-adjacency); its HA standby and the standbys of its peer pairs legitimately have no adjacency"
+  },
+  "ticket": {
+    "at_s": 110,
+    "subject": "Site not accessible",
+    "text": "Site aaa-1 had a power outage. Now this site is no longer reachable from Site HQ. When checking the gateway everything looks fine, but somehow communication between the sites is broken, i.e. I cannot access it from 172.16.1.0/24. Could you please check SD-WAN routing or similar issues?"
+  }
+}

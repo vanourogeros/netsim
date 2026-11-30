@@ -1,0 +1,19 @@
+#!/bin/sh
+# netsim-power off|on: emulate losing and regaining power.
+# off: routing, HA and flow export stop, tunnels vanish, every data interface goes down.
+# on:  interfaces up, FRR starts from its saved config, boot.sh re-runs node setup.
+case "$1" in
+off)
+  [ -s /etc/frr/daemons ] && /usr/lib/frr/frrinit.sh stop >/dev/null 2>&1
+  pkill -KILL keepalived; pkill -KILL softflowd; pkill -KILL iperf3; pkill -KILL fping
+  for t in $(ip -o link show type gre | awk -F'[ :@]+' '{print $2}'); do ip link del "$t"; done
+  for i in /sys/class/net/eth*; do n=${i##*/}; [ "$n" = eth0 ] || ip link set dev "$n" down; done
+  echo off > /run/netsim/power ;;
+on)
+  for i in /sys/class/net/eth*; do n=${i##*/}; [ "$n" = eth0 ] || ip link set dev "$n" up; done
+  rm -f /run/netsim/ha_state
+  [ -s /etc/frr/daemons ] && /usr/lib/frr/frrinit.sh start >/dev/null 2>&1
+  sh /etc/netsim/boot.sh
+  echo on > /run/netsim/power ;;
+*) echo "usage: netsim-power off|on" >&2; exit 2 ;;
+esac

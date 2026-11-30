@@ -1,0 +1,1751 @@
+{
+ "run_id": "case03-a",
+ "backend": "emulation",
+ "status": "complete",
+ "error": null,
+ "seed": 1,
+ "duration_s": 180.0,
+ "scenario": {
+  "name": "sdwan-case03-ha-restored-routing-dead",
+  "kind": "sdwan",
+  "mgmt_subnet": "192.168.250.0/24",
+  "sites": [
+   {
+    "name": "hq",
+    "ha": true,
+    "lines": 1
+   },
+   {
+    "name": "aaa",
+    "ha": true,
+    "lines": 1
+   },
+   {
+    "name": "aab",
+    "ha": true,
+    "lines": 1
+   },
+   {
+    "name": "aac",
+    "ha": false,
+    "lines": 2,
+    "inactive_lines": [
+     2
+    ]
+   }
+  ],
+  "partitions": [
+   {
+    "name": "regional-primary",
+    "shape": "hub_spoke",
+    "hubs": [
+     "hq"
+    ],
+    "spokes": [
+     "aaa",
+     "aab",
+     "aac"
+    ],
+    "line": 1,
+    "cost": 100
+   },
+   {
+    "name": "spoke-mesh",
+    "shape": "mesh",
+    "sites": [
+     "aaa",
+     "aab"
+    ],
+    "line": 1,
+    "cost": 150
+   },
+   {
+    "name": "regional-secondary",
+    "shape": "hub_spoke",
+    "hubs": [
+     "hq"
+    ],
+    "spokes": [
+     "aac"
+    ],
+    "line": 2,
+    "cost": 200
+   }
+  ],
+  "ospf": {
+   "hello_s": 2,
+   "dead_s": 8
+  },
+  "ha": {
+   "advert_s": 1
+  },
+  "link": {
+   "rate_mbit": 100,
+   "delay_ms": 1,
+   "queue_pkts": 200
+  },
+  "counters": {
+   "interval_s": 5
+  },
+  "flows": {
+   "sampling": 100,
+   "active_timeout_s": 15,
+   "idle_timeout_s": 10
+  },
+  "probes": {
+   "interval_ms": 1000,
+   "timeout_ms": 500,
+   "targets": [
+    "hosts"
+   ]
+  },
+  "traffic": {
+   "arrival_rate_per_s": 0.3,
+   "mean_duration_s": 10,
+   "min_duration_s": 2,
+   "max_duration_s": 60,
+   "rates_mbit": [
+    1,
+    2,
+    5,
+    10,
+    20
+   ],
+   "udp_fraction": 0.2,
+   "server_ports": 8
+  },
+  "faults": [
+   {
+    "type": "node_down",
+    "target": "aab-1",
+    "at_s": 20,
+    "duration_s": 15
+   },
+   {
+    "type": "node_down",
+    "target": "aab-1",
+    "at_s": 60,
+    "duration_s": 15
+   },
+   {
+    "type": "daemon_kill",
+    "target": "aab-2",
+    "at_s": 85,
+    "duration_s": null,
+    "params": {
+     "daemon": "ospfd"
+    }
+   },
+   {
+    "type": "node_down",
+    "target": "aab-1",
+    "at_s": 100,
+    "duration_s": 15
+   },
+   {
+    "type": "fib_install_block",
+    "target": "aab-1",
+    "at_s": 135,
+    "duration_s": null,
+    "params": {
+     "proto": "ospf"
+    }
+   }
+  ],
+  "replicates": {
+   "source": "Otto case 03 (HA Restored, Routing Dead)",
+   "what": "primary reboots repeatedly; HA fails over and back, and the HA layer looks healthy at the end, but ospfd is dead on the secondary and the primary has OSPF routes in its RIB with none installed in the FIB"
+  },
+  "ticket": {
+   "at_s": 105,
+   "subject": "NURSE:PACEMAKER:SEC:MASTER",
+   "text": "aab-2: This host has become master because the primary host can't fulfill its operation."
+  }
+ },
+ "topology": {
+  "lab": "netsim",
+  "kind": "sdwan",
+  "mgmt": {
+   "network": "netsim-mgmt",
+   "subnet": "192.168.250.0/24",
+   "gateway": "192.168.250.1"
+  },
+  "mtu": 1500,
+  "nodes": {
+   "hq-1": {
+    "role": "gateway",
+    "mgmt_ip": "192.168.250.11",
+    "interfaces": {
+     "eth1": {
+      "ip": "172.16.1.2/24",
+      "peer": "host1",
+      "peer_if": "eth1",
+      "kind": "lan"
+     },
+     "eth2": {
+      "ip": "198.18.1.2/30",
+      "peer": "inet",
+      "peer_if": "eth1",
+      "kind": "wan",
+      "line_id": "LINE-0011"
+     },
+     "gre1": {
+      "ip": "10.100.0.2/31",
+      "peer": "aaa-1",
+      "peer_if": "gre1",
+      "kind": "tunnel",
+      "tunnel_id": "t1",
+      "partition": "regional-primary",
+      "cost": 100,
+      "local": "198.18.1.2",
+      "remote": "198.18.3.2",
+      "line_id": "LINE-0011",
+      "peer_ip": "10.100.0.3"
+     },
+     "gre2": {
+      "ip": "10.100.0.4/31",
+      "peer": "aaa-2",
+      "peer_if": "gre2",
+      "kind": "tunnel",
+      "tunnel_id": "t2",
+      "partition": "regional-primary",
+      "cost": 100,
+      "local": "198.18.1.2",
+      "remote": "198.18.4.2",
+      "line_id": "LINE-0011",
+      "peer_ip": "10.100.0.5"
+     },
+     "gre5": {
+      "ip": "10.100.0.10/31",
+      "peer": "aab-1",
+      "peer_if": "gre5",
+      "kind": "tunnel",
+      "tunnel_id": "t5",
+      "partition": "regional-primary",
+      "cost": 100,
+      "local": "198.18.1.2",
+      "remote": "198.18.5.2",
+      "line_id": "LINE-0011",
+      "peer_ip": "10.100.0.11"
+     },
+     "gre6": {
+      "ip": "10.100.0.12/31",
+      "peer": "aab-2",
+      "peer_if": "gre6",
+      "kind": "tunnel",
+      "tunnel_id": "t6",
+      "partition": "regional-primary",
+      "cost": 100,
+      "local": "198.18.1.2",
+      "remote": "198.18.6.2",
+      "line_id": "LINE-0011",
+      "peer_ip": "10.100.0.13"
+     },
+     "gre9": {
+      "ip": "10.100.0.18/31",
+      "peer": "aac-1",
+      "peer_if": "gre9",
+      "kind": "tunnel",
+      "tunnel_id": "t9",
+      "partition": "regional-primary",
+      "cost": 100,
+      "local": "198.18.1.2",
+      "remote": "198.18.7.2",
+      "line_id": "LINE-0011",
+      "peer_ip": "10.100.0.19"
+     },
+     "gre15": {
+      "ip": "10.100.0.30/31",
+      "peer": "aac-1",
+      "peer_if": "gre15",
+      "kind": "tunnel",
+      "tunnel_id": "t15",
+      "partition": "regional-secondary",
+      "cost": 200,
+      "local": "198.18.1.2",
+      "remote": "198.18.7.6",
+      "line_id": "LINE-0011",
+      "peer_ip": "10.100.0.31"
+     }
+    },
+    "site": "hq",
+    "instance": 1,
+    "cluster_prio": 1,
+    "loopback": "10.255.0.1",
+    "lan_ip": "172.16.1.2",
+    "vip": "172.16.1.1",
+    "index": 1,
+    "lines": [
+     {
+      "line": 1,
+      "line_id": "LINE-0011",
+      "if": "eth2",
+      "ip": "198.18.1.2",
+      "isp_ip": "198.18.1.1",
+      "inactive": false
+     }
+    ],
+    "exports_flows": true,
+    "lan_if": "eth1"
+   },
+   "hq-2": {
+    "role": "gateway",
+    "mgmt_ip": "192.168.250.12",
+    "interfaces": {
+     "eth1": {
+      "ip": "172.16.1.3/24",
+      "peer": "host1",
+      "peer_if": "eth2",
+      "kind": "lan"
+     },
+     "eth2": {
+      "ip": "198.18.2.2/30",
+      "peer": "inet",
+      "peer_if": "eth2",
+      "kind": "wan",
+      "line_id": "LINE-0021"
+     },
+     "gre3": {
+      "ip": "10.100.0.6/31",
+      "peer": "aaa-1",
+      "peer_if": "gre3",
+      "kind": "tunnel",
+      "tunnel_id": "t3",
+      "partition": "regional-primary",
+      "cost": 100,
+      "local": "198.18.2.2",
+      "remote": "198.18.3.2",
+      "line_id": "LINE-0021",
+      "peer_ip": "10.100.0.7"
+     },
+     "gre4": {
+      "ip": "10.100.0.8/31",
+      "peer": "aaa-2",
+      "peer_if": "gre4",
+      "kind": "tunnel",
+      "tunnel_id": "t4",
+      "partition": "regional-primary",
+      "cost": 100,
+      "local": "198.18.2.2",
+      "remote": "198.18.4.2",
+      "line_id": "LINE-0021",
+      "peer_ip": "10.100.0.9"
+     },
+     "gre7": {
+      "ip": "10.100.0.14/31",
+      "peer": "aab-1",
+      "peer_if": "gre7",
+      "kind": "tunnel",
+      "tunnel_id": "t7",
+      "partition": "regional-primary",
+      "cost": 100,
+      "local": "198.18.2.2",
+      "remote": "198.18.5.2",
+      "line_id": "LINE-0021",
+      "peer_ip": "10.100.0.15"
+     },
+     "gre8": {
+      "ip": "10.100.0.16/31",
+      "peer": "aab-2",
+      "peer_if": "gre8",
+      "kind": "tunnel",
+      "tunnel_id": "t8",
+      "partition": "regional-primary",
+      "cost": 100,
+      "local": "198.18.2.2",
+      "remote": "198.18.6.2",
+      "line_id": "LINE-0021",
+      "peer_ip": "10.100.0.17"
+     },
+     "gre10": {
+      "ip": "10.100.0.20/31",
+      "peer": "aac-1",
+      "peer_if": "gre10",
+      "kind": "tunnel",
+      "tunnel_id": "t10",
+      "partition": "regional-primary",
+      "cost": 100,
+      "local": "198.18.2.2",
+      "remote": "198.18.7.2",
+      "line_id": "LINE-0021",
+      "peer_ip": "10.100.0.21"
+     },
+     "gre16": {
+      "ip": "10.100.0.32/31",
+      "peer": "aac-1",
+      "peer_if": "gre16",
+      "kind": "tunnel",
+      "tunnel_id": "t16",
+      "partition": "regional-secondary",
+      "cost": 200,
+      "local": "198.18.2.2",
+      "remote": "198.18.7.6",
+      "line_id": "LINE-0021",
+      "peer_ip": "10.100.0.33"
+     }
+    },
+    "site": "hq",
+    "instance": 2,
+    "cluster_prio": 2,
+    "loopback": "10.255.0.2",
+    "lan_ip": "172.16.1.3",
+    "vip": "172.16.1.1",
+    "index": 2,
+    "lines": [
+     {
+      "line": 1,
+      "line_id": "LINE-0021",
+      "if": "eth2",
+      "ip": "198.18.2.2",
+      "isp_ip": "198.18.2.1",
+      "inactive": false
+     }
+    ],
+    "exports_flows": true,
+    "lan_if": "eth1"
+   },
+   "aaa-1": {
+    "role": "gateway",
+    "mgmt_ip": "192.168.250.13",
+    "interfaces": {
+     "eth1": {
+      "ip": "172.16.2.2/24",
+      "peer": "host2",
+      "peer_if": "eth1",
+      "kind": "lan"
+     },
+     "eth2": {
+      "ip": "198.18.3.2/30",
+      "peer": "inet",
+      "peer_if": "eth3",
+      "kind": "wan",
+      "line_id": "LINE-0031"
+     },
+     "gre1": {
+      "ip": "10.100.0.3/31",
+      "peer": "hq-1",
+      "peer_if": "gre1",
+      "kind": "tunnel",
+      "tunnel_id": "t1",
+      "partition": "regional-primary",
+      "cost": 100,
+      "local": "198.18.3.2",
+      "remote": "198.18.1.2",
+      "line_id": "LINE-0031",
+      "peer_ip": "10.100.0.2"
+     },
+     "gre3": {
+      "ip": "10.100.0.7/31",
+      "peer": "hq-2",
+      "peer_if": "gre3",
+      "kind": "tunnel",
+      "tunnel_id": "t3",
+      "partition": "regional-primary",
+      "cost": 100,
+      "local": "198.18.3.2",
+      "remote": "198.18.2.2",
+      "line_id": "LINE-0031",
+      "peer_ip": "10.100.0.6"
+     },
+     "gre11": {
+      "ip": "10.100.0.22/31",
+      "peer": "aab-1",
+      "peer_if": "gre11",
+      "kind": "tunnel",
+      "tunnel_id": "t11",
+      "partition": "spoke-mesh",
+      "cost": 150,
+      "local": "198.18.3.2",
+      "remote": "198.18.5.2",
+      "line_id": "LINE-0031",
+      "peer_ip": "10.100.0.23"
+     },
+     "gre12": {
+      "ip": "10.100.0.24/31",
+      "peer": "aab-2",
+      "peer_if": "gre12",
+      "kind": "tunnel",
+      "tunnel_id": "t12",
+      "partition": "spoke-mesh",
+      "cost": 150,
+      "local": "198.18.3.2",
+      "remote": "198.18.6.2",
+      "line_id": "LINE-0031",
+      "peer_ip": "10.100.0.25"
+     }
+    },
+    "site": "aaa",
+    "instance": 1,
+    "cluster_prio": 1,
+    "loopback": "10.255.0.3",
+    "lan_ip": "172.16.2.2",
+    "vip": "172.16.2.1",
+    "index": 3,
+    "lines": [
+     {
+      "line": 1,
+      "line_id": "LINE-0031",
+      "if": "eth2",
+      "ip": "198.18.3.2",
+      "isp_ip": "198.18.3.1",
+      "inactive": false
+     }
+    ],
+    "exports_flows": true,
+    "lan_if": "eth1"
+   },
+   "aaa-2": {
+    "role": "gateway",
+    "mgmt_ip": "192.168.250.14",
+    "interfaces": {
+     "eth1": {
+      "ip": "172.16.2.3/24",
+      "peer": "host2",
+      "peer_if": "eth2",
+      "kind": "lan"
+     },
+     "eth2": {
+      "ip": "198.18.4.2/30",
+      "peer": "inet",
+      "peer_if": "eth4",
+      "kind": "wan",
+      "line_id": "LINE-0041"
+     },
+     "gre2": {
+      "ip": "10.100.0.5/31",
+      "peer": "hq-1",
+      "peer_if": "gre2",
+      "kind": "tunnel",
+      "tunnel_id": "t2",
+      "partition": "regional-primary",
+      "cost": 100,
+      "local": "198.18.4.2",
+      "remote": "198.18.1.2",
+      "line_id": "LINE-0041",
+      "peer_ip": "10.100.0.4"
+     },
+     "gre4": {
+      "ip": "10.100.0.9/31",
+      "peer": "hq-2",
+      "peer_if": "gre4",
+      "kind": "tunnel",
+      "tunnel_id": "t4",
+      "partition": "regional-primary",
+      "cost": 100,
+      "local": "198.18.4.2",
+      "remote": "198.18.2.2",
+      "line_id": "LINE-0041",
+      "peer_ip": "10.100.0.8"
+     },
+     "gre13": {
+      "ip": "10.100.0.26/31",
+      "peer": "aab-1",
+      "peer_if": "gre13",
+      "kind": "tunnel",
+      "tunnel_id": "t13",
+      "partition": "spoke-mesh",
+      "cost": 150,
+      "local": "198.18.4.2",
+      "remote": "198.18.5.2",
+      "line_id": "LINE-0041",
+      "peer_ip": "10.100.0.27"
+     },
+     "gre14": {
+      "ip": "10.100.0.28/31",
+      "peer": "aab-2",
+      "peer_if": "gre14",
+      "kind": "tunnel",
+      "tunnel_id": "t14",
+      "partition": "spoke-mesh",
+      "cost": 150,
+      "local": "198.18.4.2",
+      "remote": "198.18.6.2",
+      "line_id": "LINE-0041",
+      "peer_ip": "10.100.0.29"
+     }
+    },
+    "site": "aaa",
+    "instance": 2,
+    "cluster_prio": 2,
+    "loopback": "10.255.0.4",
+    "lan_ip": "172.16.2.3",
+    "vip": "172.16.2.1",
+    "index": 4,
+    "lines": [
+     {
+      "line": 1,
+      "line_id": "LINE-0041",
+      "if": "eth2",
+      "ip": "198.18.4.2",
+      "isp_ip": "198.18.4.1",
+      "inactive": false
+     }
+    ],
+    "exports_flows": true,
+    "lan_if": "eth1"
+   },
+   "aab-1": {
+    "role": "gateway",
+    "mgmt_ip": "192.168.250.15",
+    "interfaces": {
+     "eth1": {
+      "ip": "172.16.3.2/24",
+      "peer": "host3",
+      "peer_if": "eth1",
+      "kind": "lan"
+     },
+     "eth2": {
+      "ip": "198.18.5.2/30",
+      "peer": "inet",
+      "peer_if": "eth5",
+      "kind": "wan",
+      "line_id": "LINE-0051"
+     },
+     "gre5": {
+      "ip": "10.100.0.11/31",
+      "peer": "hq-1",
+      "peer_if": "gre5",
+      "kind": "tunnel",
+      "tunnel_id": "t5",
+      "partition": "regional-primary",
+      "cost": 100,
+      "local": "198.18.5.2",
+      "remote": "198.18.1.2",
+      "line_id": "LINE-0051",
+      "peer_ip": "10.100.0.10"
+     },
+     "gre7": {
+      "ip": "10.100.0.15/31",
+      "peer": "hq-2",
+      "peer_if": "gre7",
+      "kind": "tunnel",
+      "tunnel_id": "t7",
+      "partition": "regional-primary",
+      "cost": 100,
+      "local": "198.18.5.2",
+      "remote": "198.18.2.2",
+      "line_id": "LINE-0051",
+      "peer_ip": "10.100.0.14"
+     },
+     "gre11": {
+      "ip": "10.100.0.23/31",
+      "peer": "aaa-1",
+      "peer_if": "gre11",
+      "kind": "tunnel",
+      "tunnel_id": "t11",
+      "partition": "spoke-mesh",
+      "cost": 150,
+      "local": "198.18.5.2",
+      "remote": "198.18.3.2",
+      "line_id": "LINE-0051",
+      "peer_ip": "10.100.0.22"
+     },
+     "gre13": {
+      "ip": "10.100.0.27/31",
+      "peer": "aaa-2",
+      "peer_if": "gre13",
+      "kind": "tunnel",
+      "tunnel_id": "t13",
+      "partition": "spoke-mesh",
+      "cost": 150,
+      "local": "198.18.5.2",
+      "remote": "198.18.4.2",
+      "line_id": "LINE-0051",
+      "peer_ip": "10.100.0.26"
+     }
+    },
+    "site": "aab",
+    "instance": 1,
+    "cluster_prio": 1,
+    "loopback": "10.255.0.5",
+    "lan_ip": "172.16.3.2",
+    "vip": "172.16.3.1",
+    "index": 5,
+    "lines": [
+     {
+      "line": 1,
+      "line_id": "LINE-0051",
+      "if": "eth2",
+      "ip": "198.18.5.2",
+      "isp_ip": "198.18.5.1",
+      "inactive": false
+     }
+    ],
+    "exports_flows": true,
+    "lan_if": "eth1"
+   },
+   "aab-2": {
+    "role": "gateway",
+    "mgmt_ip": "192.168.250.16",
+    "interfaces": {
+     "eth1": {
+      "ip": "172.16.3.3/24",
+      "peer": "host3",
+      "peer_if": "eth2",
+      "kind": "lan"
+     },
+     "eth2": {
+      "ip": "198.18.6.2/30",
+      "peer": "inet",
+      "peer_if": "eth6",
+      "kind": "wan",
+      "line_id": "LINE-0061"
+     },
+     "gre6": {
+      "ip": "10.100.0.13/31",
+      "peer": "hq-1",
+      "peer_if": "gre6",
+      "kind": "tunnel",
+      "tunnel_id": "t6",
+      "partition": "regional-primary",
+      "cost": 100,
+      "local": "198.18.6.2",
+      "remote": "198.18.1.2",
+      "line_id": "LINE-0061",
+      "peer_ip": "10.100.0.12"
+     },
+     "gre8": {
+      "ip": "10.100.0.17/31",
+      "peer": "hq-2",
+      "peer_if": "gre8",
+      "kind": "tunnel",
+      "tunnel_id": "t8",
+      "partition": "regional-primary",
+      "cost": 100,
+      "local": "198.18.6.2",
+      "remote": "198.18.2.2",
+      "line_id": "LINE-0061",
+      "peer_ip": "10.100.0.16"
+     },
+     "gre12": {
+      "ip": "10.100.0.25/31",
+      "peer": "aaa-1",
+      "peer_if": "gre12",
+      "kind": "tunnel",
+      "tunnel_id": "t12",
+      "partition": "spoke-mesh",
+      "cost": 150,
+      "local": "198.18.6.2",
+      "remote": "198.18.3.2",
+      "line_id": "LINE-0061",
+      "peer_ip": "10.100.0.24"
+     },
+     "gre14": {
+      "ip": "10.100.0.29/31",
+      "peer": "aaa-2",
+      "peer_if": "gre14",
+      "kind": "tunnel",
+      "tunnel_id": "t14",
+      "partition": "spoke-mesh",
+      "cost": 150,
+      "local": "198.18.6.2",
+      "remote": "198.18.4.2",
+      "line_id": "LINE-0061",
+      "peer_ip": "10.100.0.28"
+     }
+    },
+    "site": "aab",
+    "instance": 2,
+    "cluster_prio": 2,
+    "loopback": "10.255.0.6",
+    "lan_ip": "172.16.3.3",
+    "vip": "172.16.3.1",
+    "index": 6,
+    "lines": [
+     {
+      "line": 1,
+      "line_id": "LINE-0061",
+      "if": "eth2",
+      "ip": "198.18.6.2",
+      "isp_ip": "198.18.6.1",
+      "inactive": false
+     }
+    ],
+    "exports_flows": true,
+    "lan_if": "eth1"
+   },
+   "aac-1": {
+    "role": "gateway",
+    "mgmt_ip": "192.168.250.17",
+    "interfaces": {
+     "eth1": {
+      "ip": "172.16.4.1/24",
+      "peer": "host4",
+      "peer_if": "eth1",
+      "kind": "lan"
+     },
+     "eth2": {
+      "ip": "198.18.7.2/30",
+      "peer": "inet",
+      "peer_if": "eth7",
+      "kind": "wan",
+      "line_id": "LINE-0071"
+     },
+     "eth3": {
+      "ip": "198.18.7.6/30",
+      "peer": "inet",
+      "peer_if": "eth8",
+      "kind": "wan",
+      "line_id": "LINE-0072"
+     },
+     "gre9": {
+      "ip": "10.100.0.19/31",
+      "peer": "hq-1",
+      "peer_if": "gre9",
+      "kind": "tunnel",
+      "tunnel_id": "t9",
+      "partition": "regional-primary",
+      "cost": 100,
+      "local": "198.18.7.2",
+      "remote": "198.18.1.2",
+      "line_id": "LINE-0071",
+      "peer_ip": "10.100.0.18"
+     },
+     "gre10": {
+      "ip": "10.100.0.21/31",
+      "peer": "hq-2",
+      "peer_if": "gre10",
+      "kind": "tunnel",
+      "tunnel_id": "t10",
+      "partition": "regional-primary",
+      "cost": 100,
+      "local": "198.18.7.2",
+      "remote": "198.18.2.2",
+      "line_id": "LINE-0071",
+      "peer_ip": "10.100.0.20"
+     },
+     "gre15": {
+      "ip": "10.100.0.31/31",
+      "peer": "hq-1",
+      "peer_if": "gre15",
+      "kind": "tunnel",
+      "tunnel_id": "t15",
+      "partition": "regional-secondary",
+      "cost": 200,
+      "local": "198.18.7.6",
+      "remote": "198.18.1.2",
+      "line_id": "LINE-0072",
+      "peer_ip": "10.100.0.30"
+     },
+     "gre16": {
+      "ip": "10.100.0.33/31",
+      "peer": "hq-2",
+      "peer_if": "gre16",
+      "kind": "tunnel",
+      "tunnel_id": "t16",
+      "partition": "regional-secondary",
+      "cost": 200,
+      "local": "198.18.7.6",
+      "remote": "198.18.2.2",
+      "line_id": "LINE-0072",
+      "peer_ip": "10.100.0.32"
+     }
+    },
+    "site": "aac",
+    "instance": 1,
+    "cluster_prio": null,
+    "loopback": "10.255.0.7",
+    "lan_ip": "172.16.4.1",
+    "vip": "172.16.4.1",
+    "index": 7,
+    "lines": [
+     {
+      "line": 1,
+      "line_id": "LINE-0071",
+      "if": "eth2",
+      "ip": "198.18.7.2",
+      "isp_ip": "198.18.7.1",
+      "inactive": false
+     },
+     {
+      "line": 2,
+      "line_id": "LINE-0072",
+      "if": "eth3",
+      "ip": "198.18.7.6",
+      "isp_ip": "198.18.7.5",
+      "inactive": true
+     }
+    ],
+    "exports_flows": true,
+    "lan_if": "eth1"
+   },
+   "inet": {
+    "role": "isp",
+    "mgmt_ip": "192.168.250.18",
+    "interfaces": {
+     "eth1": {
+      "ip": "198.18.1.1/30",
+      "peer": "hq-1",
+      "peer_if": "eth2",
+      "kind": "wan"
+     },
+     "eth2": {
+      "ip": "198.18.2.1/30",
+      "peer": "hq-2",
+      "peer_if": "eth2",
+      "kind": "wan"
+     },
+     "eth3": {
+      "ip": "198.18.3.1/30",
+      "peer": "aaa-1",
+      "peer_if": "eth2",
+      "kind": "wan"
+     },
+     "eth4": {
+      "ip": "198.18.4.1/30",
+      "peer": "aaa-2",
+      "peer_if": "eth2",
+      "kind": "wan"
+     },
+     "eth5": {
+      "ip": "198.18.5.1/30",
+      "peer": "aab-1",
+      "peer_if": "eth2",
+      "kind": "wan"
+     },
+     "eth6": {
+      "ip": "198.18.6.1/30",
+      "peer": "aab-2",
+      "peer_if": "eth2",
+      "kind": "wan"
+     },
+     "eth7": {
+      "ip": "198.18.7.1/30",
+      "peer": "aac-1",
+      "peer_if": "eth2",
+      "kind": "wan"
+     },
+     "eth8": {
+      "ip": "198.18.7.5/30",
+      "peer": "aac-1",
+      "peer_if": "eth3",
+      "kind": "wan"
+     }
+    },
+    "resolvers": [
+     "198.18.255.1",
+     "198.18.255.2",
+     "198.18.255.3"
+    ]
+   },
+   "host1": {
+    "role": "host",
+    "mgmt_ip": "192.168.250.19",
+    "interfaces": {
+     "eth1": {
+      "ip": null,
+      "peer": "hq-1",
+      "peer_if": "eth1",
+      "kind": "lan"
+     },
+     "eth2": {
+      "ip": null,
+      "peer": "hq-2",
+      "peer_if": "eth1",
+      "kind": "lan"
+     }
+    },
+    "site": "hq",
+    "ip": "172.16.1.10",
+    "gateway": "172.16.1.1"
+   },
+   "host2": {
+    "role": "host",
+    "mgmt_ip": "192.168.250.20",
+    "interfaces": {
+     "eth1": {
+      "ip": null,
+      "peer": "aaa-1",
+      "peer_if": "eth1",
+      "kind": "lan"
+     },
+     "eth2": {
+      "ip": null,
+      "peer": "aaa-2",
+      "peer_if": "eth1",
+      "kind": "lan"
+     }
+    },
+    "site": "aaa",
+    "ip": "172.16.2.10",
+    "gateway": "172.16.2.1"
+   },
+   "host3": {
+    "role": "host",
+    "mgmt_ip": "192.168.250.21",
+    "interfaces": {
+     "eth1": {
+      "ip": null,
+      "peer": "aab-1",
+      "peer_if": "eth1",
+      "kind": "lan"
+     },
+     "eth2": {
+      "ip": null,
+      "peer": "aab-2",
+      "peer_if": "eth1",
+      "kind": "lan"
+     }
+    },
+    "site": "aab",
+    "ip": "172.16.3.10",
+    "gateway": "172.16.3.1"
+   },
+   "host4": {
+    "role": "host",
+    "mgmt_ip": "192.168.250.22",
+    "interfaces": {
+     "eth1": {
+      "ip": null,
+      "peer": "aac-1",
+      "peer_if": "eth1",
+      "kind": "lan"
+     }
+    },
+    "site": "aac",
+    "ip": "172.16.4.10",
+    "gateway": "172.16.4.1"
+   }
+  },
+  "links": [
+   {
+    "a": "hq-1",
+    "a_if": "eth1",
+    "b": "host1",
+    "b_if": "eth1",
+    "kind": "lan",
+    "subnet": "172.16.1.0/24"
+   },
+   {
+    "a": "hq-2",
+    "a_if": "eth1",
+    "b": "host1",
+    "b_if": "eth2",
+    "kind": "lan",
+    "subnet": "172.16.1.0/24"
+   },
+   {
+    "a": "aaa-1",
+    "a_if": "eth1",
+    "b": "host2",
+    "b_if": "eth1",
+    "kind": "lan",
+    "subnet": "172.16.2.0/24"
+   },
+   {
+    "a": "aaa-2",
+    "a_if": "eth1",
+    "b": "host2",
+    "b_if": "eth2",
+    "kind": "lan",
+    "subnet": "172.16.2.0/24"
+   },
+   {
+    "a": "aab-1",
+    "a_if": "eth1",
+    "b": "host3",
+    "b_if": "eth1",
+    "kind": "lan",
+    "subnet": "172.16.3.0/24"
+   },
+   {
+    "a": "aab-2",
+    "a_if": "eth1",
+    "b": "host3",
+    "b_if": "eth2",
+    "kind": "lan",
+    "subnet": "172.16.3.0/24"
+   },
+   {
+    "a": "aac-1",
+    "a_if": "eth1",
+    "b": "host4",
+    "b_if": "eth1",
+    "kind": "lan",
+    "subnet": "172.16.4.0/24"
+   },
+   {
+    "a": "hq-1",
+    "a_if": "eth2",
+    "b": "inet",
+    "b_if": "eth1",
+    "kind": "wan",
+    "subnet": "198.18.1.0/30",
+    "line_id": "LINE-0011",
+    "inactive": false
+   },
+   {
+    "a": "hq-2",
+    "a_if": "eth2",
+    "b": "inet",
+    "b_if": "eth2",
+    "kind": "wan",
+    "subnet": "198.18.2.0/30",
+    "line_id": "LINE-0021",
+    "inactive": false
+   },
+   {
+    "a": "aaa-1",
+    "a_if": "eth2",
+    "b": "inet",
+    "b_if": "eth3",
+    "kind": "wan",
+    "subnet": "198.18.3.0/30",
+    "line_id": "LINE-0031",
+    "inactive": false
+   },
+   {
+    "a": "aaa-2",
+    "a_if": "eth2",
+    "b": "inet",
+    "b_if": "eth4",
+    "kind": "wan",
+    "subnet": "198.18.4.0/30",
+    "line_id": "LINE-0041",
+    "inactive": false
+   },
+   {
+    "a": "aab-1",
+    "a_if": "eth2",
+    "b": "inet",
+    "b_if": "eth5",
+    "kind": "wan",
+    "subnet": "198.18.5.0/30",
+    "line_id": "LINE-0051",
+    "inactive": false
+   },
+   {
+    "a": "aab-2",
+    "a_if": "eth2",
+    "b": "inet",
+    "b_if": "eth6",
+    "kind": "wan",
+    "subnet": "198.18.6.0/30",
+    "line_id": "LINE-0061",
+    "inactive": false
+   },
+   {
+    "a": "aac-1",
+    "a_if": "eth2",
+    "b": "inet",
+    "b_if": "eth7",
+    "kind": "wan",
+    "subnet": "198.18.7.0/30",
+    "line_id": "LINE-0071",
+    "inactive": false
+   },
+   {
+    "a": "aac-1",
+    "a_if": "eth3",
+    "b": "inet",
+    "b_if": "eth8",
+    "kind": "wan",
+    "subnet": "198.18.7.4/30",
+    "line_id": "LINE-0072",
+    "inactive": true
+   }
+  ],
+  "sites": {
+   "hq": {
+    "index": 1,
+    "lan": "172.16.1.0/24",
+    "vip": "172.16.1.1",
+    "ha": true,
+    "gateways": [
+     "hq-1",
+     "hq-2"
+    ],
+    "host": "host1",
+    "hub": true
+   },
+   "aaa": {
+    "index": 2,
+    "lan": "172.16.2.0/24",
+    "vip": "172.16.2.1",
+    "ha": true,
+    "gateways": [
+     "aaa-1",
+     "aaa-2"
+    ],
+    "host": "host2",
+    "hub": false
+   },
+   "aab": {
+    "index": 3,
+    "lan": "172.16.3.0/24",
+    "vip": "172.16.3.1",
+    "ha": true,
+    "gateways": [
+     "aab-1",
+     "aab-2"
+    ],
+    "host": "host3",
+    "hub": false
+   },
+   "aac": {
+    "index": 4,
+    "lan": "172.16.4.0/24",
+    "vip": "172.16.4.1",
+    "ha": false,
+    "gateways": [
+     "aac-1"
+    ],
+    "host": "host4",
+    "hub": false
+   }
+  },
+  "tunnels": [
+   {
+    "id": "t1",
+    "partition": "regional-primary",
+    "cost": 100,
+    "a": "hq-1",
+    "a_if": "gre1",
+    "a_ip": "10.100.0.2/31",
+    "a_line": "LINE-0011",
+    "b": "aaa-1",
+    "b_if": "gre1",
+    "b_ip": "10.100.0.3/31",
+    "b_line": "LINE-0031",
+    "underlay": [
+     "198.18.1.2",
+     "198.18.3.2"
+    ]
+   },
+   {
+    "id": "t2",
+    "partition": "regional-primary",
+    "cost": 100,
+    "a": "hq-1",
+    "a_if": "gre2",
+    "a_ip": "10.100.0.4/31",
+    "a_line": "LINE-0011",
+    "b": "aaa-2",
+    "b_if": "gre2",
+    "b_ip": "10.100.0.5/31",
+    "b_line": "LINE-0041",
+    "underlay": [
+     "198.18.1.2",
+     "198.18.4.2"
+    ]
+   },
+   {
+    "id": "t3",
+    "partition": "regional-primary",
+    "cost": 100,
+    "a": "hq-2",
+    "a_if": "gre3",
+    "a_ip": "10.100.0.6/31",
+    "a_line": "LINE-0021",
+    "b": "aaa-1",
+    "b_if": "gre3",
+    "b_ip": "10.100.0.7/31",
+    "b_line": "LINE-0031",
+    "underlay": [
+     "198.18.2.2",
+     "198.18.3.2"
+    ]
+   },
+   {
+    "id": "t4",
+    "partition": "regional-primary",
+    "cost": 100,
+    "a": "hq-2",
+    "a_if": "gre4",
+    "a_ip": "10.100.0.8/31",
+    "a_line": "LINE-0021",
+    "b": "aaa-2",
+    "b_if": "gre4",
+    "b_ip": "10.100.0.9/31",
+    "b_line": "LINE-0041",
+    "underlay": [
+     "198.18.2.2",
+     "198.18.4.2"
+    ]
+   },
+   {
+    "id": "t5",
+    "partition": "regional-primary",
+    "cost": 100,
+    "a": "hq-1",
+    "a_if": "gre5",
+    "a_ip": "10.100.0.10/31",
+    "a_line": "LINE-0011",
+    "b": "aab-1",
+    "b_if": "gre5",
+    "b_ip": "10.100.0.11/31",
+    "b_line": "LINE-0051",
+    "underlay": [
+     "198.18.1.2",
+     "198.18.5.2"
+    ]
+   },
+   {
+    "id": "t6",
+    "partition": "regional-primary",
+    "cost": 100,
+    "a": "hq-1",
+    "a_if": "gre6",
+    "a_ip": "10.100.0.12/31",
+    "a_line": "LINE-0011",
+    "b": "aab-2",
+    "b_if": "gre6",
+    "b_ip": "10.100.0.13/31",
+    "b_line": "LINE-0061",
+    "underlay": [
+     "198.18.1.2",
+     "198.18.6.2"
+    ]
+   },
+   {
+    "id": "t7",
+    "partition": "regional-primary",
+    "cost": 100,
+    "a": "hq-2",
+    "a_if": "gre7",
+    "a_ip": "10.100.0.14/31",
+    "a_line": "LINE-0021",
+    "b": "aab-1",
+    "b_if": "gre7",
+    "b_ip": "10.100.0.15/31",
+    "b_line": "LINE-0051",
+    "underlay": [
+     "198.18.2.2",
+     "198.18.5.2"
+    ]
+   },
+   {
+    "id": "t8",
+    "partition": "regional-primary",
+    "cost": 100,
+    "a": "hq-2",
+    "a_if": "gre8",
+    "a_ip": "10.100.0.16/31",
+    "a_line": "LINE-0021",
+    "b": "aab-2",
+    "b_if": "gre8",
+    "b_ip": "10.100.0.17/31",
+    "b_line": "LINE-0061",
+    "underlay": [
+     "198.18.2.2",
+     "198.18.6.2"
+    ]
+   },
+   {
+    "id": "t9",
+    "partition": "regional-primary",
+    "cost": 100,
+    "a": "hq-1",
+    "a_if": "gre9",
+    "a_ip": "10.100.0.18/31",
+    "a_line": "LINE-0011",
+    "b": "aac-1",
+    "b_if": "gre9",
+    "b_ip": "10.100.0.19/31",
+    "b_line": "LINE-0071",
+    "underlay": [
+     "198.18.1.2",
+     "198.18.7.2"
+    ]
+   },
+   {
+    "id": "t10",
+    "partition": "regional-primary",
+    "cost": 100,
+    "a": "hq-2",
+    "a_if": "gre10",
+    "a_ip": "10.100.0.20/31",
+    "a_line": "LINE-0021",
+    "b": "aac-1",
+    "b_if": "gre10",
+    "b_ip": "10.100.0.21/31",
+    "b_line": "LINE-0071",
+    "underlay": [
+     "198.18.2.2",
+     "198.18.7.2"
+    ]
+   },
+   {
+    "id": "t11",
+    "partition": "spoke-mesh",
+    "cost": 150,
+    "a": "aaa-1",
+    "a_if": "gre11",
+    "a_ip": "10.100.0.22/31",
+    "a_line": "LINE-0031",
+    "b": "aab-1",
+    "b_if": "gre11",
+    "b_ip": "10.100.0.23/31",
+    "b_line": "LINE-0051",
+    "underlay": [
+     "198.18.3.2",
+     "198.18.5.2"
+    ]
+   },
+   {
+    "id": "t12",
+    "partition": "spoke-mesh",
+    "cost": 150,
+    "a": "aaa-1",
+    "a_if": "gre12",
+    "a_ip": "10.100.0.24/31",
+    "a_line": "LINE-0031",
+    "b": "aab-2",
+    "b_if": "gre12",
+    "b_ip": "10.100.0.25/31",
+    "b_line": "LINE-0061",
+    "underlay": [
+     "198.18.3.2",
+     "198.18.6.2"
+    ]
+   },
+   {
+    "id": "t13",
+    "partition": "spoke-mesh",
+    "cost": 150,
+    "a": "aaa-2",
+    "a_if": "gre13",
+    "a_ip": "10.100.0.26/31",
+    "a_line": "LINE-0041",
+    "b": "aab-1",
+    "b_if": "gre13",
+    "b_ip": "10.100.0.27/31",
+    "b_line": "LINE-0051",
+    "underlay": [
+     "198.18.4.2",
+     "198.18.5.2"
+    ]
+   },
+   {
+    "id": "t14",
+    "partition": "spoke-mesh",
+    "cost": 150,
+    "a": "aaa-2",
+    "a_if": "gre14",
+    "a_ip": "10.100.0.28/31",
+    "a_line": "LINE-0041",
+    "b": "aab-2",
+    "b_if": "gre14",
+    "b_ip": "10.100.0.29/31",
+    "b_line": "LINE-0061",
+    "underlay": [
+     "198.18.4.2",
+     "198.18.6.2"
+    ]
+   },
+   {
+    "id": "t15",
+    "partition": "regional-secondary",
+    "cost": 200,
+    "a": "hq-1",
+    "a_if": "gre15",
+    "a_ip": "10.100.0.30/31",
+    "a_line": "LINE-0011",
+    "b": "aac-1",
+    "b_if": "gre15",
+    "b_ip": "10.100.0.31/31",
+    "b_line": "LINE-0072",
+    "underlay": [
+     "198.18.1.2",
+     "198.18.7.6"
+    ]
+   },
+   {
+    "id": "t16",
+    "partition": "regional-secondary",
+    "cost": 200,
+    "a": "hq-2",
+    "a_if": "gre16",
+    "a_ip": "10.100.0.32/31",
+    "a_line": "LINE-0021",
+    "b": "aac-1",
+    "b_if": "gre16",
+    "b_ip": "10.100.0.33/31",
+    "b_line": "LINE-0072",
+    "underlay": [
+     "198.18.2.2",
+     "198.18.7.6"
+    ]
+   }
+  ]
+ },
+ "faults": [
+  {
+   "type": "node_down",
+   "target": "aab-1",
+   "at_s": 20,
+   "duration_s": 15,
+   "index": 0,
+   "t_applied": 1796042285.054,
+   "apply": [
+    {
+     "node": "aab-1",
+     "cmd": "netsim-power off",
+     "rc": 0,
+     "err": null
+    }
+   ],
+   "apply_ok": true,
+   "t_reverted": 1796042300.054,
+   "revert": [
+    {
+     "node": "aab-1",
+     "cmd": "netsim-power on",
+     "rc": 0,
+     "err": null
+    }
+   ],
+   "revert_ok": true
+  },
+  {
+   "type": "node_down",
+   "target": "aab-1",
+   "at_s": 60,
+   "duration_s": 15,
+   "index": 1,
+   "t_applied": 1796042325.054,
+   "apply": [
+    {
+     "node": "aab-1",
+     "cmd": "netsim-power off",
+     "rc": 0,
+     "err": null
+    }
+   ],
+   "apply_ok": true,
+   "t_reverted": 1796042340.054,
+   "revert": [
+    {
+     "node": "aab-1",
+     "cmd": "netsim-power on",
+     "rc": 0,
+     "err": null
+    }
+   ],
+   "revert_ok": true
+  },
+  {
+   "type": "daemon_kill",
+   "target": "aab-2",
+   "at_s": 85,
+   "duration_s": null,
+   "params": {
+    "daemon": "ospfd"
+   },
+   "index": 2,
+   "t_applied": 1796042350.054,
+   "apply": [
+    {
+     "node": "aab-2",
+     "cmd": "vtysh -c 'watchfrr ignore ospfd' >/dev/null 2>&1; kill -KILL $(cat /var/run/frr/ospfd.pid)",
+     "rc": 0,
+     "err": null
+    }
+   ],
+   "apply_ok": true,
+   "t_reverted": null,
+   "active_at_end": 1796042445.058
+  },
+  {
+   "type": "node_down",
+   "target": "aab-1",
+   "at_s": 100,
+   "duration_s": 15,
+   "index": 3,
+   "t_applied": 1796042365.054,
+   "apply": [
+    {
+     "node": "aab-1",
+     "cmd": "netsim-power off",
+     "rc": 0,
+     "err": null
+    }
+   ],
+   "apply_ok": true,
+   "t_reverted": 1796042380.054,
+   "revert": [
+    {
+     "node": "aab-1",
+     "cmd": "netsim-power on",
+     "rc": 0,
+     "err": null
+    }
+   ],
+   "revert_ok": true
+  },
+  {
+   "type": "fib_install_block",
+   "target": "aab-1",
+   "at_s": 135,
+   "duration_s": null,
+   "params": {
+    "proto": "ospf"
+   },
+   "index": 4,
+   "t_applied": 1796042400.054,
+   "apply": [
+    {
+     "node": "aab-1",
+     "cmd": "vtysh -c 'conf t' -c 'route-map FIB-FILTER deny 10' -c 'ip protocol ospf route-map FIB-FILTER'",
+     "rc": 0,
+     "err": null
+    }
+   ],
+   "apply_ok": true,
+   "t_reverted": null,
+   "active_at_end": 1796042445.058
+  }
+ ],
+ "placement": {
+  "hosts": {
+   "host1": {
+    "site": "hq",
+    "ip": "172.16.1.10",
+    "attached_to": [
+     [
+      "hq-1",
+      "eth1"
+     ],
+     [
+      "hq-2",
+      "eth1"
+     ]
+    ]
+   },
+   "host2": {
+    "site": "aaa",
+    "ip": "172.16.2.10",
+    "attached_to": [
+     [
+      "aaa-1",
+      "eth1"
+     ],
+     [
+      "aaa-2",
+      "eth1"
+     ]
+    ]
+   },
+   "host3": {
+    "site": "aab",
+    "ip": "172.16.3.10",
+    "attached_to": [
+     [
+      "aab-1",
+      "eth1"
+     ],
+     [
+      "aab-2",
+      "eth1"
+     ]
+    ]
+   },
+   "host4": {
+    "site": "aac",
+    "ip": "172.16.4.10",
+    "attached_to": [
+     [
+      "aac-1",
+      "eth1"
+     ]
+    ]
+   }
+  },
+  "collector": {
+   "address": "192.168.250.1",
+   "syslog_udp": 5514,
+   "netflow_udp": 2055,
+   "network": "management (out of band)"
+  },
+  "flow_exporters": {
+   "hq-1": [
+    "eth1",
+    "eth2"
+   ],
+   "hq-2": [
+    "eth1",
+    "eth2"
+   ],
+   "aaa-1": [
+    "eth1",
+    "eth2"
+   ],
+   "aaa-2": [
+    "eth1",
+    "eth2"
+   ],
+   "aab-1": [
+    "eth1",
+    "eth2"
+   ],
+   "aab-2": [
+    "eth1",
+    "eth2"
+   ],
+   "aac-1": [
+    "eth1",
+    "eth2",
+    "eth3"
+   ]
+  },
+  "flow_direction": "ingress",
+  "flow_sampling": 100,
+  "counter_nodes": [
+   "aaa-1",
+   "aaa-2",
+   "aab-1",
+   "aab-2",
+   "aac-1",
+   "host1",
+   "host2",
+   "host3",
+   "host4",
+   "hq-1",
+   "hq-2",
+   "inet"
+  ],
+  "probe_sources": [
+   "host1",
+   "host2",
+   "host3",
+   "host4"
+  ],
+  "probe_targets": [
+   "hosts"
+  ],
+  "traffic_endpoints": [
+   "host1",
+   "host2",
+   "host3",
+   "host4"
+  ]
+ },
+ "timestamps": {
+  "created": 1796042247.483,
+  "deploy_start": 1796042247.668,
+  "deploy_done": 1796042249.221,
+  "converged": 1796042264.34,
+  "traffic_start": 1796042265.054,
+  "traffic_stop": 1796042445.057,
+  "end": 1796042448.443
+ },
+ "lab": {
+  "clab_topology": "/home/ioannis/netsim/runs/case03-a/lab/netsim.clab.yml",
+  "image": "netsim-node:frr10.5.0"
+ },
+ "versions": {
+  "image_id": "sha256:42fd62efb1c8cc13c5268f8c6464911e0fd69b575cd34b2cadb6d20538e6401a",
+  "containerlab": "0.83.0",
+  "kernel": "7.0.0-1018-aws",
+  "git_commit": "7620e6a40213260f024a63cbfb9e53ac5a346cdb",
+  "git_dirty": true
+ },
+ "counts": {
+  "traffic_flows": 60,
+  "counters": 2426,
+  "flows": 191,
+  "syslog": 792,
+  "probes": 2334,
+  "metrics": 11986
+ }
+}

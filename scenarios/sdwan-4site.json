@@ -1,0 +1,32 @@
+{
+  "name": "sdwan-4site",
+  "kind": "sdwan",
+  "mgmt_subnet": "192.168.250.0/24",
+  "sites": [
+    {"name": "hq",  "ha": true,  "lines": 1},
+    {"name": "aaa", "ha": true,  "lines": 1},
+    {"name": "aab", "ha": true,  "lines": 1},
+    {"name": "aac", "ha": false, "lines": 2, "inactive_lines": [2]}
+  ],
+  "partitions": [
+    {"name": "regional-primary",   "shape": "hub_spoke", "hubs": ["hq"], "spokes": ["aaa", "aab", "aac"], "line": 1, "cost": 100},
+    {"name": "spoke-mesh",         "shape": "mesh", "sites": ["aaa", "aab"], "line": 1, "cost": 150},
+    {"name": "regional-secondary", "shape": "hub_spoke", "hubs": ["hq"], "spokes": ["aac"], "line": 2, "cost": 200}
+  ],
+  "ospf": {"hello_s": 2, "dead_s": 8},
+  "ha": {"advert_s": 1},
+  "link": {"rate_mbit": 100, "delay_ms": 1, "queue_pkts": 200},
+  "counters": {"interval_s": 5},
+  "flows": {"sampling": 100, "active_timeout_s": 15, "idle_timeout_s": 10},
+  "probes": {"interval_ms": 1000, "timeout_ms": 500, "targets": ["hosts"]},
+  "traffic": {
+    "arrival_rate_per_s": 0.3,
+    "mean_duration_s": 10,
+    "min_duration_s": 2,
+    "max_duration_s": 60,
+    "rates_mbit": [1, 2, 5, 10, 20],
+    "udp_fraction": 0.2,
+    "server_ports": 8
+  },
+  "faults": []
+}
