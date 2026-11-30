@@ -1,0 +1,16 @@
+2026-11-30T13:59:03 phase: network
+2026-11-30T13:59:03 phase: deploy
+2026-11-30T13:59:05 phase: configure
+2026-11-30T13:59:06 phase: converge
+2026-11-30T13:59:21 phase: running
+2026-11-30T13:59:41 fault 0 node_down aab-1 applied: [{'node': 'aab-1', 'cmd': 'netsim-power off', 'rc': 0, 'err': None}]
+2026-11-30T13:59:57 fault 0 node_down aab-1 reverted: [{'node': 'aab-1', 'cmd': 'netsim-power on', 'rc': 0, 'err': None}]
+2026-11-30T14:00:21 fault 1 node_down aab-1 applied: [{'node': 'aab-1', 'cmd': 'netsim-power off', 'rc': 0, 'err': None}]
+2026-11-30T14:00:37 fault 1 node_down aab-1 reverted: [{'node': 'aab-1', 'cmd': 'netsim-power on', 'rc': 0, 'err': None}]
+2026-11-30T14:00:46 fault 2 daemon_kill aab-2 applied: [{'node': 'aab-2', 'cmd': "vtysh -c 'watchfrr ignore ospfd' >/dev/null 2>&1; kill -KILL $(cat /var/run/frr/ospfd.pid)", 'rc': 0, 'err': None}]
+2026-11-30T14:01:01 fault 3 node_down aab-1 applied: [{'node': 'aab-1', 'cmd': 'netsim-power off', 'rc': 0, 'err': None}]
+2026-11-30T14:01:17 fault 3 node_down aab-1 reverted: [{'node': 'aab-1', 'cmd': 'netsim-power on', 'rc': 0, 'err': None}]
+2026-11-30T14:01:36 fault 4 fib_install_block aab-1 applied: [{'node': 'aab-1', 'cmd': "vtysh -c 'conf t' -c 'route-map FIB-FILTER deny 10' -c 'ip protocol ospf route-map FIB-FILTER'", 'rc': 0, 'err': None}]
+2026-11-30T14:02:11 snapshot analysis: 7 routers x 11 commands
+2026-11-30T14:02:21 phase: stopping
+2026-11-30T14:02:24 phase: done

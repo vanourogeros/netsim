@@ -1,0 +1,31 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aab-1",
+   "category": "device_reboot_or_power",
+   "description": "Primary gateway went dark and cold-started three times: silent from about 13:59:40, 14:00:20 and 14:01:00, back at 13:59:56, 14:00:36 and 14:01:16. Evidence: telemetry gaps, OSPF peers expiring it on inactivity, stale keepalived PID files, all services starting fresh, no clean shutdown messages. Each outage moved VRRP mastership to aab-2, which then returned it. This is the trigger of the ticket."
+  },
+  {
+   "device": "aab-2",
+   "category": "routing_daemon_failure",
+   "description": "ospfd died at 14:00:46 (zebra: ospf client error, 21 routes removed; daemon_up=0 ever since) and has not been restarted, although watchfrr still shows 'Up/Ignoring Timeout'. When aab-2 became master at 14:01:04 it formed no adjacencies, so site aab lost all inter-site connectivity. The standby cannot take over."
+  },
+  {
+   "device": "aab-1",
+   "category": "fib_programming",
+   "description": "Between 14:01:32 and 14:01:37 OSPF routes in the FIB dropped from 15 to 0. The running config has 'route-map FIB-FILTER deny 10' and 'ip protocol ospf route-map FIB-FILTER', neither of which is in the intended config. Routes are in the RIB but not installed, so inter-site traffic follows the ISP default and is lost. This is the current outage; aab-1 is VRRP master and its adjacencies to hq-1 and aaa-1 are Full."
+  }
+ ],
+ "summary": "Site aab (172.16.3.0/24) has had no connectivity to or from the other sites in probes since about 14:01:40, and this is still the case at 14:02:11. aab-1 is master but is not installing OSPF routes because of an unintended FIB-FILTER route-map. Earlier, aab-1 cold-started three times, causing repeated failovers to aab-2 (the ticket). aab-2's ospfd has been dead since 14:00:46, so it cannot carry inter-site traffic if it takes over again. No restart of aab-1 has been seen since 14:01:16. The reason for the restarts and the origin of the route-map are not visible in the telemetry.",
+ "recommended_actions": [
+  "Immediately on aab-1: remove 'ip protocol ospf route-map FIB-FILTER' and the FIB-FILTER route-map, then confirm OSPF routes show as O>* and probes to and from host3 recover.",
+  "Do not force a failover to aab-2 as a workaround until its ospfd is running.",
+  "On aab-2: restart ospfd, collect any crash or core evidence, and check why watchfrr did not restart it. Verify it can form adjacencies when it holds the master role (e.g. in a controlled failover after aab-1 is fixed).",
+  "On aab-1: check power, console, hypervisor or hardware and crash logs for the three restarts; keep watching for a recurrence and consider a planned move to aab-2 only once aab-2 is verified healthy.",
+  "Audit change history to find who or what added FIB-FILTER on aab-1, and make sure it is not persisted in the startup config."
+ ],
+ "confidence": 0.87,
+ "submitted_at": 1796047422.9671195,
+ "tool_calls_before": 34
+}

@@ -1,0 +1,1 @@
+{"seq": 1, "ts": 1796047134.733, "tool": "run_vtysh_command", "args": {"device": "aab-1", "command": "show ip route summary"}, "error": null, "result_chars": 509, "truncated": false}

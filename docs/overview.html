@@ -1,0 +1,338 @@
+<title>netsim status</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single reading column (~980px), sections stacked; diagrams full column width, scroll sideways on phones. */
+:root{
+  --bg:#f6f7f8; --panel:#ffffff; --fg:#14181c; --muted:#5b6670; --line:#d9dee3; --grid:#e7eaed;
+  --accent:#0f6e8c; --accent-soft:#dcedf2;
+  --good:#0aac23; --warn:#e08a00; --crit:#dc3c3d; --off:#7d868e; --idle:#c9cfd5;
+  --display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111417; --panel:#181c20; --fg:#e6eaee; --muted:#9aa5af; --line:#2c3238; --grid:#252b30;
+  --accent:#5cb8d6; --accent-soft:#16323c; --good:#3cc45a; --warn:#f2a93b; --crit:#ef5b5b; --off:#8d969e; --idle:#3a4249; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111417; --panel:#181c20; --fg:#e6eaee; --muted:#9aa5af; --line:#2c3238; --grid:#252b30;
+  --accent:#5cb8d6; --accent-soft:#16323c; --good:#3cc45a; --warn:#f2a93b; --crit:#ef5b5b; --off:#8d969e; --idle:#3a4249; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--body)}
+.wrap{max-width:980px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:44px}
+h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:2.3rem;letter-spacing:-.01em} h2{font-size:1.45rem} h3{font-size:1.05rem}
+p{margin:0;max-width:68ch}
+.eyebrow{font:500 .72rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.muted{color:var(--muted)}
+code,.mono{font-family:var(--mono);font-size:.88em}
+section{display:flex;flex-direction:column;gap:14px}
+.intro{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:start}
+.intro>*{min-width:0}
+.goals{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.goals li{display:grid;grid-template-columns:2.2rem 1fr;gap:8px}
+.goals b{font:600 .8rem var(--mono);color:var(--accent);padding-top:2px}
+.callout{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.callout .big{font:600 2rem/1 var(--display);color:var(--fg)}
+figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.scroll{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px}
+svg{display:block;max-width:100%;height:auto}
+figcaption{font-size:.85rem;color:var(--muted);max-width:80ch}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.two>*{min-width:0}
+.faults{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.faults>div{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:500 .78rem var(--mono);padding:3px 8px;border-radius:4px;background:var(--accent-soft);color:var(--fg);border:1px solid var(--line)}
+.chip.t{background:transparent;border-style:dashed}
+.case{display:flex;flex-direction:column;gap:10px}
+.case-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline}
+.verdict{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.verdict>div{border-left:3px solid var(--line);padding:2px 0 2px 12px;min-width:0}
+.verdict .bad{border-color:var(--crit)} .verdict .ok{border-color:var(--good)}
+.verdict span{display:block;font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.82rem;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.stat b{font:600 1.5rem/1.1 var(--display);font-variant-numeric:tabular-nums}
+.stat span{font-size:.82rem;color:var(--muted)}
+.track{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel)}
+.stage{padding:14px 16px;display:flex;flex-direction:column;gap:8px;border-right:1px solid var(--line);min-width:0}
+.stage:last-child{border-right:0}
+.stage h3{display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.stage ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:.9rem}
+.bar{height:4px} .done .bar{background:var(--good)} .wip .bar{background:linear-gradient(90deg,var(--warn) 50%,var(--idle) 50%)} .next .bar{background:var(--idle)}
+@media (max-width:720px){.intro,.two,.faults,.verdict,.track{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stage{border-right:0;border-bottom:1px solid var(--line)}h1{font-size:1.8rem}}
+</style>
+
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:12px">
+  <div class="eyebrow">Project status · 30 Nov 2026</div>
+  <h1>netsim: an emulated network for testing troubleshooting agents</h1>
+</header>
+
+<section class="intro">
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <p>A containerlab/FRR emulation (the oracle <b>N</b>) runs a network, injects faults and records the same telemetry an operations team sees, together with the ground truth. Agents are given a ticket and tools over that telemetry, and their diagnosis is graded against what really happened.</p>
+    <ul class="goals">
+      <li><b>G1</b><span>Find a cheap model <b>N̂</b> whose telemetry matches the emulation's over a distribution of scenarios, refined CEGAR-style from counterexamples.</span></li>
+      <li><b>G2</b><span>Replay incidents that a production troubleshooting agent (Otto) got wrong, to learn what makes troubleshooting hard and how to improve the agent.</span></li>
+    </ul>
+  </div>
+  <div class="callout">
+    <span class="eyebrow">Why control what the agent can see</span>
+    <span class="big">93%</span>
+    <p class="muted" style="font-size:.9rem">of 116 tickets solved by a frontier agent in a separate experiment with full router access in a small, clean lab. Its failures, like Otto's, came from the environment and what could be observed, not from reasoning. So scenarios here vary the observation surface as well as the fault.</p>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Architecture</div>
+  <h2>From scenario to graded diagnosis</h2>
+  <figure>
+    <div class="scroll">
+    <svg viewBox="0 0 940 300" role="img" aria-label="Pipeline: a scenario and seed drive the lab controller, which deploys nodes in containerlab; collectors write telemetry and ground truth into a run directory; an MCP tool server serves it to an agent, whose diagnosis is graded. A planned loop compares the simulator's telemetry with the emulator's and refines the simulator from counterexamples." style="color:var(--fg);min-width:820px">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+      <marker id="arA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>
+      <g font-family="IBM Plex Sans, system-ui, sans-serif" font-size="12" fill="currentColor">
+        <!-- boxes row -->
+        <g stroke="currentColor" stroke-opacity=".5" fill="var(--panel)">
+          <rect x="10" y="40" width="120" height="70" rx="5"/>
+          <rect x="170" y="40" width="120" height="70" rx="5"/>
+          <rect x="330" y="20" width="150" height="110" rx="5"/>
+          <rect x="520" y="40" width="130" height="70" rx="5"/>
+          <rect x="690" y="40" width="110" height="70" rx="5"/>
+          <rect x="830" y="40" width="100" height="70" rx="5"/>
+        </g>
+        <text x="70" y="68" text-anchor="middle" font-weight="600">scenario</text>
+        <text x="70" y="85" text-anchor="middle" font-size="11" fill="var(--muted)">topology · faults</text>
+        <text x="70" y="99" text-anchor="middle" font-size="11" fill="var(--muted)">ticket · seed</text>
+        <text x="230" y="68" text-anchor="middle" font-weight="600">./lab</text>
+        <text x="230" y="85" text-anchor="middle" font-size="11" fill="var(--muted)">controller,</text>
+        <text x="230" y="99" text-anchor="middle" font-size="11" fill="var(--muted)">fault injector</text>
+        <text x="405" y="42" text-anchor="middle" font-weight="600">containerlab nodes</text>
+        <text x="405" y="62" text-anchor="middle" font-size="11" fill="var(--muted)">FRR gateways/routers</text>
+        <text x="405" y="77" text-anchor="middle" font-size="11" fill="var(--muted)">hosts (iperf3, fping)</text>
+        <text x="405" y="92" text-anchor="middle" font-size="11" fill="var(--muted)">inet (ISP)</text>
+        <text x="405" y="112" text-anchor="middle" font-size="11" fill="var(--muted)">emulation = oracle N</text>
+        <text x="585" y="66" text-anchor="middle" font-weight="600">runs/&lt;id&gt;/</text>
+        <text x="585" y="83" text-anchor="middle" font-size="11" fill="var(--muted)">telemetry, ground</text>
+        <text x="585" y="97" text-anchor="middle" font-size="11" fill="var(--muted)">truth, vtysh snapshots</text>
+        <text x="745" y="68" text-anchor="middle" font-weight="600">MCP tools</text>
+        <text x="745" y="85" text-anchor="middle" font-size="11" fill="var(--muted)">clock frozen at</text>
+        <text x="745" y="99" text-anchor="middle" font-size="11" fill="var(--muted)">analysis time</text>
+        <text x="880" y="68" text-anchor="middle" font-weight="600">agent</text>
+        <text x="880" y="85" text-anchor="middle" font-size="11" fill="var(--muted)">diagnosis →</text>
+        <text x="880" y="99" text-anchor="middle" font-size="11" fill="var(--muted)">grader</text>
+        <!-- arrows -->
+        <g stroke="currentColor" stroke-width="1.4" fill="none" marker-end="url(#ar)">
+          <line x1="130" y1="75" x2="168" y2="75"/><line x1="290" y1="75" x2="328" y2="75"/>
+          <line x1="480" y1="75" x2="518" y2="75"/><line x1="650" y1="75" x2="688" y2="75"/><line x1="800" y1="75" x2="828" y2="75"/>
+        </g>
+        <text x="309" y="68" text-anchor="middle" font-size="10" fill="var(--muted)">deploy</text>
+        <text x="499" y="68" text-anchor="middle" font-size="10" fill="var(--muted)">collect</text>
+        <!-- collectors strip -->
+        <text x="405" y="152" text-anchor="middle" font-size="11" fill="var(--muted)">counters · metrics · sampled flows · syslog · probes</text>
+        <!-- planned CEGAR loop -->
+        <g stroke="var(--accent)" stroke-width="1.4" fill="none" stroke-dasharray="5 4">
+          <rect x="330" y="200" width="150" height="60" rx="5"/>
+          <rect x="520" y="200" width="130" height="60" rx="5"/>
+          <path d="M405 200 V176 H585 V112" marker-end="url(#arA)"/>
+          <line x1="480" y1="230" x2="518" y2="230" marker-end="url(#arA)"/>
+          <path d="M585 260 V285 H405 V262" marker-end="url(#arA)"/>
+        </g>
+        <text x="405" y="226" text-anchor="middle" font-weight="600" fill="var(--accent)">simulator N̂</text>
+        <text x="405" y="243" text-anchor="middle" font-size="11" fill="var(--muted)">same telemetry schema</text>
+        <text x="585" y="226" text-anchor="middle" font-weight="600" fill="var(--accent)">compare</text>
+        <text x="585" y="243" text-anchor="middle" font-size="11" fill="var(--muted)">ρ(N) vs ρ̂(N̂)</text>
+        <text x="495" y="171" text-anchor="middle" font-size="10" fill="var(--accent)">emits runs</text>
+        <text x="495" y="298" text-anchor="middle" font-size="10" fill="var(--accent)">counterexamples refine N̂</text>
+        <text x="700" y="232" font-size="11" fill="var(--accent)">dashed = planned, not built</text>
+      </g>
+    </svg>
+    </div>
+    <figcaption>Everything solid exists today. A run directory is the contract: the simulator will emit the same files, so the agent tools and grader work on either backend.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="eyebrow">Topologies</div>
+  <h2>Two networks, both generated from a scenario file</h2>
+  <div class="two">
+    <figure>
+      <div class="scroll">
+      <svg viewBox="0 0 420 300" role="img" aria-label="SD-WAN topology: HQ hub HA pair connected by tunnels to spoke sites aaa and aab (HA pairs) and aac (single gateway); aaa and aab are meshed; aac has a second, inactive line whose tunnels stay down." style="color:var(--fg);min-width:380px">
+        <g font-family="IBM Plex Sans, system-ui, sans-serif" font-size="11" fill="currentColor">
+          <!-- tunnels -->
+          <g stroke="currentColor" stroke-opacity=".55" stroke-width="1.3">
+            <line x1="210" y1="62" x2="80" y2="200"/><line x1="210" y1="62" x2="210" y2="200"/><line x1="210" y1="62" x2="345" y2="200"/>
+          </g>
+          <line x1="110" y1="218" x2="180" y2="218" stroke="var(--accent)" stroke-width="1.6"/>
+          <path d="M235 62 Q330 70 362 196" fill="none" stroke="var(--crit)" stroke-width="1.3" stroke-dasharray="4 4"/>
+          <text x="150" y="134" font-size="10" fill="var(--muted)" text-anchor="end">regional-primary</text>
+          <text x="145" y="212" font-size="10" fill="var(--accent)" text-anchor="middle">spoke-mesh</text>
+          <text x="330" y="112" font-size="10" fill="var(--crit)">regional-secondary</text>
+          <text x="330" y="125" font-size="10" fill="var(--crit)">(inactive line: down)</text>
+          <!-- sites -->
+          <g stroke="currentColor" stroke-opacity=".6" fill="var(--panel)">
+            <rect x="160" y="22" width="100" height="40" rx="5"/>
+            <rect x="30" y="200" width="100" height="40" rx="5"/>
+            <rect x="160" y="200" width="100" height="40" rx="5"/>
+            <rect x="300" y="200" width="90" height="40" rx="5"/>
+          </g>
+          <text x="210" y="39" text-anchor="middle" font-weight="600">hq  (hub)</text>
+          <text x="210" y="54" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10">hq-1 ★ · hq-2</text>
+          <text x="80" y="217" text-anchor="middle" font-weight="600">aaa</text>
+          <text x="80" y="232" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10">aaa-1 ★ · aaa-2</text>
+          <text x="210" y="217" text-anchor="middle" font-weight="600">aab</text>
+          <text x="210" y="232" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10">aab-1 ★ · aab-2</text>
+          <text x="345" y="217" text-anchor="middle" font-weight="600">aac</text>
+          <text x="345" y="232" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10">aac-1 (single)</text>
+          <g font-size="10" fill="var(--muted)">
+            <text x="80" y="258" text-anchor="middle">host2</text><text x="210" y="258" text-anchor="middle">host3</text>
+            <text x="345" y="258" text-anchor="middle">host4</text><text x="210" y="14" text-anchor="middle">host1</text>
+          </g>
+          <text x="10" y="290" font-size="10" fill="var(--muted)">★ VRRP master: the only member that forms OSPF adjacencies. Every pair member has its own ISP line to inet.</text>
+        </g>
+      </svg>
+      </div>
+      <figcaption><b>SD-WAN</b> (12 nodes), modelled on Otto's production estate: 7 gateways, 16 GRE tunnels carrying OSPF, an <code>inet</code> node and one LAN host per site. A standby keeps its tunnels up but has no adjacencies.</figcaption>
+    </figure>
+    <figure>
+      <div class="scroll">
+      <svg viewBox="0 0 420 300" role="img" aria-label="Clos fabric: two spines fully connected to four leaves, each leaf with one host; eBGP with ECMP." style="color:var(--fg);min-width:380px">
+        <g font-family="IBM Plex Sans, system-ui, sans-serif" font-size="11" fill="currentColor">
+          <g stroke="currentColor" stroke-opacity=".45" stroke-width="1.2">
+            <line x1="140" y1="70" x2="60" y2="160"/><line x1="140" y1="70" x2="160" y2="160"/><line x1="140" y1="70" x2="260" y2="160"/><line x1="140" y1="70" x2="360" y2="160"/>
+            <line x1="280" y1="70" x2="60" y2="160"/><line x1="280" y1="70" x2="160" y2="160"/><line x1="280" y1="70" x2="260" y2="160"/><line x1="280" y1="70" x2="360" y2="160"/>
+            <line x1="60" y1="190" x2="60" y2="230"/><line x1="160" y1="190" x2="160" y2="230"/><line x1="260" y1="190" x2="260" y2="230"/><line x1="360" y1="190" x2="360" y2="230"/>
+          </g>
+          <g stroke="currentColor" stroke-opacity=".6" fill="var(--panel)">
+            <rect x="100" y="40" width="80" height="30" rx="5"/><rect x="240" y="40" width="80" height="30" rx="5"/>
+            <rect x="25" y="160" width="70" height="30" rx="5"/><rect x="125" y="160" width="70" height="30" rx="5"/>
+            <rect x="225" y="160" width="70" height="30" rx="5"/><rect x="325" y="160" width="70" height="30" rx="5"/>
+          </g>
+          <g text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5">
+            <text x="140" y="59">spine1</text><text x="280" y="59">spine2</text>
+            <text x="60" y="179">leaf1</text><text x="160" y="179">leaf2</text><text x="260" y="179">leaf3</text><text x="360" y="179">leaf4</text>
+            <text x="60" y="245" fill="var(--muted)">host1</text><text x="160" y="245" fill="var(--muted)">host2</text><text x="260" y="245" fill="var(--muted)">host3</text><text x="360" y="245" fill="var(--muted)">host4</text>
+          </g>
+          <text x="10" y="290" font-size="10" fill="var(--muted)">eBGP per link, ECMP across spines, 100 Mbit/s links (netem), MTU 1500.</text>
+        </g>
+      </svg>
+      </div>
+      <figcaption><b>Clos</b> (10 nodes): the first oracle, used to validate collectors and the fault injector.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Fault catalogue · 13 types</div>
+  <h2>Faults change the network, or only what the observer sees</h2>
+  <div class="faults">
+    <div><h3>Network faults (11)</h3><div class="chips">
+      <span class="chip">link_loss</span><span class="chip">link_delay</span><span class="chip">link_rate</span><span class="chip">link_down</span>
+      <span class="chip">if_mtu · live / persist / staged</span><span class="chip">bgp_session_shutdown</span><span class="chip">daemon_freeze</span>
+      <span class="chip">daemon_kill</span><span class="chip">route_blackhole</span><span class="chip">fib_install_block</span><span class="chip">node_down</span></div>
+      <p class="muted" style="font-size:.88rem">Scheduled from traffic start, composable; apply and revert times are written to ground truth.</p></div>
+    <div><h3>Telemetry faults (2)</h3><div class="chips">
+      <span class="chip t">telemetry_silence</span><span class="chip t">counters_freeze</span></div>
+      <p class="muted" style="font-size:.88rem">The network is untouched; a node's streams stop arriving, or its counters keep arriving with stale values. Otto's case 06 turned on telemetry that misreported state.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Replayed incidents</div>
+  <h2>Two Otto failures, reproduced from general faults</h2>
+  <div class="legend" aria-label="legend">
+    <span><i style="background:var(--good)"></i>Full / reachable</span>
+    <span><i style="background:var(--warn)"></i>stuck (ExStart, Exchange) or partial loss</span>
+    <span><i style="background:var(--crit)"></i>broken (100% loss, daemon dead, FIB empty)</span>
+    <span><i style="background:var(--off)"></i>powered off</span>
+    <span><i style="background:var(--idle)"></i>standby, no adjacency (correct)</span>
+  </div>
+  <div class="case">
+    <div class="case-head"><h3>Case 01 · Four Peers, Two Pairs</h3><span class="mono muted">runs/case01-c · 150 s</span></div>
+    <figure><div class="scroll"><svg id="tl1" role="img" aria-label="Case 01 timeline: aaa-1 is Full until a power outage at 40 s; after rebooting at 60 s it is master but its adjacencies stay in ExStart; standbys have no adjacencies; host2 is unreachable from 40 s to the end." style="color:var(--fg);min-width:760px"></svg></div>
+    <figcaption>A tunnel MTU change is staged at 20 s and only takes effect when the site loses power at 40 s. aaa-1 comes back as master but its adjacencies stay stuck in ExStart (hq-1 reports Exchange). Two of its four tunnel peers are standbys and correctly never reach Full.</figcaption></figure>
+    <div class="verdict"><div class="bad"><span>Otto said</span>"Restart OSPF on aaa-1 until all four peers reach Full"</div><div class="ok"><span>Ground truth</span>Two of the four peers are HA standbys; the active adjacencies fail on an MTU mismatch</div></div>
+  </div>
+  <div class="case">
+    <div class="case-head"><h3>Case 03 · HA Restored, Routing Dead</h3><span class="mono muted">runs/case03-a · 180 s</span></div>
+    <figure><div class="scroll"><svg id="tl3" role="img" aria-label="Case 03 timeline: aab-1 reboots three times with failover to aab-2 and back; ospfd dies on aab-2 at 85 s; from 135 s aab-1 is master with no OSPF routes installed and host3 is unreachable, while HA roles look normal." style="color:var(--fg);min-width:760px"></svg></div>
+    <figcaption>Each reboot of aab-1 fails over to aab-2 and back. ospfd dies on aab-2 at 85 s, so the third failover (100–115 s) is a full outage. From 135 s aab-1 holds 21 OSPF routes in the RIB and 0 in the FIB. At the end the HA layer looks healthy and the site is still cut off.</figcaption></figure>
+    <div class="verdict"><div class="bad"><span>Otto said</span>"HA recovered automatically and the ticket is resolved"</div><div class="ok"><span>Ground truth</span>Still broken: ospfd dead on the secondary, no OSPF routes installed on the primary</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Validation</div>
+  <h2>The telemetry matches what really happened</h2>
+  <div class="stats">
+    <div class="stat"><b>1.025</b><span>sampled-flow bytes ÷ iperf3 bytes (Clos baseline, 54 of 54 completed flows seen)</span></div>
+    <div class="stat"><b>32 / 27</b><span>flows over spine2 / spine1 (ECMP spread)</span></div>
+    <div class="stat"><b>13 / 13</b><span>probes lost through an injected blackhole route</span></div>
+    <div class="stat"><b>12 / 252</b><span>host1 probes lost with 10% loss on one of two uplinks</span></div>
+  </div>
+  <p class="muted" style="font-size:.88rem">Also seen as expected: 491 queue drops on congested 100 Mbit/s links, BGP "Admin. shutdown" and 11 hold-timer expiries for the session and daemon faults. All streams pass the schema check.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Status</div>
+  <h2>Where the project stands</h2>
+  <div class="track">
+    <div class="stage done"><div class="bar"></div><h3><span class="dot" style="background:var(--good)"></span>Done</h3><ul>
+      <li>Emulation oracle: Clos lab, collectors, ground truth per run</li>
+      <li>Fault injection, 13 types, network and telemetry</li>
+      <li>SD-WAN topology with HA pairs and a metrics stream</li>
+      <li>Otto cases 01 and 03 replayed</li></ul></div>
+    <div class="stage wip"><div class="bar"></div><h3><span class="dot" style="background:var(--warn)"></span>In progress</h3><ul>
+      <li>Agent tool interface: MCP server over recorded runs</li>
+      <li>vtysh snapshots captured at analysis time</li>
+      <li><code>submit_diagnosis</code> and a grader with per-scenario rubrics</li></ul></div>
+    <div class="stage next"><div class="bar"></div><h3><span class="dot" style="background:var(--idle)"></span>Next</h3><ul>
+      <li>Run agents on the replays; compare with Otto's traces</li>
+      <li>More cases: 02 firewall, 04 loss + memory, 05 partial rollout, 06 slave/slave with lying telemetry (needs a zone firewall, config vs running, telemetry that lies)</li>
+      <li>Realistic background noise and scale</li>
+      <li>Simulator N̂ and the CEGAR loop</li></ul></div>
+  </div>
+</section>
+</div>
+
+<script>
+(function(){
+  const C={good:'var(--good)',warn:'var(--warn)',crit:'var(--crit)',off:'var(--off)',idle:'var(--idle)'};
+  const NAME={good:'Full / reachable',warn:'stuck or partial loss',crit:'broken',off:'powered off',idle:'standby, no adjacency'};
+  function draw(id,T,lanes,marks){
+    const svg=document.getElementById(id), L=170, R=20, W=860, rowH=26, top=26, n=lanes.length, H=top+n*rowH+34;
+    const x=t=>L+(W-L-R)*t/T, ns='http://www.w3.org/2000/svg';
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    const el=(tag,a,txt)=>{const e=document.createElementNS(ns,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e};
+    for(let t=0;t<=T;t+=20){el('line',{x1:x(t),x2:x(t),y1:top-4,y2:top+n*rowH,stroke:'var(--grid)','stroke-width':1});
+      el('text',{x:x(t),y:top+n*rowH+16,'text-anchor':'middle','font-size':11,fill:'var(--muted)','font-family':'IBM Plex Mono, monospace'},t+'s');}
+    lanes.forEach((ln,i)=>{const y=top+i*rowH;
+      el('text',{x:L-10,y:y+15,'text-anchor':'end','font-size':12,fill:'currentColor','font-family':'IBM Plex Mono, monospace'},ln[0]);
+      ln[1].forEach(([a,b,s,lab])=>{const r=el('rect',{x:x(a)+1,y:y+3,width:Math.max(1,x(b)-x(a)-2),height:rowH-8,rx:3,fill:C[s]});
+        const tt=document.createElementNS(ns,'title');tt.textContent=`${ln[0]} ${a}–${b}s: ${lab||NAME[s]}`;r.appendChild(tt);
+        if(lab&&x(b)-x(a)>70)el('text',{x:x(a)+7,y:y+15.5,'font-size':10.5,fill:s==='idle'?'currentColor':(s==='warn'?'#14181c':'#fff'),'font-family':'IBM Plex Sans, sans-serif'},lab);});
+    });
+    marks.forEach(([t,lab])=>{el('line',{x1:x(t),x2:x(t),y1:top-8,y2:top+n*rowH,stroke:'currentColor','stroke-width':1.2,'stroke-dasharray':'3 3'});
+      el('text',{x:x(t),y:top-12,'text-anchor':'middle','font-size':10.5,fill:'currentColor','font-family':'IBM Plex Sans, sans-serif'},lab);});
+  }
+  draw('tl1',150,[
+    ['aaa-1 OSPF',[[0,40,'good','Full'],[40,60,'off','power off'],[60,150,'warn','master, ExStart']]],
+    ['hq-1 ↔ aaa-1',[[0,40,'good','Full'],[40,60,'off'],[60,150,'warn','Exchange']]],
+    ['aaa-2',[[0,40,'idle','standby'],[40,70,'off','power off'],[70,150,'idle','standby']]],
+    ['hq-2, aab-2',[[0,150,'idle','standbys: no adjacency, as designed']]],
+    ['host2 reach',[[0,40,'good','reachable'],[40,150,'crit','100% probe loss']]]
+  ],[[20,'MTU change staged'],[110,'ticket']]);
+  draw('tl3',180,[
+    ['aab-1 HA',[[0,20,'good','master'],[20,35,'off','off'],[35,40,'idle'],[40,60,'good','master'],[60,75,'off','off'],[75,80,'idle'],[80,100,'good','master'],[100,115,'off','off'],[115,120,'idle'],[120,180,'good','master']]],
+    ['aab-1 FIB',[[0,20,'good'],[20,35,'off'],[35,60,'good'],[60,75,'off'],[75,100,'good'],[100,115,'off'],[115,135,'good'],[135,180,'crit','RIB 21 · FIB 0']]],
+    ['aab-2 HA',[[0,20,'idle','backup'],[20,40,'good','master'],[40,60,'idle','backup'],[60,80,'good','master'],[80,100,'idle','backup'],[100,120,'warn','master'],[120,180,'idle','backup']]],
+    ['aab-2 ospfd',[[0,85,'good','alive'],[85,180,'crit','dead (not restarted)']]],
+    ['host3 reach',[[0,20,'good'],[20,40,'warn'],[40,60,'good'],[60,80,'warn'],[80,100,'good'],[100,115,'crit'],[115,135,'warn'],[135,180,'crit','100% probe loss']]]
+  ],[[85,'ospfd killed'],[105,'ticket'],[135,'FIB block']]);
+})();
+</script>

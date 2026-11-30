@@ -17,6 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from . import topo as T
 from . import faults as F
+from ..agent import vtysh as V
 from .collect import Collectors
 from .traffic import Traffic
 from .util import dexec, run, write_json
@@ -88,6 +89,31 @@ class Run:
             time.sleep(1)
         raise RuntimeError("network did not converge (hosts cannot reach each other)")
 
+    def snapshot(self, label):
+        """Capture every allowlisted vtysh command on every FRR router."""
+        out_dir = f"{self.dir}/snapshots/{label}"
+        os.makedirs(out_dir, exist_ok=True)
+        down = {f["target"] for f in (self.inj.active.values() if self.inj else [])
+                if f["type"] == "node_down"}
+        cmds = V.commands(self.topo)
+
+        def one(name):
+            ts = round(time.time(), 3)
+            res = {}
+            for c in cmds:
+                if name in down:
+                    res[c] = {"rc": 255, "stdout": "", "stderr": "ssh: connect to host: Connection timed out"}
+                    continue
+                p = dexec(self.topo, name, f"vtysh -c '{c}'", check=False, timeout=30)
+                res[c] = {"rc": p.returncode, "stdout": p.stdout, "stderr": p.stderr}
+            write_json(f"{out_dir}/{name}.json", {"node": name, "ts": ts, "commands": res})
+        routers = [k for k, n in self.topo["nodes"].items() if n["role"] in ("spine", "leaf", "gateway")]
+        with ThreadPoolExecutor(len(routers)) as pool:
+            list(pool.map(one, routers))
+        self.gt["timestamps"][f"snapshot_{label}"] = round(time.time(), 3)
+        write_json(self.gt_path, self.gt)
+        self.log(f"snapshot {label}: {len(routers)} routers x {len(cmds)} commands")
+
     def snapshot_rib(self):
         rib = {}
         for name, n in self.topo["nodes"].items():
@@ -121,7 +147,14 @@ class Run:
                                   lambda: write_json(self.gt_path, self.gt))
             self.inj.start(self.traffic.t0)
             self.phase("running")
-            self.stop.wait(self.gt["duration_s"])
+            t_an = self.gt.get("analysis_at_s")
+            if t_an is not None and (self.gt["duration_s"] is None or t_an < self.gt["duration_s"]):
+                if not self.stop.wait(max(0, self.traffic.t0 + t_an - time.time())):
+                    self.snapshot("analysis")
+                rest = None if self.gt["duration_s"] is None else self.traffic.t0 + self.gt["duration_s"] - time.time()
+                self.stop.wait(None if rest is None else max(0, rest))
+            else:
+                self.stop.wait(self.gt["duration_s"])
         except Exception as e:
             error = f"{type(e).__name__}: {e}"
             self.log(traceback.format_exc())
@@ -205,6 +238,9 @@ def prepare(scenario_path, seed, duration, run_id=None):
     gt = {
         "run_id": run_id, "backend": "emulation", "status": "running", "error": None,
         "seed": seed, "duration_s": duration,
+        # when the troubleshooting agent looks at the network (seconds after traffic
+        # start): telemetry is cut off here and vtysh output is captured here
+        "analysis_at_s": (sc.get("ticket") or {}).get("analysis_at_s", (sc.get("ticket") or {}).get("at_s")),
         "scenario": sc,
         "topology": topo,
         # Scenario faults; the controller adds t_applied/t_reverted and the

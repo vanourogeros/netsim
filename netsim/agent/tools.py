@@ -1,0 +1,389 @@
+"""Troubleshooting tools over a finished run, as the agent sees the network.
+
+The agent's clock is frozen at the run's analysis time ("now"): every query is
+clipped to telemetry at or before it, and vtysh output comes from the snapshot
+taken then. Nothing here exposes ground truth (faults, run log, generated boot
+scripts). Results are capped (limit) and say when they were truncated, as a
+production log or metric store would.
+
+Times in arguments: ISO 8601 (UTC), epoch seconds, or relative to now
+("now", "now-15m", "-90s", "-2h"). Times in results are ISO 8601 UTC.
+"""
+import bisect
+import collections
+import datetime as dt
+import ipaddress
+import json
+import os
+import re
+
+from . import vtysh as V
+
+MAX_LIMIT = 1000
+DEFAULT_WINDOW_S = 900
+
+METRIC_HELP = {
+    "daemon_up": "1 if the routing/HA daemon process is alive. labels: daemon",
+    "ha_state": "HA (VRRP) role of this gateway, value 1. labels: state=master|backup|fault|standalone",
+    "ospf_neighbor": "one sample per OSPF neighbour, value 1. labels: neighbor_id (router id), iface, state, peer_host",
+    "ospf_neighbors_total": "number of OSPF neighbours known",
+    "bgp_peer_up": "1 if the BGP session is Established. labels: peer, peer_host",
+    "route_total": "routes per protocol as zebra reports them. labels: proto, table=rib|fib",
+    "kernel_route_total": "routes per protocol in the kernel forwarding table. labels: proto",
+    "tunnel_status": "in-band tunnel monitor: 0 up, 1 slow (loss > 20%), 3 down. labels: tunnel, iface, remote_host, partition",
+    "tunnel_loss_pct": "tunnel monitor loss in percent. labels as tunnel_status",
+    "tunnel_rtt_ms": "tunnel monitor round-trip time. labels as tunnel_status",
+    "line_probe_up": "ISP line monitor: 1 if the public resolver answered via this line. labels: line_id, iface, target",
+    "line_probe_rtt_ms": "ISP line monitor RTT. labels as line_probe_up",
+}
+
+
+def iso(t):
+    return dt.datetime.fromtimestamp(t, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%f")[:-3] + "Z"
+
+
+class ToolError(Exception):
+    pass
+
+
+class Run:
+    def __init__(self, run_dir, now_s=None):
+        self.dir = run_dir
+        with open(f"{run_dir}/ground_truth.json") as f:
+            gt = json.load(f)
+        self.topo, self.sc = gt["topology"], gt["scenario"]
+        self.t0 = gt["timestamps"]["traffic_start"]
+        an = now_s if now_s is not None else gt.get("analysis_at_s")
+        if an is None:
+            raise ToolError("run has no analysis time; pass now_s")
+        self.now = self.t0 + an
+        self.ticket = self.sc.get("ticket") or {}
+        snap = f"{run_dir}/snapshots/analysis"
+        self.snap = {}
+        if os.path.isdir(snap):
+            for fn in os.listdir(snap):
+                with open(f"{snap}/{fn}") as f:
+                    s = json.load(f)
+                self.snap[s["node"]] = s
+        self._cache = {}
+
+    # ---------------------------------------------------------------- helpers
+    def _stream(self, kind):
+        """Records of a stream up to now, sorted by ts (cached)."""
+        if kind not in self._cache:
+            recs = []
+            path = f"{self.dir}/telemetry/{kind}.jsonl"
+            if os.path.exists(path):
+                with open(path) as f:
+                    for line in f:
+                        r = json.loads(line)
+                        if r["ts"] <= self.now:
+                            recs.append(r)
+            recs.sort(key=lambda r: r["ts"])
+            self._cache[kind] = (recs, [r["ts"] for r in recs])
+        return self._cache[kind]
+
+    def _window(self, kind, start, end):
+        recs, ts = self._stream(kind)
+        a, b = self._time(start, self.now - DEFAULT_WINDOW_S), self._time(end, self.now)
+        if a > b:
+            raise ToolError("start is after end")
+        return recs[bisect.bisect_left(ts, a):bisect.bisect_right(ts, b)], a, b
+
+    def _time(self, v, default):
+        if v is None or v == "":
+            return default
+        if isinstance(v, (int, float)):
+            t = float(v)
+        else:
+            s = str(v).strip()
+            m = re.fullmatch(r"(?:now)?\s*([+-])\s*(\d+(?:\.\d+)?)\s*([smhd])", s)
+            if s == "now":
+                t = self.now
+            elif m:
+                k = {"s": 1, "m": 60, "h": 3600, "d": 86400}[m.group(3)]
+                t = self.now + (1 if m.group(1) == "+" else -1) * float(m.group(2)) * k
+            else:
+                try:
+                    t = dt.datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp()
+                except ValueError:
+                    raise ToolError(f"cannot parse time {v!r}")
+        return min(t, self.now)
+
+    def _device(self, name, roles=None):
+        n = self.topo["nodes"].get(name)
+        if n is None or n["role"] == "isp":
+            raise ToolError(f"unknown device {name!r}; use list_devices")
+        if roles and n["role"] not in roles:
+            raise ToolError(f"{name} is a {n['role']}, not one of {roles}")
+        return n
+
+    @staticmethod
+    def _cap(items, limit, default=100):
+        limit = max(1, min(int(limit or default), MAX_LIMIT))
+        return {"total": len(items), "returned": min(len(items), limit),
+                "truncated": len(items) > limit, "items": items[:limit]}
+
+    # ------------------------------------------------------------------ tools
+    def get_current_time(self):
+        return {"now": iso(self.now)}
+
+    def get_ticket(self):
+        if not self.ticket:
+            raise ToolError("this run has no ticket")
+        return {"subject": self.ticket.get("subject"), "text": self.ticket.get("text"),
+                "opened_at": iso(self.t0 + self.ticket["at_s"]), "now": iso(self.now)}
+
+    def list_devices(self, site=None):
+        out = []
+        for name, n in self.topo["nodes"].items():
+            if n["role"] == "isp" or (site and n.get("site") != site):
+                continue
+            d = {"device": name, "role": n["role"], "site": n.get("site")}
+            if n["role"] == "gateway":
+                d["ha"] = {1: "primary (clusterPrio=1)", 2: "secondary (clusterPrio=2)"}.get(
+                    n.get("cluster_prio"), "none (single gateway)")
+                d["router_id"] = n["loopback"]
+                d["lan"] = self.topo["sites"][n["site"]]["lan"]
+                d["lan_vip"] = n["vip"]
+            elif n["role"] in ("spine", "leaf"):
+                d["router_id"] = n["loopback"]
+                d["asn"] = n.get("asn")
+            else:
+                d["ip"] = n.get("ip")
+            out.append(d)
+        return {"devices": out}
+
+    def get_hosts_by_ip(self, ip):
+        try:
+            addr = ipaddress.ip_address(ip)
+        except ValueError:
+            raise ToolError(f"not an IP address: {ip!r}")
+        best = []
+        for name, n in self.topo["nodes"].items():
+            if n["role"] == "isp":
+                continue
+            cands = [(ifn, i["ip"]) for ifn, i in n["interfaces"].items() if i.get("ip")]
+            if n.get("loopback"):
+                cands.append(("lo", f"{n['loopback']}/32"))
+            if n.get("vip"):
+                cands.append(("vip", f"{n['vip']}/24"))
+            if n["role"] == "host":
+                cands.append(("host", f"{n['ip']}/24"))
+            for ifn, cidr in cands:
+                net = ipaddress.ip_interface(cidr).network
+                if addr in net:
+                    exact = ipaddress.ip_interface(cidr).ip == addr
+                    best.append((net.prefixlen + (64 if exact else 0), name, ifn, str(net), exact))
+        if not best:
+            return {"matches": []}
+        top = max(b[0] for b in best)
+        return {"matches": [{"device": b[1], "interface": b[2], "prefix": b[3], "exact": b[4]}
+                            for b in best if b[0] == top]}
+
+    def get_device_interfaces(self, device):
+        n = self._device(device)
+        out = []
+        for ifn, i in n["interfaces"].items():
+            d = {"interface": ifn, "kind": i["kind"], "ip": i.get("ip"),
+                 "peer_device": i["peer"] if self.topo["nodes"][i["peer"]]["role"] != "isp" else "ISP",
+                 "peer_interface": i["peer_if"] if self.topo["nodes"][i["peer"]]["role"] != "isp" else None}
+            for k in ("tunnel_id", "partition", "cost", "line_id"):
+                if k in i:
+                    d["ospf_cost" if k == "cost" else k] = i[k]
+            if i["kind"] == "tunnel":
+                d["underlay"] = {"local": i["local"], "remote": i["remote"]}
+            out.append(d)
+        return {"device": device, "interfaces": out}
+
+    def get_isp_lines(self, device=None):
+        out = []
+        for name, n in self.topo["nodes"].items():
+            if device and name != device:
+                continue
+            for ln in n.get("lines", []):
+                out.append({"device": name, "line_id": ln["line_id"], "interface": ln["if"],
+                            "ip": ln["ip"], "isp_router": ln["isp_ip"],
+                            "status": "inactive (provisioned, not in use)" if ln["inactive"] else "active"})
+        if device and not out:
+            self._device(device)
+        return {"lines": out}
+
+    def get_device_config(self, device):
+        """Intended configuration as held centrally (not necessarily what runs)."""
+        n = self._device(device, ("spine", "leaf", "gateway"))
+        base = f"{self.dir}/lab/config/{device}"
+        out = {"device": device}
+        for rel, key in (("frr/frr.conf", "frr_conf"), ("netsim/keepalived.conf", "vrrp_conf")):
+            p = f"{base}/{rel}"
+            if os.path.exists(p):
+                with open(p) as f:
+                    out[key] = f.read()
+        if n.get("cluster_prio") is not None:
+            out["ha"] = {"cluster_prio": n["cluster_prio"], "vip": n["vip"]}
+        return out
+
+    def list_metrics(self):
+        recs, _ = self._stream("metrics")
+        keys = collections.defaultdict(set)
+        for r in recs:
+            keys[r["name"]].update(r["labels"])
+        return {"metrics": [{"name": k, "labels": sorted(v), "help": METRIC_HELP.get(k, "")}
+                            for k, v in sorted(keys.items())]}
+
+    def query_metrics(self, name, device=None, labels=None, start=None, end=None,
+                      latest_only=False, limit=None):
+        recs, a, b = self._window("metrics", start, end)
+        labels = labels or {}
+        series = collections.OrderedDict()
+        for r in recs:
+            if r["name"] != name or (device and r["node"] != device):
+                continue
+            if any(r["labels"].get(k) != str(v) for k, v in labels.items()):
+                continue
+            key = (r["node"], tuple(sorted(r["labels"].items())))
+            series.setdefault(key, []).append([iso(r["ts"]), r["value"]])
+        if not series and name not in METRIC_HELP:
+            raise ToolError(f"unknown metric {name!r}; use list_metrics")
+        last_poll = {}
+        if latest_only:   # series absent from a device's latest poll are stale (e.g. old states)
+            for (node, _), pts in series.items():
+                last_poll[node] = max(last_poll.get(node, ""), pts[-1][0])
+        out = []
+        for (node, lab), pts in series.items():
+            if latest_only and pts[-1][0] != last_poll[node]:
+                continue
+            out.append({"device": node, "labels": dict(lab),
+                        "points": pts[-1:] if latest_only else _compress(pts)})
+        res = self._cap(out, limit)
+        res.update(start=iso(a), end=iso(b))
+        return res
+
+    def query_interface_counters(self, device, interface=None, start=None, end=None, limit=None):
+        """Per-interval rates from cumulative counters."""
+        self._device(device)
+        recs, a, b = self._window("counters", start, end)
+        prev, out = {}, []
+        for r in recs:
+            if r["node"] != device or (interface and r["if"] != interface):
+                continue
+            p = prev.get(r["if"])
+            prev[r["if"]] = r
+            if not p or r["ts"] <= p["ts"]:
+                continue
+            dt_ = r["ts"] - p["ts"]
+            d = lambda k: max(0, r[k] - p[k])
+            out.append({"time": iso(r["ts"]), "interface": r["if"], "oper": r["oper"],
+                        "rx_mbps": round(d("rx_bytes") * 8 / dt_ / 1e6, 3),
+                        "tx_mbps": round(d("tx_bytes") * 8 / dt_ / 1e6, 3),
+                        "rx_pps": round(d("rx_packets") / dt_, 1), "tx_pps": round(d("tx_packets") / dt_, 1),
+                        "rx_errors": d("rx_errors"), "tx_errors": d("tx_errors"),
+                        "rx_dropped": d("rx_dropped"), "tx_dropped": d("tx_dropped"),
+                        "tx_queue_drops": d("tx_discards"), "tx_backlog_bytes": r["tx_backlog_bytes"]})
+        res = self._cap(out, limit, 200)
+        res.update(start=iso(a), end=iso(b))
+        return res
+
+    def query_logs(self, device=None, program=None, contains=None, max_severity=None,
+                   start=None, end=None, limit=None):
+        """Syslog; severity 0 emerg .. 7 debug (max_severity=4 gives warning and worse)."""
+        recs, a, b = self._window("syslog", start, end)
+        out = []
+        for r in recs:
+            if device and r["node"] != device:
+                continue
+            if program and program.lower() not in r["program"].lower():
+                continue
+            if contains and contains.lower() not in r["msg"].lower():
+                continue
+            if max_severity is not None and r["severity"] > int(max_severity):
+                continue
+            out.append({"time": iso(r["ts"]), "device": r["node"], "program": r["program"],
+                        "severity": r["severity"], "msg": r["msg"]})
+        res = self._cap(out, limit)
+        res.update(start=iso(a), end=iso(b))
+        return res
+
+    def query_flows(self, src=None, dst=None, port=None, device=None, start=None, end=None, limit=None):
+        """Sampled flow records (1 in N packets; multiply packets/bytes by sampling)."""
+        recs, a, b = self._window("flows", start, end)
+        out = []
+        for r in recs:
+            if device and r["node"] != device:
+                continue
+            if src and not _ip_in(r["src"], src):
+                continue
+            if dst and not _ip_in(r["dst"], dst):
+                continue
+            if port and int(port) not in (r["sport"], r["dport"]):
+                continue
+            out.append({"time": iso(r["ts"]), "exporter": r["node"], "in_interface": r["in_if"],
+                        "src": r["src"], "dst": r["dst"], "sport": r["sport"], "dport": r["dport"],
+                        "proto": r["proto"], "packets": r["packets"], "bytes": r["bytes"],
+                        "first": iso(r["t_first"]), "last": iso(r["t_last"]), "sampling": r["sampling"]})
+        res = self._cap(out, limit)
+        res.update(start=iso(a), end=iso(b))
+        return res
+
+    def query_probes(self, src=None, dst=None, start=None, end=None, bucket_s=60, limit=None):
+        """Host-to-host ping probes, summarised per pair and time bucket."""
+        recs, a, b = self._window("probes", start, end)
+        bucket_s = max(5, int(bucket_s or 60))
+        agg = collections.OrderedDict()
+        for r in recs:
+            if src and r["src"] != src:
+                continue
+            if dst and r["dst"] != dst:
+                continue
+            k = (r["src"], r["dst"], int(r["ts"] // bucket_s) * bucket_s)
+            x = agg.setdefault(k, [0, 0, []])
+            x[0] += 1
+            x[1] += not r["ok"]
+            if r["rtt_ms"] is not None:
+                x[2].append(r["rtt_ms"])
+        out = [{"src": s, "dst": d, "bucket_start": iso(t), "sent": n, "lost": l,
+                "loss_pct": round(100 * l / n, 1),
+                "rtt_ms_avg": round(sum(rt) / len(rt), 3) if rt else None}
+               for (s, d, t), (n, l, rt) in agg.items()]
+        res = self._cap(out, limit, 200)
+        res.update(start=iso(a), end=iso(b))
+        return res
+
+    def list_vtysh_commands(self):
+        return {"commands": V.commands(self.topo),
+                "note": "read-only; run on one device at a time; no arguments beyond these"}
+
+    def run_vtysh_command(self, device, command):
+        self._device(device, ("spine", "leaf", "gateway"))
+        cmd = V.normalize(command)
+        allowed = {V.normalize(c): c for c in V.commands(self.topo)}
+        if cmd not in allowed:
+            raise ToolError(f"command not allowed: {command!r}; use list_vtysh_commands")
+        s = self.snap.get(device)
+        if s is None:
+            raise ToolError("no live access to this device (no snapshot in this run)")
+        r = s["commands"][allowed[cmd]]
+        out = {"device": device, "command": allowed[cmd], "time": iso(s["ts"]), "exit_code": r["rc"],
+               "output": r["stdout"]}
+        if r["stderr"].strip() or r["rc"]:
+            out["error"] = (r["stderr"].strip() or r["stdout"].strip())[:2000]
+        return out
+
+
+def _compress(pts):
+    """Collapse runs of equal values: keep the first and last point of each run."""
+    out = []
+    for i, p in enumerate(pts):
+        if 0 < i < len(pts) - 1 and pts[i - 1][1] == p[1] == pts[i + 1][1]:
+            continue
+        out.append(p)
+    return out
+
+
+def _ip_in(ip, spec):
+    try:
+        if "/" in spec:
+            return ipaddress.ip_address(ip) in ipaddress.ip_network(spec, strict=False)
+        return ip == spec
+    except ValueError:
+        return False

@@ -80,6 +80,38 @@ telemetry faults change only what an observer sees.
 Ground truth records, per fault, when it was applied and reverted and the commands run (`apply_ok`).
 `scenarios/clos-2s4l4h-faultdemo.json` exercises the Clos-applicable types once (run `runs/faultdemo4`).
 
+## Troubleshooting agents
+
+An agent works on a finished run as the network looked at the scenario's analysis time
+(`ticket.analysis_at_s`): telemetry is cut off there, and read-only `vtysh` output is served from the
+snapshot the controller captured at that moment (`runs/<id>/snapshots/analysis/`). Replays are
+deterministic and cheap, and a simulator can serve the same interface. Nothing exposes ground truth.
+
+    python3 -m netsim.agent.mcp_server runs/<id>                       # MCP server (stdio), 16 tools
+    python3 -m netsim.agent.mcp_server runs/<id> --call TOOL '{json}'  # one call, for testing
+    scripts/run_agent.sh runs/<id> [MODEL] [SESSION]                   # headless Claude Code agent + grade
+    python3 -m netsim.agent.grade runs/<id> [SESSION] [--rubric scenarios/X.json]
+
+Tools (`netsim/agent/tools.py`): ticket and time; inventory (devices with HA role from config, IP owner,
+interfaces/tunnels, ISP lines, intended config); metrics, interface counters, logs, sampled flows,
+probes; `list_vtysh_commands` / `run_vtysh_command`; `submit_diagnosis` (status, causes as
+device + category, summary, actions). Results are capped and report truncation.
+Each session writes `runs/<id>/agent/<session>/`: `calls.jsonl` (every tool call), `transcript.jsonl`,
+`diagnosis.json`, `final_answer.md`, `grade.json`. The agent runs from an empty directory so no
+project file is in its context.
+
+Grading (`scenario.grading`): expected status, expected causes (device + category credits), and
+pitfalls a good answer must avoid (listed for a judge, not scored yet).
+
+| run | agent | score | calls | cost | notes |
+|---|---|---|---|---|---|
+| `case01-d` | Sonnet (`sonnet-1`) | 1.0 | 36 | $0.45 | found the MTU mismatch from the ospfd log; said the standby peers having no adjacency is expected |
+| `case03-b` | Sonnet (`sonnet-1`) | 1.0 | 35 | $0.61 | found reboots, dead ospfd on aab-2 and the FIB filter on aab-1; status ongoing |
+
+Known giveaways of the injection method (make cases easier than in production): the FIB block is a
+named route-map visible in the running config, and `show watchfrr` reports the killed daemon as
+"Ignoring".
+
 ## Replicated incidents
 
 Scenarios that replay a real incident carry `replicates` (source and mechanism) and `ticket` (what the
@@ -87,5 +119,5 @@ troubleshooting agent is given, and when). They are compositions of the general 
 
 | scenario | Otto case | run | what the telemetry shows |
 |---|---|---|---|
-| `sdwan-case01-ha-exstart` | 01 Four Peers, Two Pairs | `runs/case01-c` | staged tunnel-MTU change; after a power outage the active gateway's adjacencies stick in ExStart/Exchange while its standby and the peer standbys have none; the site is unreachable |
-| `sdwan-case03-ha-restored-routing-dead` | 03 HA Restored, Routing Dead | `runs/case03-a` | three primary reboots with failover and failback; at the end HA looks healthy but ospfd is dead on the secondary and the primary has 21 OSPF routes in the RIB, 0 in the FIB; the site is cut off |
+| `sdwan-case01-ha-exstart` | 01 Four Peers, Two Pairs | `runs/case01-d` | staged tunnel-MTU change; after a power outage the active gateway's adjacencies stick in ExStart/Exchange while its standby and the peer standbys have none; the site is unreachable |
+| `sdwan-case03-ha-restored-routing-dead` | 03 HA Restored, Routing Dead | `runs/case03-b` | three primary reboots with failover and failback; at the end HA looks healthy but ospfd is dead on the secondary and the primary has 21 OSPF routes in the RIB, 0 in the FIB; the site is cut off |

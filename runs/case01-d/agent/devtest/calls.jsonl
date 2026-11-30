@@ -1,0 +1,9 @@
+{"seq": 1, "ts": 1796047116.34, "tool": "get_ticket", "args": {}, "error": null, "result_chars": 401, "truncated": false}
+{"seq": 1, "ts": 1796047121.96, "tool": "run_vtysh_command", "args": {"device": "aaa-1", "command": "show ip ospf neighbor"}, "error": null, "result_chars": 506, "truncated": false}
+{"seq": 1, "ts": 1796047121.989, "tool": "run_vtysh_command", "args": {"device": "aaa-2", "command": "Show IP OSPF neighbor"}, "error": null, "result_chars": 246, "truncated": false}
+{"seq": 1, "ts": 1796047122.017, "tool": "query_metrics", "args": {"name": "ospf_neighbor", "device": "hq-1", "latest_only": true}, "error": null, "result_chars": 877, "truncated": false}
+{"seq": 1, "ts": 1796047122.074, "tool": "query_logs", "args": {"device": "aaa-1", "contains": "mtu", "limit": 3}, "error": null, "result_chars": 737, "truncated": true}
+{"seq": 1, "ts": 1796047122.104, "tool": "query_probes", "args": {"dst": "host2", "start": "now-3m", "bucket_s": 60}, "error": null, "result_chars": 1262, "truncated": false}
+{"seq": 1, "ts": 1796047122.137, "tool": "run_vtysh_command", "args": {"device": "aaa-1", "command": "show ip bgp"}, "error": "command not allowed: 'show ip bgp'; use list_vtysh_commands", "result_chars": 59, "truncated": false}
+{"seq": 1, "ts": 1796047122.166, "tool": "get_hosts_by_ip", "args": {"ip": "172.16.2.10"}, "error": null, "result_chars": 89, "truncated": false}
+{"seq": 1, "ts": 1796047134.67, "tool": "query_metrics", "args": {"name": "ospf_neighbor", "latest_only": true}, "error": null, "result_chars": 1337, "truncated": false}

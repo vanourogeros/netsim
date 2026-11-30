@@ -1,0 +1,189 @@
+"""MCP server (stdio, JSON-RPC 2.0, standard library only) exposing the
+troubleshooting tools over one finished run.
+
+  python3 -m netsim.agent.mcp_server RUN_DIR [--session NAME] [--now-s SECONDS]
+  python3 -m netsim.agent.mcp_server RUN_DIR --call TOOL ['{"arg": ...}']   # one call, for testing
+
+Every call is appended to RUN_DIR/agent/<session>/calls.jsonl; the agent's
+answer (submit_diagnosis) goes to RUN_DIR/agent/<session>/diagnosis.json.
+Ground truth is never served.
+"""
+import argparse
+import json
+import os
+import sys
+import time
+
+from .tools import Run, ToolError
+
+PROTOCOL = "2025-06-18"
+
+CATEGORIES = [
+    "link_or_line_failure", "packet_loss_or_latency", "congestion", "mtu_mismatch",
+    "routing_adjacency", "routing_daemon_failure", "fib_programming", "route_blackhole",
+    "bgp_session", "ha_failover", "device_reboot_or_power", "misconfiguration",
+    "telemetry_gap", "no_fault_in_network", "other",
+]
+
+TIME = {"type": "string", "description": "ISO 8601 UTC, epoch seconds, or relative like 'now-15m' (default window: last 15 min)"}
+LIMIT = {"type": "integer", "description": "max items returned (default 100, max 1000)"}
+DEV = {"type": "string", "description": "device name, e.g. 'aaa-1'"}
+
+
+def _schema(props=None, required=()):
+    return {"type": "object", "properties": props or {}, "required": list(required),
+            "additionalProperties": False}
+
+
+TOOLS = [
+    ("get_ticket", "The support ticket under investigation, when it was opened, and the current time.", _schema()),
+    ("get_current_time", "Current time (UTC). Telemetry exists up to this moment only.", _schema()),
+    ("list_devices", "Managed devices: role, site, HA role from configuration (clusterPrio), router id, LAN.",
+     _schema({"site": {"type": "string"}})),
+    ("get_hosts_by_ip", "Which device/interface owns an IP address (longest prefix match).",
+     _schema({"ip": {"type": "string"}}, ["ip"])),
+    ("get_device_interfaces", "Configured interfaces of a device: LAN, ISP lines, overlay tunnels with peer, "
+     "partition, OSPF cost and line.", _schema({"device": DEV}, ["device"])),
+    ("get_isp_lines", "ISP lines (circuits) per gateway: line id, interface, address, ISP router, status.",
+     _schema({"device": DEV})),
+    ("get_device_config", "Intended configuration of a device as held centrally (FRR, VRRP). "
+     "May differ from what is running on the device.", _schema({"device": DEV}, ["device"])),
+    ("list_metrics", "Metric names available in the time-series store, their labels and meaning.", _schema()),
+    ("query_metrics", "Time series for one metric. Equal consecutive values are collapsed to first/last point.",
+     _schema({"name": {"type": "string"}, "device": DEV,
+              "labels": {"type": "object", "description": "exact-match label filters"},
+              "start": TIME, "end": TIME, "latest_only": {"type": "boolean"}, "limit": LIMIT}, ["name"])),
+    ("query_interface_counters", "Per-interval interface rates, errors and drops from polled counters.",
+     _schema({"device": DEV, "interface": {"type": "string"}, "start": TIME, "end": TIME, "limit": LIMIT},
+             ["device"])),
+    ("query_logs", "Device syslog (routing, VRRP, flow exporter, ...). severity 0 emerg .. 7 debug.",
+     _schema({"device": DEV, "program": {"type": "string"}, "contains": {"type": "string"},
+              "max_severity": {"type": "integer"}, "start": TIME, "end": TIME, "limit": LIMIT})),
+    ("query_flows", "Sampled flow records (1 in N packets) exported by the gateways/routers.",
+     _schema({"src": {"type": "string", "description": "IP or prefix"},
+              "dst": {"type": "string", "description": "IP or prefix"},
+              "port": {"type": "integer"}, "device": DEV, "start": TIME, "end": TIME, "limit": LIMIT})),
+    ("query_probes", "Site-to-site ping probes between LAN hosts, summarised per pair and time bucket.",
+     _schema({"src": {"type": "string"}, "dst": {"type": "string"}, "start": TIME, "end": TIME,
+              "bucket_s": {"type": "integer"}, "limit": LIMIT})),
+    ("list_vtysh_commands", "Read-only vtysh commands that can be run on a router.", _schema()),
+    ("run_vtysh_command", "Run one read-only vtysh command on a router, now.",
+     _schema({"device": DEV, "command": {"type": "string"}}, ["device", "command"])),
+    ("submit_diagnosis", "Submit the final diagnosis (once). Use the categories given.",
+     _schema({
+         "status": {"type": "string", "enum": ["ongoing", "resolved", "no_fault"],
+                    "description": "is the customer-facing problem still present now?"},
+         "causes": {"type": "array", "items": _schema({
+             "device": {"type": "string"},
+             "category": {"type": "string", "enum": CATEGORIES},
+             "description": {"type": "string"}}, ["device", "category", "description"])},
+         "summary": {"type": "string"},
+         "recommended_actions": {"type": "array", "items": {"type": "string"}},
+         "confidence": {"type": "number", "minimum": 0, "maximum": 1}},
+         ["status", "causes", "summary", "recommended_actions"])),
+]
+
+
+class Server:
+    def __init__(self, run_dir, session=None, now_s=None):
+        self.run = Run(run_dir, now_s)
+        self.session = session or time.strftime("s%Y%m%dT%H%M%SZ", time.gmtime())
+        self.out = os.path.join(run_dir, "agent", self.session)
+        os.makedirs(self.out, exist_ok=True)
+        self.calls = open(os.path.join(self.out, "calls.jsonl"), "a", buffering=1)
+        self.n = 0
+
+    def call(self, name, args):
+        args = args or {}
+        t = time.time()
+        try:
+            if name == "submit_diagnosis":
+                result = self._submit(args)
+            elif name in {t_[0] for t_ in TOOLS}:
+                result = getattr(self.run, name)(**args)
+            else:
+                raise ToolError(f"unknown tool {name!r}")
+            err = None
+        except ToolError as e:
+            result, err = None, str(e)
+        except TypeError as e:          # bad or missing arguments
+            result, err = None, f"bad arguments: {e}"
+        self.n += 1
+        text = json.dumps(result, separators=(",", ":")) if err is None else err
+        self.calls.write(json.dumps({"seq": self.n, "ts": round(t, 3), "tool": name, "args": args,
+                                     "error": err, "result_chars": len(text),
+                                     "truncated": bool(isinstance(result, dict) and result.get("truncated"))})
+                         + "\n")
+        return text, err is not None
+
+    def _submit(self, args):
+        p = os.path.join(self.out, "diagnosis.json")
+        if os.path.exists(p):
+            raise ToolError("a diagnosis was already submitted in this session")
+        for c in args.get("causes", []):
+            if c.get("category") not in CATEGORIES:
+                raise ToolError(f"unknown category {c.get('category')!r}")
+        with open(p, "w") as f:
+            json.dump(dict(args, submitted_at=time.time(), tool_calls_before=self.n), f, indent=1)
+        return {"accepted": True}
+
+    # ---------------------------------------------------------------- MCP
+    def handle(self, msg):
+        mid, method = msg.get("id"), msg.get("method")
+        if mid is None:
+            return None                       # notification
+        if method == "initialize":
+            res = {"protocolVersion": msg.get("params", {}).get("protocolVersion", PROTOCOL),
+                   "capabilities": {"tools": {}},
+                   "serverInfo": {"name": "netops", "version": "0.1"},
+                   "instructions": "Network operations tools for one incident. Clock is frozen at "
+                                   "the analysis time. Finish with submit_diagnosis."}
+        elif method == "ping":
+            res = {}
+        elif method == "tools/list":
+            res = {"tools": [{"name": n, "description": d, "inputSchema": s} for n, d, s in TOOLS]}
+        elif method == "tools/call":
+            p = msg.get("params", {})
+            text, is_err = self.call(p.get("name"), p.get("arguments"))
+            res = {"content": [{"type": "text", "text": text}], "isError": is_err}
+        else:
+            return {"jsonrpc": "2.0", "id": mid, "error": {"code": -32601, "message": f"unknown method {method}"}}
+        return {"jsonrpc": "2.0", "id": mid, "result": res}
+
+    def serve(self):
+        for line in sys.stdin:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                msg = json.loads(line)
+            except ValueError:
+                resp = {"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "parse error"}}
+            else:
+                resp = self.handle(msg)
+            if resp is not None:
+                sys.stdout.write(json.dumps(resp) + "\n")
+                sys.stdout.flush()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("run_dir")
+    ap.add_argument("--session")
+    ap.add_argument("--now-s", type=float, help="override the analysis time (s after traffic start)")
+    ap.add_argument("--call", help="call one tool and print the result")
+    ap.add_argument("args", nargs="?", default="{}")
+    a = ap.parse_intermixed_args()
+    srv = Server(a.run_dir, a.session or ("cli" if a.call else None), a.now_s)
+    if a.call:
+        text, err = srv.call(a.call, json.loads(a.args))
+        try:
+            print(json.dumps(json.loads(text), indent=1))
+        except ValueError:
+            print(text)
+        sys.exit(1 if err else 0)
+    srv.serve()
+
+
+if __name__ == "__main__":
+    main()

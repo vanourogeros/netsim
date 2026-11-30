@@ -1,0 +1,22 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aaa-1",
+   "category": "mtu_mismatch",
+   "description": "After the restart at about 13:56:52 UTC, aaa-1 tunnel interfaces gre1, gre3, gre11 and gre12 have MTU 1400, while the peer tunnels checked (hq-1, aab-1) and aaa-2 use 1476. OSPF on gre1 (to hq-1) and gre11 (to aab-1) is stuck in ExStart/Exchange, with aaa-1 logging 'Neighbor MTU 1476 is larger than MTU 1400'. No routes are exchanged, so hq-1 and aab-1 have no route to 172.16.2.0/24 and aaa-1 has no OSPF routes to remote LANs. Both adjacencies reached Full before the restart (13:55:44)."
+  }
+ ],
+ "summary": "Site aaa is still unreachable from HQ and the other sites. A power event restarted the site (aaa-1 daemons came back at 13:56:52, aaa-2 at 13:57:02). aaa-1 resumed VRRP master at 13:56:55 with tunnel MTU 1400 on all four GRE tunnels, against 1476 on the peers. Tunnel monitors show up and the LAN/WAN interfaces are up, so the gateway looks healthy, but the OSPF database exchange with hq-1 and aab-1 never completes. host1 to host2 probes show 100% loss from 13:56:40 through 13:57:50, while host1 to host3 and host4 are clean. The absence of neighbors on gre3 and gre12 is expected, because the far ends are backup gateways with passive tunnels. The source of the 1400 value is inferred to be boot-time or non-persisted interface settings; it is not visible in the central FRR config.",
+ "recommended_actions": [
+  "Set MTU 1476 on aaa-1 gre1, gre3, gre11 and gre12 (e.g. 'ip link set dev gre1 mtu 1476' for each).",
+  "Find and fix where MTU 1400 comes from in aaa-1's boot or startup network configuration, so the next reboot does not bring it back.",
+  "Verify OSPF reaches Full on gre1 and gre11, that hq-1 has a route to 172.16.2.0/24, and that host1 to host2 probes recover.",
+  "If the MTU fix is delayed, consider a controlled VRRP failover to aaa-2 (tunnel MTU 1476) after checking its health.",
+  "Do not use 'ip ospf mtu-ignore' as the fix; it hides the mismatch.",
+  "Separately, check aac-1 regional-secondary tunnels t15 and t16, which show down for the whole available telemetry window (not related to this ticket)."
+ ],
+ "confidence": 0.97,
+ "submitted_at": 1796047273.7386415,
+ "tool_calls_before": 35
+}
