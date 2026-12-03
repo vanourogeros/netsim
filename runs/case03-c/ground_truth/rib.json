@@ -1,0 +1,8883 @@
+{
+ "hq-1": {
+  "0.0.0.0/0": [
+   {
+    "prefix": "0.0.0.0/0",
+    "prefixLen": 0,
+    "protocol": "kernel",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 14,
+    "installedNexthopGroupId": 14,
+    "receivedNexthopGroupId": 14,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "198.18.1.1",
+      "afi": "ipv4",
+      "interfaceIndex": 1100,
+      "interfaceName": "eth2",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.2/31": [
+   {
+    "prefix": "10.100.0.2/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 100,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 21,
+    "receivedNexthopGroupId": 21,
+    "uptime": "00:00:14",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 6,
+      "interfaceName": "gre1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.100.0.2/31",
+    "prefixLen": 31,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 21,
+    "installedNexthopGroupId": 21,
+    "receivedNexthopGroupId": 21,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 6,
+      "interfaceName": "gre1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.2/32": [
+   {
+    "prefix": "10.100.0.2/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 21,
+    "installedNexthopGroupId": 21,
+    "receivedNexthopGroupId": 21,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 6,
+      "interfaceName": "gre1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.4/31": [
+   {
+    "prefix": "10.100.0.4/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 100,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 22,
+    "receivedNexthopGroupId": 22,
+    "uptime": "00:00:14",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 7,
+      "interfaceName": "gre2",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.100.0.4/31",
+    "prefixLen": 31,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 22,
+    "installedNexthopGroupId": 22,
+    "receivedNexthopGroupId": 22,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 7,
+      "interfaceName": "gre2",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.4/32": [
+   {
+    "prefix": "10.100.0.4/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 22,
+    "installedNexthopGroupId": 22,
+    "receivedNexthopGroupId": 22,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 7,
+      "interfaceName": "gre2",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.6/31": [
+   {
+    "prefix": "10.100.0.6/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 200,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 62,
+    "installedNexthopGroupId": 62,
+    "receivedNexthopGroupId": 62,
+    "uptime": "00:00:05",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.3",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.10/31": [
+   {
+    "prefix": "10.100.0.10/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 100,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 29,
+    "receivedNexthopGroupId": 29,
+    "uptime": "00:00:14",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 8,
+      "interfaceName": "gre5",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.100.0.10/31",
+    "prefixLen": 31,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 29,
+    "installedNexthopGroupId": 29,
+    "receivedNexthopGroupId": 29,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 8,
+      "interfaceName": "gre5",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.10/32": [
+   {
+    "prefix": "10.100.0.10/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 29,
+    "installedNexthopGroupId": 29,
+    "receivedNexthopGroupId": 29,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 8,
+      "interfaceName": "gre5",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.12/31": [
+   {
+    "prefix": "10.100.0.12/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 100,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 30,
+    "receivedNexthopGroupId": 30,
+    "uptime": "00:00:14",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 9,
+      "interfaceName": "gre6",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.100.0.12/31",
+    "prefixLen": 31,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 30,
+    "installedNexthopGroupId": 30,
+    "receivedNexthopGroupId": 30,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 9,
+      "interfaceName": "gre6",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.12/32": [
+   {
+    "prefix": "10.100.0.12/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 30,
+    "installedNexthopGroupId": 30,
+    "receivedNexthopGroupId": 30,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 9,
+      "interfaceName": "gre6",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.14/31": [
+   {
+    "prefix": "10.100.0.14/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 200,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 58,
+    "installedNexthopGroupId": 58,
+    "receivedNexthopGroupId": 58,
+    "uptime": "00:00:05",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.11",
+      "afi": "ipv4",
+      "interfaceIndex": 8,
+      "interfaceName": "gre5",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.18/31": [
+   {
+    "prefix": "10.100.0.18/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 100,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 37,
+    "receivedNexthopGroupId": 37,
+    "uptime": "00:00:14",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 10,
+      "interfaceName": "gre9",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.100.0.18/31",
+    "prefixLen": 31,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 37,
+    "installedNexthopGroupId": 37,
+    "receivedNexthopGroupId": 37,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 10,
+      "interfaceName": "gre9",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.18/32": [
+   {
+    "prefix": "10.100.0.18/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 37,
+    "installedNexthopGroupId": 37,
+    "receivedNexthopGroupId": 37,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 10,
+      "interfaceName": "gre9",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.20/31": [
+   {
+    "prefix": "10.100.0.20/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 200,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 65,
+    "installedNexthopGroupId": 65,
+    "receivedNexthopGroupId": 65,
+    "uptime": "00:00:05",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.19",
+      "afi": "ipv4",
+      "interfaceIndex": 10,
+      "interfaceName": "gre9",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.22/31": [
+   {
+    "prefix": "10.100.0.22/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 250,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 2,
+    "internalNextHopActiveNum": 2,
+    "nexthopGroupId": 63,
+    "installedNexthopGroupId": 63,
+    "receivedNexthopGroupId": 63,
+    "uptime": "00:00:05",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.3",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre1",
+      "active": true,
+      "weight": 1
+     },
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.11",
+      "afi": "ipv4",
+      "interfaceIndex": 8,
+      "interfaceName": "gre5",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.24/31": [
+   {
+    "prefix": "10.100.0.24/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 250,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 62,
+    "installedNexthopGroupId": 62,
+    "receivedNexthopGroupId": 62,
+    "uptime": "00:00:05",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.3",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.26/31": [
+   {
+    "prefix": "10.100.0.26/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 250,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 58,
+    "installedNexthopGroupId": 58,
+    "receivedNexthopGroupId": 58,
+    "uptime": "00:00:05",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.11",
+      "afi": "ipv4",
+      "interfaceIndex": 8,
+      "interfaceName": "gre5",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.30/31": [
+   {
+    "prefix": "10.100.0.30/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 200,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 38,
+    "receivedNexthopGroupId": 38,
+    "uptime": "00:00:14",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 11,
+      "interfaceName": "gre15",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.100.0.30/31",
+    "prefixLen": 31,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 38,
+    "installedNexthopGroupId": 38,
+    "receivedNexthopGroupId": 38,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 11,
+      "interfaceName": "gre15",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.30/32": [
+   {
+    "prefix": "10.100.0.30/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 38,
+    "installedNexthopGroupId": 38,
+    "receivedNexthopGroupId": 38,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 11,
+      "interfaceName": "gre15",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.32/31": [
+   {
+    "prefix": "10.100.0.32/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 300,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 65,
+    "installedNexthopGroupId": 65,
+    "receivedNexthopGroupId": 65,
+    "uptime": "00:00:05",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.19",
+      "afi": "ipv4",
+      "interfaceIndex": 10,
+      "interfaceName": "gre9",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.255.0.1/32": [
+   {
+    "prefix": "10.255.0.1/32",
+    "prefixLen": 32,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 0,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 6,
+    "receivedNexthopGroupId": 6,
+    "uptime": "00:00:14",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1,
+      "interfaceName": "lo",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.255.0.1/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 6,
+    "receivedNexthopGroupId": 6,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1,
+      "interfaceName": "lo",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.255.0.1/32",
+    "prefixLen": 32,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 6,
+    "installedNexthopGroupId": 6,
+    "receivedNexthopGroupId": 6,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1,
+      "interfaceName": "lo",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.255.0.3/32": [
+   {
+    "prefix": "10.255.0.3/32",
+    "prefixLen": 32,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 100,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 62,
+    "installedNexthopGroupId": 62,
+    "receivedNexthopGroupId": 62,
+    "uptime": "00:00:05",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.3",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.255.0.5/32": [
+   {
+    "prefix": "10.255.0.5/32",
+    "prefixLen": 32,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 100,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 58,
+    "installedNexthopGroupId": 58,
+    "receivedNexthopGroupId": 58,
+    "uptime": "00:00:05",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.11",
+      "afi": "ipv4",
+      "interfaceIndex": 8,
+      "interfaceName": "gre5",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.255.0.7/32": [
+   {
+    "prefix": "10.255.0.7/32",
+    "prefixLen": 32,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 100,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 65,
+    "installedNexthopGroupId": 65,
+    "receivedNexthopGroupId": 65,
+    "uptime": "00:00:05",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.19",
+      "afi": "ipv4",
+      "interfaceIndex": 10,
+      "interfaceName": "gre9",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "172.16.1.0/24": [
+   {
+    "prefix": "172.16.1.0/24",
+    "prefixLen": 24,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 11,
+    "installedNexthopGroupId": 11,
+    "receivedNexthopGroupId": 11,
+    "uptime": "00:00:14",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1118,
+      "interfaceName": "eth1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "172.16.1.0/24",
+    "prefixLen": 24,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 10,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 11,
+    "receivedNexthopGroupId": 11,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1118,
+      "interfaceName": "eth1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "172.16.1.2/32": [
+   {
+    "prefix": "172.16.1.2/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 11,
+    "installedNexthopGroupId": 11,
+    "receivedNexthopGroupId": 11,
+    "uptime": "00:00:14",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1118,
+      "interfaceName": "eth1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "172.16.1.2/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 11,
+    "installedNexthopGroupId": 11,
+    "receivedNexthopGroupId": 11,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1118,
+      "interfaceName": "eth1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "172.16.2.0/24": [
+   {
+    "prefix": "172.16.2.0/24",
+    "prefixLen": 24,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 110,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 62,
+    "installedNexthopGroupId": 62,
+    "receivedNexthopGroupId": 62,
+    "uptime": "00:00:05",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.3",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "172.16.3.0/24": [
+   {
+    "prefix": "172.16.3.0/24",
+    "prefixLen": 24,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 110,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 58,
+    "installedNexthopGroupId": 58,
+    "receivedNexthopGroupId": 58,
+    "uptime": "00:00:05",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.11",
+      "afi": "ipv4",
+      "interfaceIndex": 8,
+      "interfaceName": "gre5",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "172.16.4.0/24": [
+   {
+    "prefix": "172.16.4.0/24",
+    "prefixLen": 24,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 110,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 65,
+    "installedNexthopGroupId": 65,
+    "receivedNexthopGroupId": 65,
+    "uptime": "00:00:05",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.19",
+      "afi": "ipv4",
+      "interfaceIndex": 10,
+      "interfaceName": "gre9",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "192.168.250.0/24": [
+   {
+    "prefix": "192.168.250.0/24",
+    "prefixLen": 24,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 3,
+    "installedNexthopGroupId": 3,
+    "receivedNexthopGroupId": 3,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 5,
+      "interfaceName": "eth0",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "192.168.250.11/32": [
+   {
+    "prefix": "192.168.250.11/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 3,
+    "installedNexthopGroupId": 3,
+    "receivedNexthopGroupId": 3,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 5,
+      "interfaceName": "eth0",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "198.18.1.0/30": [
+   {
+    "prefix": "198.18.1.0/30",
+    "prefixLen": 30,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 12,
+    "installedNexthopGroupId": 12,
+    "receivedNexthopGroupId": 12,
+    "uptime": "00:00:13",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1100,
+      "interfaceName": "eth2",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "198.18.1.2/32": [
+   {
+    "prefix": "198.18.1.2/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 12,
+    "installedNexthopGroupId": 12,
+    "receivedNexthopGroupId": 12,
+    "uptime": "00:00:13",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1100,
+      "interfaceName": "eth2",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "198.18.1.2/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 12,
+    "installedNexthopGroupId": 12,
+    "receivedNexthopGroupId": 12,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1100,
+      "interfaceName": "eth2",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ]
+ },
+ "hq-2": {
+  "0.0.0.0/0": [
+   {
+    "prefix": "0.0.0.0/0",
+    "prefixLen": 0,
+    "protocol": "kernel",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 14,
+    "installedNexthopGroupId": 14,
+    "receivedNexthopGroupId": 14,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "198.18.2.1",
+      "afi": "ipv4",
+      "interfaceIndex": 1107,
+      "interfaceName": "eth2",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.6/31": [
+   {
+    "prefix": "10.100.0.6/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 100,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 21,
+    "receivedNexthopGroupId": 21,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 6,
+      "interfaceName": "gre3",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.100.0.6/31",
+    "prefixLen": 31,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 21,
+    "installedNexthopGroupId": 21,
+    "receivedNexthopGroupId": 21,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 6,
+      "interfaceName": "gre3",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.6/32": [
+   {
+    "prefix": "10.100.0.6/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 21,
+    "installedNexthopGroupId": 21,
+    "receivedNexthopGroupId": 21,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 6,
+      "interfaceName": "gre3",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.8/31": [
+   {
+    "prefix": "10.100.0.8/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 100,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 22,
+    "receivedNexthopGroupId": 22,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 7,
+      "interfaceName": "gre4",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.100.0.8/31",
+    "prefixLen": 31,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 22,
+    "installedNexthopGroupId": 22,
+    "receivedNexthopGroupId": 22,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 7,
+      "interfaceName": "gre4",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.8/32": [
+   {
+    "prefix": "10.100.0.8/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 22,
+    "installedNexthopGroupId": 22,
+    "receivedNexthopGroupId": 22,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 7,
+      "interfaceName": "gre4",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.14/31": [
+   {
+    "prefix": "10.100.0.14/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 100,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 29,
+    "receivedNexthopGroupId": 29,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 8,
+      "interfaceName": "gre7",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.100.0.14/31",
+    "prefixLen": 31,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 29,
+    "installedNexthopGroupId": 29,
+    "receivedNexthopGroupId": 29,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 8,
+      "interfaceName": "gre7",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.14/32": [
+   {
+    "prefix": "10.100.0.14/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 29,
+    "installedNexthopGroupId": 29,
+    "receivedNexthopGroupId": 29,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 8,
+      "interfaceName": "gre7",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.16/31": [
+   {
+    "prefix": "10.100.0.16/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 100,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 30,
+    "receivedNexthopGroupId": 30,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 9,
+      "interfaceName": "gre8",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.100.0.16/31",
+    "prefixLen": 31,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 30,
+    "installedNexthopGroupId": 30,
+    "receivedNexthopGroupId": 30,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 9,
+      "interfaceName": "gre8",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.16/32": [
+   {
+    "prefix": "10.100.0.16/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 30,
+    "installedNexthopGroupId": 30,
+    "receivedNexthopGroupId": 30,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 9,
+      "interfaceName": "gre8",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.20/31": [
+   {
+    "prefix": "10.100.0.20/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 100,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 41,
+    "receivedNexthopGroupId": 41,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 10,
+      "interfaceName": "gre10",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.100.0.20/31",
+    "prefixLen": 31,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 41,
+    "installedNexthopGroupId": 41,
+    "receivedNexthopGroupId": 41,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 10,
+      "interfaceName": "gre10",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.20/32": [
+   {
+    "prefix": "10.100.0.20/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 41,
+    "installedNexthopGroupId": 41,
+    "receivedNexthopGroupId": 41,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 10,
+      "interfaceName": "gre10",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.32/31": [
+   {
+    "prefix": "10.100.0.32/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 200,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 42,
+    "receivedNexthopGroupId": 42,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 11,
+      "interfaceName": "gre16",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.100.0.32/31",
+    "prefixLen": 31,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 42,
+    "installedNexthopGroupId": 42,
+    "receivedNexthopGroupId": 42,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 11,
+      "interfaceName": "gre16",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.32/32": [
+   {
+    "prefix": "10.100.0.32/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 42,
+    "installedNexthopGroupId": 42,
+    "receivedNexthopGroupId": 42,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 11,
+      "interfaceName": "gre16",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.255.0.2/32": [
+   {
+    "prefix": "10.255.0.2/32",
+    "prefixLen": 32,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 0,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 6,
+    "receivedNexthopGroupId": 6,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1,
+      "interfaceName": "lo",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.255.0.2/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 6,
+    "receivedNexthopGroupId": 6,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1,
+      "interfaceName": "lo",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.255.0.2/32",
+    "prefixLen": 32,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 6,
+    "installedNexthopGroupId": 6,
+    "receivedNexthopGroupId": 6,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1,
+      "interfaceName": "lo",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "172.16.1.0/24": [
+   {
+    "prefix": "172.16.1.0/24",
+    "prefixLen": 24,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 11,
+    "installedNexthopGroupId": 11,
+    "receivedNexthopGroupId": 11,
+    "uptime": "00:00:14",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1124,
+      "interfaceName": "eth1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "172.16.1.0/24",
+    "prefixLen": 24,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 10,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 11,
+    "receivedNexthopGroupId": 11,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1124,
+      "interfaceName": "eth1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "172.16.1.3/32": [
+   {
+    "prefix": "172.16.1.3/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 11,
+    "installedNexthopGroupId": 11,
+    "receivedNexthopGroupId": 11,
+    "uptime": "00:00:14",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1124,
+      "interfaceName": "eth1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "172.16.1.3/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 11,
+    "installedNexthopGroupId": 11,
+    "receivedNexthopGroupId": 11,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1124,
+      "interfaceName": "eth1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "192.168.250.0/24": [
+   {
+    "prefix": "192.168.250.0/24",
+    "prefixLen": 24,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 3,
+    "installedNexthopGroupId": 3,
+    "receivedNexthopGroupId": 3,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 5,
+      "interfaceName": "eth0",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "192.168.250.12/32": [
+   {
+    "prefix": "192.168.250.12/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 3,
+    "installedNexthopGroupId": 3,
+    "receivedNexthopGroupId": 3,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 5,
+      "interfaceName": "eth0",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "198.18.2.0/30": [
+   {
+    "prefix": "198.18.2.0/30",
+    "prefixLen": 30,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 12,
+    "installedNexthopGroupId": 12,
+    "receivedNexthopGroupId": 12,
+    "uptime": "00:00:13",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1107,
+      "interfaceName": "eth2",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "198.18.2.2/32": [
+   {
+    "prefix": "198.18.2.2/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 12,
+    "installedNexthopGroupId": 12,
+    "receivedNexthopGroupId": 12,
+    "uptime": "00:00:13",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1107,
+      "interfaceName": "eth2",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "198.18.2.2/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 12,
+    "installedNexthopGroupId": 12,
+    "receivedNexthopGroupId": 12,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1107,
+      "interfaceName": "eth2",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ]
+ },
+ "aaa-1": {
+  "0.0.0.0/0": [
+   {
+    "prefix": "0.0.0.0/0",
+    "prefixLen": 0,
+    "protocol": "kernel",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 14,
+    "installedNexthopGroupId": 14,
+    "receivedNexthopGroupId": 14,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "198.18.3.1",
+      "afi": "ipv4",
+      "interfaceIndex": 1111,
+      "interfaceName": "eth2",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.2/31": [
+   {
+    "prefix": "10.100.0.2/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 100,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 21,
+    "receivedNexthopGroupId": 21,
+    "uptime": "00:00:14",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 6,
+      "interfaceName": "gre1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.100.0.2/31",
+    "prefixLen": 31,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 21,
+    "installedNexthopGroupId": 21,
+    "receivedNexthopGroupId": 21,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 6,
+      "interfaceName": "gre1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.3/32": [
+   {
+    "prefix": "10.100.0.3/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 21,
+    "installedNexthopGroupId": 21,
+    "receivedNexthopGroupId": 21,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 6,
+      "interfaceName": "gre1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.4/31": [
+   {
+    "prefix": "10.100.0.4/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 200,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 50,
+    "installedNexthopGroupId": 50,
+    "receivedNexthopGroupId": 50,
+    "uptime": "00:00:05",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.2",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.6/31": [
+   {
+    "prefix": "10.100.0.6/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 100,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 22,
+    "receivedNexthopGroupId": 22,
+    "uptime": "00:00:14",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 7,
+      "interfaceName": "gre3",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.100.0.6/31",
+    "prefixLen": 31,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 22,
+    "installedNexthopGroupId": 22,
+    "receivedNexthopGroupId": 22,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 7,
+      "interfaceName": "gre3",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.7/32": [
+   {
+    "prefix": "10.100.0.7/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 22,
+    "installedNexthopGroupId": 22,
+    "receivedNexthopGroupId": 22,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 7,
+      "interfaceName": "gre3",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.10/31": [
+   {
+    "prefix": "10.100.0.10/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 200,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 50,
+    "installedNexthopGroupId": 50,
+    "receivedNexthopGroupId": 50,
+    "uptime": "00:00:05",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.2",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.12/31": [
+   {
+    "prefix": "10.100.0.12/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 200,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 50,
+    "installedNexthopGroupId": 50,
+    "receivedNexthopGroupId": 50,
+    "uptime": "00:00:05",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.2",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.14/31": [
+   {
+    "prefix": "10.100.0.14/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 250,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 48,
+    "installedNexthopGroupId": 48,
+    "receivedNexthopGroupId": 48,
+    "uptime": "00:00:05",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.23",
+      "afi": "ipv4",
+      "interfaceIndex": 8,
+      "interfaceName": "gre11",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.18/31": [
+   {
+    "prefix": "10.100.0.18/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 200,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 50,
+    "installedNexthopGroupId": 50,
+    "receivedNexthopGroupId": 50,
+    "uptime": "00:00:05",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.2",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.20/31": [
+   {
+    "prefix": "10.100.0.20/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 300,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 50,
+    "installedNexthopGroupId": 50,
+    "receivedNexthopGroupId": 50,
+    "uptime": "00:00:05",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.2",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.22/31": [
+   {
+    "prefix": "10.100.0.22/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 150,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 29,
+    "receivedNexthopGroupId": 29,
+    "uptime": "00:00:14",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 8,
+      "interfaceName": "gre11",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.100.0.22/31",
+    "prefixLen": 31,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 29,
+    "installedNexthopGroupId": 29,
+    "receivedNexthopGroupId": 29,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 8,
+      "interfaceName": "gre11",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.22/32": [
+   {
+    "prefix": "10.100.0.22/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 29,
+    "installedNexthopGroupId": 29,
+    "receivedNexthopGroupId": 29,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 8,
+      "interfaceName": "gre11",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.24/31": [
+   {
+    "prefix": "10.100.0.24/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 150,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 30,
+    "receivedNexthopGroupId": 30,
+    "uptime": "00:00:14",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 9,
+      "interfaceName": "gre12",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.100.0.24/31",
+    "prefixLen": 31,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 30,
+    "installedNexthopGroupId": 30,
+    "receivedNexthopGroupId": 30,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 9,
+      "interfaceName": "gre12",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.24/32": [
+   {
+    "prefix": "10.100.0.24/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 30,
+    "installedNexthopGroupId": 30,
+    "receivedNexthopGroupId": 30,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 9,
+      "interfaceName": "gre12",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.26/31": [
+   {
+    "prefix": "10.100.0.26/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 300,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 48,
+    "installedNexthopGroupId": 48,
+    "receivedNexthopGroupId": 48,
+    "uptime": "00:00:05",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.23",
+      "afi": "ipv4",
+      "interfaceIndex": 8,
+      "interfaceName": "gre11",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.30/31": [
+   {
+    "prefix": "10.100.0.30/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 300,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 50,
+    "installedNexthopGroupId": 50,
+    "receivedNexthopGroupId": 50,
+    "uptime": "00:00:05",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.2",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.32/31": [
+   {
+    "prefix": "10.100.0.32/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 400,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 50,
+    "installedNexthopGroupId": 50,
+    "receivedNexthopGroupId": 50,
+    "uptime": "00:00:05",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.2",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.255.0.1/32": [
+   {
+    "prefix": "10.255.0.1/32",
+    "prefixLen": 32,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 100,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 50,
+    "installedNexthopGroupId": 50,
+    "receivedNexthopGroupId": 50,
+    "uptime": "00:00:05",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.2",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.255.0.3/32": [
+   {
+    "prefix": "10.255.0.3/32",
+    "prefixLen": 32,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 0,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 6,
+    "receivedNexthopGroupId": 6,
+    "uptime": "00:00:14",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1,
+      "interfaceName": "lo",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.255.0.3/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 6,
+    "receivedNexthopGroupId": 6,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1,
+      "interfaceName": "lo",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.255.0.3/32",
+    "prefixLen": 32,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 6,
+    "installedNexthopGroupId": 6,
+    "receivedNexthopGroupId": 6,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1,
+      "interfaceName": "lo",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.255.0.5/32": [
+   {
+    "prefix": "10.255.0.5/32",
+    "prefixLen": 32,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 150,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 48,
+    "installedNexthopGroupId": 48,
+    "receivedNexthopGroupId": 48,
+    "uptime": "00:00:05",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.23",
+      "afi": "ipv4",
+      "interfaceIndex": 8,
+      "interfaceName": "gre11",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.255.0.7/32": [
+   {
+    "prefix": "10.255.0.7/32",
+    "prefixLen": 32,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 200,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 50,
+    "installedNexthopGroupId": 50,
+    "receivedNexthopGroupId": 50,
+    "uptime": "00:00:05",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.2",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "172.16.1.0/24": [
+   {
+    "prefix": "172.16.1.0/24",
+    "prefixLen": 24,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 110,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 50,
+    "installedNexthopGroupId": 50,
+    "receivedNexthopGroupId": 50,
+    "uptime": "00:00:05",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.2",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "172.16.2.0/24": [
+   {
+    "prefix": "172.16.2.0/24",
+    "prefixLen": 24,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 11,
+    "installedNexthopGroupId": 11,
+    "receivedNexthopGroupId": 11,
+    "uptime": "00:00:14",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1129,
+      "interfaceName": "eth1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "172.16.2.0/24",
+    "prefixLen": 24,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 10,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 11,
+    "receivedNexthopGroupId": 11,
+    "uptime": "00:00:14",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1129,
+      "interfaceName": "eth1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "172.16.2.2/32": [
+   {
+    "prefix": "172.16.2.2/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 11,
+    "installedNexthopGroupId": 11,
+    "receivedNexthopGroupId": 11,
+    "uptime": "00:00:14",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1129,
+      "interfaceName": "eth1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "172.16.2.2/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 11,
+    "installedNexthopGroupId": 11,
+    "receivedNexthopGroupId": 11,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1129,
+      "interfaceName": "eth1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "172.16.3.0/24": [
+   {
+    "prefix": "172.16.3.0/24",
+    "prefixLen": 24,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 160,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 48,
+    "installedNexthopGroupId": 48,
+    "receivedNexthopGroupId": 48,
+    "uptime": "00:00:05",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.23",
+      "afi": "ipv4",
+      "interfaceIndex": 8,
+      "interfaceName": "gre11",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "172.16.4.0/24": [
+   {
+    "prefix": "172.16.4.0/24",
+    "prefixLen": 24,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 210,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 50,
+    "installedNexthopGroupId": 50,
+    "receivedNexthopGroupId": 50,
+    "uptime": "00:00:05",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.2",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "192.168.250.0/24": [
+   {
+    "prefix": "192.168.250.0/24",
+    "prefixLen": 24,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 3,
+    "installedNexthopGroupId": 3,
+    "receivedNexthopGroupId": 3,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 5,
+      "interfaceName": "eth0",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "192.168.250.13/32": [
+   {
+    "prefix": "192.168.250.13/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 3,
+    "installedNexthopGroupId": 3,
+    "receivedNexthopGroupId": 3,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 5,
+      "interfaceName": "eth0",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "198.18.3.0/30": [
+   {
+    "prefix": "198.18.3.0/30",
+    "prefixLen": 30,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 12,
+    "installedNexthopGroupId": 12,
+    "receivedNexthopGroupId": 12,
+    "uptime": "00:00:13",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1111,
+      "interfaceName": "eth2",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "198.18.3.2/32": [
+   {
+    "prefix": "198.18.3.2/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 12,
+    "installedNexthopGroupId": 12,
+    "receivedNexthopGroupId": 12,
+    "uptime": "00:00:13",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1111,
+      "interfaceName": "eth2",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "198.18.3.2/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 12,
+    "installedNexthopGroupId": 12,
+    "receivedNexthopGroupId": 12,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1111,
+      "interfaceName": "eth2",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ]
+ },
+ "aaa-2": {
+  "0.0.0.0/0": [
+   {
+    "prefix": "0.0.0.0/0",
+    "prefixLen": 0,
+    "protocol": "kernel",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 14,
+    "installedNexthopGroupId": 14,
+    "receivedNexthopGroupId": 14,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "198.18.4.1",
+      "afi": "ipv4",
+      "interfaceIndex": 1114,
+      "interfaceName": "eth2",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.4/31": [
+   {
+    "prefix": "10.100.0.4/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 100,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 21,
+    "receivedNexthopGroupId": 21,
+    "uptime": "00:00:14",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 6,
+      "interfaceName": "gre2",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.100.0.4/31",
+    "prefixLen": 31,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 21,
+    "installedNexthopGroupId": 21,
+    "receivedNexthopGroupId": 21,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 6,
+      "interfaceName": "gre2",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.5/32": [
+   {
+    "prefix": "10.100.0.5/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 21,
+    "installedNexthopGroupId": 21,
+    "receivedNexthopGroupId": 21,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 6,
+      "interfaceName": "gre2",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.8/31": [
+   {
+    "prefix": "10.100.0.8/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 100,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 22,
+    "receivedNexthopGroupId": 22,
+    "uptime": "00:00:14",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 7,
+      "interfaceName": "gre4",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.100.0.8/31",
+    "prefixLen": 31,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 22,
+    "installedNexthopGroupId": 22,
+    "receivedNexthopGroupId": 22,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 7,
+      "interfaceName": "gre4",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.9/32": [
+   {
+    "prefix": "10.100.0.9/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 22,
+    "installedNexthopGroupId": 22,
+    "receivedNexthopGroupId": 22,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 7,
+      "interfaceName": "gre4",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.26/31": [
+   {
+    "prefix": "10.100.0.26/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 150,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 29,
+    "receivedNexthopGroupId": 29,
+    "uptime": "00:00:14",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 8,
+      "interfaceName": "gre13",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.100.0.26/31",
+    "prefixLen": 31,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 29,
+    "installedNexthopGroupId": 29,
+    "receivedNexthopGroupId": 29,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 8,
+      "interfaceName": "gre13",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.26/32": [
+   {
+    "prefix": "10.100.0.26/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 29,
+    "installedNexthopGroupId": 29,
+    "receivedNexthopGroupId": 29,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 8,
+      "interfaceName": "gre13",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.28/31": [
+   {
+    "prefix": "10.100.0.28/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 150,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 30,
+    "receivedNexthopGroupId": 30,
+    "uptime": "00:00:14",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 9,
+      "interfaceName": "gre14",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.100.0.28/31",
+    "prefixLen": 31,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 30,
+    "installedNexthopGroupId": 30,
+    "receivedNexthopGroupId": 30,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 9,
+      "interfaceName": "gre14",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.28/32": [
+   {
+    "prefix": "10.100.0.28/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 30,
+    "installedNexthopGroupId": 30,
+    "receivedNexthopGroupId": 30,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 9,
+      "interfaceName": "gre14",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.255.0.4/32": [
+   {
+    "prefix": "10.255.0.4/32",
+    "prefixLen": 32,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 0,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 6,
+    "receivedNexthopGroupId": 6,
+    "uptime": "00:00:14",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1,
+      "interfaceName": "lo",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.255.0.4/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 6,
+    "receivedNexthopGroupId": 6,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1,
+      "interfaceName": "lo",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.255.0.4/32",
+    "prefixLen": 32,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 6,
+    "installedNexthopGroupId": 6,
+    "receivedNexthopGroupId": 6,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1,
+      "interfaceName": "lo",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "172.16.2.0/24": [
+   {
+    "prefix": "172.16.2.0/24",
+    "prefixLen": 24,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 11,
+    "installedNexthopGroupId": 11,
+    "receivedNexthopGroupId": 11,
+    "uptime": "00:00:14",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1134,
+      "interfaceName": "eth1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "172.16.2.0/24",
+    "prefixLen": 24,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 10,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 11,
+    "receivedNexthopGroupId": 11,
+    "uptime": "00:00:14",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1134,
+      "interfaceName": "eth1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "172.16.2.3/32": [
+   {
+    "prefix": "172.16.2.3/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 11,
+    "installedNexthopGroupId": 11,
+    "receivedNexthopGroupId": 11,
+    "uptime": "00:00:14",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1134,
+      "interfaceName": "eth1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "172.16.2.3/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 11,
+    "installedNexthopGroupId": 11,
+    "receivedNexthopGroupId": 11,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1134,
+      "interfaceName": "eth1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "192.168.250.0/24": [
+   {
+    "prefix": "192.168.250.0/24",
+    "prefixLen": 24,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 3,
+    "installedNexthopGroupId": 3,
+    "receivedNexthopGroupId": 3,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 5,
+      "interfaceName": "eth0",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "192.168.250.14/32": [
+   {
+    "prefix": "192.168.250.14/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 3,
+    "installedNexthopGroupId": 3,
+    "receivedNexthopGroupId": 3,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 5,
+      "interfaceName": "eth0",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "198.18.4.0/30": [
+   {
+    "prefix": "198.18.4.0/30",
+    "prefixLen": 30,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 12,
+    "installedNexthopGroupId": 12,
+    "receivedNexthopGroupId": 12,
+    "uptime": "00:00:13",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1114,
+      "interfaceName": "eth2",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "198.18.4.2/32": [
+   {
+    "prefix": "198.18.4.2/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 12,
+    "installedNexthopGroupId": 12,
+    "receivedNexthopGroupId": 12,
+    "uptime": "00:00:13",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1114,
+      "interfaceName": "eth2",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "198.18.4.2/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 12,
+    "installedNexthopGroupId": 12,
+    "receivedNexthopGroupId": 12,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1114,
+      "interfaceName": "eth2",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ]
+ },
+ "aab-1": {
+  "0.0.0.0/0": [
+   {
+    "prefix": "0.0.0.0/0",
+    "prefixLen": 0,
+    "protocol": "kernel",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 14,
+    "installedNexthopGroupId": 14,
+    "receivedNexthopGroupId": 14,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "198.18.5.1",
+      "afi": "ipv4",
+      "interfaceIndex": 1110,
+      "interfaceName": "eth2",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.2/31": [
+   {
+    "prefix": "10.100.0.2/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 200,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 46,
+    "installedNexthopGroupId": 46,
+    "receivedNexthopGroupId": 46,
+    "uptime": "00:00:06",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.10",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre5",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.4/31": [
+   {
+    "prefix": "10.100.0.4/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 200,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 46,
+    "installedNexthopGroupId": 46,
+    "receivedNexthopGroupId": 46,
+    "uptime": "00:00:06",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.10",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre5",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.6/31": [
+   {
+    "prefix": "10.100.0.6/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 250,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 48,
+    "installedNexthopGroupId": 48,
+    "receivedNexthopGroupId": 48,
+    "uptime": "00:00:01",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.22",
+      "afi": "ipv4",
+      "interfaceIndex": 8,
+      "interfaceName": "gre11",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.10/31": [
+   {
+    "prefix": "10.100.0.10/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 100,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 21,
+    "receivedNexthopGroupId": 21,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 6,
+      "interfaceName": "gre5",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.100.0.10/31",
+    "prefixLen": 31,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 21,
+    "installedNexthopGroupId": 21,
+    "receivedNexthopGroupId": 21,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 6,
+      "interfaceName": "gre5",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.11/32": [
+   {
+    "prefix": "10.100.0.11/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 21,
+    "installedNexthopGroupId": 21,
+    "receivedNexthopGroupId": 21,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 6,
+      "interfaceName": "gre5",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.12/31": [
+   {
+    "prefix": "10.100.0.12/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 200,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 46,
+    "installedNexthopGroupId": 46,
+    "receivedNexthopGroupId": 46,
+    "uptime": "00:00:06",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.10",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre5",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.14/31": [
+   {
+    "prefix": "10.100.0.14/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 100,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 25,
+    "receivedNexthopGroupId": 25,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 7,
+      "interfaceName": "gre7",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.100.0.14/31",
+    "prefixLen": 31,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 25,
+    "installedNexthopGroupId": 25,
+    "receivedNexthopGroupId": 25,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 7,
+      "interfaceName": "gre7",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.15/32": [
+   {
+    "prefix": "10.100.0.15/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 25,
+    "installedNexthopGroupId": 25,
+    "receivedNexthopGroupId": 25,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 7,
+      "interfaceName": "gre7",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.18/31": [
+   {
+    "prefix": "10.100.0.18/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 200,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 46,
+    "installedNexthopGroupId": 46,
+    "receivedNexthopGroupId": 46,
+    "uptime": "00:00:06",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.10",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre5",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.20/31": [
+   {
+    "prefix": "10.100.0.20/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 300,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 46,
+    "installedNexthopGroupId": 46,
+    "receivedNexthopGroupId": 46,
+    "uptime": "00:00:01",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.10",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre5",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.22/31": [
+   {
+    "prefix": "10.100.0.22/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 150,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 27,
+    "receivedNexthopGroupId": 27,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 8,
+      "interfaceName": "gre11",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.100.0.22/31",
+    "prefixLen": 31,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 27,
+    "installedNexthopGroupId": 27,
+    "receivedNexthopGroupId": 27,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 8,
+      "interfaceName": "gre11",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.23/32": [
+   {
+    "prefix": "10.100.0.23/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 27,
+    "installedNexthopGroupId": 27,
+    "receivedNexthopGroupId": 27,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 8,
+      "interfaceName": "gre11",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.24/31": [
+   {
+    "prefix": "10.100.0.24/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 300,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 48,
+    "installedNexthopGroupId": 48,
+    "receivedNexthopGroupId": 48,
+    "uptime": "00:00:01",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.22",
+      "afi": "ipv4",
+      "interfaceIndex": 8,
+      "interfaceName": "gre11",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.26/31": [
+   {
+    "prefix": "10.100.0.26/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 150,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 31,
+    "receivedNexthopGroupId": 31,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 9,
+      "interfaceName": "gre13",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.100.0.26/31",
+    "prefixLen": 31,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 31,
+    "installedNexthopGroupId": 31,
+    "receivedNexthopGroupId": 31,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 9,
+      "interfaceName": "gre13",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.27/32": [
+   {
+    "prefix": "10.100.0.27/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 31,
+    "installedNexthopGroupId": 31,
+    "receivedNexthopGroupId": 31,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 9,
+      "interfaceName": "gre13",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.30/31": [
+   {
+    "prefix": "10.100.0.30/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 300,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 46,
+    "installedNexthopGroupId": 46,
+    "receivedNexthopGroupId": 46,
+    "uptime": "00:00:06",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.10",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre5",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.32/31": [
+   {
+    "prefix": "10.100.0.32/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 400,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 46,
+    "installedNexthopGroupId": 46,
+    "receivedNexthopGroupId": 46,
+    "uptime": "00:00:01",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.10",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre5",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.255.0.1/32": [
+   {
+    "prefix": "10.255.0.1/32",
+    "prefixLen": 32,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 100,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 46,
+    "installedNexthopGroupId": 46,
+    "receivedNexthopGroupId": 46,
+    "uptime": "00:00:06",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.10",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre5",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.255.0.3/32": [
+   {
+    "prefix": "10.255.0.3/32",
+    "prefixLen": 32,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 150,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 48,
+    "installedNexthopGroupId": 48,
+    "receivedNexthopGroupId": 48,
+    "uptime": "00:00:01",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.22",
+      "afi": "ipv4",
+      "interfaceIndex": 8,
+      "interfaceName": "gre11",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.255.0.5/32": [
+   {
+    "prefix": "10.255.0.5/32",
+    "prefixLen": 32,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 0,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 6,
+    "receivedNexthopGroupId": 6,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1,
+      "interfaceName": "lo",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.255.0.5/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 6,
+    "receivedNexthopGroupId": 6,
+    "uptime": "00:00:17",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1,
+      "interfaceName": "lo",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.255.0.5/32",
+    "prefixLen": 32,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 6,
+    "installedNexthopGroupId": 6,
+    "receivedNexthopGroupId": 6,
+    "uptime": "00:00:17",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1,
+      "interfaceName": "lo",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.255.0.7/32": [
+   {
+    "prefix": "10.255.0.7/32",
+    "prefixLen": 32,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 200,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 46,
+    "installedNexthopGroupId": 46,
+    "receivedNexthopGroupId": 46,
+    "uptime": "00:00:01",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.10",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre5",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "172.16.1.0/24": [
+   {
+    "prefix": "172.16.1.0/24",
+    "prefixLen": 24,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 110,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 46,
+    "installedNexthopGroupId": 46,
+    "receivedNexthopGroupId": 46,
+    "uptime": "00:00:06",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.10",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre5",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "172.16.2.0/24": [
+   {
+    "prefix": "172.16.2.0/24",
+    "prefixLen": 24,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 160,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 48,
+    "installedNexthopGroupId": 48,
+    "receivedNexthopGroupId": 48,
+    "uptime": "00:00:01",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.22",
+      "afi": "ipv4",
+      "interfaceIndex": 8,
+      "interfaceName": "gre11",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "172.16.3.0/24": [
+   {
+    "prefix": "172.16.3.0/24",
+    "prefixLen": 24,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 11,
+    "installedNexthopGroupId": 11,
+    "receivedNexthopGroupId": 11,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1104,
+      "interfaceName": "eth1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "172.16.3.0/24",
+    "prefixLen": 24,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 10,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 11,
+    "receivedNexthopGroupId": 11,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1104,
+      "interfaceName": "eth1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "172.16.3.2/32": [
+   {
+    "prefix": "172.16.3.2/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 11,
+    "installedNexthopGroupId": 11,
+    "receivedNexthopGroupId": 11,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1104,
+      "interfaceName": "eth1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "172.16.3.2/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 11,
+    "installedNexthopGroupId": 11,
+    "receivedNexthopGroupId": 11,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1104,
+      "interfaceName": "eth1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "172.16.4.0/24": [
+   {
+    "prefix": "172.16.4.0/24",
+    "prefixLen": 24,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 210,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 46,
+    "installedNexthopGroupId": 46,
+    "receivedNexthopGroupId": 46,
+    "uptime": "00:00:01",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.10",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre5",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "192.168.250.0/24": [
+   {
+    "prefix": "192.168.250.0/24",
+    "prefixLen": 24,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 3,
+    "installedNexthopGroupId": 3,
+    "receivedNexthopGroupId": 3,
+    "uptime": "00:00:17",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 5,
+      "interfaceName": "eth0",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "192.168.250.15/32": [
+   {
+    "prefix": "192.168.250.15/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 3,
+    "installedNexthopGroupId": 3,
+    "receivedNexthopGroupId": 3,
+    "uptime": "00:00:17",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 5,
+      "interfaceName": "eth0",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "198.18.5.0/30": [
+   {
+    "prefix": "198.18.5.0/30",
+    "prefixLen": 30,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 12,
+    "installedNexthopGroupId": 12,
+    "receivedNexthopGroupId": 12,
+    "uptime": "00:00:14",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1110,
+      "interfaceName": "eth2",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "198.18.5.2/32": [
+   {
+    "prefix": "198.18.5.2/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 12,
+    "installedNexthopGroupId": 12,
+    "receivedNexthopGroupId": 12,
+    "uptime": "00:00:14",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1110,
+      "interfaceName": "eth2",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "198.18.5.2/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 12,
+    "installedNexthopGroupId": 12,
+    "receivedNexthopGroupId": 12,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1110,
+      "interfaceName": "eth2",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ]
+ },
+ "aab-2": {
+  "0.0.0.0/0": [
+   {
+    "prefix": "0.0.0.0/0",
+    "prefixLen": 0,
+    "protocol": "kernel",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 14,
+    "installedNexthopGroupId": 14,
+    "receivedNexthopGroupId": 14,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "198.18.6.1",
+      "afi": "ipv4",
+      "interfaceIndex": 1119,
+      "interfaceName": "eth2",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.12/31": [
+   {
+    "prefix": "10.100.0.12/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 100,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 21,
+    "receivedNexthopGroupId": 21,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 6,
+      "interfaceName": "gre6",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.100.0.12/31",
+    "prefixLen": 31,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 21,
+    "installedNexthopGroupId": 21,
+    "receivedNexthopGroupId": 21,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 6,
+      "interfaceName": "gre6",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.13/32": [
+   {
+    "prefix": "10.100.0.13/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 21,
+    "installedNexthopGroupId": 21,
+    "receivedNexthopGroupId": 21,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 6,
+      "interfaceName": "gre6",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.16/31": [
+   {
+    "prefix": "10.100.0.16/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 100,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 22,
+    "receivedNexthopGroupId": 22,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 7,
+      "interfaceName": "gre8",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.100.0.16/31",
+    "prefixLen": 31,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 22,
+    "installedNexthopGroupId": 22,
+    "receivedNexthopGroupId": 22,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 7,
+      "interfaceName": "gre8",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.17/32": [
+   {
+    "prefix": "10.100.0.17/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 22,
+    "installedNexthopGroupId": 22,
+    "receivedNexthopGroupId": 22,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 7,
+      "interfaceName": "gre8",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.24/31": [
+   {
+    "prefix": "10.100.0.24/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 150,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 28,
+    "receivedNexthopGroupId": 28,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 8,
+      "interfaceName": "gre12",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.100.0.24/31",
+    "prefixLen": 31,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 28,
+    "installedNexthopGroupId": 28,
+    "receivedNexthopGroupId": 28,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 8,
+      "interfaceName": "gre12",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.25/32": [
+   {
+    "prefix": "10.100.0.25/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 28,
+    "installedNexthopGroupId": 28,
+    "receivedNexthopGroupId": 28,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 8,
+      "interfaceName": "gre12",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.28/31": [
+   {
+    "prefix": "10.100.0.28/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 150,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 30,
+    "receivedNexthopGroupId": 30,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 9,
+      "interfaceName": "gre14",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.100.0.28/31",
+    "prefixLen": 31,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 30,
+    "installedNexthopGroupId": 30,
+    "receivedNexthopGroupId": 30,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 9,
+      "interfaceName": "gre14",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.29/32": [
+   {
+    "prefix": "10.100.0.29/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 30,
+    "installedNexthopGroupId": 30,
+    "receivedNexthopGroupId": 30,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 9,
+      "interfaceName": "gre14",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.255.0.6/32": [
+   {
+    "prefix": "10.255.0.6/32",
+    "prefixLen": 32,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 0,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 6,
+    "receivedNexthopGroupId": 6,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1,
+      "interfaceName": "lo",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.255.0.6/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 6,
+    "receivedNexthopGroupId": 6,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1,
+      "interfaceName": "lo",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.255.0.6/32",
+    "prefixLen": 32,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 6,
+    "installedNexthopGroupId": 6,
+    "receivedNexthopGroupId": 6,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1,
+      "interfaceName": "lo",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "172.16.3.0/24": [
+   {
+    "prefix": "172.16.3.0/24",
+    "prefixLen": 24,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 11,
+    "installedNexthopGroupId": 11,
+    "receivedNexthopGroupId": 11,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1137,
+      "interfaceName": "eth1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "172.16.3.0/24",
+    "prefixLen": 24,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 10,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 11,
+    "receivedNexthopGroupId": 11,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1137,
+      "interfaceName": "eth1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "172.16.3.3/32": [
+   {
+    "prefix": "172.16.3.3/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 11,
+    "installedNexthopGroupId": 11,
+    "receivedNexthopGroupId": 11,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1137,
+      "interfaceName": "eth1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "172.16.3.3/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 11,
+    "installedNexthopGroupId": 11,
+    "receivedNexthopGroupId": 11,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1137,
+      "interfaceName": "eth1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "192.168.250.0/24": [
+   {
+    "prefix": "192.168.250.0/24",
+    "prefixLen": 24,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 3,
+    "installedNexthopGroupId": 3,
+    "receivedNexthopGroupId": 3,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 5,
+      "interfaceName": "eth0",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "192.168.250.16/32": [
+   {
+    "prefix": "192.168.250.16/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 3,
+    "installedNexthopGroupId": 3,
+    "receivedNexthopGroupId": 3,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 5,
+      "interfaceName": "eth0",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "198.18.6.0/30": [
+   {
+    "prefix": "198.18.6.0/30",
+    "prefixLen": 30,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 12,
+    "installedNexthopGroupId": 12,
+    "receivedNexthopGroupId": 12,
+    "uptime": "00:00:14",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1119,
+      "interfaceName": "eth2",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "198.18.6.2/32": [
+   {
+    "prefix": "198.18.6.2/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 12,
+    "installedNexthopGroupId": 12,
+    "receivedNexthopGroupId": 12,
+    "uptime": "00:00:14",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1119,
+      "interfaceName": "eth2",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "198.18.6.2/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 12,
+    "installedNexthopGroupId": 12,
+    "receivedNexthopGroupId": 12,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1119,
+      "interfaceName": "eth2",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ]
+ },
+ "aac-1": {
+  "0.0.0.0/0": [
+   {
+    "prefix": "0.0.0.0/0",
+    "prefixLen": 0,
+    "protocol": "kernel",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 15,
+    "installedNexthopGroupId": 15,
+    "receivedNexthopGroupId": 15,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "198.18.7.1",
+      "afi": "ipv4",
+      "interfaceIndex": 1122,
+      "interfaceName": "eth2",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.2/31": [
+   {
+    "prefix": "10.100.0.2/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 200,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 47,
+    "installedNexthopGroupId": 47,
+    "receivedNexthopGroupId": 47,
+    "uptime": "00:00:06",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.18",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre9",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.4/31": [
+   {
+    "prefix": "10.100.0.4/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 200,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 47,
+    "installedNexthopGroupId": 47,
+    "receivedNexthopGroupId": 47,
+    "uptime": "00:00:06",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.18",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre9",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.6/31": [
+   {
+    "prefix": "10.100.0.6/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 300,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 47,
+    "installedNexthopGroupId": 47,
+    "receivedNexthopGroupId": 47,
+    "uptime": "00:00:06",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.18",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre9",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.10/31": [
+   {
+    "prefix": "10.100.0.10/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 200,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 47,
+    "installedNexthopGroupId": 47,
+    "receivedNexthopGroupId": 47,
+    "uptime": "00:00:06",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.18",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre9",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.12/31": [
+   {
+    "prefix": "10.100.0.12/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 200,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 47,
+    "installedNexthopGroupId": 47,
+    "receivedNexthopGroupId": 47,
+    "uptime": "00:00:06",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.18",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre9",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.14/31": [
+   {
+    "prefix": "10.100.0.14/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 300,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 47,
+    "installedNexthopGroupId": 47,
+    "receivedNexthopGroupId": 47,
+    "uptime": "00:00:06",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.18",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre9",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.18/31": [
+   {
+    "prefix": "10.100.0.18/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 100,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 21,
+    "receivedNexthopGroupId": 21,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 6,
+      "interfaceName": "gre9",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.100.0.18/31",
+    "prefixLen": 31,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 21,
+    "installedNexthopGroupId": 21,
+    "receivedNexthopGroupId": 21,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 6,
+      "interfaceName": "gre9",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.19/32": [
+   {
+    "prefix": "10.100.0.19/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 21,
+    "installedNexthopGroupId": 21,
+    "receivedNexthopGroupId": 21,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 6,
+      "interfaceName": "gre9",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.20/31": [
+   {
+    "prefix": "10.100.0.20/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 100,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 28,
+    "receivedNexthopGroupId": 28,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 7,
+      "interfaceName": "gre10",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.100.0.20/31",
+    "prefixLen": 31,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 28,
+    "installedNexthopGroupId": 28,
+    "receivedNexthopGroupId": 28,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 7,
+      "interfaceName": "gre10",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.21/32": [
+   {
+    "prefix": "10.100.0.21/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 28,
+    "installedNexthopGroupId": 28,
+    "receivedNexthopGroupId": 28,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 7,
+      "interfaceName": "gre10",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.22/31": [
+   {
+    "prefix": "10.100.0.22/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 350,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 47,
+    "installedNexthopGroupId": 47,
+    "receivedNexthopGroupId": 47,
+    "uptime": "00:00:06",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.18",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre9",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.24/31": [
+   {
+    "prefix": "10.100.0.24/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 350,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 47,
+    "installedNexthopGroupId": 47,
+    "receivedNexthopGroupId": 47,
+    "uptime": "00:00:06",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.18",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre9",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.26/31": [
+   {
+    "prefix": "10.100.0.26/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 350,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 47,
+    "installedNexthopGroupId": 47,
+    "receivedNexthopGroupId": 47,
+    "uptime": "00:00:06",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.18",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre9",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.30/31": [
+   {
+    "prefix": "10.100.0.30/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 200,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 29,
+    "receivedNexthopGroupId": 29,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 8,
+      "interfaceName": "gre15",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.100.0.30/31",
+    "prefixLen": 31,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 29,
+    "installedNexthopGroupId": 29,
+    "receivedNexthopGroupId": 29,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 8,
+      "interfaceName": "gre15",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.31/32": [
+   {
+    "prefix": "10.100.0.31/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 29,
+    "installedNexthopGroupId": 29,
+    "receivedNexthopGroupId": 29,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 8,
+      "interfaceName": "gre15",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.32/31": [
+   {
+    "prefix": "10.100.0.32/31",
+    "prefixLen": 31,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 200,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 33,
+    "receivedNexthopGroupId": 33,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 9,
+      "interfaceName": "gre16",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.100.0.32/31",
+    "prefixLen": 31,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 33,
+    "installedNexthopGroupId": 33,
+    "receivedNexthopGroupId": 33,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 9,
+      "interfaceName": "gre16",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.100.0.33/32": [
+   {
+    "prefix": "10.100.0.33/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 33,
+    "installedNexthopGroupId": 33,
+    "receivedNexthopGroupId": 33,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 9,
+      "interfaceName": "gre16",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.255.0.1/32": [
+   {
+    "prefix": "10.255.0.1/32",
+    "prefixLen": 32,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 100,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 47,
+    "installedNexthopGroupId": 47,
+    "receivedNexthopGroupId": 47,
+    "uptime": "00:00:06",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.18",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre9",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.255.0.3/32": [
+   {
+    "prefix": "10.255.0.3/32",
+    "prefixLen": 32,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 200,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 47,
+    "installedNexthopGroupId": 47,
+    "receivedNexthopGroupId": 47,
+    "uptime": "00:00:06",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.18",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre9",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.255.0.5/32": [
+   {
+    "prefix": "10.255.0.5/32",
+    "prefixLen": 32,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 200,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 47,
+    "installedNexthopGroupId": 47,
+    "receivedNexthopGroupId": 47,
+    "uptime": "00:00:06",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.18",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre9",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "10.255.0.7/32": [
+   {
+    "prefix": "10.255.0.7/32",
+    "prefixLen": 32,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 0,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 6,
+    "receivedNexthopGroupId": 6,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1,
+      "interfaceName": "lo",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.255.0.7/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 6,
+    "receivedNexthopGroupId": 6,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1,
+      "interfaceName": "lo",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "10.255.0.7/32",
+    "prefixLen": 32,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 6,
+    "installedNexthopGroupId": 6,
+    "receivedNexthopGroupId": 6,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1,
+      "interfaceName": "lo",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "172.16.1.0/24": [
+   {
+    "prefix": "172.16.1.0/24",
+    "prefixLen": 24,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 110,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 47,
+    "installedNexthopGroupId": 47,
+    "receivedNexthopGroupId": 47,
+    "uptime": "00:00:06",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.18",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre9",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "172.16.2.0/24": [
+   {
+    "prefix": "172.16.2.0/24",
+    "prefixLen": 24,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 210,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 47,
+    "installedNexthopGroupId": 47,
+    "receivedNexthopGroupId": 47,
+    "uptime": "00:00:06",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.18",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre9",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "172.16.3.0/24": [
+   {
+    "prefix": "172.16.3.0/24",
+    "prefixLen": 24,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 110,
+    "metric": 210,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 47,
+    "installedNexthopGroupId": 47,
+    "receivedNexthopGroupId": 47,
+    "uptime": "00:00:06",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "10.100.0.18",
+      "afi": "ipv4",
+      "interfaceIndex": 6,
+      "interfaceName": "gre9",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "172.16.4.0/24": [
+   {
+    "prefix": "172.16.4.0/24",
+    "prefixLen": 24,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 12,
+    "installedNexthopGroupId": 12,
+    "receivedNexthopGroupId": 12,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1105,
+      "interfaceName": "eth1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "172.16.4.0/24",
+    "prefixLen": 24,
+    "protocol": "ospf",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 110,
+    "metric": 10,
+    "table": 254,
+    "internalStatus": 0,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 12,
+    "receivedNexthopGroupId": 12,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1105,
+      "interfaceName": "eth1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "172.16.4.1/32": [
+   {
+    "prefix": "172.16.4.1/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 12,
+    "installedNexthopGroupId": 12,
+    "receivedNexthopGroupId": 12,
+    "uptime": "00:00:15",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1105,
+      "interfaceName": "eth1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "172.16.4.1/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 12,
+    "installedNexthopGroupId": 12,
+    "receivedNexthopGroupId": 12,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1105,
+      "interfaceName": "eth1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "192.168.250.0/24": [
+   {
+    "prefix": "192.168.250.0/24",
+    "prefixLen": 24,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 3,
+    "installedNexthopGroupId": 3,
+    "receivedNexthopGroupId": 3,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 5,
+      "interfaceName": "eth0",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "192.168.250.17/32": [
+   {
+    "prefix": "192.168.250.17/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 3,
+    "installedNexthopGroupId": 3,
+    "receivedNexthopGroupId": 3,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 5,
+      "interfaceName": "eth0",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "198.18.7.0/30": [
+   {
+    "prefix": "198.18.7.0/30",
+    "prefixLen": 30,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 13,
+    "installedNexthopGroupId": 13,
+    "receivedNexthopGroupId": 13,
+    "uptime": "00:00:14",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1122,
+      "interfaceName": "eth2",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "198.18.7.2/32": [
+   {
+    "prefix": "198.18.7.2/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 13,
+    "installedNexthopGroupId": 13,
+    "receivedNexthopGroupId": 13,
+    "uptime": "00:00:14",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1122,
+      "interfaceName": "eth2",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "198.18.7.2/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 13,
+    "installedNexthopGroupId": 13,
+    "receivedNexthopGroupId": 13,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1122,
+      "interfaceName": "eth2",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ]
+ },
+ "inet": {
+  "0.0.0.0/0": [
+   {
+    "prefix": "0.0.0.0/0",
+    "prefixLen": 0,
+    "protocol": "kernel",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 4,
+    "installedNexthopGroupId": 4,
+    "receivedNexthopGroupId": 4,
+    "uptime": "00:00:17",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "ip": "192.168.250.1",
+      "afi": "ipv4",
+      "interfaceIndex": 5,
+      "interfaceName": "eth0",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "192.168.250.0/24": [
+   {
+    "prefix": "192.168.250.0/24",
+    "prefixLen": 24,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 3,
+    "installedNexthopGroupId": 3,
+    "receivedNexthopGroupId": 3,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 5,
+      "interfaceName": "eth0",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "192.168.250.18/32": [
+   {
+    "prefix": "192.168.250.18/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 3,
+    "installedNexthopGroupId": 3,
+    "receivedNexthopGroupId": 3,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 5,
+      "interfaceName": "eth0",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "192.168.250.18/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 3,
+    "installedNexthopGroupId": 3,
+    "receivedNexthopGroupId": 3,
+    "uptime": "00:00:17",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 5,
+      "interfaceName": "eth0",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "198.18.1.0/30": [
+   {
+    "prefix": "198.18.1.0/30",
+    "prefixLen": 30,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 17,
+    "installedNexthopGroupId": 17,
+    "receivedNexthopGroupId": 17,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1101,
+      "interfaceName": "eth1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "198.18.1.1/32": [
+   {
+    "prefix": "198.18.1.1/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 17,
+    "installedNexthopGroupId": 17,
+    "receivedNexthopGroupId": 17,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1101,
+      "interfaceName": "eth1",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "198.18.2.0/30": [
+   {
+    "prefix": "198.18.2.0/30",
+    "prefixLen": 30,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 18,
+    "installedNexthopGroupId": 18,
+    "receivedNexthopGroupId": 18,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1108,
+      "interfaceName": "eth2",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "198.18.2.1/32": [
+   {
+    "prefix": "198.18.2.1/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 18,
+    "installedNexthopGroupId": 18,
+    "receivedNexthopGroupId": 18,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1108,
+      "interfaceName": "eth2",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "198.18.3.0/30": [
+   {
+    "prefix": "198.18.3.0/30",
+    "prefixLen": 30,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 19,
+    "installedNexthopGroupId": 19,
+    "receivedNexthopGroupId": 19,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1112,
+      "interfaceName": "eth3",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "198.18.3.1/32": [
+   {
+    "prefix": "198.18.3.1/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 19,
+    "installedNexthopGroupId": 19,
+    "receivedNexthopGroupId": 19,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1112,
+      "interfaceName": "eth3",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "198.18.4.0/30": [
+   {
+    "prefix": "198.18.4.0/30",
+    "prefixLen": 30,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 20,
+    "installedNexthopGroupId": 20,
+    "receivedNexthopGroupId": 20,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1115,
+      "interfaceName": "eth4",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "198.18.4.1/32": [
+   {
+    "prefix": "198.18.4.1/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 20,
+    "installedNexthopGroupId": 20,
+    "receivedNexthopGroupId": 20,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1115,
+      "interfaceName": "eth4",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "198.18.5.0/30": [
+   {
+    "prefix": "198.18.5.0/30",
+    "prefixLen": 30,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 21,
+    "installedNexthopGroupId": 21,
+    "receivedNexthopGroupId": 21,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1109,
+      "interfaceName": "eth5",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "198.18.5.1/32": [
+   {
+    "prefix": "198.18.5.1/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 21,
+    "installedNexthopGroupId": 21,
+    "receivedNexthopGroupId": 21,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1109,
+      "interfaceName": "eth5",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "198.18.6.0/30": [
+   {
+    "prefix": "198.18.6.0/30",
+    "prefixLen": 30,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 22,
+    "installedNexthopGroupId": 22,
+    "receivedNexthopGroupId": 22,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1120,
+      "interfaceName": "eth6",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "198.18.6.1/32": [
+   {
+    "prefix": "198.18.6.1/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 22,
+    "installedNexthopGroupId": 22,
+    "receivedNexthopGroupId": 22,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1120,
+      "interfaceName": "eth6",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "198.18.7.0/30": [
+   {
+    "prefix": "198.18.7.0/30",
+    "prefixLen": 30,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 23,
+    "installedNexthopGroupId": 23,
+    "receivedNexthopGroupId": 23,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1123,
+      "interfaceName": "eth7",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "198.18.7.1/32": [
+   {
+    "prefix": "198.18.7.1/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 23,
+    "installedNexthopGroupId": 23,
+    "receivedNexthopGroupId": 23,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1123,
+      "interfaceName": "eth7",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "198.18.7.4/30": [
+   {
+    "prefix": "198.18.7.4/30",
+    "prefixLen": 30,
+    "protocol": "kernel",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 0,
+    "metric": 0,
+    "table": 254,
+    "internalStatus": 2,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 0,
+    "nexthopGroupId": 16,
+    "receivedNexthopGroupId": 16,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 512,
+      "directlyConnected": true,
+      "interfaceIndex": 1127,
+      "interfaceName": "eth8",
+      "linkDown": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "198.18.255.1/32": [
+   {
+    "prefix": "198.18.255.1/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 7,
+    "receivedNexthopGroupId": 7,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1,
+      "interfaceName": "lo",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "198.18.255.1/32",
+    "prefixLen": 32,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 7,
+    "installedNexthopGroupId": 7,
+    "receivedNexthopGroupId": 7,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1,
+      "interfaceName": "lo",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "198.18.255.2/32": [
+   {
+    "prefix": "198.18.255.2/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 7,
+    "receivedNexthopGroupId": 7,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1,
+      "interfaceName": "lo",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "198.18.255.2/32",
+    "prefixLen": 32,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 7,
+    "installedNexthopGroupId": 7,
+    "receivedNexthopGroupId": 7,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1,
+      "interfaceName": "lo",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "198.18.255.3/32": [
+   {
+    "prefix": "198.18.255.3/32",
+    "prefixLen": 32,
+    "protocol": "local",
+    "vrfId": 0,
+    "vrfName": "default",
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 0,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 7,
+    "receivedNexthopGroupId": 7,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1,
+      "interfaceName": "lo",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "prefix": "198.18.255.3/32",
+    "prefixLen": 32,
+    "protocol": "connected",
+    "vrfId": 0,
+    "vrfName": "default",
+    "selected": true,
+    "destSelected": true,
+    "distance": 0,
+    "metric": 0,
+    "installed": true,
+    "table": 254,
+    "internalStatus": 16,
+    "internalFlags": 8,
+    "internalNextHopNum": 1,
+    "internalNextHopActiveNum": 1,
+    "nexthopGroupId": 7,
+    "installedNexthopGroupId": 7,
+    "receivedNexthopGroupId": 7,
+    "uptime": "00:00:16",
+    "nexthops": [
+     {
+      "flags": 3,
+      "fib": true,
+      "directlyConnected": true,
+      "interfaceIndex": 1,
+      "interfaceName": "lo",
+      "active": true,
+      "weight": 1
+     }
+    ]
+   }
+  ]
+ }
+}

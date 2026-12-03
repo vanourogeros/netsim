@@ -1,0 +1,106 @@
+{
+ "model": "sonnet",
+ "repeats": 3,
+ "budget_usd": 50,
+ "note": "one factor at a time on the same two incidents; sn = scale (16 sites) + background noise; otto = Otto-like neighbour tool; pb = Otto's WAN playbook appended to the prompt",
+ "cells": [
+  {
+   "name": "c01-base-rich",
+   "case": "case01",
+   "run": "runs/case01-d",
+   "profile": "",
+   "playbook": null
+  },
+  {
+   "name": "c01-base-otto",
+   "case": "case01",
+   "run": "runs/case01-d",
+   "profile": "otto",
+   "playbook": null
+  },
+  {
+   "name": "c01-base-nocli",
+   "case": "case01",
+   "run": "runs/case01-d",
+   "profile": "no_cli",
+   "playbook": null
+  },
+  {
+   "name": "c01-noise-rich",
+   "case": "case01",
+   "run": "runs/case01-n2",
+   "profile": "",
+   "playbook": null
+  },
+  {
+   "name": "c01-sn-rich",
+   "case": "case01",
+   "run": "runs/case01-sn3",
+   "profile": "",
+   "playbook": null
+  },
+  {
+   "name": "c01-sn-otto",
+   "case": "case01",
+   "run": "runs/case01-sn3",
+   "profile": "otto",
+   "playbook": null
+  },
+  {
+   "name": "c01-sn-otto-pb",
+   "case": "case01",
+   "run": "runs/case01-sn3",
+   "profile": "otto",
+   "playbook": "data/otto/10_wan_ticket_analysis_2.md"
+  },
+  {
+   "name": "c03-base-rich",
+   "case": "case03",
+   "run": "runs/case03-c",
+   "profile": "",
+   "playbook": null
+  },
+  {
+   "name": "c03-base-otto",
+   "case": "case03",
+   "run": "runs/case03-c",
+   "profile": "otto",
+   "playbook": null
+  },
+  {
+   "name": "c03-base-nocli",
+   "case": "case03",
+   "run": "runs/case03-c",
+   "profile": "no_cli",
+   "playbook": null
+  },
+  {
+   "name": "c03-noise-rich",
+   "case": "case03",
+   "run": "runs/case03-n2",
+   "profile": "",
+   "playbook": null
+  },
+  {
+   "name": "c03-sn-rich",
+   "case": "case03",
+   "run": "runs/case03-sn2",
+   "profile": "",
+   "playbook": null
+  },
+  {
+   "name": "c03-sn-otto",
+   "case": "case03",
+   "run": "runs/case03-sn2",
+   "profile": "otto",
+   "playbook": null
+  },
+  {
+   "name": "c03-sn-otto-pb",
+   "case": "case03",
+   "run": "runs/case03-sn2",
+   "profile": "otto",
+   "playbook": "data/otto/10_wan_ticket_analysis_2.md"
+  }
+ ]
+}

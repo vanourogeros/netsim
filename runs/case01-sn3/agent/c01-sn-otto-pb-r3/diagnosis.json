@@ -1,0 +1,24 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aaa-1",
+   "category": "mtu_mismatch",
+   "description": "After the power-outage reboot (~14:23:26 UTC), aaa-1 (VRRP master) came back with GRE tunnels gre1, gre3, gre11 and gre12 at MTU 1400, while peer tunnels on hq-1 are 1476 (aab-1 also advertises 1476 in OSPF DBD). OSPF is stuck in ExStart on gre1 (to hq-1; hq-1 shows Exchange) and on gre11 (to aab-1). aaa-1 learns no remote routes and 172.16.2.0/24 is missing from the hq-1 routing table. The tunnel monitors on gre1 and gre11 show up, which hides the fault."
+  }
+ ],
+ "summary": "Site aaa (172.16.2.0/24) is still unreachable from HQ and from all other probed sites: 100% probe loss into host2 in the 14:24 bucket, while host1 to the other sites has 0% loss. Onset is about 14:23:05 UTC (power loss; hq-1 and aab-1 expired the adjacency at 14:23:13). Both aaa gateways rebooted and aaa-1 retook VRRP master. Its tunnels came back with MTU 1400 against 1476 on the peers, so OSPF never reaches Full. Before the outage the same adjacencies reached Full (14:22:13). The passive tunnels on aaa-2 and hq-2 match the pattern on other HA backups and are not treated as a fault. Separate issue, not the cause of this ticket: the hq-2 WAN line eth2 (LINE-0021) is flapping (down about 14:22:57-14:23:07 and 14:24:07-14:24:17). Several hq-2 tunnels (gre36, gre44, gre107, gre109) are also down and were not root-caused.",
+ "recommended_actions": [
+  "On aaa-1, set MTU 1476 on gre1, gre3, gre11 and gre12 (e.g. 'ip link set dev gre1 mtu 1476') to match the peers.",
+  "Find why the 1400 value appeared after boot (boot or persistent interface configuration on aaa-1) and correct it there so it survives the next reboot.",
+  "Verify: OSPF Full on aaa-1 gre1 and gre11, 172.16.2.0/24 present in the hq-1 routing table, and host1 to host2 probes at 0% loss.",
+  "If the MTU cannot be corrected immediately, consider a controlled VRRP failover to aaa-2 (tunnels at MTU 1476), confirming that it removes OSPF passive and forms adjacencies as master.",
+  "Separately, investigate the flapping hq-2 eth2 line LINE-0021 and the down hq-2 tunnels gre36, gre44, gre107 and gre109; HQ redundancy is at risk."
+ ],
+ "confidence": 0.95,
+ "submitted_at": 1796309002.5597043,
+ "tool_calls_before": 53,
+ "profile": [
+  "otto"
+ ]
+}

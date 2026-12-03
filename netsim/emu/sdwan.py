@@ -166,7 +166,9 @@ def files(topo, sc):
 
 def _gateway_files(name, g, topo, sc, tunnels):
     ha = g["cluster_prio"] is not None
-    boot = ["sysctl -qw net.ipv4.ip_forward=1 net.ipv4.conf.all.rp_filter=0 "
+    # igmp_max_memberships: each OSPF interface joins 224.0.0.5; the default of 20
+    # silently deafens a hub with more than 20 tunnels
+    boot = ["sysctl -qw net.ipv4.igmp_max_memberships=1024 net.ipv4.ip_forward=1 net.ipv4.conf.all.rp_filter=0 "
             "net.ipv4.conf.default.rp_filter=0",
             f"ip addr replace {g['loopback']}/32 dev lo",
             f"ip addr replace {g['lan_ip']}/24 dev {g['lan_if']}"]

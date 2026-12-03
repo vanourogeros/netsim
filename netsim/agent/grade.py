@@ -9,6 +9,8 @@ Rubric (scenario "grading"):
   status:  expected status at analysis time ("ongoing" | "resolved" | "no_fault")
   causes:  [{device, categories: {category: credit}}]  each expected cause is
            matched by the best submitted cause on the same device
+  acceptable: [{device, categories: [...]}]  true but secondary causes: naming them
+           is not penalised (precision) and not required (recall)
   pitfalls: free-text statements a good answer must not make (for a judge; listed, not scored)
 
 Scores (0..1): status, cause_recall (mean best credit per expected cause),
@@ -37,7 +39,9 @@ def grade(rubric, diag):
     devices = {e["device"] for e in exp}
     named = {c.get("device") for c in sub}
     loc = len(devices & named) / len(devices) if devices else 1.0
-    prec = len(used) / len(sub) if sub else float(not exp)
+    ok_extra = {(a["device"], c) for a in rubric.get("acceptable", []) for c in a["categories"]}
+    fine = used | {j for j, c in enumerate(sub) if (c.get("device"), c.get("category")) in ok_extra}
+    prec = len(fine) / len(sub) if sub else float(not exp)
     return {"status": status, "cause_recall": round(recall, 3), "localisation": round(loc, 3),
             "precision": round(prec, 3), "score": round((status + recall + prec) / 3, 3),
             "per_cause": [{"device": e["device"], "credit": c} for e, c in zip(exp, best)]}

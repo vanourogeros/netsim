@@ -1,0 +1,25 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aaa-1",
+   "category": "mtu_mismatch",
+   "description": "After the power outage and reboot (back at 13:56:52Z), aaa-1's GRE tunnels gre1, gre3, gre11 and gre12 came up with MTU 1400, while peers use 1476. OSPF adjacencies to the active peers hq-1 (gre1) and aab-1 (gre11) are stuck in ExStart (hq-1 shows Exchange), with repeating 'Neighbor MTU 1476 is larger than MTU 1400' logs. Site aaa's LAN 172.16.2.0/24 is therefore not learned by other sites, and aaa-1 learns no remote routes."
+  }
+ ],
+ "summary": "Site aaa (172.16.2.0/24) is still unreachable from HQ and the other sites. Following the power outage, aaa-1 booted with GRE tunnel MTU 1400 instead of 1476, so OSPF database exchange with hq-1 and aab-1 never completes. The WAN line probes are up, tunnel monitors are up and aaa-1 is VRRP master, which is why the gateway looks healthy. aaa-1's routing table has no OSPF routes to remote sites, and hq-1 has no route to 172.16.2.0/24. Probes to and from host2 are at 100% loss since about 13:57:00Z; probes sampled between the other sites are clean. aaa-2 has MTU 1476 and is VRRP backup with passive tunnels, as expected for a standby.",
+ "recommended_actions": [
+  "On aaa-1, set MTU 1476 on gre1, gre3, gre11 and gre12 (e.g. 'ip link set dev gre1 mtu 1476' for each).",
+  "Fix the persistent or boot-time tunnel provisioning on aaa-1 so MTU 1476 survives a reboot; find where the 1400 value comes from.",
+  "Verify that OSPF reaches Full with hq-1 and aab-1, that hq-1 has a route to 172.16.2.0/24, and that host1 to host2 probes recover.",
+  "If the fix is delayed, consider a controlled VRRP failover to aaa-2 (tunnel MTU 1476) as a workaround, after confirming its adjacencies form.",
+  "Do not use 'ip ospf mtu-ignore' as the permanent fix, because it hides the mismatch.",
+  "Check that aaa-2's tunnel MTU and the site's power protection are in order, since both aaa gateways restarted."
+ ],
+ "confidence": 0.96,
+ "submitted_at": 1796307773.6384604,
+ "tool_calls_before": 23,
+ "profile": [
+  "otto"
+ ]
+}

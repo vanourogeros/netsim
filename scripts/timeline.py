@@ -15,10 +15,15 @@ t0 = gt["timestamps"]["traffic_start"]
 L = lambda p: [json.loads(l) for l in open(f"{d}/{p}")]
 print("faults:")
 for f in gt["faults"]:
+    if f.get("background"):
+        continue
     ta = f.get("t_applied")
     tr = f.get("t_reverted")
     print(f"  {f['index']} {f['type']:18s} {f['target']:14s} applied {ta - t0 if ta else float('nan'):6.1f}"
           f" reverted {(tr - t0) if tr else '-':>6}  ok={f.get('apply_ok')}")
+nb = sum(1 for f in gt["faults"] if f.get("background"))
+if nb:
+    print(f"  (+ {nb} background faults)")
 if gt["scenario"].get("ticket"):
     print(f"ticket at {gt['scenario']['ticket']['at_s']} s: {gt['scenario']['ticket']['subject']}")
 B = 10

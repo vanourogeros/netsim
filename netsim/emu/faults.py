@@ -12,16 +12,19 @@ Faults fall into two families:
   telemetry faults  change what the observer sees (a node's stream goes silent,
                     or counters freeze), the network itself is untouched.
 """
+import base64
 import threading
 import time
 
+from .background import log_noise_script
 from .sdwan import TUNNEL_MTU
 from .util import dexec
 
 NETWORK = {"link_down", "link_loss", "link_delay", "link_rate", "if_mtu", "bgp_session_shutdown",
            "daemon_freeze", "daemon_kill", "route_blackhole", "fib_install_block", "node_down"}
 TELEMETRY = {"telemetry_silence", "counters_freeze"}
-TYPES = NETWORK | TELEMETRY
+NOISE = {"log_noise"}               # background chatter, see background.py
+TYPES = NETWORK | TELEMETRY | NOISE
 STREAMS = ("counters", "flows", "syslog", "probes", "metrics")
 FRR_ROLES = ("spine", "leaf", "gateway")
 DAEMONS = ("bgpd", "ospfd", "zebra", "staticd")
@@ -55,6 +58,8 @@ def validate(faults, topo):
                 raise ValueError(f"{where}: target must be node:bgp_peer_node")
         elif t in ("daemon_freeze", "daemon_kill", "route_blackhole", "fib_install_block") and nodes[node]["role"] not in FRR_ROLES:
             raise ValueError(f"{where}: target must be a router running FRR")
+        if t == "log_noise" and nodes[node]["role"] != "gateway":
+            raise ValueError(f"{where}: target must be a gateway")
         if t in ONE_SHOT and f.get("duration_s") is not None:
             raise ValueError(f"{where}: one-shot fault, duration_s must be null")
         if t == "if_mtu" and not 68 <= p.get("mtu", 0) <= 9000:
@@ -109,7 +114,10 @@ class Injector:
         node, _, rest = f["target"].partition(":")
         n = self.topo["nodes"][node]
         if t == "link_down":
-            return [(node, f"ip link set dev {rest} {'down' if apply else 'up'}")]
+            if apply:
+                return [(node, f"ip link set dev {rest} down")]
+            return [(node, f"ip link set dev {rest} up; "
+                           "[ -f /etc/netsim/routes.sh ] && sh /etc/netsim/routes.sh >/dev/null 2>&1; true")]
         if t == "if_mtu":
             # persist: also written to the node's boot config, so it survives a reboot.
             # staged: only written to the boot config (an edited, undeployed change);
@@ -127,22 +135,34 @@ class Injector:
         if t == "node_down":
             return [(node, f"netsim-power {'off' if apply else 'on'}")]
         if t == "daemon_kill":
-            # the daemon exits and watchfrr is told not to restart it
+            # The daemon dies and every restart crashes (watchfrr keeps retrying
+            # with backoff and logs "Failed to start"); the binary is swapped for
+            # a stub that segfaults, the real one is kept aside.
             d = p.get("daemon", "bgpd")
+            b, keep = f"/usr/lib/frr/{d}", f"/usr/lib/frr/.{d}.orig"
             if apply:
-                return [(node, f"vtysh -c 'watchfrr ignore {d}' >/dev/null 2>&1; "
+                return [(node, f"[ -e {keep} ] || mv {b} {keep}; "
+                               f"printf '#!/bin/sh\\nkill -SEGV $$\\n' > {b}; chmod 755 {b}; "
                                f"kill -KILL $(cat /var/run/frr/{d}.pid)")]
-            return [(node, f"vtysh -c 'no watchfrr ignore {d}' >/dev/null 2>&1; "
-                           f"pgrep -x {d} >/dev/null || (. /usr/lib/frr/frrcommon.sh; daemon_start {d}) "
+            return [(node, f"[ -e {keep} ] && mv {keep} {b}; "
+                           f"pgrep -f '^{b} ' >/dev/null || (. /usr/lib/frr/frrcommon.sh; daemon_start {d}) "
                            f">/dev/null 2>&1 </dev/null; sleep 1; sh /etc/netsim/ha-apply.sh >/dev/null 2>&1; true")]
         if t == "fib_install_block":
-            # zebra keeps the routes in the RIB but does not install them
-            rm = p.get("route_map", "FIB-FILTER")
+            # zebra keeps the routes in the RIB but installs none: a zebra route-map
+            # pushed as configuration (also in the intended config, so comparing
+            # intended and running config shows nothing unusual)
+            rm = p.get("route_map", "RM-OSPF-IN")
+            lines = [f"route-map {rm} deny 10", f"ip protocol {p['proto']} route-map {rm}"]
+            intended = p.get("in_intended_config", True)
             if apply:
-                return [(node, f"vtysh -c 'conf t' -c 'route-map {rm} deny 10' "
-                               f"-c 'ip protocol {p['proto']} route-map {rm}'")]
-            return [(node, f"vtysh -c 'conf t' -c 'no ip protocol {p['proto']} route-map {rm}' "
-                           f"-c 'no route-map {rm}'")]
+                cmd = f"vtysh -c 'conf t' -c '{lines[0]}' -c '{lines[1]}'"
+                if intended:
+                    cmd += "".join(f"; printf '%s\\n!\\n' '{l}' >> /etc/frr/frr.conf" for l in lines)
+                return [(node, cmd)]
+            cmd = f"vtysh -c 'conf t' -c 'no {lines[1]}' -c 'no route-map {rm}'"
+            if intended:
+                cmd += "".join(f"; sed -i '/^{l}$/d' /etc/frr/frr.conf" for l in lines)
+            return [(node, cmd)]
         if t in ("link_loss", "link_delay", "link_rate"):
             # caller has already updated self.active, so this reflects the new state
             return [(node, f"tc qdisc change dev {rest} root netem {self._netem(self._link_state(node, rest))}")]
@@ -160,8 +180,15 @@ class Injector:
             # A FIB entry the control plane does not show in BGP: the more
             # specific route wins and silently drops matching traffic.
             return [(node, f"ip route {'add' if apply else 'del'} blackhole {p['prefix']} proto static metric 0")]
-        if t in NETWORK:
-            raise ValueError(f"no commands for network fault type {t}")
+        if t == "log_noise":
+            if apply:
+                b64 = base64.b64encode(log_noise_script(n, p).encode()).decode()
+                return [(node, f"echo {b64} | base64 -d > /run/netsim/lognoise.sh; "
+                               "nohup sh /run/netsim/lognoise.sh >/dev/null 2>&1 </dev/null & "
+                               "echo $! > /run/netsim/lognoise.pid")]
+            return [(node, "kill $(cat /run/netsim/lognoise.pid) 2>/dev/null; true")]
+        if t in NETWORK | NOISE:
+            raise ValueError(f"no commands for fault type {t}")
         return []                    # telemetry faults act in the collectors
 
     def _set(self, i, f, apply):
@@ -202,7 +229,7 @@ class Injector:
             ts = round(time.time(), 3)
             res = self._set(i, f, bool(apply))
             self.log(f"fault {i} {f['type']} {f['target']} {'applied' if apply else 'reverted'}: {res}")
-            ok = all(r["rc"] == 0 for r in res) and (bool(res) or f["type"] not in NETWORK)
+            ok = all(r["rc"] == 0 for r in res) and (bool(res) or f["type"] not in NETWORK | NOISE)
             if not ok:
                 self.log(f"fault {i} {f['type']}: command failed")
             self._record(i, **({"t_applied": ts, "apply": res, "apply_ok": ok} if apply

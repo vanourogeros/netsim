@@ -1,0 +1,34 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aab-1",
+   "category": "misconfiguration",
+   "description": "Deny-all route-map RM-OSPF-IN applied with 'ip protocol ospf route-map RM-OSPF-IN' (in running and central config). OSPF FIB routes fell 117 -> 0 between 14:29:00 and 14:29:05 UTC while adjacencies stayed Full and 123 OSPF routes stayed in the RIB. aab-1 is VRRP master, so site aab has 100% loss to and from other sites. This is the current outage."
+  },
+  {
+   "device": "aab-1",
+   "category": "device_reboot_or_power",
+   "description": "aab-1 cold-restarted three times (silent about 14:27:07, 14:27:47 and 14:28:27; back 14:27:22, 14:28:02 and 14:28:42) with no shutdown logs and stale keepalived pid files. Each caused VRRP failover to aab-2 and preemption back; this raised the ticket. Trigger of the restarts is not visible in telemetry."
+  },
+  {
+   "device": "aab-2",
+   "category": "routing_daemon_failure",
+   "description": "ospfd died at 14:28:12 UTC; watchfrr restarts failed at 14:28:17 and 14:29:22 ('Failed to start ospfd!'). The standby has no OSPF routes, so the failover at 14:28:30 black-holed the site and HA redundancy is currently unusable."
+  }
+ ],
+ "summary": "aab-2 became master because aab-1 repeatedly restarted. aab-2's ospfd had died, so the third failover could not carry site traffic. aab-1 is master again, but since about 14:29:05 UTC a deny-all OSPF route-map keeps all OSPF routes out of its FIB: site aab (172.16.3.0/24) is still cut off. aab tunnels and ISP line probes are up at analysis time. Side observation, not part of this outage: standby hq-2 eth2 (LINE-0021) went down briefly twice (about 14:27:20 and 14:28:25).",
+ "recommended_actions": [
+  "Remove 'ip protocol ospf route-map RM-OSPF-IN' and the route-map on aab-1, and remove it from the central config so it is not re-applied; verify OSPF FIB routes return and probes from host3 recover.",
+  "Do not fail over to aab-2 as a workaround until its ospfd runs and has Full adjacencies.",
+  "Recover ospfd on aab-2: find why it exited and why the start fails, then verify neighbours and FIB routes.",
+  "Investigate aab-1 restarts through console, power or hypervisor logs; replace or repair as indicated.",
+  "Separately check hq-2 eth2 / LINE-0021 for the two short link drops."
+ ],
+ "confidence": 0.9,
+ "submitted_at": 1796308987.5780122,
+ "tool_calls_before": 61,
+ "profile": [
+  "otto"
+ ]
+}

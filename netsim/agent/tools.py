@@ -38,6 +38,12 @@ METRIC_HELP = {
 }
 
 
+# OSPF neighbour states as numeric codes, the way Otto's neighbour tool returns them
+OSPF_CODE = {"Down": 1, "Attempt": 2, "Init": 3, "2-Way": 4, "TwoWay": 4, "ExStart": 5,
+             "Exchange": 6, "Loading": 6, "Full": 7}
+PROFILES = {"rich", "otto", "no_cli"}
+
+
 def iso(t):
     return dt.datetime.fromtimestamp(t, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%f")[:-3] + "Z"
 
@@ -47,7 +53,17 @@ class ToolError(Exception):
 
 
 class Run:
-    def __init__(self, run_dir, now_s=None):
+    """profile: set of
+         otto    neighbour metrics as Otto's tool returns them: bare router id and a
+                 numeric state code, no peer hostname
+         no_cli  no live device access (run_vtysh_command unavailable)
+    """
+
+    def __init__(self, run_dir, now_s=None, profile=()):
+        self.profile = set(profile) - {"rich"}
+        bad = self.profile - PROFILES
+        if bad:
+            raise ToolError(f"unknown tool profile {sorted(bad)}")
         self.dir = run_dir
         with open(f"{run_dir}/ground_truth.json") as f:
             gt = json.load(f)
@@ -78,6 +94,10 @@ class Run:
                     for line in f:
                         r = json.loads(line)
                         if r["ts"] <= self.now:
+                            if kind == "metrics" and "otto" in self.profile and r["name"] == "ospf_neighbor":
+                                lab = r["labels"]
+                                r = dict(r, labels={"neighbor_id": lab["neighbor_id"], "iface": lab["iface"]},
+                                         value=float(OSPF_CODE.get(lab["state"], 0)))
                             recs.append(r)
             recs.sort(key=lambda r: r["ts"])
             self._cache[kind] = (recs, [r["ts"] for r in recs])
@@ -228,7 +248,11 @@ class Run:
         keys = collections.defaultdict(set)
         for r in recs:
             keys[r["name"]].update(r["labels"])
-        return {"metrics": [{"name": k, "labels": sorted(v), "help": METRIC_HELP.get(k, "")}
+        help_ = dict(METRIC_HELP)
+        if "otto" in self.profile:
+            help_["ospf_neighbor"] = ("OSPF neighbour state code: 1 Down, 2 Attempt, 3 Init, 4 2-Way, "
+                                      "5 ExStart, 6 Exchange/Loading, 7 Full. labels: neighbor_id (router id), iface")
+        return {"metrics": [{"name": k, "labels": sorted(v), "help": help_.get(k, "")}
                             for k, v in sorted(keys.items())]}
 
     def query_metrics(self, name, device=None, labels=None, start=None, end=None,
@@ -354,6 +378,8 @@ class Run:
                 "note": "read-only; run on one device at a time; no arguments beyond these"}
 
     def run_vtysh_command(self, device, command):
+        if "no_cli" in self.profile:
+            raise ToolError("no live device access in this environment")
         self._device(device, ("spine", "leaf", "gateway"))
         cmd = V.normalize(command)
         allowed = {V.normalize(c): c for c in V.commands(self.topo)}

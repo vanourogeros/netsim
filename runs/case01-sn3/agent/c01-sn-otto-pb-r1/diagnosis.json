@@ -1,0 +1,30 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aaa-1",
+   "category": "mtu_mismatch",
+   "description": "After the reboot, aaa-1 GRE tunnels gre1, gre3, gre11 and gre12 came up with MTU 1400, while the peers (hq-1, aab-1) and sibling aaa-2 use 1476. OSPF to hq-1 (gre1) and aab-1 (gre11) is stuck in ExStart/Exchange with 'MTU 1476 is larger than ... MTU 1400' logged from 14:23:32. aaa-1 learns no remote routes and other sites have no route to 172.16.2.0/24. gre3 and gre12 also have MTU 1400; their peers hq-2 and aab-2 are OSPF-passive secondaries, so no adjacency is expected there now, but they would likely fail the same way after a peer HA failover."
+  },
+  {
+   "device": "aaa-1",
+   "category": "device_reboot_or_power",
+   "description": "Trigger: site power outage. aaa-1 telemetry stops after 14:23:01 and daemons restart at 14:23:26 (aaa-2 at 14:23:36). Adjacencies were Full with no MTU warnings before it. Power, lines and daemons have recovered; the wrong tunnel MTU remains."
+  }
+ ],
+ "summary": "Site aaa (172.16.2.0/24) is still unreachable from HQ and from all other probed sites (100% probe loss in the latest bucket; host1->host2 100% since about 14:23:10, while host1 to the other sites is 0% loss after 14:23:40). The power outage is over: aaa-1 is VRRP master, its daemons are up, LINE-0031 probes are green and tunnel monitors are up. Its GRE tunnels came back with MTU 1400 instead of 1476, so OSPF cannot complete the database exchange with hq-1 and aab-1. aaa-2 is a passive backup by configuration, and VRRP did not move the role to it since aaa-1 is alive. The origin of the 1400 value (probably a non-persisted or wrong boot-time interface setting) is not confirmed; FRR intended config does not specify MTU. Separate side finding: hq-2 eth2 (LINE-0021) went down briefly twice (about 14:22:57-14:23:07 and 14:24:07-14:24:17); this is not the cause of this ticket but affects HQ redundancy.",
+ "recommended_actions": [
+  "Set MTU 1476 on aaa-1 gre1, gre3, gre11 and gre12 (e.g. 'ip link set dev gre1 mtu 1476' for each).",
+  "Persist MTU 1476 in aaa-1's boot-time tunnel/interface provisioning and find where 1400 comes from, so the next reboot does not reintroduce it.",
+  "Verify OSPF on aaa-1 is Full to 10.255.0.1 (gre1) and 10.255.0.5 (gre11), hq-1 has a route to 172.16.2.0/24, and host1 (172.16.1.10) to host2 (172.16.2.10) probes show 0% loss.",
+  "Do not use 'ip ospf mtu-ignore' as the fix; it hides the mismatch and large packets would still be constrained.",
+  "Check separately the two short eth2 drops on hq-2 (LINE-0021).",
+  "Review VRRP tracking: aaa-1 stays master even with no OSPF adjacency."
+ ],
+ "confidence": 0.96,
+ "submitted_at": 1796308742.4447405,
+ "tool_calls_before": 54,
+ "profile": [
+  "otto"
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aab-1",
+   "category": "device_reboot_or_power",
+   "description": "The primary gateway went completely silent and cold-started three times, about 40 s apart: silent from about 14:34:47, 14:35:27 and 14:36:07, with daemons restarting at 14:35:02, 14:35:42 and 14:36:22. All daemons restarted together, telemetry had gaps, there were no shutdown messages, and a stale keepalived pid file was left behind (unclean stop). Each outage made aab-2 VRRP master (14:34:51, 14:35:31, 14:36:11). This is what triggered the ticket. Whether the cause is power, hardware or a crash is not visible in telemetry."
+  },
+  {
+   "device": "aab-1",
+   "category": "misconfiguration",
+   "description": "'ip protocol ospf route-map RM-OSPF-IN' with 'route-map RM-OSPF-IN deny 10' stops every OSPF route being installed in the kernel/FIB. Adjacencies to hq-1 and aaa-1 are Full, but 'show ip route' has no selected OSPF routes. The OSPF FIB count fell from 15 to 0 between 14:36:38 and 14:36:42 and has stayed at 0. aab-1 is the current VRRP master, so site aab is cut off from the other sites. The statement is also present in the centrally held intended config."
+  },
+  {
+   "device": "aab-2",
+   "category": "routing_daemon_failure",
+   "description": "ospfd on the secondary died at 14:35:52 and watchfrr restarts failed at 14:35:57 and 14:37:02 ('Failed to start ospfd!'). It is still down with no OSPF routes, in a 120 s restart backoff. The standby therefore cannot carry site traffic if it becomes master."
+  }
+ ],
+ "summary": "Site aab (172.16.3.0/24) is currently isolated from all other sites: 100% probe loss both ways, while probes among the other sites sampled show 0% loss. The ticket's aab-2 master takeover came from aab-1 repeatedly restarting (three times between about 14:34:47 and 14:36:22). aab-2 has since returned to backup and aab-1 is master. The outage continues because aab-1 has an OSPF route-map that denies all routes from the FIB (effective about 14:36:40). Redundancy is also broken because ospfd on aab-2 is down and failing to restart. aab-1's ISP line probes are up. The /var/log disk and conntrack expectation-table messages are minor warnings with no demonstrated link to the fault.",
+ "recommended_actions": [
+  "Immediately remove 'ip protocol ospf route-map RM-OSPF-IN' (and the RM-OSPF-IN route-map) on aab-1, then confirm OSPF routes are in the FIB and probes to and from host3 recover.",
+  "Remove the same statement from the centrally held aab-1 config so it is not re-applied, and find out who or what introduced it.",
+  "Do not force a failover to aab-2 until its ospfd is healthy.",
+  "Recover ospfd on aab-2: investigate the 14:35:52 crash and the failing start ('pid 33 not running', check stale pid/socket files, /var/log disk space and core dumps), then verify adjacencies and routes.",
+  "Investigate aab-1's repeated restarts (power supply/PDU, hardware, hypervisor or crash logs, remote hands) and plan replacement if they recur; once aab-2 is healthy, consider keeping aab-1 out of the master role until it is proven stable.",
+  "Review the 'ip ospf passive' lines on the GRE tunnels in the intended configs of aab-1 and aab-2: aab-1's running config does not have them, and applying them would stop the tunnel adjacencies."
+ ],
+ "confidence": 0.9,
+ "submitted_at": 1796309015.9625506,
+ "tool_calls_before": 34,
+ "profile": []
+}

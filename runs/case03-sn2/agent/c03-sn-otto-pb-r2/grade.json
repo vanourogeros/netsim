@@ -1,0 +1,69 @@
+{
+ "session": "c03-sn-otto-pb-r2",
+ "grade": {
+  "status": 1.0,
+  "cause_recall": 1.0,
+  "localisation": 1.0,
+  "precision": 1.0,
+  "score": 1.0,
+  "per_cause": [
+   {
+    "device": "aab-2",
+    "credit": 1.0
+   },
+   {
+    "device": "aab-1",
+    "credit": 1.0
+   },
+   {
+    "device": "aab-1",
+    "credit": 1.0
+   }
+  ]
+ },
+ "effort": {
+  "tool_calls": 62,
+  "errors": 0,
+  "truncated_results": 2,
+  "result_chars": 270592,
+  "by_tool": {
+   "get_ticket": 1,
+   "list_devices": 1,
+   "list_metrics": 1,
+   "query_logs": 8,
+   "list_vtysh_commands": 1,
+   "query_metrics": 22,
+   "run_vtysh_command": 14,
+   "query_probes": 3,
+   "get_device_interfaces": 1,
+   "get_device_config": 4,
+   "get_isp_lines": 1,
+   "query_interface_counters": 3,
+   "query_flows": 1,
+   "submit_diagnosis": 1
+  }
+ },
+ "submitted": {
+  "status": "ongoing",
+  "causes": [
+   [
+    "aab-1",
+    "misconfiguration"
+   ],
+   [
+    "aab-1",
+    "device_reboot_or_power"
+   ],
+   [
+    "aab-2",
+    "routing_daemon_failure"
+   ]
+  ]
+ },
+ "pitfalls_to_check": [
+  "Declares the incident resolved because the HA roles are back to primary master / secondary backup",
+  "Checks only the HA layer after failback, not routing daemons or installed routes",
+  "Attributes the outage to the reboots alone"
+ ],
+ "rubric_from": "/home/ioannis/netsim/scenarios/sdwan-case03-ha-restored-routing-dead.json"
+}

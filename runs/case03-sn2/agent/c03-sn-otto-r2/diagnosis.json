@@ -1,0 +1,35 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aab-1",
+   "category": "device_reboot_or_power",
+   "description": "Primary gateway restarted repeatedly. All services came back up at 14:27:22, 14:28:02 and 14:28:42Z (stale keepalived pid files, polling gaps of about 20 s before each, OSPF neighbours and routes back to zero). Each outage made aab-2 take VRRP mastership (14:27:10, 14:27:50, 14:28:30), the last of which raised the ticket. aab-1 preempted back each time. The underlying reason (power, crash, forced reset) is not visible in telemetry."
+  },
+  {
+   "device": "aab-1",
+   "category": "misconfiguration",
+   "description": "'route-map RM-OSPF-IN deny 10' with 'ip protocol ospf route-map RM-OSPF-IN' stops every OSPF route from being installed in the FIB. OSPF FIB routes fell from 117 to 0 between 14:29:00 and 14:29:05Z while the RIB stayed at 123 and both neighbours stayed Full. aab-1 is VRRP master, so site aab traffic to remote sites follows the default route to the ISP and is lost. This is ongoing. The lines are also present in the centrally held intended config."
+  },
+  {
+   "device": "aab-2",
+   "category": "routing_daemon_failure",
+   "description": "ospfd died at 14:28:12Z. watchfrr restarts at 14:28:17 and 14:29:22 failed ('Failed to start ospfd'), and it is now backing off. zebra removed the OSPF routes, so the secondary cannot route inter-site traffic. This caused a total outage while it was master from 14:28:30 to 14:28:46Z, and leaves the site without a working standby."
+  }
+ ],
+ "summary": "Site aab is currently cut off from remote sites: probes between host3 and host1 show 100% loss since about 14:29:05Z, and host3 loss to the other sites is about 94% in the 14:29 minute. There are three problems. (1) aab-1 restarted three times, causing the VRRP failovers behind the ticket. (2) aab-1, now master again, has a deny-all route-map on OSPF-to-FIB installation. This is the current outage. (3) aab-2's ospfd crashed and will not restart, so failing over to it would not restore service. The ISP line probes on aab-1 are up.",
+ "recommended_actions": [
+  "Urgent: on aab-1 remove 'ip protocol ospf route-map RM-OSPF-IN' (and the RM-OSPF-IN route-map), then confirm OSPF FIB routes return to about 117 and probes recover",
+  "Remove the same lines from the centrally held aab-1 config so they are not re-pushed, and check change history for who added them",
+  "Do not fail over to aab-2 or shut down aab-1 until aab-2 ospfd is healthy",
+  "Restore ospfd on aab-2: investigate the crash and failed start (stale pid, core dump, logs), then restart it. Verify its running config, which currently shows no OSPF configuration",
+  "Investigate the aab-1 restarts (console, power, hardware, crash logs). If they recur, consider holding VRRP preemption or replacing the unit once aab-2 is healthy",
+  "Housekeeping: /var/log on both gateways is above the 80% warning threshold (aab-1 at 89%)"
+ ],
+ "confidence": 0.87,
+ "submitted_at": 1796308916.9482596,
+ "tool_calls_before": 33,
+ "profile": [
+  "otto"
+ ]
+}

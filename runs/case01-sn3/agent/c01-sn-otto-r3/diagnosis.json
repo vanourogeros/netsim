@@ -1,0 +1,24 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aaa-1",
+   "category": "mtu_mismatch",
+   "description": "After the power-cycle (restart about 14:23:27), aaa-1 came back with MTU 1400 on all its GRE tunnels (gre1, gre3, gre11, gre12), while peers use 1476. OSPF to hq-1 (gre1) and aab-1 (gre11) is stuck: ExStart on aaa-1, with repeated DD 'MTU 1476 is larger than 1400' warnings. aaa-1 learns no OSPF routes, and 172.16.2.0/24 is missing from hq-1's routing table. aaa-1 is VRRP master, so the healthy backup aaa-2 (MTU 1476, OSPF passive) does not take over."
+  }
+ ],
+ "summary": "Site aaa (172.16.2.0/24) is unreachable from HQ and from every other site: probes to and from host2 are at 100% loss in the 14:24 bucket. Both aaa gateways restarted after the power outage (aaa-1 about 14:23:27, aaa-2 about 14:23:37). The ISP line and tunnel monitors on aaa-1 recovered, so the gateway looks healthy, but its tunnel MTU is now 1400 instead of 1476 and OSPF adjacencies cannot complete. Adjacencies were Full before the restart (14:22:13), so the MTU value probably came from the boot-time interface setup; I could not inspect that. Separately, the aaa-1 to hq-2 tunnel (gre3/t3) showed short down periods (about 14:22:57-14:23:27 and 14:24:07-14:24:17). The first began before aaa-1 restarted. It was up at the last sample, the cause was not determined, and it does not explain the current outage because hq-1 is the active HQ peer.",
+ "recommended_actions": [
+  "On aaa-1, set MTU 1476 on gre1, gre3, gre11 and gre12 (e.g. 'ip link set dev gre1 mtu 1476' for each).",
+  "Fix the persistent or boot-time interface configuration on aaa-1 so the 1400 MTU does not return after the next reboot.",
+  "Verify that OSPF reaches Full to hq-1 and aab-1, that 172.16.2.0/24 appears on hq-1, and that pings from 172.16.1.0/24 to 172.16.2.10 succeed.",
+  "If the fix is delayed, consider a controlled VRRP failover to aaa-2, whose tunnel MTU is 1476. Verify that its OSPF adjacencies form after it becomes master.",
+  "Monitor the aaa-1 to hq-2 tunnel (t3) for further flaps and investigate separately if they recur."
+ ],
+ "confidence": 0.97,
+ "submitted_at": 1796308964.7463179,
+ "tool_calls_before": 34,
+ "profile": [
+  "otto"
+ ]
+}

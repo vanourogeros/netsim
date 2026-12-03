@@ -1,0 +1,35 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aab-1",
+   "category": "device_reboot_or_power",
+   "description": "The primary gateway restarted repeatedly, about every 40 s. It came back at about 14:27:22, 14:28:02 and 14:28:42 with all FRR daemons, keepalived and softflowd starting fresh and stale pid files, after telemetry gaps of about 20 s. Each cycle moved VRRP master to aab-2 (14:27:10, 14:27:50, 14:28:30) and then preempted back (14:27:26, 14:28:06, 14:28:46). The 14:28:30 takeover matches the ticket. The underlying reason (power, hardware or crash) is not visible in telemetry."
+  },
+  {
+   "device": "aab-2",
+   "category": "routing_daemon_failure",
+   "description": "ospfd on the secondary died at 14:28:12 (watchfrr: read returned EOF) and 123 OSPF routes were removed from the RIB. Restarts at 14:28:17 and 14:29:22 failed ('Failed to start ospfd!'). It is still down with watchfrr backing off, so aab-2 cannot route for the site if it takes over, as happened at 14:28:30-14:28:46."
+  },
+  {
+   "device": "aab-1",
+   "category": "misconfiguration",
+   "description": "Running and central config carry 'route-map RM-OSPF-IN deny 10' with 'ip protocol ospf route-map RM-OSPF-IN', which stops every OSPF route from being installed. OSPF FIB routes dropped from 117 to 0 between 14:29:00 and 14:29:05 while the RIB kept them and adjacencies stayed up. aab-1 is the current VRRP master, so site aab is cut off from the other sites."
+  }
+ ],
+ "summary": "Site aab is down now: host3 probes to all other sites show 100% loss in the latest bucket, and host1->host3 has been 100% loss since 14:29:10. The VRRP alert is a symptom of aab-1 rebooting repeatedly. In addition, aab-2's ospfd is dead and will not restart, and since about 14:29:02 aab-1 (the current master) has had a route-map that rejects all OSPF routes from the forwarding table. aab-1's ISP line probes are up.",
+ "recommended_actions": [
+  "Immediately remove 'ip protocol ospf route-map RM-OSPF-IN' (and the route-map) on aab-1, and verify that OSPF routes return to the kernel and that probes from host3 recover.",
+  "Remove the same lines from the central config for aab-1 so they are not re-applied at the next boot or push, and find out who or what introduced them.",
+  "Investigate aab-1's reboot loop (power supply, PDU, hardware, console and crash logs) and replace the unit or power source if needed. Watch for another reboot.",
+  "Repair ospfd on aab-2 (find out why it exited and fails to start: binary, config, cores, disk space) and confirm adjacencies and routes before relying on it as standby.",
+  "Do not force failover to aab-2 until its ospfd is healthy. If aab-1 reboots again, aab-2 will take over without OSPF routes.",
+  "Housekeeping: /var/log is at 86-89% on both aab gateways. No link to this incident has been shown."
+ ],
+ "confidence": 0.87,
+ "submitted_at": 1796309052.6803055,
+ "tool_calls_before": 33,
+ "profile": [
+  "otto"
+ ]
+}

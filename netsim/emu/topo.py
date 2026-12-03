@@ -106,7 +106,16 @@ def write_lab(topo, sc, lab_dir):
     target = f"{topo['mgmt']['gateway']}:{SYSLOG_PORT}"
     for name, n in topo["nodes"].items():
         nf = files.get(name, {})
-        nf["netsim/boot.sh"] = boot_script(name, n, topo, sc, nf.pop("boot", []))
+        boot = nf.pop("boot", [])
+        # routes go into their own script: re-run when an interface comes back up
+        # (the kernel drops routes through a link that goes down)
+        rl = [i for i, l in enumerate(boot) if l.startswith(("ip route ", "ip rule "))]
+        if rl:
+            nf["netsim/routes.sh"] = "#!/bin/sh\n" + "\n".join(boot[i] for i in rl) + "\ntrue\n"
+            boot = [l for i, l in enumerate(boot) if i not in rl[:-1]]
+            boot[boot.index(next(l for l in boot if l.startswith(("ip route ", "ip rule "))))] = \
+                "sh /etc/netsim/routes.sh"
+        nf["netsim/boot.sh"] = boot_script(name, n, topo, sc, boot)
         d = os.path.abspath(os.path.join(lab_dir, "config", name))
         for rel, text in nf.items():
             p = os.path.join(d, rel)

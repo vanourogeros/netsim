@@ -1,0 +1,60 @@
+c03-noise-rich r3: ran
+c01-sn-otto r1: ran
+c03-base-rich r2: skipped
+c01-sn-rich r2: ran
+c03-base-otto r1: skipped
+c01-base-otto r2: skipped
+c03-sn-otto-pb r2: ran
+c01-noise-rich r1: ran
+c03-noise-rich r1: ran
+c03-sn-rich r1: ran
+c01-sn-rich r1: ran
+c03-sn-otto-pb r1: ran
+c03-sn-otto r1: ran
+c01-base-nocli r3: skipped
+c03-base-rich r1: skipped
+c03-base-nocli r2: skipped
+c01-base-rich r2: skipped
+c03-base-rich r3: skipped
+c03-base-otto r3: skipped
+c01-base-nocli r2: skipped
+c01-sn-rich r3: ran
+c03-noise-rich r2: ran
+c01-base-rich r3: skipped
+c03-sn-otto r2: ran
+c01-sn-otto r2: ran
+c01-sn-otto-pb r1: ran
+c03-base-nocli r1: skipped
+c01-base-otto r1: skipped
+c03-sn-rich r2: ran
+c03-base-otto r2: skipped
+c01-sn-otto-pb r3: ran
+c01-base-otto r3: skipped
+c01-sn-otto r3: ran
+c03-base-nocli r3: skipped
+c01-base-nocli r1: skipped
+c01-noise-rich r3: ran
+c01-base-rich r1: skipped
+c01-sn-otto-pb r2: ran
+c01-noise-rich r2: ran
+c03-sn-rich r3: ran
+c03-sn-otto r3: ran
+c03-sn-otto-pb r3: ran
+| cell | n | score (mean) | full solves | status right | cause recall | calls | cost |
+|---|---|---|---|---|---|---|---|
+| c01-base-rich | 3 | 0.94 | 2/3 | 1.00 | 1.00 | 25 | $0.84 |
+| c01-base-otto | 3 | 1.00 | 3/3 | 1.00 | 1.00 | 24 | $0.83 |
+| c01-base-nocli | 3 | 0.94 | 2/3 | 1.00 | 1.00 | 21 | $0.94 |
+| c01-noise-rich | 3 | 1.00 | 3/3 | 1.00 | 1.00 | 42 | $1.23 |
+| c01-sn-rich | 3 | 1.00 | 3/3 | 1.00 | 1.00 | 37 | $1.82 |
+| c01-sn-otto | 3 | 1.00 | 3/3 | 1.00 | 1.00 | 33 | $1.60 |
+| c01-sn-otto-pb | 3 | 1.00 | 3/3 | 1.00 | 1.00 | 54 | $2.57 |
+| c03-base-rich | 3 | 0.94 | 0/3 | 1.00 | 0.83 | 37 | $1.43 |
+| c03-base-otto | 3 | 0.94 | 0/3 | 1.00 | 0.83 | 35 | $1.21 |
+| c03-base-nocli | 3 | 0.94 | 0/3 | 1.00 | 0.83 | 27 | $1.11 |
+| c03-noise-rich | 3 | 1.00 | 3/3 | 1.00 | 1.00 | 31 | $1.25 |
+| c03-sn-rich | 3 | 1.00 | 3/3 | 1.00 | 1.00 | 38 | $1.73 |
+| c03-sn-otto | 3 | 1.00 | 3/3 | 1.00 | 1.00 | 33 | $1.71 |
+| c03-sn-otto-pb | 3 | 1.00 | 3/3 | 1.00 | 1.00 | 52 | $2.28 |
+
+42 sessions, total cost $20.54

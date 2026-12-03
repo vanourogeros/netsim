@@ -74,20 +74,26 @@ class Run:
         if bad:
             raise RuntimeError(f"boot failed: {bad}")
 
-    def converge(self, timeout=120):
-        """Converged when every host reaches every other host (and, for BGP
-        fabrics, every configured session is up)."""
+    def converge(self, timeout=None):
+        """Converged when every host reaches every other host. On timeout the
+        unreachable pairs are logged."""
         hosts = {k: n for k, n in self.topo["nodes"].items() if n["role"] == "host"}
+        timeout = timeout or 120 + 4 * len(self.topo["nodes"])
         deadline = time.time() + timeout
-        while time.time() < deadline and not self.stop.is_set():
-            ok = all(dexec(self.topo, h, "fping -q -r 1 -t 300 " + " ".join(
-                         x["ip"] for k, x in hosts.items() if k != h), check=False).returncode == 0
-                     for h in hosts)
-            if ok:
-                self.stamp("converged")
-                return
-            time.sleep(1)
-        raise RuntimeError("network did not converge (hosts cannot reach each other)")
+        bad = {}
+
+        def check(h):
+            ips = [x["ip"] for k, x in hosts.items() if k != h]
+            p = dexec(self.topo, h, "fping -r 1 -t 300 " + " ".join(ips), check=False, timeout=60)
+            return h, [l.split()[0] for l in p.stdout.splitlines() if "unreachable" in l]
+        with ThreadPoolExecutor(min(16, len(hosts))) as pool:
+            while time.time() < deadline and not self.stop.is_set():
+                bad = {h: u for h, u in pool.map(check, hosts) if u}
+                if not bad:
+                    self.stamp("converged")
+                    return
+                time.sleep(2)
+        raise RuntimeError(f"network did not converge in {timeout}s; unreachable: {bad}")
 
     def snapshot(self, label):
         """Capture every allowlisted vtysh command on every FRR router."""
@@ -222,7 +228,9 @@ def prepare(scenario_path, seed, duration, run_id=None):
     os.makedirs(f"{run_dir}/lab")
     os.makedirs(f"{run_dir}/ground_truth")
     topo = T.build(sc)
-    F.validate(sc.get("faults", []), topo)
+    from .background import generate as gen_background
+    faults = list(sc.get("faults", [])) + gen_background(sc, topo, seed)
+    F.validate(faults, topo)
     rng = random.Random(f"ecmp-{seed}")
     for n in topo["nodes"].values():
         if n["role"] in ("spine", "leaf"):
@@ -245,7 +253,8 @@ def prepare(scenario_path, seed, duration, run_id=None):
         "topology": topo,
         # Scenario faults; the controller adds t_applied/t_reverted and the
         # commands it ran. Empty for a baseline run.
-        "faults": [dict(f, index=i) for i, f in enumerate(sc.get("faults", []))],
+        # incident faults, then generated background ones ("background": true)
+        "faults": [dict(f, index=i) for i, f in enumerate(faults)],
         "placement": {
             "hosts": {k: {"site": n.get("site"), "ip": n["ip"],
                           "attached_to": [[i["peer"], i["peer_if"]] for i in n["interfaces"].values()]}

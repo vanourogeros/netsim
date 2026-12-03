@@ -1,0 +1,24 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aaa-1",
+   "category": "mtu_mismatch",
+   "description": "After aaa-1's latest restart (about 14:23:27 UTC) its GRE tunnels gre1, gre3, gre11 and gre12 came up with MTU 1400, while peers use 1476. OSPF database exchange with the active peers hq-1 (gre1) and aab-1 (gre11) never completes (ExStart on aaa-1, Exchange on hq-1; log 'MTU 1476 is larger than ... MTU 1400'). No OSPF routes are exchanged, so HQ has no route to 172.16.2.0/24."
+  }
+ ],
+ "summary": "Site aaa (172.16.2.0/24) is still unreachable from HQ and from the other sites: probes to host2 show 100% loss since the 14:23:30 bucket. The site restarted after the power outage, and aaa-1, the VRRP master, came back with tunnel MTU 1400 instead of 1476. The tunnels are up/up and the tunnel monitor mostly reports them up, so the gateway looks healthy, but OSPF adjacencies are stuck and hq-1 has no route to 172.16.2.0/24. After the earlier start at 14:22, adjacencies reached Full and probes briefly passed with no loss. aaa-2 is VRRP backup with MTU 1476. Its passive tunnels and lack of neighbours appear to be normal backup behaviour, as are those on hq-2.",
+ "recommended_actions": [
+  "On aaa-1, set MTU 1476 on gre1, gre3, gre11 and gre12 (e.g. ip link set dev gre1 mtu 1476), matching the peers.",
+  "Find where the 1400 value comes from in aaa-1's boot or tunnel provisioning and fix it persistently so it does not return after the next reboot.",
+  "Verify OSPF reaches Full to hq-1 and aab-1, hq-1 installs 172.16.2.0/24, and probes from host1 to host2 recover.",
+  "Do not rely on 'ip ospf mtu-ignore' as a fix; it would hide the mismatch and risk large packets being dropped.",
+  "Follow up on the site power supply, and separately check the brief gre3 tunnel monitor drop at about 14:24:06 and the aaa DHCP 'no free leases' messages."
+ ],
+ "confidence": 0.95,
+ "submitted_at": 1796308818.3164055,
+ "tool_calls_before": 30,
+ "profile": [
+  "otto"
+ ]
+}

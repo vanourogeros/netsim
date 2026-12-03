@@ -1,0 +1,22 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aaa-1",
+   "category": "mtu_mismatch",
+   "description": "After the power-cycle (restart about 14:32:35 UTC), aaa-1's GRE tunnels gre1, gre3, gre11 and gre12 came up with MTU 1400, while peers use 1476. OSPF to active peers hq-1 (gre1) and aab-1 (gre11) is stuck in ExStart/Exchange; aaa-1 logs 'Neighbor MTU 1476 is larger than ... MTU 1400' every few seconds. No routes are exchanged, so hq-1 has no route to 172.16.2.0/24 and aaa-1 has no OSPF routes to remote LANs. aaa-1 is VRRP master, so the whole site aaa LAN is cut off."
+  }
+ ],
+ "summary": "Site aaa has been unreachable from HQ and the other sites since the power event, and still is (host1->host2 100% loss from about 14:32:20 to 14:33:34). aaa-1 went silent around 14:32:10 and restarted about 14:32:35; aaa-2 restarted about 14:32:45. Underlay and tunnels recovered (line probes up on LINE-0031, tunnel t1 and t11 up), but aaa-1's tunnel MTU is now 1400 against 1476 on its peers, so OSPF adjacencies never reach Full. The adjacencies were Full at 14:31:22, before the outage. The gateway looks healthy at a glance because daemons, interfaces and VRRP are all up. 'ip ospf passive' on the tunnels of standby aaa-2 matches the other standby gateways and the stored base config, so I treat it as normal HA behaviour, not a fault. Separate observation, not the cause of this ticket: standby hq-2's WAN eth2 (LINE-0021) went down about 14:32:10-14:32:25 and again about 14:33:20-14:33:30, which reduces HQ redundancy.",
+ "recommended_actions": [
+  "Set MTU 1476 on aaa-1 gre1, gre3, gre11 and gre12 (e.g. 'ip link set dev gre1 mtu 1476'), matching the peers.",
+  "Fix the persistent boot or tunnel provisioning on aaa-1 so MTU 1476 survives another reboot; find where the 1400 value comes from.",
+  "Verify that OSPF reaches Full on aaa-1 with hq-1 and aab-1, that hq-1 learns 172.16.2.0/24, and that pings from 172.16.1.0/24 to 172.16.2.10 succeed.",
+  "If the MTU cannot be fixed promptly, consider a controlled VRRP failover to aaa-2 (MTU 1476), checking that its tunnels leave OSPF passive on becoming master. 'ip ospf mtu-ignore' is only a stopgap.",
+  "Open a separate check on the hq-2 WAN line LINE-0021 for flapping."
+ ],
+ "confidence": 0.95,
+ "submitted_at": 1796308729.0310748,
+ "tool_calls_before": 47,
+ "profile": []
+}

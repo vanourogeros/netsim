@@ -1,0 +1,30 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aaa-1",
+   "category": "mtu_mismatch",
+   "description": "After the restart, all GRE tunnels on aaa-1 (gre1, gre3, gre11, gre12) have MTU 1400, while the peer interfaces checked (hq-1, aab-1) and the aaa-2 tunnels have 1476. OSPF to hq-1 (gre1) and aab-1 (gre11) is stuck in ExStart on aaa-1 (hq-1 shows Exchange), with repeated 'Neighbor MTU 1476 is larger than 1400' logs. aaa-1 therefore has no OSPF routes to remote sites, and 172.16.2.0/24 is missing from hq-1."
+  },
+  {
+   "device": "aaa-1",
+   "category": "device_reboot_or_power",
+   "description": "Trigger: aaa-1 went down at about 14:23:05 and restarted at 14:23:26 (the reported power outage). Adjacencies were Full before it, and the tunnels came back with MTU 1400. aaa-2 also restarted (14:23:36) and is VRRP backup; aaa-1 reclaimed master at 14:23:30."
+  }
+ ],
+ "summary": "Site aaa (172.16.2.0/24) is still unreachable from HQ and all other sites: probes in both directions show 100% loss in the latest bucket. The ISP line and tunnel monitors on aaa-1 are up, so the gateway looks healthy. The fault is in OSPF: after the power outage, aaa-1's tunnel interfaces have MTU 1400 against 1476 on the peers, so the adjacencies cannot get past ExStart/Exchange and no routes are exchanged. aaa-1 remains VRRP master, so the site does not fail over to aaa-2. The central FRR config does not specify a tunnel MTU, so 1476 as the correct value is inferred from the peers, aaa-2 and the earlier working adjacency. Where the 1400 comes from in aaa-1's boot or provisioning was not determined. Separately, hq-2 tunnel monitors to many sites dropped briefly around 14:22:57 and 14:24:07 and recovered; this is unexplained and not the cause of the continuing outage.",
+ "recommended_actions": [
+  "Set MTU 1476 on aaa-1 gre1, gre3, gre11 and gre12 to match the peers (do not use 'ip ospf mtu-ignore' as the permanent fix).",
+  "Verify that OSPF to hq-1 and aab-1 reaches Full, that 172.16.2.0/24 appears in the hq-1 routing table, and that host1 to host2 probes succeed.",
+  "Find and correct the boot or persistent network configuration on aaa-1 that applies MTU 1400, so the fault does not recur on the next reboot; check aaa-2 for the same setting.",
+  "If an immediate workaround is needed, a controlled VRRP failover to aaa-2 (tunnel MTU 1476) could restore the site; verify its OSPF adjacencies come up.",
+  "Follow up on the brief simultaneous tunnel-monitor drops on hq-2.",
+  "Consider making VRRP track OSPF adjacency health and alerting on adjacencies stuck in ExStart/Exchange."
+ ],
+ "confidence": 0.96,
+ "submitted_at": 1796308718.8065813,
+ "tool_calls_before": 33,
+ "profile": [
+  "otto"
+ ]
+}

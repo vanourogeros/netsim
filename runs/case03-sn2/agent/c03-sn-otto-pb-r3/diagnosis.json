@@ -1,0 +1,35 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aab-1",
+   "category": "device_reboot_or_power",
+   "description": "Primary gateway restarted abruptly three times (back at 14:27:22, 14:28:02, 14:28:42; down from about 14:27:07, 14:27:47, 14:28:27). Telemetry gaps, full service-stack restart, stale 'zombie' pid files and no shutdown messages. Each time VRRP failed over to aab-2 (master at 14:27:10, 14:27:50, 14:28:30) and back, which raised this ticket. The underlying trigger (power, crash or external reset) is not visible in telemetry."
+  },
+  {
+   "device": "aab-2",
+   "category": "routing_daemon_failure",
+   "description": "ospfd died at 14:28:12 while aab-2 was backup; watchfrr restarts failed at 14:28:17 and 14:29:22 and it is still down. When aab-2 took mastership at 14:28:30 it had no OSPF routes, so the site was cut off until aab-1 returned at 14:28:46. The standby cannot currently take over."
+  },
+  {
+   "device": "aab-1",
+   "category": "misconfiguration",
+   "description": "'route-map RM-OSPF-IN deny 10' applied via 'ip protocol ospf route-map RM-OSPF-IN' (in running and central intended config; not on aab-2). Between 14:29:00 and 14:29:05 OSPF FIB routes fell from 117 to 0 while the RIB kept 123 and neighbours stayed Full. aab-1 is VRRP master, so site aab has had 100% inter-site loss since."
+  }
+ ],
+ "summary": "Site aab (172.16.3.0/24) is currently cut off from all other sites. Three faults stack: aab-1 restarted three times in about 80 s, causing repeated VRRP failovers (the ticket); ospfd on standby aab-2 died at 14:28:12 and will not restart, so the 14:28:30 failover blackholed the site; and from about 14:29:05 an OSPF deny route-map on the now-master aab-1 keeps every OSPF route out of the FIB. Probes from host1 to 14 other sites show 0% loss, only host3 (aab) is 100% lost. aab ISP line probes and aab tunnel monitors are healthy apart from brief blips on the hq-2 tunnels around the restarts.",
+ "recommended_actions": [
+  "Critical: on aab-1 remove 'ip protocol ospf route-map RM-OSPF-IN' and the route-map RM-OSPF-IN, in both running and central intended config; confirm 'show ip route summary' shows OSPF FIB about 117 and host3 probes recover.",
+  "Critical: do not force a failover to aab-2 until its ospfd is running; it would blackhole the site.",
+  "High: on aab-2 start ospfd and find why 'watchfrr.sh restart ospfd' fails ('Failed to start ospfd!'); confirm with 'show watchfrr'. Check /var/log usage (87%) while there.",
+  "High: investigate aab-1 restarts (power feed, console/hypervisor events, crash dumps) for 14:27:07, 14:27:47 and 14:28:27; if they recur after aab-2 is repaired, move mastership to aab-2.",
+  "Medium: find who or what added RM-OSPF-IN to aab-1's configuration.",
+  "Low: add VRRP tracking of ospfd and FIB routes so a gateway that cannot route gives up mastership; check /var/log on aab-1 (89%) and the aab-1 DHCP 'no free leases' message."
+ ],
+ "confidence": 0.9,
+ "submitted_at": 1796309087.72369,
+ "tool_calls_before": 46,
+ "profile": [
+  "otto"
+ ]
+}

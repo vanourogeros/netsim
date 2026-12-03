@@ -1,0 +1,4 @@
+{"seq": 1, "ts": 1796307224.161, "tool": "run_vtysh_command", "args": {"device": "aab-2", "command": "show watchfrr"}, "error": null, "result_chars": 572, "truncated": false}
+{"seq": 1, "ts": 1796307224.191, "tool": "run_vtysh_command", "args": {"device": "aab-1", "command": "show ip route summary"}, "error": null, "result_chars": 509, "truncated": false}
+{"seq": 1, "ts": 1796307224.22, "tool": "get_device_config", "args": {"device": "aab-1"}, "error": null, "result_chars": 1805, "truncated": false}
+{"seq": 1, "ts": 1796307224.248, "tool": "query_logs", "args": {"device": "aab-2", "program": "watchfrr", "limit": 3, "start": "now-2m"}, "error": null, "result_chars": 604, "truncated": true}

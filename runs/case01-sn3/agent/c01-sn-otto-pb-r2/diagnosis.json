@@ -1,0 +1,24 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aaa-1",
+   "category": "mtu_mismatch",
+   "description": "After the power-outage reboot (FRR restart 14:23:26Z), aaa-1 GRE tunnels gre1, gre3, gre11 and gre12 came up with MTU 1400, while peers hq-1 and aab-1 use 1476. OSPF to the active peers hq-1 (gre1) and aab-1 (gre11) is stuck in ExStart with 'MTU 1476 is larger than ... MTU 1400', so no remote routes are exchanged and 172.16.2.0/24 is missing from hq-1. aaa-1 remains VRRP master, so aaa-2 (MTU 1476, OSPF passive as backup) does not take over."
+  }
+ ],
+ "summary": "Site aaa (172.16.2.0/24) is still isolated from HQ and the other sites. The power outage (onset about 14:23:05Z) has ended: aaa-1 and aaa-2 are back, and aaa-1's ISP line probes and tunnel monitors are up. aaa-1's GRE interfaces returned with MTU 1400 against 1476 on its peers, so OSPF is stuck in ExStart. Before the outage the adjacencies to hq-1 and aab-1 were Full. Probes between host2 and the other site hosts show 100% loss in the 14:24 bucket. Separately, hq-2 line LINE-0021 lost all probes briefly twice (about 14:22:57-14:23:07Z and 14:24:07-14:24:17Z). This is not the cause of the aaa isolation.",
+ "recommended_actions": [
+  "Set MTU 1476 on aaa-1 gre1, gre3, gre11 and gre12 (e.g. 'ip link set dev <if> mtu 1476').",
+  "Find what applies MTU 1400 at boot on aaa-1 (interface/tunnel provisioning or startup script) and correct it persistently, so another reboot does not reintroduce the fault.",
+  "If the MTU cannot be corrected at once, consider a controlled VRRP failover from aaa-1 to aaa-2, whose tunnels are at MTU 1476, and verify that its OSPF adjacencies reach Full.",
+  "Verify: aaa-1 neighbors 10.255.0.1 and 10.255.0.5 are Full, hq-1 has an OSPF route to 172.16.2.0/24, and host1 to host2 probes show no loss.",
+  "Separately check hq-2 eth2 (LINE-0021) for the two brief total probe losses, and the hq-2 tunnels that stay down (gre16, gre36, gre44, gre107, gre109)."
+ ],
+ "confidence": 0.96,
+ "submitted_at": 1796308886.835361,
+ "tool_calls_before": 51,
+ "profile": [
+  "otto"
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aaa-1",
+   "category": "mtu_mismatch",
+   "description": "After the power cycle (restart about 14:32:34Z), aaa-1's GRE tunnels gre1, gre3, gre11 and gre12 came up with MTU 1400. Peers hq-1 gre1 (checked live) and aab-1 (per aaa-1's OSPF logs) use 1476. OSPF database exchange fails: aaa-1 is stuck in ExStart with hq-1 and aab-1, and hq-1 shows Exchange with repeated DD resends. aaa-1 learns no remote routes and HQ has no route to 172.16.2.0/24."
+  }
+ ],
+ "summary": "Site aaa (172.16.2.0/24) is still unreachable from HQ: host1 to host2 probes show 100% loss from 14:32:20Z to now. aaa-1 restarted after the outage, is VRRP master again, its line LINE-0031 probes are up and tunnels t1 and t11 report up, so the gateway looks healthy. However, its GRE interfaces now have MTU 1400 against 1476 on the peers, so OSPF adjacencies never reach Full. Before the restart (14:31:22Z) the same adjacencies reached Full, which suggests the 1400 setting took effect with the reboot (probably a boot or persisted setting; not verified). aaa-2 is backup with no OSPF neighbours and does not provide an alternative path while aaa-1 is master. Separate, secondary issue: standby gateway hq-2's line LINE-0021 is intermittently failing its probes (about 14:32:10-14:32:20 and again from 14:33:20), taking its tunnels down, including t3 to aaa-1. aab-2 also shows minor loss on its tunnels. Neither explains the aaa outage.",
+ "recommended_actions": [
+  "On aaa-1, restore MTU 1476 on gre1, gre3, gre11 and gre12 (e.g. 'ip link set dev greX mtu 1476').",
+  "Find and fix the boot-time or provisioning setting that applies MTU 1400 on aaa-1, so it does not return after the next reboot.",
+  "Verify OSPF reaches Full with hq-1 and aab-1, that HQ learns 172.16.2.0/24, and that host1 to host2 probes recover.",
+  "Do not use 'ip ospf mtu-ignore' except as a temporary workaround.",
+  "Before any failover, check that aaa-2's tunnel MTU stays at 1476 and matches aaa-1 after the fix.",
+  "Open a separate ticket with the ISP for the intermittent failures on hq-2 LINE-0021, since HQ redundancy is degraded. Keep an eye on loss on aab-2 LINE-0061."
+ ],
+ "confidence": 0.95,
+ "submitted_at": 1796308924.8029394,
+ "tool_calls_before": 33,
+ "profile": []
+}

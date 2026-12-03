@@ -1,0 +1,23 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aaa-1",
+   "category": "mtu_mismatch",
+   "description": "After the power outage and restart (about 14:23:26Z), aaa-1 (VRRP master) has MTU 1400 on all its GRE tunnels (gre1, gre3, gre11, gre12), while peers use 1476. OSPF to the active peers hq-1 (gre1) and aab-1 (gre11) is stuck in ExStart/Exchange, with ospfd logging 'Neighbor MTU 1476 is larger than ... MTU 1400'. aaa-1 learns no OSPF routes, and 172.16.2.0/24 is missing from hq-1, so the site is unreachable from HQ and the other sites."
+  }
+ ],
+ "summary": "Site aaa has been unreachable since its power outage and reboot. aaa-1 came back as VRRP master with tunnel MTU 1400 instead of 1476, so OSPF adjacencies with hq-1 and aab-1 never reach Full on its side (they were Full at 14:22:13Z, before the restart). hq-1 has no route to 172.16.2.0/24, and aaa-1's route table has no remote LANs. Probes to and from host2 show 100% loss in the latest bucket. The underlay is fine now: aaa-1 line probes and tunnel monitors to hq-1 and aab recovered at about 14:23:31Z, which is why the gateway looks healthy. aaa-2 is backup with MTU 1476, and its passive OSPF tunnels match the pattern on the other standby gateway checked (hq-2). Likewise, the missing aaa-1 neighbors on gre3 (hq-2) and gre12 (aab-2) are consistent with those peers being passive standbys. Separate observation, not the cause of this ticket: hq-2's ISP line LINE-0021 lost its probes briefly twice (about 14:22:57-14:23:02Z and 14:24:07-14:24:12Z), flapping its tunnels including those to aaa. Some other hq-2 tunnels are also steadily down and were not investigated.",
+ "recommended_actions": [
+  "On aaa-1, set MTU 1476 on gre1, gre3, gre11 and gre12 (e.g. 'ip link set dev gre1 mtu 1476' for each).",
+  "Find where 1400 comes from in aaa-1's boot or persistent tunnel provisioning and correct it, so the next reboot does not reintroduce it.",
+  "Verify that OSPF reaches Full with hq-1 and aab-1, that hq-1 installs 172.16.2.0/24, and that ping from 172.16.1.0/24 to 172.16.2.10 works, including large packets.",
+  "Do not rely on 'ip ospf mtu-ignore' as a workaround; it would hide the mismatch.",
+  "Check aaa-2's tunnel MTU and OSPF behaviour in a controlled HA failover test.",
+  "Open a separate check on the hq-2 ISP line LINE-0021 flaps and on its steadily down tunnels."
+ ],
+ "confidence": 0.95,
+ "submitted_at": 1796308819.4696872,
+ "tool_calls_before": 36,
+ "profile": []
+}

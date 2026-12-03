@@ -1,0 +1,24 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aaa-1",
+   "category": "mtu_mismatch",
+   "description": "After the site power outage and reboot, aaa-1 tunnel interfaces gre1 (to hq-1) and gre11 (to aab-1) came up with MTU 1400, while the peers use 1476. OSPF database exchange cannot complete: aaa-1 is stuck in ExStart with both, and hq-1 is stuck in Exchange. aaa-1 has 0 OSPF routes in the FIB (15 before the outage), so site aaa (172.16.2.0/24) is unreachable from HQ and the other sites. Tunnels and ISP line LINE-0031 are up."
+  }
+ ],
+ "summary": "Site aaa lost power around 13:56:30 UTC. aaa-1 restarted at 13:56:52 and is VRRP master; aaa-2 restarted at 13:57:02 and is backup. Underlay, ISP line and tunnel monitors are healthy, but OSPF adjacencies from aaa-1 never reach Full because of a tunnel MTU mismatch (aaa-1 1400, hq-1 and aab-1 1476), which ospfd logs repeatedly. No OSPF routes are installed on aaa-1, and host1<->host2 probes were still at 100% loss at 13:57:50. Before the outage the adjacencies were Full, which points to a non-persisted or wrongly restored MTU setting applied at boot. The central FRR config shows no 1400 MTU. The MTU on gre3 and gre12, and on aaa-2's tunnels, was not observable.",
+ "recommended_actions": [
+  "On aaa-1, set the MTU of gre1 and gre11 back to 1476 to match the peers (e.g. 'ip link set dev gre1 mtu 1476'). Check gre3 and gre12 and correct them too if they are at 1400.",
+  "Fix the persisted/boot-time interface provisioning on aaa-1 so tunnel MTU 1476 survives a reboot.",
+  "Check the tunnel MTUs on aaa-2 (gre2, gre4, gre13, gre14), which also rebooted, so that an HA failover does not hit the same fault.",
+  "Verify that the OSPF adjacencies aaa-1 to hq-1 and aab-1 reach Full, OSPF FIB routes return (15 before the outage), and host1<->host2 probes recover.",
+  "Do not use 'ip ospf mtu-ignore' as the permanent fix, because it hides the mismatch and large packets could still be affected."
+ ],
+ "confidence": 0.95,
+ "submitted_at": 1796307773.498039,
+ "tool_calls_before": 20,
+ "profile": [
+  "no_cli"
+ ]
+}

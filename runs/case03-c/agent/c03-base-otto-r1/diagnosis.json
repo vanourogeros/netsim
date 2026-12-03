@@ -1,0 +1,34 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aab-1",
+   "category": "device_reboot_or_power",
+   "description": "The primary gateway of site aab restarted uncleanly three times: it came back at about 14:03:45, 14:04:25 and 14:05:05, after going silent about 15 s earlier each time. All daemons cold-started, keepalived removed stale pid files, and telemetry has gaps. Each outage moved VRRP master to aab-2 (14:03:34, 14:04:14, 14:04:54; the last matches the ticket), and aab-1 preempted back about 15 s later. The underlying reason (power, hardware or crash) is not visible in telemetry."
+  },
+  {
+   "device": "aab-2",
+   "category": "routing_daemon_failure",
+   "description": "ospfd on the secondary died at 14:04:35 (read returned EOF) and 21 OSPF routes were removed. watchfrr restarts failed at 14:04:40 and 14:05:41, and ospfd was still Down at 14:06:00. aab-2 has no OSPF routes, so it cannot carry site traffic over the overlay if it becomes master, as it did from 14:04:54 to 14:05:09."
+  },
+  {
+   "device": "aab-1",
+   "category": "misconfiguration",
+   "description": "'route-map RM-OSPF-IN deny 10' with 'ip protocol ospf route-map RM-OSPF-IN' is in the running config and also in the central intended config; the other configs checked (aab-2, aaa-1, hq-1) do not have it. It blocks every OSPF route from the FIB: 21 in the RIB, 0 in the FIB since about 14:05:27, although adjacencies are Full. aab-1 is VRRP master, so site aab currently has 100% loss to the other sites."
+  }
+ ],
+ "summary": "Site aab is currently cut off from the other sites (100% probe loss to and from host3 since about 14:05:40). The ticket's failover was caused by the third unclean restart of primary aab-1. The backup could not do the job because its ospfd had crashed and would not restart. aab-1 is master again, but an OSPF route-map deny keeps all OSPF routes out of its forwarding table. ISP line probes on aab-1 stayed up.",
+ "recommended_actions": [
+  "Immediately remove 'ip protocol ospf route-map RM-OSPF-IN' and the RM-OSPF-IN route-map from aab-1, both in the running config and in the central intended config so it is not re-applied; then check that OSPF routes are in the FIB and probes recover.",
+  "Repair ospfd on aab-2 (investigate the crash and the 'Failed to start ospfd' error, check for a stale pid or socket, restart FRR in a controlled way) and confirm its OSPF configuration is loaded afterwards.",
+  "Investigate why aab-1 keeps restarting (power supply, hardware, console and crash logs, on-site check). Replace it if needed.",
+  "Do not fail over to aab-2 until its ospfd is healthy. If aab-1 starts restarting again once aab-2 is repaired, consider keeping aab-2 as master by lowering aab-1's VRRP priority or disabling preemption.",
+  "Review change history to find who added the route-map on aab-1."
+ ],
+ "confidence": 0.85,
+ "submitted_at": 1796307837.3228524,
+ "tool_calls_before": 38,
+ "profile": [
+  "otto"
+ ]
+}

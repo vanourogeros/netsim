@@ -1,0 +1,22 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aaa-1",
+   "category": "mtu_mismatch",
+   "description": "After the power outage and restart (about 14:23:26Z), aaa-1 has MTU 1400 on all its GRE tunnels (gre1, gre3, gre11, gre12), while the peers checked use 1476 (hq-1 gre1, aab-1 per the OSPF DD log). OSPF database exchange fails: aaa-1 is stuck in ExStart with hq-1 and aab-1 (hq-1 shows Exchange), logging 'Neighbor MTU 1476 is larger than interface MTU 1400' every few seconds. aaa-1 therefore learns no OSPF routes to remote sites, and 172.16.2.0/24 is unreachable from HQ and the other sites."
+  }
+ ],
+ "summary": "Site aaa (172.16.2.0/24) is still unreachable. aaa-1 restarted after the power outage and is VRRP master again; its ISP line probes are up and tunnel monitors show up now. Its GRE tunnels came back with MTU 1400 against 1476 on the peers, so OSPF adjacencies never reach Full. Before the outage, aaa-1 reached Full with hq-1 and aab-1. Probes from all other sites to host2 show 100% loss in the 14:24 bucket, while HQ to other sites shows no loss. The likely explanation is that the correct MTU was not persisted or is set wrongly in the boot-time interface provisioning (inference; boot scripts are not visible). aaa-2 also restarted (about 14:23:36Z) and is VRRP backup; its tunnels are 1476 and OSPF-passive, consistent with the other standby gateways checked (hq-2, aab-2), so that is not treated as a fault.",
+ "recommended_actions": [
+  "On aaa-1 set MTU 1476 on gre1, gre3, gre11 and gre12 (e.g. 'ip link set dev gre1 mtu 1476'), matching the peers.",
+  "Persist the MTU in aaa-1's boot-time tunnel or interface provisioning so it survives the next reboot or power cycle, and find out why it came up as 1400.",
+  "Verify that OSPF reaches Full with hq-1 and aab-1, that hq-1 has a route to 172.16.2.0/24, and that probes host1 to host2 recover.",
+  "If the fix is delayed, consider a controlled VRRP failover to aaa-2 (tunnel MTU 1476) as a workaround, after confirming that it activates OSPF on its tunnels when it becomes master.",
+  "Follow up separately on hq-2 tunnel monitor flaps and persistently down tunnels (e.g. t36, t44, t16, t107, t109); these were not investigated and do not explain this ticket."
+ ],
+ "confidence": 0.95,
+ "submitted_at": 1796308954.9357817,
+ "tool_calls_before": 43,
+ "profile": []
+}

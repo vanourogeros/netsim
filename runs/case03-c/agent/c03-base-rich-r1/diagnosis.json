@@ -1,0 +1,32 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aab-1",
+   "category": "device_reboot_or_power",
+   "description": "Primary gateway of site aab went down and came back three times: FRR, keepalived and flow exporter restarted at about 14:03:45, 14:04:25 and 14:05:05, after gaps in telemetry and with state reset. Each outage made aab-2 VRRP master (14:03:34, 14:04:14, 14:04:54) and aab-1 preempted back about 15 s later. The ticket's takeover alert matches this. The reason for the restarts (power, crash or manual) is not visible in the logs."
+  },
+  {
+   "device": "aab-1",
+   "category": "misconfiguration",
+   "description": "'ip protocol ospf route-map RM-OSPF-IN' with 'route-map RM-OSPF-IN deny 10' keeps every OSPF route out of the FIB (RIB 21, FIB 0 since between 14:05:22 and 14:05:27). It is in both the running and the central intended config; aab-2 and aaa-1 do not have it. aab-1 is VRRP master with OSPF adjacencies Full to hq-1 and aaa-1, but remote LANs fall to the ISP default route, giving 100% loss to and from host3."
+  },
+  {
+   "device": "aab-2",
+   "category": "routing_daemon_failure",
+   "description": "ospfd on the secondary died at 14:04:35 and failed to restart at 14:04:41 and 14:05:41. watchfrr is on a 120 s backoff. aab-2 has no OSPF routes, so it cannot carry site traffic if it becomes master again (as happened from 14:04:54 to 14:05:09, with 100% loss)."
+  }
+ ],
+ "summary": "Site aab (172.16.3.0/24) is still cut off from the other sites: 100% probe loss in both directions since about 14:05:25. The takeover alert from aab-2 came from aab-1 restarting repeatedly. aab-1 is currently master but a deny-all route-map stops OSPF routes from reaching its FIB. The standby, aab-2, has a dead ospfd, so there is no working gateway at the site.",
+ "recommended_actions": [
+  "On aab-1, remove 'ip protocol ospf route-map RM-OSPF-IN' (and the RM-OSPF-IN route-map) from both the running and central intended config, then confirm OSPF FIB routes return and probes to and from host3 recover. Find out who added it and when.",
+  "Do not fail over to aab-2 until its ospfd is fixed: failing over now would not restore service.",
+  "On aab-2, restart ospfd, collect any core dump or crash output, and find why it exited and will not start; verify adjacencies and routes when it is next master or in a controlled test.",
+  "Investigate aab-1's repeated restarts (power supply, hardware, hypervisor or console logs, change records). If they recur, fix aab-2 first, then consider keeping aab-1 out of mastership (lower priority or nopreempt) until it is stable.",
+  "After repair, run a controlled failover test and watch ha_state, daemon_up and FIB route counts."
+ ],
+ "confidence": 0.88,
+ "submitted_at": 1796307829.9679246,
+ "tool_calls_before": 37,
+ "profile": []
+}

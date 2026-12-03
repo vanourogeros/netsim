@@ -1,0 +1,22 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aaa-1",
+   "category": "mtu_mismatch",
+   "description": "Since aaa-1 restarted (~13:56:52 UTC) its GRE tunnels gre1, gre3, gre11 and gre12 have MTU 1400, while peer tunnels (hq-1, and aaa-2's own tunnels) show 1476. OSPF database exchange fails: aaa-1 logs 'Neighbor MTU 1476 is larger than MTU 1400' every 5 s for 10.255.0.1 (hq-1, gre1) and 10.255.0.5 (aab-1, gre11). Adjacencies stick in ExStart/Exchange, so aaa-1 learns no remote routes and 172.16.2.0/24 is not reachable from HQ or other sites. aaa-1 is VRRP master, and standby aaa-2 has passive tunnels, so there is no alternative path."
+  }
+ ],
+ "summary": "The aaa site lost power: aaa-1 stopped responding around 13:56:30 and restarted at 13:56:52, and aaa-2 restarted at 13:57:02. After the restart, aaa-1 tunnels came up with MTU 1400 against 1476 on the far end, so OSPF cannot reach Full. At 13:57:51, aaa-1 has no OSPF routes to remote LANs and host1->host2 probes are at 100% loss. The ISP line probes and tunnel monitors on aaa-1 are up, so the gateway looks healthy at a glance. Probes between host1 and host2 were clean from 13:55:50 to 13:56:30, before the outage. The intended central FRR config does not specify a tunnel MTU, so the 1400 value is probably a non-persistent or boot-time interface setting; its origin was not confirmed.",
+ "recommended_actions": [
+  "Set MTU on aaa-1 gre1, gre3, gre11 and gre12 to 1476 to match the peers (e.g. 'ip link set dev greX mtu 1476').",
+  "Find where the 1400 MTU comes from in aaa-1's boot or provisioning scripts and fix it so it does not return on the next reboot.",
+  "Verify OSPF reaches Full with hq-1 and aab-1, that 172.16.2.0/24 appears on hq-1, and that host1<->host2 probes recover.",
+  "Check aaa-2's tunnel MTU and failover readiness (currently 1476, backup with passive tunnels).",
+  "Add monitoring for tunnel MTU consistency and OSPF neighbours not in Full."
+ ],
+ "confidence": 0.95,
+ "submitted_at": 1796307771.7282538,
+ "tool_calls_before": 23,
+ "profile": []
+}

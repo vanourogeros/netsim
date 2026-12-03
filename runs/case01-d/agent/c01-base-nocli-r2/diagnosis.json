@@ -1,0 +1,24 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aaa-1",
+   "category": "mtu_mismatch",
+   "description": "After the power-outage restart (back at about 13:56:52Z), aaa-1 tunnel interfaces run with MTU 1400 while their OSPF peers use 1476 (logged for gre1 to hq-1 and gre11 to aab-1). OSPF database exchange never completes: aaa-1 is stuck in ExStart and hq-1 in Exchange. aaa-1 has 0 OSPF routes in its FIB (15 before the outage), so site aaa (172.16.2.0/24) is unreachable from HQ and the other sites."
+  }
+ ],
+ "summary": "Site aaa has been unreachable since the power outage and still was at 13:57:50Z. Probes between host2 and host1, host3 and host4 show 100% loss in both directions; probes between the other sites that avoid aaa are clean. aaa-1 restarted, became VRRP master, and its WAN line probes and tunnel monitors are up, so the gateway looks healthy. However, its GRE tunnel MTU is 1400 against 1476 on hq-1 and aab-1, so OSPF adjacencies are stuck in ExStart/Exchange and no OSPF routes are installed. aaa-2 also restarted and is backup. The running MTU on gre3, gre12 and the aaa-2 tunnels could not be verified from the available telemetry.",
+ "recommended_actions": [
+  "On aaa-1, check the running MTU on gre1, gre3, gre11 and gre12 and restore it to 1476, matching the peers (e.g. 'ip link set dev gre1 mtu 1476').",
+  "Find why the MTU became 1400 after the restart (boot script, provisioning or unsaved change) and fix it persistently so it survives another power cycle.",
+  "Check the tunnel MTUs on aaa-2 (gre2, gre4, gre13, gre14) too, so that an HA failover does not hit the same fault.",
+  "Verify that OSPF reaches Full to hq-1 and aab-1, that OSPF FIB routes return to about 15 on aaa-1, and that probes from 172.16.1.0/24 to 172.16.2.0/24 succeed.",
+  "Avoid using 'ip ospf mtu-ignore' as the permanent fix, because it hides the mismatch and large packets may still be affected."
+ ],
+ "confidence": 0.95,
+ "submitted_at": 1796307870.5841792,
+ "tool_calls_before": 17,
+ "profile": [
+  "no_cli"
+ ]
+}

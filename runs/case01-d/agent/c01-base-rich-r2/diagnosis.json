@@ -1,0 +1,27 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aaa-1",
+   "category": "mtu_mismatch",
+   "description": "After the power-cycle, aaa-1's tunnels gre1, gre3, gre11 and gre12 came up with MTU 1400, while the peer ends checked (hq-1 gre1) and other gateways use 1476. OSPF to hq-1 (gre1) and aab-1 (gre11) is stuck in ExStart (hq-1 side shows Exchange), and aaa-1 logs 'Neighbor MTU 1476 is larger than ... MTU 1400' about every 5 s. aaa-1 learns no remote routes and nobody learns 172.16.2.0/24."
+  },
+  {
+   "device": "aaa-1",
+   "category": "device_reboot_or_power",
+   "description": "Trigger: the site power outage. aaa-1 dropped off around 13:56:30 and restarted at 13:56:52, retaking VRRP master at 13:56:56. aaa-2 restarted at about 13:57:02 and is backup. Adjacencies were Full with 1476-MTU peers before the outage, and the MTU fault appeared after the restart."
+  }
+ ],
+ "summary": "Site aaa (172.16.2.0/24) is still unreachable from HQ and the other sites: probes to and from host2 show 100% loss since about 13:57. The gateway looks healthy (VRRP master, interfaces up, tunnel monitors up), but aaa-1's GRE tunnels came back after the power outage with MTU 1400 instead of 1476. OSPF database exchange with hq-1 and aab-1 therefore never completes and no inter-site routes are installed. aaa-2's passive tunnel OSPF matches its intended standby configuration and is not treated as a fault.",
+ "recommended_actions": [
+  "On aaa-1, set the MTU of gre1, gre3, gre11 and gre12 back to 1476 (e.g. 'ip link set dev gre1 mtu 1476', likewise for the others).",
+  "Find where aaa-1's boot-time or persisted tunnel provisioning sets MTU 1400 and correct it, so the fault does not return on the next reboot.",
+  "Verify that OSPF reaches Full on gre1 and gre11, that hq-1 learns 172.16.2.0/24, and that ping from 172.16.1.0/24 to 172.16.2.10 works.",
+  "Check that aaa-2's tunnels are also 1476 (they are now) and test HA failover in a maintenance window.",
+  "Add monitoring for tunnel MTU drift and OSPF neighbours not in Full state; the tunnel monitor stayed green during this fault."
+ ],
+ "confidence": 0.95,
+ "submitted_at": 1796307857.1619046,
+ "tool_calls_before": 23,
+ "profile": []
+}

@@ -3,3 +3,5 @@ runs/.active
 runs/*/lab/clab-*/
 data/otto/
 data/related/
+runs/*-sn*/telemetry/
+runs/*-sn*/lab/

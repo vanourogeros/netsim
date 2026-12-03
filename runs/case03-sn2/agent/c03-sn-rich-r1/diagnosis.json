@@ -1,0 +1,34 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aab-1",
+   "category": "device_reboot_or_power",
+   "description": "The primary gateway restarted abruptly three times (back at about 14:27:22, 14:28:02 and 14:28:42, each outage about 15-20 s). Each time all daemons cold-started, interface counters have a gap and OSPF routes reset; the last two restarts found stale keepalived pid files. aab-2 took VRRP mastership at 14:27:10, 14:27:50 and 14:28:30 (the ticket alarm), and aab-1 preempted back each time. Underlying reason (power, hardware or crash) is not visible in telemetry."
+  },
+  {
+   "device": "aab-1",
+   "category": "misconfiguration",
+   "description": "'ip protocol ospf route-map RM-OSPF-IN', where RM-OSPF-IN is 'deny 10', is in both the running and central config. From about 14:29:02-14:29:05 the OSPF FIB count dropped from 117 to 0 (RIB 123, FIB 0) although aab-1 is VRRP master with OSPF neighbours Full. Remote-site traffic follows the default route to the ISP or is lost; host3 has had 100% loss to the other sites since about 14:29:05. This is the current outage."
+  },
+  {
+   "device": "aab-2",
+   "category": "routing_daemon_failure",
+   "description": "ospfd on the secondary died at 14:28:12 (123 OSPF routes removed). watchfrr restart attempts at 14:28:17 and 14:29:22 failed ('Cannot stop ospfd: pid 33 not running', 'Failed to start ospfd!'), and it is still down with a 120 s backoff. aab-2 therefore cannot route to remote sites if it takes over, as during its mastership from 14:28:30 to 14:28:46."
+  }
+ ],
+ "summary": "Site aab is still cut off from the other sites (host3 100% probe loss). The ticket's HA takeover alarm came from aab-1 restarting repeatedly, three times in under 2 minutes. Two further faults make it an outage: aab-2's ospfd has been dead since 14:28:12 and will not restart, and aab-1, now master, has an OSPF deny route-map keeping all OSPF routes out of the FIB since about 14:29:02. Neither gateway can currently forward to remote sites.",
+ "recommended_actions": [
+  "Immediately remove 'ip protocol ospf route-map RM-OSPF-IN' (and the RM-OSPF-IN deny route-map) on aab-1, in both running and central config, then confirm OSPF routes are in the FIB and host3 probes recover.",
+  "Find out who or what added RM-OSPF-IN and check for the same change on other devices.",
+  "Recover ospfd on aab-2 (clear the stale pid/state, start ospfd manually or restart FRR). Its running config currently shows no OSPF configuration, so verify it is reloaded from the intended config and that neighbours reach Full.",
+  "Investigate the aab-1 restarts: power supply/PDU, console and crash logs, hardware. Replace the unit or power source if needed.",
+  "Once aab-2 routing is healthy, consider moving VRRP mastership to it (or disabling preempt / lowering aab-1 priority) until aab-1 is proven stable.",
+  "Add HA tracking so a gateway without a working ospfd or OSPF FIB routes gives up mastership.",
+  "Follow up separately: /var/log is at 86-89% on the aab gateways."
+ ],
+ "confidence": 0.9,
+ "submitted_at": 1796308770.7280302,
+ "tool_calls_before": 31,
+ "profile": []
+}

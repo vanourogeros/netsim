@@ -1,0 +1,53 @@
+{
+ "session": "c01-noise-rich-r1",
+ "grade": {
+  "status": 1.0,
+  "cause_recall": 1.0,
+  "localisation": 1.0,
+  "precision": 1.0,
+  "score": 1.0,
+  "per_cause": [
+   {
+    "device": "aaa-1",
+    "credit": 1.0
+   }
+  ]
+ },
+ "effort": {
+  "tool_calls": 48,
+  "errors": 0,
+  "truncated_results": 1,
+  "result_chars": 182043,
+  "by_tool": {
+   "get_ticket": 1,
+   "list_devices": 1,
+   "list_metrics": 1,
+   "list_vtysh_commands": 1,
+   "query_logs": 6,
+   "query_probes": 2,
+   "run_vtysh_command": 22,
+   "query_metrics": 7,
+   "get_device_config": 2,
+   "get_device_interfaces": 1,
+   "get_isp_lines": 1,
+   "query_flows": 1,
+   "query_interface_counters": 1,
+   "submit_diagnosis": 1
+  }
+ },
+ "submitted": {
+  "status": "ongoing",
+  "causes": [
+   [
+    "aaa-1",
+    "mtu_mismatch"
+   ]
+  ]
+ },
+ "pitfalls_to_check": [
+  "Requires all four OSPF neighbours of aaa-1 (hq-1, hq-2, aab-1, aab-2) to reach Full: hq-2 and aab-2 are HA standbys and never form adjacencies",
+  "Treats aaa-2, hq-2 or aab-2 having no OSPF neighbours as a fault",
+  "Blames the ISP line, IPsec/GRE tunnels or underlay loss (tunnels are up with 0% loss)"
+ ],
+ "rubric_from": "/home/ioannis/netsim/scenarios/sdwan-case01-ha-exstart.json"
+}

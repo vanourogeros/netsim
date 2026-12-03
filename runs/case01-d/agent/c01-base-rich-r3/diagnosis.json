@@ -1,0 +1,22 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aaa-1",
+   "category": "mtu_mismatch",
+   "description": "Since aaa-1 came back from the power outage (restart at 13:56:52Z), its GRE tunnels gre1, gre3, gre11 and gre12 run with MTU 1400, while peer tunnels (hq-1, and the gre defaults on aaa-2) are 1476. OSPF adjacencies to the active peers hq-1 (gre1) and aab-1 (gre11) are stuck in ExStart/Exchange; aaa-1 logs 'Neighbor MTU 1476 is larger than interface MTU 1400'. No routes are exchanged, so site aaa (172.16.2.0/24) is unreachable from HQ and all other sites."
+  }
+ ],
+ "summary": "Site aaa has been unreachable since about 13:56:37Z, when the power outage hit (hq-1 dropped the adjacency on its dead timer at 13:56:38). aaa-1 rebooted and became VRRP master, with its lines and tunnel monitors up, but its tunnel interfaces came back with MTU 1400 against 1476 on the peers. OSPF database exchange with hq-1 and aab-1 never completes, and aaa-1 has no routes to remote LANs. Before the outage, the adjacencies reached Full (13:55:44) and host1-host2 probes had 0% loss. Probes to and from host2 are still at 100% loss at 13:57:51Z, while pairs not involving aaa show 0% loss. The lack of neighbors on gre3 and gre12 (to backup gateways hq-2 and aab-2), and on aaa-2, matches the passive-on-backup HA design as far as observed. aaa-1's gre3 and gre12 also have MTU 1400, so they would fail the same way if those peers became master.",
+ "recommended_actions": [
+  "Set MTU 1476 on aaa-1 gre1, gre3, gre11 and gre12 (e.g. 'ip link set dev gre1 mtu 1476'), then verify that OSPF reaches Full with hq-1 and aab-1 and that host1 to host2 probes recover.",
+  "Find where the 1400 MTU comes from in aaa-1's boot or interface provisioning (unsaved runtime change or altered startup script) and fix it persistently so it does not return after the next reboot.",
+  "If the fix cannot be applied quickly, consider a controlled VRRP failover to aaa-2, whose tunnels are at MTU 1476, as a workaround. Verify its adjacencies come up after it becomes master.",
+  "Avoid 'ip ospf mtu-ignore' as a permanent fix because it hides the mismatch.",
+  "Add monitoring or a compliance check for tunnel MTU consistency and for OSPF neighbors stuck in ExStart/Exchange."
+ ],
+ "confidence": 0.96,
+ "submitted_at": 1796307951.2296703,
+ "tool_calls_before": 26,
+ "profile": []
+}

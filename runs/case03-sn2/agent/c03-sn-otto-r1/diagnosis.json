@@ -1,0 +1,35 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aab-1",
+   "category": "device_reboot_or_power",
+   "description": "The primary gateway restarted repeatedly: all services (FRR, keepalived, softflowd) came back at 14:27:22, 14:28:02 and 14:28:42, with zombie pid files, no clean-shutdown logs and gaps in counters. Each outage made aab-2 take VRRP master (14:27:10, 14:27:50, 14:28:30), which raised the ticket. aab-1 reclaimed master each time (last at 14:28:46). The underlying reason (power, hardware or crash) is not visible in telemetry."
+  },
+  {
+   "device": "aab-1",
+   "category": "misconfiguration",
+   "description": "'ip protocol ospf route-map RM-OSPF-IN' with 'route-map RM-OSPF-IN deny 10' blocks every OSPF route from the forwarding table. The OSPF FIB count fell from 117 to 0 between 14:29:00 and 14:29:05, and is now RIB 123 / FIB 0, while adjacencies to hq-1 and aaa-1 stay Full. aab-1 is VRRP master, so site aab has 100% loss to all other sites. The statement is in both the running and the centrally held config."
+  },
+  {
+   "device": "aab-2",
+   "category": "routing_daemon_failure",
+   "description": "ospfd died at 14:28:12 ('read returned EOF'), removing 123 OSPF routes. watchfrr restart attempts at 14:28:17 and 14:29:22 failed ('Failed to start ospfd'), and it is still down with a 120 s backoff. The secondary could not carry site traffic while master (14:28:30-14:28:46, 100% loss) and gives no usable redundancy now."
+  }
+ ],
+ "summary": "Site aab (172.16.3.0/24) is currently cut off from all other sites: host3 probes show 100% loss from about 14:29:10, after heavy loss in the 14:29:00 bucket. The ticket (aab-2 became master) comes from aab-1 restarting three times in a row. aab-2 is also broken because its ospfd crashed and will not restart. The present outage is caused by an OSPF route-map deny on aab-1, which keeps all OSPF routes out of its FIB while it is VRRP master. aab-2 is currently backup.",
+ "recommended_actions": [
+  "Urgent: on aab-1 remove 'ip protocol ospf route-map RM-OSPF-IN' (and the route-map) from both the running config and the central intended config, then confirm the OSPF FIB count returns to about 117 and host3 probes recover.",
+  "Do not force failover to aab-2 until its ospfd is running; it has no OSPF routes.",
+  "On aab-2, find why ospfd died and why it fails to start (stale pid/socket, core file, resources), then restart it and verify adjacencies and routes.",
+  "Investigate aab-1's repeated restarts (power supply, PDU, hardware, kernel or crash logs, out-of-band console); consider on-site support or replacement, and watch for recurrence.",
+  "Check change records for who added RM-OSPF-IN on aab-1 around 14:29.",
+  "Secondary housekeeping: /var/log disk usage on aab-1 and aab-2 (86-89%)."
+ ],
+ "confidence": 0.88,
+ "submitted_at": 1796308776.4507031,
+ "tool_calls_before": 31,
+ "profile": [
+  "otto"
+ ]
+}

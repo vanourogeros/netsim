@@ -1,0 +1,30 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aaa-1",
+   "category": "mtu_mismatch",
+   "description": "After the power-cycle, aaa-1 tunnel interfaces came back with MTU 1400 while peers use 1476 (logged for gre1 to hq-1 and gre11 to aab-1). OSPF is stuck in ExStart/Exchange, so aaa-1 has 0 OSPF routes in the FIB (15 before the outage) and site aaa (172.16.2.0/24) is unreachable from HQ and other sites."
+  },
+  {
+   "device": "aaa-1",
+   "category": "device_reboot_or_power",
+   "description": "Trigger: site power outage. aaa-1 was down from about 13:56:30 to 13:56:52Z (aaa-2 restarted at about 13:57:02Z). Both came back and aaa-1 is VRRP master again, but the OSPF adjacencies did not recover."
+  }
+ ],
+ "summary": "Ongoing. Site aaa is unreachable because aaa-1's OSPF adjacencies to hq-1 (gre1) and aab-1 (gre11) cannot complete after the power outage: aaa-1 tunnel MTU is 1400 and the neighbours' is 1476. The warnings repeat every 5 s up to 13:57:48Z. Neighbour states are ExStart on aaa-1 and aab-1 and Exchange on hq-1. aaa-1 OSPF FIB routes fell from 15 to 0. host1<->host2 probes have shown 100% loss since 13:56:40Z. Tunnel monitors are up (latest status 0), daemons are up and aaa-1 is VRRP master, which is why the gateway looks fine. Both aaa and HQ adjacencies were Full before the outage. The MTU on gre3 and gre12 and on aaa-2's tunnels could not be read directly. Their peers are standby gateways and show no OSPF neighbours.",
+ "recommended_actions": [
+  "On aaa-1, set the MTU of gre1 and gre11 to 1476 to match the peers (e.g. 'ip link set dev gre1 mtu 1476'), and check and fix gre3 and gre12 too.",
+  "Make the MTU persistent in aaa-1's boot or provisioning config so it survives the next power cycle. Find out why it came up as 1400 (unsaved runtime change or wrong startup template).",
+  "Check the tunnel MTUs on aaa-2 (gre2, gre4, gre13, gre14) so that an HA failover does not hit the same problem.",
+  "Verify that OSPF reaches Full to hq-1 and aab-1, that OSPF FIB routes return on aaa-1 (about 15), and that host1 to host2 probes recover.",
+  "Avoid 'ip ospf mtu-ignore' as a permanent fix because it only hides the mismatch.",
+  "Add monitoring for OSPF neighbours stuck in ExStart or Exchange and for tunnel MTU drift."
+ ],
+ "confidence": 0.95,
+ "submitted_at": 1796307958.6301277,
+ "tool_calls_before": 23,
+ "profile": [
+  "no_cli"
+ ]
+}

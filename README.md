@@ -108,9 +108,24 @@ pitfalls a good answer must avoid (listed for a judge, not scored yet).
 | `case01-d` | Sonnet (`sonnet-1`) | 1.0 | 36 | $0.45 | found the MTU mismatch from the ospfd log; said the standby peers having no adjacency is expected |
 | `case03-b` | Sonnet (`sonnet-1`) | 1.0 | 35 | $0.61 | found reboots, dead ospfd on aab-2 and the FIB filter on aab-1; status ongoing |
 
-Known giveaways of the injection method (make cases easier than in production): the FIB block is a
-named route-map visible in the running config, and `show watchfrr` reports the killed daemon as
-"Ignoring".
+## Difficulty knobs
+
+Agent side (no new lab run; `PROFILE=` for `scripts/run_agent.sh`, `--profile` for the server):
+`otto` returns OSPF neighbours as Otto's tool does (bare router id, numeric state code, no peer
+hostname); `no_cli` removes live device access. `PLAYBOOK=` appends a playbook to the agent prompt.
+
+Scenario side (`scripts/make_variants.py scenarios/X.json` writes `X-noise` and `X-scale-noise`):
+`background` (netsim/emu/background.py) expands, from the seed, into faults marked
+`"background": true` that graders ignore: standby tunnels down, flapping and lossy standby ISP lines,
+unrelated daemon log chatter. Only HA-standby ends are touched, never the incident's sites, so
+reachability is unchanged. Scale adds sites as new partitions after the existing ones, so the
+incident's tunnel ids and fault targets stay valid.
+
+`scripts/run_matrix.py results/matrix1.json` runs agents over (run x profile x playbook) cells with
+repeats, resumable and budget-capped, and writes `results/matrix1.summary.md`.
+
+Injection giveaways removed: a killed daemon's restarts crash (watchfrr logs "Failed to start"), and
+the FIB block is a plausibly named route-map that is also in the intended config.
 
 ## Replicated incidents
 

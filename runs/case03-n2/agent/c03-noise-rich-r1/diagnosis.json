@@ -1,0 +1,32 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aab-1",
+   "category": "device_reboot_or_power",
+   "description": "Primary gateway aab-1 has restarted completely three times (down about 14:34:45-14:35:02, 14:35:25-14:35:42 and 14:36:05-14:36:22; approximate). watchfrr, keepalived and softflowd all cold-start with stale pid files, telemetry has gaps, and no orderly shutdown is logged. Each outage moved VRRP mastership to aab-2 (14:34:51, 14:35:31, 14:36:11), and aab-1 preempted back about 4 s after each start. The underlying reason (power, crash or external restart) is not visible in telemetry."
+  },
+  {
+   "device": "aab-1",
+   "category": "misconfiguration",
+   "description": "'ip protocol ospf route-map RM-OSPF-IN', with 'route-map RM-OSPF-IN deny 10', blocks every OSPF route from the forwarding table. It is in both the running and the intended config. OSPF adjacencies are Full and the RIB holds 21 OSPF routes, but 0 are in the FIB since about 14:36:40. As aab-1 is VRRP master, site aab has lost connectivity to the other sites (100% probe loss)."
+  },
+  {
+   "device": "aab-2",
+   "category": "routing_daemon_failure",
+   "description": "ospfd on secondary aab-2 died at 14:35:52 and both watchfrr restart attempts (14:35:57, 14:37:02) failed: 'Cannot stop ospfd: pid 33 not running', 'Failed to start ospfd!'. It is still down and has no OSPF routes in zebra, so it cannot carry site traffic when it takes over. Probes to and from host3 were 100% lost while it was master from 14:36:11 to 14:36:26."
+  }
+ ],
+ "summary": "The ticket (aab-2 became HA master) is a symptom of the primary aab-1 restarting repeatedly. There are two further faults: aab-2's ospfd is dead, so the standby cannot forward between sites, and aab-1 now has a route-map that keeps all OSPF routes out of its FIB. Site aab is currently cut off from the other sites. aab-1's ISP line probes stayed up in the checked window.",
+ "recommended_actions": [
+  "Urgent: on aab-1, remove 'ip protocol ospf route-map RM-OSPF-IN' from both the running and the central intended config (otherwise it may be reapplied), then confirm OSPF routes are in the FIB and probes from host3 recover. Find out who added it and why.",
+  "Restore ospfd on aab-2: check for a stale pid or socket file and crash logs or cores, start ospfd or restart FRR while aab-2 is backup, and verify adjacencies and routes.",
+  "Investigate why aab-1 keeps restarting: power supply or PDU, console or hypervisor logs, crash dumps. Replace the hardware or host if needed.",
+  "Do not fail over to aab-2 until its ospfd is healthy. Once it is, consider holding aab-2 as master (lower aab-1 priority or disable preemption) until aab-1 is stable.",
+  "Follow up on secondary warnings in the logs: /var/log disk usage on both gateways, nf_conntrack expectation table full, and 'no free leases' on aab-2 DHCP."
+ ],
+ "confidence": 0.9,
+ "submitted_at": 1796308758.403546,
+ "tool_calls_before": 29,
+ "profile": []
+}

@@ -1,0 +1,24 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aaa-1",
+   "category": "mtu_mismatch",
+   "description": "After the power-cycle (aaa-1 back about 14:32:35), all GRE tunnels (gre1, gre3, gre11, gre12) came up with MTU 1400 while the peers use 1476. OSPF database exchange therefore never completes: aaa-1 is stuck in ExStart with hq-1 (10.255.0.1, which shows Exchange) and aab-1 (10.255.0.5). It has no OSPF routes to remote sites and hq-1 has no route to 172.16.2.0/24. aaa-1 is still VRRP master, so the site stays on the broken gateway."
+  }
+ ],
+ "summary": "Site aaa (172.16.2.0/24) is still unreachable from HQ and the other sites. host1->host2 probes show 100% loss from about 14:32:20 to now (14:33:34), with partial loss starting at 14:32:10. Both aaa gateways restarted after the power outage. aaa-1 returned with MTU 1400 on all its GRE tunnels against 1476 on the peers, and ospfd logs 'Neighbor ... MTU 1476 is larger than ... MTU 1400' every few seconds. Adjacencies are stuck in ExStart/Exchange. Before the second restart (14:31:22) the same adjacencies with hq-1 and aab-1 reached Full. Underlay line LINE-0031 probes are up and tunnel monitors to hq-1 and aab-1 are up, so the gateway looks healthy at a glance. aaa-2 is VRRP backup with passive tunnels, apparently normal standby behaviour. Separate observation, not the cause of this ticket: hq-2 (HQ standby) WAN eth2 / LINE-0021 went down at about 14:32:10-14:32:25 and again at about 14:33:20-14:33:30, which takes its tunnels down and reduces HQ redundancy.",
+ "recommended_actions": [
+  "On aaa-1 set the MTU of gre1, gre3, gre11 and gre12 back to 1476 to match the peers (e.g. 'ip link set dev gre1 mtu 1476' for each).",
+  "Find where the 1400 MTU comes from (boot or tunnel provisioning scripts, unsaved runtime fix before the outage) and persist the correct value so it survives a reboot.",
+  "Verify OSPF reaches Full with hq-1 and aab-1, that hq-1 installs 172.16.2.0/24, and that host1 to 172.16.2.10 pings succeed.",
+  "If the MTU cannot be fixed immediately, consider a controlled VRRP failover to aaa-2 (tunnel MTU 1476) and confirm that it activates OSPF on its tunnels.",
+  "Do not use 'ip ospf mtu-ignore' as a permanent fix, since it hides the mismatch.",
+  "Open a follow-up for the flapping hq-2 WAN line LINE-0021 with the ISP.",
+  "Consider having HA track overlay/OSPF health, so a master without adjacencies fails over."
+ ],
+ "confidence": 0.95,
+ "submitted_at": 1796308817.9450326,
+ "tool_calls_before": 44,
+ "profile": []
+}

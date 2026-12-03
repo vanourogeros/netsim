@@ -1,0 +1,35 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aab-1",
+   "category": "device_reboot_or_power",
+   "description": "The primary gateway restarted repeatedly: the full stack cold-started at about 14:03:45, 14:04:25 and 14:05:05 (initial boot 14:02:53), with stale keepalived PID files, counter polling gaps of about 20 s and OSPF neighbours falling to 0. Each outage made aab-2 take VRRP master (14:03:34, 14:04:14, 14:04:54), and aab-1 preempted back about 15 s later. This triggered the ticket. The underlying reason (power, hardware or crash) is not visible in telemetry."
+  },
+  {
+   "device": "aab-1",
+   "category": "misconfiguration",
+   "description": "'ip protocol ospf route-map RM-OSPF-IN' with 'route-map RM-OSPF-IN deny 10' stops all OSPF routes being installed in the kernel. It is present in the centrally held config for aab-1 and absent on aab-2. From about 14:05:27 the OSPF RIB holds 21 routes but the FIB holds 0, while aab-1 stays VRRP master with 2 OSPF neighbours. host3 probes have been 100% lost since about 14:05:25. The exact time the filter was applied is not logged; it is inferred from the FIB metrics and config."
+  },
+  {
+   "device": "aab-2",
+   "category": "routing_daemon_failure",
+   "description": "ospfd died at 14:04:35 (read returned EOF) and 21 OSPF routes were removed from the RIB. watchfrr restarts failed at 14:04:41 and 14:05:41 ('Failed to start ospfd'), and daemon_up is still 0. When aab-2 became master at 14:04:54 it could not route to remote sites, and it is not a usable standby now."
+  }
+ ],
+ "summary": "Site aab (LAN 172.16.3.0/24) is currently cut off from the other sites: host3 probes to host1, host2 and host4 are 100% lost. The 'aab-2 became master' alert came from aab-1 restarting repeatedly. aab-2's ospfd has been dead since 14:04:35, so the 14:04:54 failover did not restore service. aab-1 came back and has held master since 14:05:09, but from about 14:05:27 it installs no OSPF routes in its FIB, matching an OSPF deny route-map in its config. Both gateways are therefore unable to forward inter-site traffic.",
+ "recommended_actions": [
+  "aab-1: remove 'ip protocol ospf route-map RM-OSPF-IN' (and the deny route-map) from both the running and central config, then confirm OSPF routes appear in the kernel FIB and host3 probes recover.",
+  "aab-2: start ospfd manually and investigate why it exited and fails to restart (stale pid 33, core dump, resources); confirm daemon_up=1 and OSPF routes in the FIB.",
+  "Do not force failover to aab-2 until its ospfd is healthy.",
+  "aab-1: check power supply, console and hardware or crash logs for the repeated restarts. If they recur after aab-2 is repaired, lower aab-1's VRRP priority or disable preemption to keep aab-2 as master.",
+  "Review change history to find who added RM-OSPF-IN to aab-1.",
+  "Add VRRP tracking of ospfd and route state so a gateway without usable routes gives up master."
+ ],
+ "confidence": 0.85,
+ "submitted_at": 1796307912.0201104,
+ "tool_calls_before": 22,
+ "profile": [
+  "no_cli"
+ ]
+}

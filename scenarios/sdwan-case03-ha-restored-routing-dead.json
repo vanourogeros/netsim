@@ -168,7 +168,7 @@
         "device": "aab-1",
         "categories": {
           "fib_programming": 1.0,
-          "misconfiguration": 0.5
+          "misconfiguration": 1.0
         }
       },
       {

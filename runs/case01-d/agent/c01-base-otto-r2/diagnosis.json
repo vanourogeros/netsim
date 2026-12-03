@@ -1,0 +1,25 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aaa-1",
+   "category": "mtu_mismatch",
+   "description": "After the power-cycle (restart at 13:56:52Z), aaa-1 tunnels gre1, gre3, gre11 and gre12 have MTU 1400, while the peer tunnels are 1476 (verified on hq-1; ospfd reports 1476 for hq-1 and aab-1). OSPF on the active tunnels to hq-1 (gre1) and aab-1 (gre11) is stuck in ExStart/Exchange. aaa-1 therefore learns no remote routes, and 172.16.2.0/24 is missing from hq-1's routing table."
+  }
+ ],
+ "summary": "Site aaa has been unreachable from HQ and the other sites since the power outage, and still is (host1->host2 100% loss at 13:57:50Z). aaa-1 came back as VRRP master, and its tunnel monitors show up, so the gateway looks healthy. Its GRE tunnels now have MTU 1400 against 1476 on the peers, so OSPF database exchange never completes. Adjacencies formed normally before the outage (about 13:55:44Z), and ping between HQ and aaa worked from 13:55:50 to 13:56:30Z. ospfd has logged the MTU mismatch repeatedly since 13:56:57Z. aaa-2 also restarted (13:57:02Z); it is VRRP backup and its tunnels are at 1476. Why aaa-1 came up with 1400 is not established; a non-persisted or wrong boot-time interface setting is a likely explanation.",
+ "recommended_actions": [
+  "Set MTU 1476 on aaa-1 gre1, gre3, gre11 and gre12 (e.g. 'ip link set dev gre1 mtu 1476'), matching the peers.",
+  "Fix the persistent or boot-time tunnel provisioning on aaa-1 so the MTU survives the next reboot.",
+  "Verify OSPF reaches Full with hq-1 and aab-1, that 172.16.2.0/24 appears on hq-1, and that host1<->host2 probes recover.",
+  "If the MTU cannot be corrected quickly, consider a controlled HA failover to aaa-2 (tunnel MTU 1476), after checking that it is healthy.",
+  "Avoid 'ip ospf mtu-ignore' as a permanent fix, since it only hides the mismatch.",
+  "If 1400 was an intentional underlay requirement, apply it consistently on both ends of every affected tunnel instead."
+ ],
+ "confidence": 0.95,
+ "submitted_at": 1796307866.9506824,
+ "tool_calls_before": 23,
+ "profile": [
+  "otto"
+ ]
+}

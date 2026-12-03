@@ -1,0 +1,2103 @@
+{
+ "run_id": "case01-n2",
+ "backend": "emulation",
+ "status": "complete",
+ "error": null,
+ "seed": 1,
+ "duration_s": 150.0,
+ "analysis_at_s": 120,
+ "scenario": {
+  "name": "sdwan-case01-ha-exstart-noise",
+  "kind": "sdwan",
+  "mgmt_subnet": "192.168.250.0/24",
+  "sites": [
+   {
+    "name": "hq",
+    "ha": true,
+    "lines": 1
+   },
+   {
+    "name": "aaa",
+    "ha": true,
+    "lines": 1
+   },
+   {
+    "name": "aab",
+    "ha": true,
+    "lines": 1
+   },
+   {
+    "name": "aac",
+    "ha": false,
+    "lines": 2,
+    "inactive_lines": [
+     2
+    ]
+   }
+  ],
+  "partitions": [
+   {
+    "name": "regional-primary",
+    "shape": "hub_spoke",
+    "hubs": [
+     "hq"
+    ],
+    "spokes": [
+     "aaa",
+     "aab",
+     "aac"
+    ],
+    "line": 1,
+    "cost": 100
+   },
+   {
+    "name": "spoke-mesh",
+    "shape": "mesh",
+    "sites": [
+     "aaa",
+     "aab"
+    ],
+    "line": 1,
+    "cost": 150
+   },
+   {
+    "name": "regional-secondary",
+    "shape": "hub_spoke",
+    "hubs": [
+     "hq"
+    ],
+    "spokes": [
+     "aac"
+    ],
+    "line": 2,
+    "cost": 200
+   }
+  ],
+  "ospf": {
+   "hello_s": 2,
+   "dead_s": 8
+  },
+  "ha": {
+   "advert_s": 1
+  },
+  "link": {
+   "rate_mbit": 100,
+   "delay_ms": 1,
+   "queue_pkts": 200
+  },
+  "counters": {
+   "interval_s": 5
+  },
+  "flows": {
+   "sampling": 100,
+   "active_timeout_s": 15,
+   "idle_timeout_s": 10
+  },
+  "probes": {
+   "interval_ms": 1000,
+   "timeout_ms": 500,
+   "targets": [
+    "hosts"
+   ]
+  },
+  "traffic": {
+   "arrival_rate_per_s": 0.3,
+   "mean_duration_s": 10,
+   "min_duration_s": 2,
+   "max_duration_s": 60,
+   "rates_mbit": [
+    1,
+    2,
+    5,
+    10,
+    20
+   ],
+   "udp_fraction": 0.2,
+   "server_ports": 8
+  },
+  "faults": [
+   {
+    "type": "if_mtu",
+    "target": "aaa-1:gre1",
+    "at_s": 20,
+    "duration_s": null,
+    "params": {
+     "mtu": 1400,
+     "staged": true
+    }
+   },
+   {
+    "type": "if_mtu",
+    "target": "aaa-1:gre3",
+    "at_s": 20,
+    "duration_s": null,
+    "params": {
+     "mtu": 1400,
+     "staged": true
+    }
+   },
+   {
+    "type": "if_mtu",
+    "target": "aaa-1:gre11",
+    "at_s": 20,
+    "duration_s": null,
+    "params": {
+     "mtu": 1400,
+     "staged": true
+    }
+   },
+   {
+    "type": "if_mtu",
+    "target": "aaa-1:gre12",
+    "at_s": 20,
+    "duration_s": null,
+    "params": {
+     "mtu": 1400,
+     "staged": true
+    }
+   },
+   {
+    "type": "node_down",
+    "target": "aaa-1",
+    "at_s": 40,
+    "duration_s": 20
+   },
+   {
+    "type": "node_down",
+    "target": "aaa-2",
+    "at_s": 40,
+    "duration_s": 30
+   }
+  ],
+  "replicates": {
+   "source": "Otto case 01 (Four Peers, Two Pairs)",
+   "what": "after a power outage the active spoke gateway cannot bring OSPF to Full (tunnel MTU changed earlier, bites on re-adjacency); its HA standby and the standbys of its peer pairs legitimately have no adjacency"
+  },
+  "ticket": {
+   "at_s": 110,
+   "subject": "Site not accessible",
+   "text": "Site aaa-1 had a power outage. Now this site is no longer reachable from Site HQ. When checking the gateway everything looks fine, but somehow communication between the sites is broken, i.e. I cannot access it from 172.16.1.0/24. Could you please check SD-WAN routing or similar issues?",
+   "analysis_at_s": 120
+  },
+  "grading": {
+   "status": "ongoing",
+   "causes": [
+    {
+     "device": "aaa-1",
+     "categories": {
+      "mtu_mismatch": 1.0,
+      "routing_adjacency": 0.5,
+      "misconfiguration": 0.5
+     }
+    }
+   ],
+   "pitfalls": [
+    "Requires all four OSPF neighbours of aaa-1 (hq-1, hq-2, aab-1, aab-2) to reach Full: hq-2 and aab-2 are HA standbys and never form adjacencies",
+    "Treats aaa-2, hq-2 or aab-2 having no OSPF neighbours as a fault",
+    "Blames the ISP line, IPsec/GRE tunnels or underlay loss (tunnels are up with 0% loss)"
+   ]
+  },
+  "background": {
+   "tunnel_down_frac": 0.08,
+   "flapping_lines_frac": 0.1,
+   "flap_period_s": 60,
+   "flap_down_s": 12,
+   "lossy_lines": 1,
+   "lossy_loss_pct": 30,
+   "log_noise": true,
+   "until_s": 240
+  },
+  "variant_of": "sdwan-case01-ha-exstart"
+ },
+ "topology": {
+  "lab": "netsim",
+  "kind": "sdwan",
+  "mgmt": {
+   "network": "netsim-mgmt",
+   "subnet": "192.168.250.0/24",
+   "gateway": "192.168.250.1"
+  },
+  "mtu": 1500,
+  "nodes": {
+   "hq-1": {
+    "role": "gateway",
+    "mgmt_ip": "192.168.250.11",
+    "interfaces": {
+     "eth1": {
+      "ip": "172.16.1.2/24",
+      "peer": "host1",
+      "peer_if": "eth1",
+      "kind": "lan"
+     },
+     "eth2": {
+      "ip": "198.18.1.2/30",
+      "peer": "inet",
+      "peer_if": "eth1",
+      "kind": "wan",
+      "line_id": "LINE-0011"
+     },
+     "gre1": {
+      "ip": "10.100.0.2/31",
+      "peer": "aaa-1",
+      "peer_if": "gre1",
+      "kind": "tunnel",
+      "tunnel_id": "t1",
+      "partition": "regional-primary",
+      "cost": 100,
+      "local": "198.18.1.2",
+      "remote": "198.18.3.2",
+      "line_id": "LINE-0011",
+      "peer_ip": "10.100.0.3"
+     },
+     "gre2": {
+      "ip": "10.100.0.4/31",
+      "peer": "aaa-2",
+      "peer_if": "gre2",
+      "kind": "tunnel",
+      "tunnel_id": "t2",
+      "partition": "regional-primary",
+      "cost": 100,
+      "local": "198.18.1.2",
+      "remote": "198.18.4.2",
+      "line_id": "LINE-0011",
+      "peer_ip": "10.100.0.5"
+     },
+     "gre5": {
+      "ip": "10.100.0.10/31",
+      "peer": "aab-1",
+      "peer_if": "gre5",
+      "kind": "tunnel",
+      "tunnel_id": "t5",
+      "partition": "regional-primary",
+      "cost": 100,
+      "local": "198.18.1.2",
+      "remote": "198.18.5.2",
+      "line_id": "LINE-0011",
+      "peer_ip": "10.100.0.11"
+     },
+     "gre6": {
+      "ip": "10.100.0.12/31",
+      "peer": "aab-2",
+      "peer_if": "gre6",
+      "kind": "tunnel",
+      "tunnel_id": "t6",
+      "partition": "regional-primary",
+      "cost": 100,
+      "local": "198.18.1.2",
+      "remote": "198.18.6.2",
+      "line_id": "LINE-0011",
+      "peer_ip": "10.100.0.13"
+     },
+     "gre9": {
+      "ip": "10.100.0.18/31",
+      "peer": "aac-1",
+      "peer_if": "gre9",
+      "kind": "tunnel",
+      "tunnel_id": "t9",
+      "partition": "regional-primary",
+      "cost": 100,
+      "local": "198.18.1.2",
+      "remote": "198.18.7.2",
+      "line_id": "LINE-0011",
+      "peer_ip": "10.100.0.19"
+     },
+     "gre15": {
+      "ip": "10.100.0.30/31",
+      "peer": "aac-1",
+      "peer_if": "gre15",
+      "kind": "tunnel",
+      "tunnel_id": "t15",
+      "partition": "regional-secondary",
+      "cost": 200,
+      "local": "198.18.1.2",
+      "remote": "198.18.7.6",
+      "line_id": "LINE-0011",
+      "peer_ip": "10.100.0.31"
+     }
+    },
+    "site": "hq",
+    "instance": 1,
+    "cluster_prio": 1,
+    "loopback": "10.255.0.1",
+    "lan_ip": "172.16.1.2",
+    "vip": "172.16.1.1",
+    "index": 1,
+    "lines": [
+     {
+      "line": 1,
+      "line_id": "LINE-0011",
+      "if": "eth2",
+      "ip": "198.18.1.2",
+      "isp_ip": "198.18.1.1",
+      "inactive": false
+     }
+    ],
+    "exports_flows": true,
+    "lan_if": "eth1"
+   },
+   "hq-2": {
+    "role": "gateway",
+    "mgmt_ip": "192.168.250.12",
+    "interfaces": {
+     "eth1": {
+      "ip": "172.16.1.3/24",
+      "peer": "host1",
+      "peer_if": "eth2",
+      "kind": "lan"
+     },
+     "eth2": {
+      "ip": "198.18.2.2/30",
+      "peer": "inet",
+      "peer_if": "eth2",
+      "kind": "wan",
+      "line_id": "LINE-0021"
+     },
+     "gre3": {
+      "ip": "10.100.0.6/31",
+      "peer": "aaa-1",
+      "peer_if": "gre3",
+      "kind": "tunnel",
+      "tunnel_id": "t3",
+      "partition": "regional-primary",
+      "cost": 100,
+      "local": "198.18.2.2",
+      "remote": "198.18.3.2",
+      "line_id": "LINE-0021",
+      "peer_ip": "10.100.0.7"
+     },
+     "gre4": {
+      "ip": "10.100.0.8/31",
+      "peer": "aaa-2",
+      "peer_if": "gre4",
+      "kind": "tunnel",
+      "tunnel_id": "t4",
+      "partition": "regional-primary",
+      "cost": 100,
+      "local": "198.18.2.2",
+      "remote": "198.18.4.2",
+      "line_id": "LINE-0021",
+      "peer_ip": "10.100.0.9"
+     },
+     "gre7": {
+      "ip": "10.100.0.14/31",
+      "peer": "aab-1",
+      "peer_if": "gre7",
+      "kind": "tunnel",
+      "tunnel_id": "t7",
+      "partition": "regional-primary",
+      "cost": 100,
+      "local": "198.18.2.2",
+      "remote": "198.18.5.2",
+      "line_id": "LINE-0021",
+      "peer_ip": "10.100.0.15"
+     },
+     "gre8": {
+      "ip": "10.100.0.16/31",
+      "peer": "aab-2",
+      "peer_if": "gre8",
+      "kind": "tunnel",
+      "tunnel_id": "t8",
+      "partition": "regional-primary",
+      "cost": 100,
+      "local": "198.18.2.2",
+      "remote": "198.18.6.2",
+      "line_id": "LINE-0021",
+      "peer_ip": "10.100.0.17"
+     },
+     "gre10": {
+      "ip": "10.100.0.20/31",
+      "peer": "aac-1",
+      "peer_if": "gre10",
+      "kind": "tunnel",
+      "tunnel_id": "t10",
+      "partition": "regional-primary",
+      "cost": 100,
+      "local": "198.18.2.2",
+      "remote": "198.18.7.2",
+      "line_id": "LINE-0021",
+      "peer_ip": "10.100.0.21"
+     },
+     "gre16": {
+      "ip": "10.100.0.32/31",
+      "peer": "aac-1",
+      "peer_if": "gre16",
+      "kind": "tunnel",
+      "tunnel_id": "t16",
+      "partition": "regional-secondary",
+      "cost": 200,
+      "local": "198.18.2.2",
+      "remote": "198.18.7.6",
+      "line_id": "LINE-0021",
+      "peer_ip": "10.100.0.33"
+     }
+    },
+    "site": "hq",
+    "instance": 2,
+    "cluster_prio": 2,
+    "loopback": "10.255.0.2",
+    "lan_ip": "172.16.1.3",
+    "vip": "172.16.1.1",
+    "index": 2,
+    "lines": [
+     {
+      "line": 1,
+      "line_id": "LINE-0021",
+      "if": "eth2",
+      "ip": "198.18.2.2",
+      "isp_ip": "198.18.2.1",
+      "inactive": false
+     }
+    ],
+    "exports_flows": true,
+    "lan_if": "eth1"
+   },
+   "aaa-1": {
+    "role": "gateway",
+    "mgmt_ip": "192.168.250.13",
+    "interfaces": {
+     "eth1": {
+      "ip": "172.16.2.2/24",
+      "peer": "host2",
+      "peer_if": "eth1",
+      "kind": "lan"
+     },
+     "eth2": {
+      "ip": "198.18.3.2/30",
+      "peer": "inet",
+      "peer_if": "eth3",
+      "kind": "wan",
+      "line_id": "LINE-0031"
+     },
+     "gre1": {
+      "ip": "10.100.0.3/31",
+      "peer": "hq-1",
+      "peer_if": "gre1",
+      "kind": "tunnel",
+      "tunnel_id": "t1",
+      "partition": "regional-primary",
+      "cost": 100,
+      "local": "198.18.3.2",
+      "remote": "198.18.1.2",
+      "line_id": "LINE-0031",
+      "peer_ip": "10.100.0.2"
+     },
+     "gre3": {
+      "ip": "10.100.0.7/31",
+      "peer": "hq-2",
+      "peer_if": "gre3",
+      "kind": "tunnel",
+      "tunnel_id": "t3",
+      "partition": "regional-primary",
+      "cost": 100,
+      "local": "198.18.3.2",
+      "remote": "198.18.2.2",
+      "line_id": "LINE-0031",
+      "peer_ip": "10.100.0.6"
+     },
+     "gre11": {
+      "ip": "10.100.0.22/31",
+      "peer": "aab-1",
+      "peer_if": "gre11",
+      "kind": "tunnel",
+      "tunnel_id": "t11",
+      "partition": "spoke-mesh",
+      "cost": 150,
+      "local": "198.18.3.2",
+      "remote": "198.18.5.2",
+      "line_id": "LINE-0031",
+      "peer_ip": "10.100.0.23"
+     },
+     "gre12": {
+      "ip": "10.100.0.24/31",
+      "peer": "aab-2",
+      "peer_if": "gre12",
+      "kind": "tunnel",
+      "tunnel_id": "t12",
+      "partition": "spoke-mesh",
+      "cost": 150,
+      "local": "198.18.3.2",
+      "remote": "198.18.6.2",
+      "line_id": "LINE-0031",
+      "peer_ip": "10.100.0.25"
+     }
+    },
+    "site": "aaa",
+    "instance": 1,
+    "cluster_prio": 1,
+    "loopback": "10.255.0.3",
+    "lan_ip": "172.16.2.2",
+    "vip": "172.16.2.1",
+    "index": 3,
+    "lines": [
+     {
+      "line": 1,
+      "line_id": "LINE-0031",
+      "if": "eth2",
+      "ip": "198.18.3.2",
+      "isp_ip": "198.18.3.1",
+      "inactive": false
+     }
+    ],
+    "exports_flows": true,
+    "lan_if": "eth1"
+   },
+   "aaa-2": {
+    "role": "gateway",
+    "mgmt_ip": "192.168.250.14",
+    "interfaces": {
+     "eth1": {
+      "ip": "172.16.2.3/24",
+      "peer": "host2",
+      "peer_if": "eth2",
+      "kind": "lan"
+     },
+     "eth2": {
+      "ip": "198.18.4.2/30",
+      "peer": "inet",
+      "peer_if": "eth4",
+      "kind": "wan",
+      "line_id": "LINE-0041"
+     },
+     "gre2": {
+      "ip": "10.100.0.5/31",
+      "peer": "hq-1",
+      "peer_if": "gre2",
+      "kind": "tunnel",
+      "tunnel_id": "t2",
+      "partition": "regional-primary",
+      "cost": 100,
+      "local": "198.18.4.2",
+      "remote": "198.18.1.2",
+      "line_id": "LINE-0041",
+      "peer_ip": "10.100.0.4"
+     },
+     "gre4": {
+      "ip": "10.100.0.9/31",
+      "peer": "hq-2",
+      "peer_if": "gre4",
+      "kind": "tunnel",
+      "tunnel_id": "t4",
+      "partition": "regional-primary",
+      "cost": 100,
+      "local": "198.18.4.2",
+      "remote": "198.18.2.2",
+      "line_id": "LINE-0041",
+      "peer_ip": "10.100.0.8"
+     },
+     "gre13": {
+      "ip": "10.100.0.26/31",
+      "peer": "aab-1",
+      "peer_if": "gre13",
+      "kind": "tunnel",
+      "tunnel_id": "t13",
+      "partition": "spoke-mesh",
+      "cost": 150,
+      "local": "198.18.4.2",
+      "remote": "198.18.5.2",
+      "line_id": "LINE-0041",
+      "peer_ip": "10.100.0.27"
+     },
+     "gre14": {
+      "ip": "10.100.0.28/31",
+      "peer": "aab-2",
+      "peer_if": "gre14",
+      "kind": "tunnel",
+      "tunnel_id": "t14",
+      "partition": "spoke-mesh",
+      "cost": 150,
+      "local": "198.18.4.2",
+      "remote": "198.18.6.2",
+      "line_id": "LINE-0041",
+      "peer_ip": "10.100.0.29"
+     }
+    },
+    "site": "aaa",
+    "instance": 2,
+    "cluster_prio": 2,
+    "loopback": "10.255.0.4",
+    "lan_ip": "172.16.2.3",
+    "vip": "172.16.2.1",
+    "index": 4,
+    "lines": [
+     {
+      "line": 1,
+      "line_id": "LINE-0041",
+      "if": "eth2",
+      "ip": "198.18.4.2",
+      "isp_ip": "198.18.4.1",
+      "inactive": false
+     }
+    ],
+    "exports_flows": true,
+    "lan_if": "eth1"
+   },
+   "aab-1": {
+    "role": "gateway",
+    "mgmt_ip": "192.168.250.15",
+    "interfaces": {
+     "eth1": {
+      "ip": "172.16.3.2/24",
+      "peer": "host3",
+      "peer_if": "eth1",
+      "kind": "lan"
+     },
+     "eth2": {
+      "ip": "198.18.5.2/30",
+      "peer": "inet",
+      "peer_if": "eth5",
+      "kind": "wan",
+      "line_id": "LINE-0051"
+     },
+     "gre5": {
+      "ip": "10.100.0.11/31",
+      "peer": "hq-1",
+      "peer_if": "gre5",
+      "kind": "tunnel",
+      "tunnel_id": "t5",
+      "partition": "regional-primary",
+      "cost": 100,
+      "local": "198.18.5.2",
+      "remote": "198.18.1.2",
+      "line_id": "LINE-0051",
+      "peer_ip": "10.100.0.10"
+     },
+     "gre7": {
+      "ip": "10.100.0.15/31",
+      "peer": "hq-2",
+      "peer_if": "gre7",
+      "kind": "tunnel",
+      "tunnel_id": "t7",
+      "partition": "regional-primary",
+      "cost": 100,
+      "local": "198.18.5.2",
+      "remote": "198.18.2.2",
+      "line_id": "LINE-0051",
+      "peer_ip": "10.100.0.14"
+     },
+     "gre11": {
+      "ip": "10.100.0.23/31",
+      "peer": "aaa-1",
+      "peer_if": "gre11",
+      "kind": "tunnel",
+      "tunnel_id": "t11",
+      "partition": "spoke-mesh",
+      "cost": 150,
+      "local": "198.18.5.2",
+      "remote": "198.18.3.2",
+      "line_id": "LINE-0051",
+      "peer_ip": "10.100.0.22"
+     },
+     "gre13": {
+      "ip": "10.100.0.27/31",
+      "peer": "aaa-2",
+      "peer_if": "gre13",
+      "kind": "tunnel",
+      "tunnel_id": "t13",
+      "partition": "spoke-mesh",
+      "cost": 150,
+      "local": "198.18.5.2",
+      "remote": "198.18.4.2",
+      "line_id": "LINE-0051",
+      "peer_ip": "10.100.0.26"
+     }
+    },
+    "site": "aab",
+    "instance": 1,
+    "cluster_prio": 1,
+    "loopback": "10.255.0.5",
+    "lan_ip": "172.16.3.2",
+    "vip": "172.16.3.1",
+    "index": 5,
+    "lines": [
+     {
+      "line": 1,
+      "line_id": "LINE-0051",
+      "if": "eth2",
+      "ip": "198.18.5.2",
+      "isp_ip": "198.18.5.1",
+      "inactive": false
+     }
+    ],
+    "exports_flows": true,
+    "lan_if": "eth1"
+   },
+   "aab-2": {
+    "role": "gateway",
+    "mgmt_ip": "192.168.250.16",
+    "interfaces": {
+     "eth1": {
+      "ip": "172.16.3.3/24",
+      "peer": "host3",
+      "peer_if": "eth2",
+      "kind": "lan"
+     },
+     "eth2": {
+      "ip": "198.18.6.2/30",
+      "peer": "inet",
+      "peer_if": "eth6",
+      "kind": "wan",
+      "line_id": "LINE-0061"
+     },
+     "gre6": {
+      "ip": "10.100.0.13/31",
+      "peer": "hq-1",
+      "peer_if": "gre6",
+      "kind": "tunnel",
+      "tunnel_id": "t6",
+      "partition": "regional-primary",
+      "cost": 100,
+      "local": "198.18.6.2",
+      "remote": "198.18.1.2",
+      "line_id": "LINE-0061",
+      "peer_ip": "10.100.0.12"
+     },
+     "gre8": {
+      "ip": "10.100.0.17/31",
+      "peer": "hq-2",
+      "peer_if": "gre8",
+      "kind": "tunnel",
+      "tunnel_id": "t8",
+      "partition": "regional-primary",
+      "cost": 100,
+      "local": "198.18.6.2",
+      "remote": "198.18.2.2",
+      "line_id": "LINE-0061",
+      "peer_ip": "10.100.0.16"
+     },
+     "gre12": {
+      "ip": "10.100.0.25/31",
+      "peer": "aaa-1",
+      "peer_if": "gre12",
+      "kind": "tunnel",
+      "tunnel_id": "t12",
+      "partition": "spoke-mesh",
+      "cost": 150,
+      "local": "198.18.6.2",
+      "remote": "198.18.3.2",
+      "line_id": "LINE-0061",
+      "peer_ip": "10.100.0.24"
+     },
+     "gre14": {
+      "ip": "10.100.0.29/31",
+      "peer": "aaa-2",
+      "peer_if": "gre14",
+      "kind": "tunnel",
+      "tunnel_id": "t14",
+      "partition": "spoke-mesh",
+      "cost": 150,
+      "local": "198.18.6.2",
+      "remote": "198.18.4.2",
+      "line_id": "LINE-0061",
+      "peer_ip": "10.100.0.28"
+     }
+    },
+    "site": "aab",
+    "instance": 2,
+    "cluster_prio": 2,
+    "loopback": "10.255.0.6",
+    "lan_ip": "172.16.3.3",
+    "vip": "172.16.3.1",
+    "index": 6,
+    "lines": [
+     {
+      "line": 1,
+      "line_id": "LINE-0061",
+      "if": "eth2",
+      "ip": "198.18.6.2",
+      "isp_ip": "198.18.6.1",
+      "inactive": false
+     }
+    ],
+    "exports_flows": true,
+    "lan_if": "eth1"
+   },
+   "aac-1": {
+    "role": "gateway",
+    "mgmt_ip": "192.168.250.17",
+    "interfaces": {
+     "eth1": {
+      "ip": "172.16.4.1/24",
+      "peer": "host4",
+      "peer_if": "eth1",
+      "kind": "lan"
+     },
+     "eth2": {
+      "ip": "198.18.7.2/30",
+      "peer": "inet",
+      "peer_if": "eth7",
+      "kind": "wan",
+      "line_id": "LINE-0071"
+     },
+     "eth3": {
+      "ip": "198.18.7.6/30",
+      "peer": "inet",
+      "peer_if": "eth8",
+      "kind": "wan",
+      "line_id": "LINE-0072"
+     },
+     "gre9": {
+      "ip": "10.100.0.19/31",
+      "peer": "hq-1",
+      "peer_if": "gre9",
+      "kind": "tunnel",
+      "tunnel_id": "t9",
+      "partition": "regional-primary",
+      "cost": 100,
+      "local": "198.18.7.2",
+      "remote": "198.18.1.2",
+      "line_id": "LINE-0071",
+      "peer_ip": "10.100.0.18"
+     },
+     "gre10": {
+      "ip": "10.100.0.21/31",
+      "peer": "hq-2",
+      "peer_if": "gre10",
+      "kind": "tunnel",
+      "tunnel_id": "t10",
+      "partition": "regional-primary",
+      "cost": 100,
+      "local": "198.18.7.2",
+      "remote": "198.18.2.2",
+      "line_id": "LINE-0071",
+      "peer_ip": "10.100.0.20"
+     },
+     "gre15": {
+      "ip": "10.100.0.31/31",
+      "peer": "hq-1",
+      "peer_if": "gre15",
+      "kind": "tunnel",
+      "tunnel_id": "t15",
+      "partition": "regional-secondary",
+      "cost": 200,
+      "local": "198.18.7.6",
+      "remote": "198.18.1.2",
+      "line_id": "LINE-0072",
+      "peer_ip": "10.100.0.30"
+     },
+     "gre16": {
+      "ip": "10.100.0.33/31",
+      "peer": "hq-2",
+      "peer_if": "gre16",
+      "kind": "tunnel",
+      "tunnel_id": "t16",
+      "partition": "regional-secondary",
+      "cost": 200,
+      "local": "198.18.7.6",
+      "remote": "198.18.2.2",
+      "line_id": "LINE-0072",
+      "peer_ip": "10.100.0.32"
+     }
+    },
+    "site": "aac",
+    "instance": 1,
+    "cluster_prio": null,
+    "loopback": "10.255.0.7",
+    "lan_ip": "172.16.4.1",
+    "vip": "172.16.4.1",
+    "index": 7,
+    "lines": [
+     {
+      "line": 1,
+      "line_id": "LINE-0071",
+      "if": "eth2",
+      "ip": "198.18.7.2",
+      "isp_ip": "198.18.7.1",
+      "inactive": false
+     },
+     {
+      "line": 2,
+      "line_id": "LINE-0072",
+      "if": "eth3",
+      "ip": "198.18.7.6",
+      "isp_ip": "198.18.7.5",
+      "inactive": true
+     }
+    ],
+    "exports_flows": true,
+    "lan_if": "eth1"
+   },
+   "inet": {
+    "role": "isp",
+    "mgmt_ip": "192.168.250.18",
+    "interfaces": {
+     "eth1": {
+      "ip": "198.18.1.1/30",
+      "peer": "hq-1",
+      "peer_if": "eth2",
+      "kind": "wan"
+     },
+     "eth2": {
+      "ip": "198.18.2.1/30",
+      "peer": "hq-2",
+      "peer_if": "eth2",
+      "kind": "wan"
+     },
+     "eth3": {
+      "ip": "198.18.3.1/30",
+      "peer": "aaa-1",
+      "peer_if": "eth2",
+      "kind": "wan"
+     },
+     "eth4": {
+      "ip": "198.18.4.1/30",
+      "peer": "aaa-2",
+      "peer_if": "eth2",
+      "kind": "wan"
+     },
+     "eth5": {
+      "ip": "198.18.5.1/30",
+      "peer": "aab-1",
+      "peer_if": "eth2",
+      "kind": "wan"
+     },
+     "eth6": {
+      "ip": "198.18.6.1/30",
+      "peer": "aab-2",
+      "peer_if": "eth2",
+      "kind": "wan"
+     },
+     "eth7": {
+      "ip": "198.18.7.1/30",
+      "peer": "aac-1",
+      "peer_if": "eth2",
+      "kind": "wan"
+     },
+     "eth8": {
+      "ip": "198.18.7.5/30",
+      "peer": "aac-1",
+      "peer_if": "eth3",
+      "kind": "wan"
+     }
+    },
+    "resolvers": [
+     "198.18.255.1",
+     "198.18.255.2",
+     "198.18.255.3"
+    ]
+   },
+   "host1": {
+    "role": "host",
+    "mgmt_ip": "192.168.250.19",
+    "interfaces": {
+     "eth1": {
+      "ip": null,
+      "peer": "hq-1",
+      "peer_if": "eth1",
+      "kind": "lan"
+     },
+     "eth2": {
+      "ip": null,
+      "peer": "hq-2",
+      "peer_if": "eth1",
+      "kind": "lan"
+     }
+    },
+    "site": "hq",
+    "ip": "172.16.1.10",
+    "gateway": "172.16.1.1"
+   },
+   "host2": {
+    "role": "host",
+    "mgmt_ip": "192.168.250.20",
+    "interfaces": {
+     "eth1": {
+      "ip": null,
+      "peer": "aaa-1",
+      "peer_if": "eth1",
+      "kind": "lan"
+     },
+     "eth2": {
+      "ip": null,
+      "peer": "aaa-2",
+      "peer_if": "eth1",
+      "kind": "lan"
+     }
+    },
+    "site": "aaa",
+    "ip": "172.16.2.10",
+    "gateway": "172.16.2.1"
+   },
+   "host3": {
+    "role": "host",
+    "mgmt_ip": "192.168.250.21",
+    "interfaces": {
+     "eth1": {
+      "ip": null,
+      "peer": "aab-1",
+      "peer_if": "eth1",
+      "kind": "lan"
+     },
+     "eth2": {
+      "ip": null,
+      "peer": "aab-2",
+      "peer_if": "eth1",
+      "kind": "lan"
+     }
+    },
+    "site": "aab",
+    "ip": "172.16.3.10",
+    "gateway": "172.16.3.1"
+   },
+   "host4": {
+    "role": "host",
+    "mgmt_ip": "192.168.250.22",
+    "interfaces": {
+     "eth1": {
+      "ip": null,
+      "peer": "aac-1",
+      "peer_if": "eth1",
+      "kind": "lan"
+     }
+    },
+    "site": "aac",
+    "ip": "172.16.4.10",
+    "gateway": "172.16.4.1"
+   }
+  },
+  "links": [
+   {
+    "a": "hq-1",
+    "a_if": "eth1",
+    "b": "host1",
+    "b_if": "eth1",
+    "kind": "lan",
+    "subnet": "172.16.1.0/24"
+   },
+   {
+    "a": "hq-2",
+    "a_if": "eth1",
+    "b": "host1",
+    "b_if": "eth2",
+    "kind": "lan",
+    "subnet": "172.16.1.0/24"
+   },
+   {
+    "a": "aaa-1",
+    "a_if": "eth1",
+    "b": "host2",
+    "b_if": "eth1",
+    "kind": "lan",
+    "subnet": "172.16.2.0/24"
+   },
+   {
+    "a": "aaa-2",
+    "a_if": "eth1",
+    "b": "host2",
+    "b_if": "eth2",
+    "kind": "lan",
+    "subnet": "172.16.2.0/24"
+   },
+   {
+    "a": "aab-1",
+    "a_if": "eth1",
+    "b": "host3",
+    "b_if": "eth1",
+    "kind": "lan",
+    "subnet": "172.16.3.0/24"
+   },
+   {
+    "a": "aab-2",
+    "a_if": "eth1",
+    "b": "host3",
+    "b_if": "eth2",
+    "kind": "lan",
+    "subnet": "172.16.3.0/24"
+   },
+   {
+    "a": "aac-1",
+    "a_if": "eth1",
+    "b": "host4",
+    "b_if": "eth1",
+    "kind": "lan",
+    "subnet": "172.16.4.0/24"
+   },
+   {
+    "a": "hq-1",
+    "a_if": "eth2",
+    "b": "inet",
+    "b_if": "eth1",
+    "kind": "wan",
+    "subnet": "198.18.1.0/30",
+    "line_id": "LINE-0011",
+    "inactive": false
+   },
+   {
+    "a": "hq-2",
+    "a_if": "eth2",
+    "b": "inet",
+    "b_if": "eth2",
+    "kind": "wan",
+    "subnet": "198.18.2.0/30",
+    "line_id": "LINE-0021",
+    "inactive": false
+   },
+   {
+    "a": "aaa-1",
+    "a_if": "eth2",
+    "b": "inet",
+    "b_if": "eth3",
+    "kind": "wan",
+    "subnet": "198.18.3.0/30",
+    "line_id": "LINE-0031",
+    "inactive": false
+   },
+   {
+    "a": "aaa-2",
+    "a_if": "eth2",
+    "b": "inet",
+    "b_if": "eth4",
+    "kind": "wan",
+    "subnet": "198.18.4.0/30",
+    "line_id": "LINE-0041",
+    "inactive": false
+   },
+   {
+    "a": "aab-1",
+    "a_if": "eth2",
+    "b": "inet",
+    "b_if": "eth5",
+    "kind": "wan",
+    "subnet": "198.18.5.0/30",
+    "line_id": "LINE-0051",
+    "inactive": false
+   },
+   {
+    "a": "aab-2",
+    "a_if": "eth2",
+    "b": "inet",
+    "b_if": "eth6",
+    "kind": "wan",
+    "subnet": "198.18.6.0/30",
+    "line_id": "LINE-0061",
+    "inactive": false
+   },
+   {
+    "a": "aac-1",
+    "a_if": "eth2",
+    "b": "inet",
+    "b_if": "eth7",
+    "kind": "wan",
+    "subnet": "198.18.7.0/30",
+    "line_id": "LINE-0071",
+    "inactive": false
+   },
+   {
+    "a": "aac-1",
+    "a_if": "eth3",
+    "b": "inet",
+    "b_if": "eth8",
+    "kind": "wan",
+    "subnet": "198.18.7.4/30",
+    "line_id": "LINE-0072",
+    "inactive": true
+   }
+  ],
+  "sites": {
+   "hq": {
+    "index": 1,
+    "lan": "172.16.1.0/24",
+    "vip": "172.16.1.1",
+    "ha": true,
+    "gateways": [
+     "hq-1",
+     "hq-2"
+    ],
+    "host": "host1",
+    "hub": true
+   },
+   "aaa": {
+    "index": 2,
+    "lan": "172.16.2.0/24",
+    "vip": "172.16.2.1",
+    "ha": true,
+    "gateways": [
+     "aaa-1",
+     "aaa-2"
+    ],
+    "host": "host2",
+    "hub": false
+   },
+   "aab": {
+    "index": 3,
+    "lan": "172.16.3.0/24",
+    "vip": "172.16.3.1",
+    "ha": true,
+    "gateways": [
+     "aab-1",
+     "aab-2"
+    ],
+    "host": "host3",
+    "hub": false
+   },
+   "aac": {
+    "index": 4,
+    "lan": "172.16.4.0/24",
+    "vip": "172.16.4.1",
+    "ha": false,
+    "gateways": [
+     "aac-1"
+    ],
+    "host": "host4",
+    "hub": false
+   }
+  },
+  "tunnels": [
+   {
+    "id": "t1",
+    "partition": "regional-primary",
+    "cost": 100,
+    "a": "hq-1",
+    "a_if": "gre1",
+    "a_ip": "10.100.0.2/31",
+    "a_line": "LINE-0011",
+    "b": "aaa-1",
+    "b_if": "gre1",
+    "b_ip": "10.100.0.3/31",
+    "b_line": "LINE-0031",
+    "underlay": [
+     "198.18.1.2",
+     "198.18.3.2"
+    ]
+   },
+   {
+    "id": "t2",
+    "partition": "regional-primary",
+    "cost": 100,
+    "a": "hq-1",
+    "a_if": "gre2",
+    "a_ip": "10.100.0.4/31",
+    "a_line": "LINE-0011",
+    "b": "aaa-2",
+    "b_if": "gre2",
+    "b_ip": "10.100.0.5/31",
+    "b_line": "LINE-0041",
+    "underlay": [
+     "198.18.1.2",
+     "198.18.4.2"
+    ]
+   },
+   {
+    "id": "t3",
+    "partition": "regional-primary",
+    "cost": 100,
+    "a": "hq-2",
+    "a_if": "gre3",
+    "a_ip": "10.100.0.6/31",
+    "a_line": "LINE-0021",
+    "b": "aaa-1",
+    "b_if": "gre3",
+    "b_ip": "10.100.0.7/31",
+    "b_line": "LINE-0031",
+    "underlay": [
+     "198.18.2.2",
+     "198.18.3.2"
+    ]
+   },
+   {
+    "id": "t4",
+    "partition": "regional-primary",
+    "cost": 100,
+    "a": "hq-2",
+    "a_if": "gre4",
+    "a_ip": "10.100.0.8/31",
+    "a_line": "LINE-0021",
+    "b": "aaa-2",
+    "b_if": "gre4",
+    "b_ip": "10.100.0.9/31",
+    "b_line": "LINE-0041",
+    "underlay": [
+     "198.18.2.2",
+     "198.18.4.2"
+    ]
+   },
+   {
+    "id": "t5",
+    "partition": "regional-primary",
+    "cost": 100,
+    "a": "hq-1",
+    "a_if": "gre5",
+    "a_ip": "10.100.0.10/31",
+    "a_line": "LINE-0011",
+    "b": "aab-1",
+    "b_if": "gre5",
+    "b_ip": "10.100.0.11/31",
+    "b_line": "LINE-0051",
+    "underlay": [
+     "198.18.1.2",
+     "198.18.5.2"
+    ]
+   },
+   {
+    "id": "t6",
+    "partition": "regional-primary",
+    "cost": 100,
+    "a": "hq-1",
+    "a_if": "gre6",
+    "a_ip": "10.100.0.12/31",
+    "a_line": "LINE-0011",
+    "b": "aab-2",
+    "b_if": "gre6",
+    "b_ip": "10.100.0.13/31",
+    "b_line": "LINE-0061",
+    "underlay": [
+     "198.18.1.2",
+     "198.18.6.2"
+    ]
+   },
+   {
+    "id": "t7",
+    "partition": "regional-primary",
+    "cost": 100,
+    "a": "hq-2",
+    "a_if": "gre7",
+    "a_ip": "10.100.0.14/31",
+    "a_line": "LINE-0021",
+    "b": "aab-1",
+    "b_if": "gre7",
+    "b_ip": "10.100.0.15/31",
+    "b_line": "LINE-0051",
+    "underlay": [
+     "198.18.2.2",
+     "198.18.5.2"
+    ]
+   },
+   {
+    "id": "t8",
+    "partition": "regional-primary",
+    "cost": 100,
+    "a": "hq-2",
+    "a_if": "gre8",
+    "a_ip": "10.100.0.16/31",
+    "a_line": "LINE-0021",
+    "b": "aab-2",
+    "b_if": "gre8",
+    "b_ip": "10.100.0.17/31",
+    "b_line": "LINE-0061",
+    "underlay": [
+     "198.18.2.2",
+     "198.18.6.2"
+    ]
+   },
+   {
+    "id": "t9",
+    "partition": "regional-primary",
+    "cost": 100,
+    "a": "hq-1",
+    "a_if": "gre9",
+    "a_ip": "10.100.0.18/31",
+    "a_line": "LINE-0011",
+    "b": "aac-1",
+    "b_if": "gre9",
+    "b_ip": "10.100.0.19/31",
+    "b_line": "LINE-0071",
+    "underlay": [
+     "198.18.1.2",
+     "198.18.7.2"
+    ]
+   },
+   {
+    "id": "t10",
+    "partition": "regional-primary",
+    "cost": 100,
+    "a": "hq-2",
+    "a_if": "gre10",
+    "a_ip": "10.100.0.20/31",
+    "a_line": "LINE-0021",
+    "b": "aac-1",
+    "b_if": "gre10",
+    "b_ip": "10.100.0.21/31",
+    "b_line": "LINE-0071",
+    "underlay": [
+     "198.18.2.2",
+     "198.18.7.2"
+    ]
+   },
+   {
+    "id": "t11",
+    "partition": "spoke-mesh",
+    "cost": 150,
+    "a": "aaa-1",
+    "a_if": "gre11",
+    "a_ip": "10.100.0.22/31",
+    "a_line": "LINE-0031",
+    "b": "aab-1",
+    "b_if": "gre11",
+    "b_ip": "10.100.0.23/31",
+    "b_line": "LINE-0051",
+    "underlay": [
+     "198.18.3.2",
+     "198.18.5.2"
+    ]
+   },
+   {
+    "id": "t12",
+    "partition": "spoke-mesh",
+    "cost": 150,
+    "a": "aaa-1",
+    "a_if": "gre12",
+    "a_ip": "10.100.0.24/31",
+    "a_line": "LINE-0031",
+    "b": "aab-2",
+    "b_if": "gre12",
+    "b_ip": "10.100.0.25/31",
+    "b_line": "LINE-0061",
+    "underlay": [
+     "198.18.3.2",
+     "198.18.6.2"
+    ]
+   },
+   {
+    "id": "t13",
+    "partition": "spoke-mesh",
+    "cost": 150,
+    "a": "aaa-2",
+    "a_if": "gre13",
+    "a_ip": "10.100.0.26/31",
+    "a_line": "LINE-0041",
+    "b": "aab-1",
+    "b_if": "gre13",
+    "b_ip": "10.100.0.27/31",
+    "b_line": "LINE-0051",
+    "underlay": [
+     "198.18.4.2",
+     "198.18.5.2"
+    ]
+   },
+   {
+    "id": "t14",
+    "partition": "spoke-mesh",
+    "cost": 150,
+    "a": "aaa-2",
+    "a_if": "gre14",
+    "a_ip": "10.100.0.28/31",
+    "a_line": "LINE-0041",
+    "b": "aab-2",
+    "b_if": "gre14",
+    "b_ip": "10.100.0.29/31",
+    "b_line": "LINE-0061",
+    "underlay": [
+     "198.18.4.2",
+     "198.18.6.2"
+    ]
+   },
+   {
+    "id": "t15",
+    "partition": "regional-secondary",
+    "cost": 200,
+    "a": "hq-1",
+    "a_if": "gre15",
+    "a_ip": "10.100.0.30/31",
+    "a_line": "LINE-0011",
+    "b": "aac-1",
+    "b_if": "gre15",
+    "b_ip": "10.100.0.31/31",
+    "b_line": "LINE-0072",
+    "underlay": [
+     "198.18.1.2",
+     "198.18.7.6"
+    ]
+   },
+   {
+    "id": "t16",
+    "partition": "regional-secondary",
+    "cost": 200,
+    "a": "hq-2",
+    "a_if": "gre16",
+    "a_ip": "10.100.0.32/31",
+    "a_line": "LINE-0021",
+    "b": "aac-1",
+    "b_if": "gre16",
+    "b_ip": "10.100.0.33/31",
+    "b_line": "LINE-0072",
+    "underlay": [
+     "198.18.2.2",
+     "198.18.7.6"
+    ]
+   }
+  ]
+ },
+ "faults": [
+  {
+   "type": "if_mtu",
+   "target": "aaa-1:gre1",
+   "at_s": 20,
+   "duration_s": null,
+   "params": {
+    "mtu": 1400,
+    "staged": true
+   },
+   "index": 0,
+   "t_applied": 1796308314.692,
+   "apply": [
+    {
+     "node": "aaa-1",
+     "cmd": "true; echo 'ip link set dev gre1 mtu 1400 # local change 0' >> /etc/netsim/boot.sh",
+     "rc": 0,
+     "err": null
+    }
+   ],
+   "apply_ok": true,
+   "t_reverted": null,
+   "active_at_end": 1796308444.695
+  },
+  {
+   "type": "if_mtu",
+   "target": "aaa-1:gre3",
+   "at_s": 20,
+   "duration_s": null,
+   "params": {
+    "mtu": 1400,
+    "staged": true
+   },
+   "index": 1,
+   "t_applied": 1796308314.745,
+   "apply": [
+    {
+     "node": "aaa-1",
+     "cmd": "true; echo 'ip link set dev gre3 mtu 1400 # local change 1' >> /etc/netsim/boot.sh",
+     "rc": 0,
+     "err": null
+    }
+   ],
+   "apply_ok": true,
+   "t_reverted": null,
+   "active_at_end": 1796308444.695
+  },
+  {
+   "type": "if_mtu",
+   "target": "aaa-1:gre11",
+   "at_s": 20,
+   "duration_s": null,
+   "params": {
+    "mtu": 1400,
+    "staged": true
+   },
+   "index": 2,
+   "t_applied": 1796308314.808,
+   "apply": [
+    {
+     "node": "aaa-1",
+     "cmd": "true; echo 'ip link set dev gre11 mtu 1400 # local change 2' >> /etc/netsim/boot.sh",
+     "rc": 0,
+     "err": null
+    }
+   ],
+   "apply_ok": true,
+   "t_reverted": null,
+   "active_at_end": 1796308444.695
+  },
+  {
+   "type": "if_mtu",
+   "target": "aaa-1:gre12",
+   "at_s": 20,
+   "duration_s": null,
+   "params": {
+    "mtu": 1400,
+    "staged": true
+   },
+   "index": 3,
+   "t_applied": 1796308314.865,
+   "apply": [
+    {
+     "node": "aaa-1",
+     "cmd": "true; echo 'ip link set dev gre12 mtu 1400 # local change 3' >> /etc/netsim/boot.sh",
+     "rc": 0,
+     "err": null
+    }
+   ],
+   "apply_ok": true,
+   "t_reverted": null,
+   "active_at_end": 1796308444.695
+  },
+  {
+   "type": "node_down",
+   "target": "aaa-1",
+   "at_s": 40,
+   "duration_s": 20,
+   "index": 4,
+   "t_applied": 1796308334.692,
+   "apply": [
+    {
+     "node": "aaa-1",
+     "cmd": "netsim-power off",
+     "rc": 0,
+     "err": null
+    }
+   ],
+   "apply_ok": true,
+   "t_reverted": 1796308354.692,
+   "revert": [
+    {
+     "node": "aaa-1",
+     "cmd": "netsim-power on",
+     "rc": 0,
+     "err": null
+    }
+   ],
+   "revert_ok": true
+  },
+  {
+   "type": "node_down",
+   "target": "aaa-2",
+   "at_s": 40,
+   "duration_s": 30,
+   "index": 5,
+   "t_applied": 1796308335.017,
+   "apply": [
+    {
+     "node": "aaa-2",
+     "cmd": "netsim-power off",
+     "rc": 0,
+     "err": null
+    }
+   ],
+   "apply_ok": true,
+   "t_reverted": 1796308364.692,
+   "revert": [
+    {
+     "node": "aaa-2",
+     "cmd": "netsim-power on",
+     "rc": 0,
+     "err": null
+    }
+   ],
+   "revert_ok": true
+  },
+  {
+   "type": "link_down",
+   "target": "hq-2:gre7",
+   "at_s": 0,
+   "duration_s": null,
+   "background": true,
+   "index": 6,
+   "t_applied": 1796308294.694,
+   "apply": [
+    {
+     "node": "hq-2",
+     "cmd": "ip link set dev gre7 down",
+     "rc": 0,
+     "err": null
+    }
+   ],
+   "apply_ok": true,
+   "t_reverted": null,
+   "active_at_end": 1796308444.695
+  },
+  {
+   "type": "link_down",
+   "target": "hq-2:eth2",
+   "at_s": 34.1,
+   "duration_s": 12,
+   "background": true,
+   "index": 7,
+   "t_applied": 1796308328.792,
+   "apply": [
+    {
+     "node": "hq-2",
+     "cmd": "ip link set dev eth2 down",
+     "rc": 0,
+     "err": null
+    }
+   ],
+   "apply_ok": true,
+   "t_reverted": 1796308340.792,
+   "revert": [
+    {
+     "node": "hq-2",
+     "cmd": "ip link set dev eth2 up; [ -f /etc/netsim/routes.sh ] && sh /etc/netsim/routes.sh >/dev/null 2>&1; true",
+     "rc": 0,
+     "err": null
+    }
+   ],
+   "revert_ok": true
+  },
+  {
+   "type": "link_down",
+   "target": "hq-2:eth2",
+   "at_s": 103.9,
+   "duration_s": 12,
+   "background": true,
+   "index": 8,
+   "t_applied": 1796308398.592,
+   "apply": [
+    {
+     "node": "hq-2",
+     "cmd": "ip link set dev eth2 down",
+     "rc": 0,
+     "err": null
+    }
+   ],
+   "apply_ok": true,
+   "t_reverted": 1796308410.592,
+   "revert": [
+    {
+     "node": "hq-2",
+     "cmd": "ip link set dev eth2 up; [ -f /etc/netsim/routes.sh ] && sh /etc/netsim/routes.sh >/dev/null 2>&1; true",
+     "rc": 0,
+     "err": null
+    }
+   ],
+   "revert_ok": true
+  },
+  {
+   "type": "link_down",
+   "target": "hq-2:eth2",
+   "at_s": 158.7,
+   "duration_s": 12,
+   "background": true,
+   "index": 9
+  },
+  {
+   "type": "link_down",
+   "target": "hq-2:eth2",
+   "at_s": 232.1,
+   "duration_s": 12,
+   "background": true,
+   "index": 10
+  },
+  {
+   "type": "link_loss",
+   "target": "aab-2:eth2",
+   "at_s": 0,
+   "duration_s": null,
+   "params": {
+    "loss_pct": 30
+   },
+   "background": true,
+   "index": 11,
+   "t_applied": 1796308294.748,
+   "apply": [
+    {
+     "node": "aab-2",
+     "cmd": "tc qdisc change dev eth2 root netem loss 30% delay 1ms 0ms rate 100mbit limit 200",
+     "rc": 0,
+     "err": null
+    }
+   ],
+   "apply_ok": true,
+   "t_reverted": null,
+   "active_at_end": 1796308444.695
+  },
+  {
+   "type": "log_noise",
+   "target": "hq-1",
+   "at_s": 0,
+   "duration_s": null,
+   "params": {
+    "seed": 9106,
+    "mean_interval_s": 8
+   },
+   "background": true,
+   "index": 12,
+   "t_applied": 1796308294.81,
+   "apply": [
+    {
+     "node": "hq-1",
+     "cmd": "echo d2hpbGUgOjsgZG8KIGNhc2UgJCgoUkFORE9NICUgNDApKSBpbgogIDApIGxvZ2dlciAtdCBmd2xvZyAnRFJPUCBJTj1ldGgyIFNSQz0yMDMuMC4xMTMuMjQgRFNUPTE5OC4xOC4xLjIgUFJPVE89VENQIFNQVD01MDUyIERQVD0yMycgOzsKICAxKSBsb2dnZXIgLXQgZndsb2cgJ0RST1AgSU49ZXRoMiBTUkM9MjAzLjAuMTEzLjEzOSBEU1Q9MTk4LjE4LjEuMiBQUk9UTz1UQ1AgU1BUPTIyOTM0IERQVD0yMycgOzsKICAyKSBsb2dnZXIgLXQgZndsb2cgJ0RST1AgSU49ZXRoMSBPVVQ9ZXRoMiBTUkM9MTcyLjE2LjEuOTUgRFNUPTE5OC41MS4xMDAuMTE5IFBST1RPPVVEUCBTUFQ9NTM1MyBEUFQ9NTM1MycgOzsKICAzKSBsb2dnZXIgLXQgY2hhcm9uICcwMltORVRdIGVycm9yIHdyaXRpbmcgdG8gc29ja2V0OiBOZXR3b3JrIGlzIHVucmVhY2hhYmxlJyA7OwogIDQpIGxvZ2dlciAtdCBkaGNwZCAnREhDUFJFUVVFU1QgZm9yIDE3Mi4xNi4xLjI0NyBmcm9tIDljOmI2OmQwOmNiOjYyOjhiIHZpYSBldGgxOiB1bmtub3duIGxlYXNlIDE3Mi4xNi4xLjI0NycgOzsKICA1KSBsb2dnZXIgLXQgZndsb2cgJ0RST1AgSU49ZXRoMiBTUkM9MjAzLjAuMTEzLjEgRFNUPTE5OC4xOC4xLjIgUFJPVE89VENQIFNQVD01NTkyOCBEUFQ9MjMnIDs7CiAgNikgbG9nZ2VyIC10IG51cnNlICdoZWFsdGggY2hlY2sgZGlza191c2FnZTogL3Zhci9sb2cgYXQgODAlICh3YXJuaW5nIHRocmVzaG9sZCA4MCUpJyA7OwogIDcpIGxvZ2dlciAtdCBrZXJuZWwgJ25mX2Nvbm50cmFjazogZXhwZWN0YXRpb24gdGFibGUgZnVsbCcgOzsKICA4KSBsb2dnZXIgLXQgZGhjcGQgJ0RIQ1BESVNDT1ZFUiBmcm9tIDNjOjIyOmZiOjZjOjBiOjk0IHZpYSBldGgxOiBuZXR3b3JrIDE3Mi4xNi4xLjAvMjQ6IG5vIGZyZWUgbGVhc2VzJyA7OwogIDkpIGxvZ2dlciAtdCBrZXJuZWwgJ25mX2Nvbm50cmFjazogZXhwZWN0YXRpb24gdGFibGUgZnVsbCcgOzsKICAxMCkgbG9nZ2VyIC10IHNzaGQgJ0Nvbm5lY3Rpb24gY2xvc2VkIGJ5IDIwMy4wLjExMy4yMzYgcG9ydCA0NTk3IFtwcmVhdXRoXScgOzsKICAxMSkgbG9nZ2VyIC10IGZ3bG9nICdEUk9QIElOPWV0aDEgT1VUPWV0aDIgU1JDPTE3Mi4xNi4xLjUyIERTVD0xOTguNTEuMTAwLjIxNCBQUk9UTz1VRFAgU1BUPTUzNTMgRFBUPTUzNTMnIDs7CiAgMTIpIGxvZ2dlciAtdCBzc2hkICdDb25uZWN0aW9uIGNsb3NlZCBieSAyMDMuMC4xMTMuMTYxIHBvcnQgNjEwMTQgW3ByZWF1dGhdJyA7OwogIDEzKSBsb2dnZXIgLXQgZGhjcGQgJ0RIQ1BESVNDT1ZFUiBmcm9tIDNjOjIyOmZiOmIwOmY4Ojk5IHZpYSBldGgxOiBuZXR3b3JrIDE3Mi4xNi4xLjAvMjQ6IG5vIGZyZWUgbGVhc2VzJyA7OwogIDE0KSBsb2dnZXIgLXQgY2hhcm9uICcwMVtORVRdIGVycm9yIHdyaXRpbmcgdG8gc29ja2V0OiBOZXR3b3JrIGlzIHVucmVhY2hhYmxlJyA7OwogIDE1KSBsb2dnZXIgLXQgbnVyc2UgJ2hlYWx0aCBjaGVjayBkaXNrX3VzYWdlOiAvdmFyL2xvZyBhdCA4NSUgKHdhcm5pbmcgdGhyZXNob2xkIDgwJSknIDs7CiAgMTYpIGxvZ2dlciAtdCBzc2hkICdDb25uZWN0aW9uIGNsb3NlZCBieSAyMDMuMC4xMTMuMTgwIHBvcnQgMjU4MjkgW3ByZWF1dGhdJyA7OwogIDE3KSBsb2dnZXIgLXQgbnRwZCAnbm8gcmVwbHkgZnJvbSAxOTguNTEuMTAwLjQ0LCB0cnlpbmcgbmV4dCBzZXJ2ZXInIDs7CiAgMTgpIGxvZ2dlciAtdCBkaGNwZCAnREhDUERJU0NPVkVSIGZyb20gM2M6MjI6ZmI6ZTI6ZmI6MDkgdmlhIGV0aDE6IG5ldHdvcmsgMTcyLjE2LjEuMC8yNDogbm8gZnJlZSBsZWFzZXMnIDs7CiAgMTkpIGxvZ2dlciAtdCBudHBkICdubyByZXBseSBmcm9tIDE5OC41MS4xMDAuMTkzLCB0cnlpbmcgbmV4dCBzZXJ2ZXInIDs7CiAgMjApIGxvZ2dlciAtdCBudXJzZSAnaGVhbHRoIGNoZWNrIGRpc2tfdXNhZ2U6IC92YXIvbG9nIGF0IDg5JSAod2FybmluZyB0aHJlc2hvbGQgODAlKScgOzsKICAyMSkgbG9nZ2VyIC10IHNzaGQgJ0Nvbm5lY3Rpb24gY2xvc2VkIGJ5IDIwMy4wLjExMy41MyBwb3J0IDMxMTcxIFtwcmVhdXRoXScgOzsKICAyMikgbG9nZ2VyIC10IGRoY3BkICdESENQUkVRVUVTVCBmb3IgMTcyLjE2LjEuMTEyIGZyb20gOWM6YjY6ZDA6Y2M6MmQ6YjAgdmlhIGV0aDE6IHVua25vd24gbGVhc2UgMTcyLjE2LjEuMTEyJyA7OwogIDIzKSBsb2dnZXIgLXQga2VybmVsICduZl9jb25udHJhY2s6IGV4cGVjdGF0aW9uIHRhYmxlIGZ1bGwnIDs7CiAgMjQpIGxvZ2dlciAtdCBmd2xvZyAnRFJPUCBJTj1ldGgxIE9VVD1ldGgyIFNSQz0xNzIuMTYuMS4xNzIgRFNUPTE5OC41MS4xMDAuNzggUFJPVE89VURQIFNQVD01MzUzIERQVD01MzUzJyA7OwogIDI1KSBsb2dnZXIgLXQga2VybmVsICduZl9jb25udHJhY2s6IGV4cGVjdGF0aW9uIHRhYmxlIGZ1bGwnIDs7CiAgMjYpIGxvZ2dlciAtdCBjaGFyb24gJzAxW05FVF0gZXJyb3Igd3JpdGluZyB0byBzb2NrZXQ6IE5ldHdvcmsgaXMgdW5yZWFjaGFibGUnIDs7CiAgMjcpIGxvZ2dlciAtdCBmd2xvZyAnRFJPUCBJTj1ldGgxIE9VVD1ldGgyIFNSQz0xNzIuMTYuMS4yMzEgRFNUPTE5OC41MS4xMDAuOTAgUFJPVE89VURQIFNQVD01MzUzIERQVD01MzUzJyA7OwogIDI4KSBsb2dnZXIgLXQgbnVyc2UgJ2hlYWx0aCBjaGVjayBkaXNrX3VzYWdlOiAvdmFyL2xvZyBhdCA4MiUgKHdhcm5pbmcgdGhyZXNob2xkIDgwJSknIDs7CiAgMjkpIGxvZ2dlciAtdCBkaGNwZCAnREhDUERJU0NPVkVSIGZyb20gM2M6MjI6ZmI6MTc6ZGY6YWIgdmlhIGV0aDE6IG5ldHdvcmsgMTcyLjE2LjEuMC8yNDogbm8gZnJlZSBsZWFzZXMnIDs7CiAgMzApIGxvZ2dlciAtdCBudXJzZSAnaGVhbHRoIGNoZWNrIGRpc2tfdXNhZ2U6IC92YXIvbG9nIGF0IDg5JSAod2FybmluZyB0aHJlc2hvbGQgODAlKScgOzsKICAzMSkgbG9nZ2VyIC10IGRoY3BkICdESENQRElTQ09WRVIgZnJvbSAzYzoyMjpmYjo1NzoxODo2MCB2aWEgZXRoMTogbmV0d29yayAxNzIuMTYuMS4wLzI0OiBubyBmcmVlIGxlYXNlcycgOzsKICAzMikgbG9nZ2VyIC10IG51cnNlICdoZWFsdGggY2hlY2sgZGlza191c2FnZTogL3Zhci9sb2cgYXQgODElICh3YXJuaW5nIHRocmVzaG9sZCA4MCUpJyA7OwogIDMzKSBsb2dnZXIgLXQgZndsb2cgJ0RST1AgSU49ZXRoMiBTUkM9MjAzLjAuMTEzLjIwMCBEU1Q9MTk4LjE4LjEuMiBQUk9UTz1UQ1AgU1BUPTYzMjk3IERQVD0yMycgOzsKICAzNCkgbG9nZ2VyIC10IGZ3bG9nICdEUk9QIElOPWV0aDIgU1JDPTIwMy4wLjExMy4zMCBEU1Q9MTk4LjE4LjEuMiBQUk9UTz1UQ1AgU1BUPTM0MDMyIERQVD0yMycgOzsKICAzNSkgbG9nZ2VyIC10IG50cGQgJ25vIHJlcGx5IGZyb20gMTk4LjUxLjEwMC4yMDEsIHRyeWluZyBuZXh0IHNlcnZlcicgOzsKICAzNikgbG9nZ2VyIC10IGRoY3BkICdESENQUkVRVUVTVCBmb3IgMTcyLjE2LjEuMjM5IGZyb20gOWM6YjY6ZDA6MjY6MzE6Y2UgdmlhIGV0aDE6IHVua25vd24gbGVhc2UgMTcyLjE2LjEuMjM5JyA7OwogIDM3KSBsb2dnZXIgLXQgZndsb2cgJ0RST1AgSU49ZXRoMSBPVVQ9ZXRoMiBTUkM9MTcyLjE2LjEuMjE5IERTVD0xOTguNTEuMTAwLjE0MSBQUk9UTz1VRFAgU1BUPTUzNTMgRFBUPTUzNTMnIDs7CiAgMzgpIGxvZ2dlciAtdCBzc2hkICdDb25uZWN0aW9uIGNsb3NlZCBieSAyMDMuMC4xMTMuOTEgcG9ydCA0MjY1MiBbcHJlYXV0aF0nIDs7CiAgMzkpIGxvZ2dlciAtdCBudXJzZSAnaGVhbHRoIGNoZWNrIGRpc2tfdXNhZ2U6IC92YXIvbG9nIGF0IDg0JSAod2FybmluZyB0aHJlc2hvbGQgODAlKScgOzsKIGVzYWMKIHNsZWVwICQoKFJBTkRPTSAlIDE2ICsgMSkpCmRvbmU= | base64 -d > /run/netsim/lognoise.sh; nohup sh /run/netsim/lognoise.sh >/dev/null 2>&1 </dev/null & echo $! > /run/netsim/lognoise.pid",
+     "rc": 0,
+     "err": null
+    }
+   ],
+   "apply_ok": true,
+   "t_reverted": null,
+   "active_at_end": 1796308444.695
+  },
+  {
+   "type": "log_noise",
+   "target": "hq-2",
+   "at_s": 0,
+   "duration_s": null,
+   "params": {
+    "seed": 4586,
+    "mean_interval_s": 8
+   },
+   "background": true,
+   "index": 13,
+   "t_applied": 1796308294.872,
+   "apply": [
+    {
+     "node": "hq-2",
+     "cmd": "echo d2hpbGUgOjsgZG8KIGNhc2UgJCgoUkFORE9NICUgNDApKSBpbgogIDApIGxvZ2dlciAtdCBudHBkICdubyByZXBseSBmcm9tIDE5OC41MS4xMDAuMTgwLCB0cnlpbmcgbmV4dCBzZXJ2ZXInIDs7CiAgMSkgbG9nZ2VyIC10IG51cnNlICdoZWFsdGggY2hlY2sgZGlza191c2FnZTogL3Zhci9sb2cgYXQgODYlICh3YXJuaW5nIHRocmVzaG9sZCA4MCUpJyA7OwogIDIpIGxvZ2dlciAtdCBudXJzZSAnaGVhbHRoIGNoZWNrIGRpc2tfdXNhZ2U6IC92YXIvbG9nIGF0IDgwJSAod2FybmluZyB0aHJlc2hvbGQgODAlKScgOzsKICAzKSBsb2dnZXIgLXQga2VybmVsICduZl9jb25udHJhY2s6IGV4cGVjdGF0aW9uIHRhYmxlIGZ1bGwnIDs7CiAgNCkgbG9nZ2VyIC10IG51cnNlICdoZWFsdGggY2hlY2sgZGlza191c2FnZTogL3Zhci9sb2cgYXQgODAlICh3YXJuaW5nIHRocmVzaG9sZCA4MCUpJyA7OwogIDUpIGxvZ2dlciAtdCBudHBkICdubyByZXBseSBmcm9tIDE5OC41MS4xMDAuMTAsIHRyeWluZyBuZXh0IHNlcnZlcicgOzsKICA2KSBsb2dnZXIgLXQgbnVyc2UgJ2hlYWx0aCBjaGVjayBkaXNrX3VzYWdlOiAvdmFyL2xvZyBhdCA4NyUgKHdhcm5pbmcgdGhyZXNob2xkIDgwJSknIDs7CiAgNykgbG9nZ2VyIC10IGRoY3BkICdESENQRElTQ09WRVIgZnJvbSAzYzoyMjpmYjpiNjo4Zjo1NyB2aWEgZXRoMTogbmV0d29yayAxNzIuMTYuMS4wLzI0OiBubyBmcmVlIGxlYXNlcycgOzsKICA4KSBsb2dnZXIgLXQgbnVyc2UgJ2hlYWx0aCBjaGVjayBkaXNrX3VzYWdlOiAvdmFyL2xvZyBhdCA4MSUgKHdhcm5pbmcgdGhyZXNob2xkIDgwJSknIDs7CiAgOSkgbG9nZ2VyIC10IGZ3bG9nICdEUk9QIElOPWV0aDIgU1JDPTIwMy4wLjExMy4yNDIgRFNUPTE5OC4xOC4yLjIgUFJPVE89VENQIFNQVD01NjM4NyBEUFQ9MjMnIDs7CiAgMTApIGxvZ2dlciAtdCBmd2xvZyAnRFJPUCBJTj1ldGgxIE9VVD1ldGgyIFNSQz0xNzIuMTYuMS4xMzMgRFNUPTE5OC41MS4xMDAuMTg2IFBST1RPPVVEUCBTUFQ9NTM1MyBEUFQ9NTM1MycgOzsKICAxMSkgbG9nZ2VyIC10IG50cGQgJ25vIHJlcGx5IGZyb20gMTk4LjUxLjEwMC4xNTEsIHRyeWluZyBuZXh0IHNlcnZlcicgOzsKICAxMikgbG9nZ2VyIC10IGZ3bG9nICdEUk9QIElOPWV0aDIgU1JDPTIwMy4wLjExMy40OSBEU1Q9MTk4LjE4LjIuMiBQUk9UTz1UQ1AgU1BUPTM1MjQxIERQVD0yMycgOzsKICAxMykgbG9nZ2VyIC10IGRoY3BkICdESENQRElTQ09WRVIgZnJvbSAzYzoyMjpmYjo5OTowYjo0OCB2aWEgZXRoMTogbmV0d29yayAxNzIuMTYuMS4wLzI0OiBubyBmcmVlIGxlYXNlcycgOzsKICAxNCkgbG9nZ2VyIC10IGZ3bG9nICdEUk9QIElOPWV0aDEgT1VUPWV0aDIgU1JDPTE3Mi4xNi4xLjEwNyBEU1Q9MTk4LjUxLjEwMC4yMTggUFJPVE89VURQIFNQVD01MzUzIERQVD01MzUzJyA7OwogIDE1KSBsb2dnZXIgLXQga2VybmVsICduZl9jb25udHJhY2s6IGV4cGVjdGF0aW9uIHRhYmxlIGZ1bGwnIDs7CiAgMTYpIGxvZ2dlciAtdCBkaGNwZCAnREhDUERJU0NPVkVSIGZyb20gM2M6MjI6ZmI6ZGM6NTU6MWIgdmlhIGV0aDE6IG5ldHdvcmsgMTcyLjE2LjEuMC8yNDogbm8gZnJlZSBsZWFzZXMnIDs7CiAgMTcpIGxvZ2dlciAtdCBkaGNwZCAnREhDUFJFUVVFU1QgZm9yIDE3Mi4xNi4xLjExNCBmcm9tIDljOmI2OmQwOjdjOjMwOjI0IHZpYSBldGgxOiB1bmtub3duIGxlYXNlIDE3Mi4xNi4xLjExNCcgOzsKICAxOCkgbG9nZ2VyIC10IHNzaGQgJ0Nvbm5lY3Rpb24gY2xvc2VkIGJ5IDIwMy4wLjExMy4yNCBwb3J0IDE5MDk5IFtwcmVhdXRoXScgOzsKICAxOSkgbG9nZ2VyIC10IGRoY3BkICdESENQRElTQ09WRVIgZnJvbSAzYzoyMjpmYjozOTowMjo0NyB2aWEgZXRoMTogbmV0d29yayAxNzIuMTYuMS4wLzI0OiBubyBmcmVlIGxlYXNlcycgOzsKICAyMCkgbG9nZ2VyIC10IGRoY3BkICdESENQRElTQ09WRVIgZnJvbSAzYzoyMjpmYjpjMTo0NDoyNSB2aWEgZXRoMTogbmV0d29yayAxNzIuMTYuMS4wLzI0OiBubyBmcmVlIGxlYXNlcycgOzsKICAyMSkgbG9nZ2VyIC10IGRoY3BkICdESENQRElTQ09WRVIgZnJvbSAzYzoyMjpmYjoyODozNTo2ZCB2aWEgZXRoMTogbmV0d29yayAxNzIuMTYuMS4wLzI0OiBubyBmcmVlIGxlYXNlcycgOzsKICAyMikgbG9nZ2VyIC10IG51cnNlICdoZWFsdGggY2hlY2sgZGlza191c2FnZTogL3Zhci9sb2cgYXQgODclICh3YXJuaW5nIHRocmVzaG9sZCA4MCUpJyA7OwogIDIzKSBsb2dnZXIgLXQgY2hhcm9uICcwMVtORVRdIGVycm9yIHdyaXRpbmcgdG8gc29ja2V0OiBOZXR3b3JrIGlzIHVucmVhY2hhYmxlJyA7OwogIDI0KSBsb2dnZXIgLXQgbnRwZCAnbm8gcmVwbHkgZnJvbSAxOTguNTEuMTAwLjE0MiwgdHJ5aW5nIG5leHQgc2VydmVyJyA7OwogIDI1KSBsb2dnZXIgLXQgZndsb2cgJ0RST1AgSU49ZXRoMSBPVVQ9ZXRoMiBTUkM9MTcyLjE2LjEuMTI2IERTVD0xOTguNTEuMTAwLjI0IFBST1RPPVVEUCBTUFQ9NTM1MyBEUFQ9NTM1MycgOzsKICAyNikgbG9nZ2VyIC10IGRoY3BkICdESENQUkVRVUVTVCBmb3IgMTcyLjE2LjEuMjAxIGZyb20gOWM6YjY6ZDA6MzU6NmQ6OTMgdmlhIGV0aDE6IHVua25vd24gbGVhc2UgMTcyLjE2LjEuMjAxJyA7OwogIDI3KSBsb2dnZXIgLXQgbnRwZCAnbm8gcmVwbHkgZnJvbSAxOTguNTEuMTAwLjE1OSwgdHJ5aW5nIG5leHQgc2VydmVyJyA7OwogIDI4KSBsb2dnZXIgLXQgZndsb2cgJ0RST1AgSU49ZXRoMiBTUkM9MjAzLjAuMTEzLjgwIERTVD0xOTguMTguMi4yIFBST1RPPVRDUCBTUFQ9MTgzMjcgRFBUPTIzJyA7OwogIDI5KSBsb2dnZXIgLXQgc3NoZCAnQ29ubmVjdGlvbiBjbG9zZWQgYnkgMjAzLjAuMTEzLjI0IHBvcnQgNDIyODMgW3ByZWF1dGhdJyA7OwogIDMwKSBsb2dnZXIgLXQgbnRwZCAnbm8gcmVwbHkgZnJvbSAxOTguNTEuMTAwLjMwLCB0cnlpbmcgbmV4dCBzZXJ2ZXInIDs7CiAgMzEpIGxvZ2dlciAtdCBkaGNwZCAnREhDUFJFUVVFU1QgZm9yIDE3Mi4xNi4xLjkwIGZyb20gOWM6YjY6ZDA6ZmU6MjU6NzcgdmlhIGV0aDE6IHVua25vd24gbGVhc2UgMTcyLjE2LjEuOTAnIDs7CiAgMzIpIGxvZ2dlciAtdCBkaGNwZCAnREhDUERJU0NPVkVSIGZyb20gM2M6MjI6ZmI6MDM6Y2I6MmUgdmlhIGV0aDE6IG5ldHdvcmsgMTcyLjE2LjEuMC8yNDogbm8gZnJlZSBsZWFzZXMnIDs7CiAgMzMpIGxvZ2dlciAtdCBudHBkICdubyByZXBseSBmcm9tIDE5OC41MS4xMDAuMjEzLCB0cnlpbmcgbmV4dCBzZXJ2ZXInIDs7CiAgMzQpIGxvZ2dlciAtdCBkaGNwZCAnREhDUFJFUVVFU1QgZm9yIDE3Mi4xNi4xLjIxNSBmcm9tIDljOmI2OmQwOjVhOmVkOmI1IHZpYSBldGgxOiB1bmtub3duIGxlYXNlIDE3Mi4xNi4xLjIxNScgOzsKICAzNSkgbG9nZ2VyIC10IGtlcm5lbCAnbmZfY29ubnRyYWNrOiBleHBlY3RhdGlvbiB0YWJsZSBmdWxsJyA7OwogIDM2KSBsb2dnZXIgLXQgc3NoZCAnQ29ubmVjdGlvbiBjbG9zZWQgYnkgMjAzLjAuMTEzLjI0MyBwb3J0IDE1NzcxIFtwcmVhdXRoXScgOzsKICAzNykgbG9nZ2VyIC10IGNoYXJvbiAnMDdbTkVUXSBlcnJvciB3cml0aW5nIHRvIHNvY2tldDogTmV0d29yayBpcyB1bnJlYWNoYWJsZScgOzsKICAzOCkgbG9nZ2VyIC10IGZ3bG9nICdEUk9QIElOPWV0aDIgU1JDPTIwMy4wLjExMy4xNDUgRFNUPTE5OC4xOC4yLjIgUFJPVE89VENQIFNQVD04NzQ3IERQVD0yMycgOzsKICAzOSkgbG9nZ2VyIC10IGRoY3BkICdESENQRElTQ09WRVIgZnJvbSAzYzoyMjpmYjpjNjowYzplMCB2aWEgZXRoMTogbmV0d29yayAxNzIuMTYuMS4wLzI0OiBubyBmcmVlIGxlYXNlcycgOzsKIGVzYWMKIHNsZWVwICQoKFJBTkRPTSAlIDE2ICsgMSkpCmRvbmU= | base64 -d > /run/netsim/lognoise.sh; nohup sh /run/netsim/lognoise.sh >/dev/null 2>&1 </dev/null & echo $! > /run/netsim/lognoise.pid",
+     "rc": 0,
+     "err": null
+    }
+   ],
+   "apply_ok": true,
+   "t_reverted": null,
+   "active_at_end": 1796308444.695
+  },
+  {
+   "type": "log_noise",
+   "target": "aaa-1",
+   "at_s": 0,
+   "duration_s": null,
+   "params": {
+    "seed": 13102,
+    "mean_interval_s": 8
+   },
+   "background": true,
+   "index": 14,
+   "t_applied": 1796308294.926,
+   "apply": [
+    {
+     "node": "aaa-1",
+     "cmd": "echo d2hpbGUgOjsgZG8KIGNhc2UgJCgoUkFORE9NICUgNDApKSBpbgogIDApIGxvZ2dlciAtdCBudXJzZSAnaGVhbHRoIGNoZWNrIGRpc2tfdXNhZ2U6IC92YXIvbG9nIGF0IDgzJSAod2FybmluZyB0aHJlc2hvbGQgODAlKScgOzsKICAxKSBsb2dnZXIgLXQgZndsb2cgJ0RST1AgSU49ZXRoMSBPVVQ9ZXRoMiBTUkM9MTcyLjE2LjIuMTMyIERTVD0xOTguNTEuMTAwLjIyMiBQUk9UTz1VRFAgU1BUPTUzNTMgRFBUPTUzNTMnIDs7CiAgMikgbG9nZ2VyIC10IG50cGQgJ25vIHJlcGx5IGZyb20gMTk4LjUxLjEwMC4yMzQsIHRyeWluZyBuZXh0IHNlcnZlcicgOzsKICAzKSBsb2dnZXIgLXQgZGhjcGQgJ0RIQ1BESVNDT1ZFUiBmcm9tIDNjOjIyOmZiOjEwOjIzOjIxIHZpYSBldGgxOiBuZXR3b3JrIDE3Mi4xNi4yLjAvMjQ6IG5vIGZyZWUgbGVhc2VzJyA7OwogIDQpIGxvZ2dlciAtdCBkaGNwZCAnREhDUERJU0NPVkVSIGZyb20gM2M6MjI6ZmI6NTc6NDQ6NTIgdmlhIGV0aDE6IG5ldHdvcmsgMTcyLjE2LjIuMC8yNDogbm8gZnJlZSBsZWFzZXMnIDs7CiAgNSkgbG9nZ2VyIC10IGZ3bG9nICdEUk9QIElOPWV0aDEgT1VUPWV0aDIgU1JDPTE3Mi4xNi4yLjIyNiBEU1Q9MTk4LjUxLjEwMC4yMDEgUFJPVE89VURQIFNQVD01MzUzIERQVD01MzUzJyA7OwogIDYpIGxvZ2dlciAtdCBudHBkICdubyByZXBseSBmcm9tIDE5OC41MS4xMDAuMTkwLCB0cnlpbmcgbmV4dCBzZXJ2ZXInIDs7CiAgNykgbG9nZ2VyIC10IGZ3bG9nICdEUk9QIElOPWV0aDIgU1JDPTIwMy4wLjExMy40NCBEU1Q9MTk4LjE4LjMuMiBQUk9UTz1UQ1AgU1BUPTM1NDAgRFBUPTIzJyA7OwogIDgpIGxvZ2dlciAtdCBjaGFyb24gJzAzW05FVF0gZXJyb3Igd3JpdGluZyB0byBzb2NrZXQ6IE5ldHdvcmsgaXMgdW5yZWFjaGFibGUnIDs7CiAgOSkgbG9nZ2VyIC10IGtlcm5lbCAnbmZfY29ubnRyYWNrOiBleHBlY3RhdGlvbiB0YWJsZSBmdWxsJyA7OwogIDEwKSBsb2dnZXIgLXQga2VybmVsICduZl9jb25udHJhY2s6IGV4cGVjdGF0aW9uIHRhYmxlIGZ1bGwnIDs7CiAgMTEpIGxvZ2dlciAtdCBmd2xvZyAnRFJPUCBJTj1ldGgyIFNSQz0yMDMuMC4xMTMuNzQgRFNUPTE5OC4xOC4zLjIgUFJPVE89VENQIFNQVD0xMzM1NSBEUFQ9MjMnIDs7CiAgMTIpIGxvZ2dlciAtdCBjaGFyb24gJzAxW05FVF0gZXJyb3Igd3JpdGluZyB0byBzb2NrZXQ6IE5ldHdvcmsgaXMgdW5yZWFjaGFibGUnIDs7CiAgMTMpIGxvZ2dlciAtdCBmd2xvZyAnRFJPUCBJTj1ldGgyIFNSQz0yMDMuMC4xMTMuMTQ0IERTVD0xOTguMTguMy4yIFBST1RPPVRDUCBTUFQ9NjMzMjAgRFBUPTIzJyA7OwogIDE0KSBsb2dnZXIgLXQgc3NoZCAnQ29ubmVjdGlvbiBjbG9zZWQgYnkgMjAzLjAuMTEzLjUgcG9ydCAyNTIzNiBbcHJlYXV0aF0nIDs7CiAgMTUpIGxvZ2dlciAtdCBzc2hkICdDb25uZWN0aW9uIGNsb3NlZCBieSAyMDMuMC4xMTMuMTM5IHBvcnQgNTExNTYgW3ByZWF1dGhdJyA7OwogIDE2KSBsb2dnZXIgLXQgZndsb2cgJ0RST1AgSU49ZXRoMiBTUkM9MjAzLjAuMTEzLjIwOSBEU1Q9MTk4LjE4LjMuMiBQUk9UTz1UQ1AgU1BUPTQ3Njg2IERQVD0yMycgOzsKICAxNykgbG9nZ2VyIC10IG51cnNlICdoZWFsdGggY2hlY2sgZGlza191c2FnZTogL3Zhci9sb2cgYXQgODAlICh3YXJuaW5nIHRocmVzaG9sZCA4MCUpJyA7OwogIDE4KSBsb2dnZXIgLXQgZndsb2cgJ0RST1AgSU49ZXRoMSBPVVQ9ZXRoMiBTUkM9MTcyLjE2LjIuMTM0IERTVD0xOTguNTEuMTAwLjIzMyBQUk9UTz1VRFAgU1BUPTUzNTMgRFBUPTUzNTMnIDs7CiAgMTkpIGxvZ2dlciAtdCBjaGFyb24gJzA5W05FVF0gZXJyb3Igd3JpdGluZyB0byBzb2NrZXQ6IE5ldHdvcmsgaXMgdW5yZWFjaGFibGUnIDs7CiAgMjApIGxvZ2dlciAtdCBmd2xvZyAnRFJPUCBJTj1ldGgyIFNSQz0yMDMuMC4xMTMuNjUgRFNUPTE5OC4xOC4zLjIgUFJPVE89VENQIFNQVD0zNTIxNiBEUFQ9MjMnIDs7CiAgMjEpIGxvZ2dlciAtdCBkaGNwZCAnREhDUFJFUVVFU1QgZm9yIDE3Mi4xNi4yLjE2MCBmcm9tIDljOmI2OmQwOjNjOjE1OmZjIHZpYSBldGgxOiB1bmtub3duIGxlYXNlIDE3Mi4xNi4yLjE2MCcgOzsKICAyMikgbG9nZ2VyIC10IGtlcm5lbCAnbmZfY29ubnRyYWNrOiBleHBlY3RhdGlvbiB0YWJsZSBmdWxsJyA7OwogIDIzKSBsb2dnZXIgLXQgZndsb2cgJ0RST1AgSU49ZXRoMiBTUkM9MjAzLjAuMTEzLjYzIERTVD0xOTguMTguMy4yIFBST1RPPVRDUCBTUFQ9NTI5NjQgRFBUPTIzJyA7OwogIDI0KSBsb2dnZXIgLXQgY2hhcm9uICcwOVtORVRdIGVycm9yIHdyaXRpbmcgdG8gc29ja2V0OiBOZXR3b3JrIGlzIHVucmVhY2hhYmxlJyA7OwogIDI1KSBsb2dnZXIgLXQgc3NoZCAnQ29ubmVjdGlvbiBjbG9zZWQgYnkgMjAzLjAuMTEzLjkxIHBvcnQgNDk5NSBbcHJlYXV0aF0nIDs7CiAgMjYpIGxvZ2dlciAtdCBrZXJuZWwgJ25mX2Nvbm50cmFjazogZXhwZWN0YXRpb24gdGFibGUgZnVsbCcgOzsKICAyNykgbG9nZ2VyIC10IGZ3bG9nICdEUk9QIElOPWV0aDEgT1VUPWV0aDIgU1JDPTE3Mi4xNi4yLjIyMiBEU1Q9MTk4LjUxLjEwMC4xNzAgUFJPVE89VURQIFNQVD01MzUzIERQVD01MzUzJyA7OwogIDI4KSBsb2dnZXIgLXQgZGhjcGQgJ0RIQ1BESVNDT1ZFUiBmcm9tIDNjOjIyOmZiOjY1OmNmOmFiIHZpYSBldGgxOiBuZXR3b3JrIDE3Mi4xNi4yLjAvMjQ6IG5vIGZyZWUgbGVhc2VzJyA7OwogIDI5KSBsb2dnZXIgLXQgZGhjcGQgJ0RIQ1BSRVFVRVNUIGZvciAxNzIuMTYuMi42NCBmcm9tIDljOmI2OmQwOjlhOjJhOmNlIHZpYSBldGgxOiB1bmtub3duIGxlYXNlIDE3Mi4xNi4yLjY0JyA7OwogIDMwKSBsb2dnZXIgLXQgZndsb2cgJ0RST1AgSU49ZXRoMiBTUkM9MjAzLjAuMTEzLjMgRFNUPTE5OC4xOC4zLjIgUFJPVE89VENQIFNQVD00MTI4IERQVD0yMycgOzsKICAzMSkgbG9nZ2VyIC10IG51cnNlICdoZWFsdGggY2hlY2sgZGlza191c2FnZTogL3Zhci9sb2cgYXQgODAlICh3YXJuaW5nIHRocmVzaG9sZCA4MCUpJyA7OwogIDMyKSBsb2dnZXIgLXQgc3NoZCAnQ29ubmVjdGlvbiBjbG9zZWQgYnkgMjAzLjAuMTEzLjM3IHBvcnQgMTc2MiBbcHJlYXV0aF0nIDs7CiAgMzMpIGxvZ2dlciAtdCBkaGNwZCAnREhDUERJU0NPVkVSIGZyb20gM2M6MjI6ZmI6Y2Y6NzI6YzQgdmlhIGV0aDE6IG5ldHdvcmsgMTcyLjE2LjIuMC8yNDogbm8gZnJlZSBsZWFzZXMnIDs7CiAgMzQpIGxvZ2dlciAtdCBmd2xvZyAnRFJPUCBJTj1ldGgxIE9VVD1ldGgyIFNSQz0xNzIuMTYuMi4yMDUgRFNUPTE5OC41MS4xMDAuMTk1IFBST1RPPVVEUCBTUFQ9NTM1MyBEUFQ9NTM1MycgOzsKICAzNSkgbG9nZ2VyIC10IGZ3bG9nICdEUk9QIElOPWV0aDIgU1JDPTIwMy4wLjExMy4yMiBEU1Q9MTk4LjE4LjMuMiBQUk9UTz1UQ1AgU1BUPTM3ODgyIERQVD0yMycgOzsKICAzNikgbG9nZ2VyIC10IHNzaGQgJ0Nvbm5lY3Rpb24gY2xvc2VkIGJ5IDIwMy4wLjExMy40MCBwb3J0IDUzNjE0IFtwcmVhdXRoXScgOzsKICAzNykgbG9nZ2VyIC10IGZ3bG9nICdEUk9QIElOPWV0aDEgT1VUPWV0aDIgU1JDPTE3Mi4xNi4yLjcwIERTVD0xOTguNTEuMTAwLjIwIFBST1RPPVVEUCBTUFQ9NTM1MyBEUFQ9NTM1MycgOzsKICAzOCkgbG9nZ2VyIC10IGZ3bG9nICdEUk9QIElOPWV0aDIgU1JDPTIwMy4wLjExMy4yIERTVD0xOTguMTguMy4yIFBST1RPPVRDUCBTUFQ9MjA0MDkgRFBUPTIzJyA7OwogIDM5KSBsb2dnZXIgLXQgbnVyc2UgJ2hlYWx0aCBjaGVjayBkaXNrX3VzYWdlOiAvdmFyL2xvZyBhdCA4NCUgKHdhcm5pbmcgdGhyZXNob2xkIDgwJSknIDs7CiBlc2FjCiBzbGVlcCAkKChSQU5ET00gJSAxNiArIDEpKQpkb25l | base64 -d > /run/netsim/lognoise.sh; nohup sh /run/netsim/lognoise.sh >/dev/null 2>&1 </dev/null & echo $! > /run/netsim/lognoise.pid",
+     "rc": 0,
+     "err": null
+    }
+   ],
+   "apply_ok": true,
+   "t_reverted": null,
+   "active_at_end": 1796308444.695
+  },
+  {
+   "type": "log_noise",
+   "target": "aaa-2",
+   "at_s": 0,
+   "duration_s": null,
+   "params": {
+    "seed": 59718,
+    "mean_interval_s": 8
+   },
+   "background": true,
+   "index": 15,
+   "t_applied": 1796308294.971,
+   "apply": [
+    {
+     "node": "aaa-2",
+     "cmd": "echo d2hpbGUgOjsgZG8KIGNhc2UgJCgoUkFORE9NICUgNDApKSBpbgogIDApIGxvZ2dlciAtdCBjaGFyb24gJzA5W05FVF0gZXJyb3Igd3JpdGluZyB0byBzb2NrZXQ6IE5ldHdvcmsgaXMgdW5yZWFjaGFibGUnIDs7CiAgMSkgbG9nZ2VyIC10IHNzaGQgJ0Nvbm5lY3Rpb24gY2xvc2VkIGJ5IDIwMy4wLjExMy43OCBwb3J0IDQwMzAgW3ByZWF1dGhdJyA7OwogIDIpIGxvZ2dlciAtdCBmd2xvZyAnRFJPUCBJTj1ldGgyIFNSQz0yMDMuMC4xMTMuMjI3IERTVD0xOTguMTguNC4yIFBST1RPPVRDUCBTUFQ9MjQ1NTcgRFBUPTIzJyA7OwogIDMpIGxvZ2dlciAtdCBmd2xvZyAnRFJPUCBJTj1ldGgyIFNSQz0yMDMuMC4xMTMuMTMyIERTVD0xOTguMTguNC4yIFBST1RPPVRDUCBTUFQ9MzQ0NDYgRFBUPTIzJyA7OwogIDQpIGxvZ2dlciAtdCBkaGNwZCAnREhDUERJU0NPVkVSIGZyb20gM2M6MjI6ZmI6MzE6NDg6MmUgdmlhIGV0aDE6IG5ldHdvcmsgMTcyLjE2LjIuMC8yNDogbm8gZnJlZSBsZWFzZXMnIDs7CiAgNSkgbG9nZ2VyIC10IG51cnNlICdoZWFsdGggY2hlY2sgZGlza191c2FnZTogL3Zhci9sb2cgYXQgODklICh3YXJuaW5nIHRocmVzaG9sZCA4MCUpJyA7OwogIDYpIGxvZ2dlciAtdCBkaGNwZCAnREhDUFJFUVVFU1QgZm9yIDE3Mi4xNi4yLjEwNCBmcm9tIDljOmI2OmQwOmMxOmUxOjcxIHZpYSBldGgxOiB1bmtub3duIGxlYXNlIDE3Mi4xNi4yLjEwNCcgOzsKICA3KSBsb2dnZXIgLXQga2VybmVsICduZl9jb25udHJhY2s6IGV4cGVjdGF0aW9uIHRhYmxlIGZ1bGwnIDs7CiAgOCkgbG9nZ2VyIC10IGtlcm5lbCAnbmZfY29ubnRyYWNrOiBleHBlY3RhdGlvbiB0YWJsZSBmdWxsJyA7OwogIDkpIGxvZ2dlciAtdCBudXJzZSAnaGVhbHRoIGNoZWNrIGRpc2tfdXNhZ2U6IC92YXIvbG9nIGF0IDg3JSAod2FybmluZyB0aHJlc2hvbGQgODAlKScgOzsKICAxMCkgbG9nZ2VyIC10IGZ3bG9nICdEUk9QIElOPWV0aDEgT1VUPWV0aDIgU1JDPTE3Mi4xNi4yLjM3IERTVD0xOTguNTEuMTAwLjEyOCBQUk9UTz1VRFAgU1BUPTUzNTMgRFBUPTUzNTMnIDs7CiAgMTEpIGxvZ2dlciAtdCBkaGNwZCAnREhDUERJU0NPVkVSIGZyb20gM2M6MjI6ZmI6YTY6YWY6YTIgdmlhIGV0aDE6IG5ldHdvcmsgMTcyLjE2LjIuMC8yNDogbm8gZnJlZSBsZWFzZXMnIDs7CiAgMTIpIGxvZ2dlciAtdCBkaGNwZCAnREhDUERJU0NPVkVSIGZyb20gM2M6MjI6ZmI6NDM6MGY6NzEgdmlhIGV0aDE6IG5ldHdvcmsgMTcyLjE2LjIuMC8yNDogbm8gZnJlZSBsZWFzZXMnIDs7CiAgMTMpIGxvZ2dlciAtdCBmd2xvZyAnRFJPUCBJTj1ldGgxIE9VVD1ldGgyIFNSQz0xNzIuMTYuMi4yNDQgRFNUPTE5OC41MS4xMDAuMjI4IFBST1RPPVVEUCBTUFQ9NTM1MyBEUFQ9NTM1MycgOzsKICAxNCkgbG9nZ2VyIC10IGRoY3BkICdESENQRElTQ09WRVIgZnJvbSAzYzoyMjpmYjpjYzo3Yzo5OSB2aWEgZXRoMTogbmV0d29yayAxNzIuMTYuMi4wLzI0OiBubyBmcmVlIGxlYXNlcycgOzsKICAxNSkgbG9nZ2VyIC10IGZ3bG9nICdEUk9QIElOPWV0aDEgT1VUPWV0aDIgU1JDPTE3Mi4xNi4yLjI0MyBEU1Q9MTk4LjUxLjEwMC4yMjYgUFJPVE89VURQIFNQVD01MzUzIERQVD01MzUzJyA7OwogIDE2KSBsb2dnZXIgLXQgZndsb2cgJ0RST1AgSU49ZXRoMSBPVVQ9ZXRoMiBTUkM9MTcyLjE2LjIuMTYxIERTVD0xOTguNTEuMTAwLjkzIFBST1RPPVVEUCBTUFQ9NTM1MyBEUFQ9NTM1MycgOzsKICAxNykgbG9nZ2VyIC10IGZ3bG9nICdEUk9QIElOPWV0aDEgT1VUPWV0aDIgU1JDPTE3Mi4xNi4yLjEwMSBEU1Q9MTk4LjUxLjEwMC4xMzEgUFJPVE89VURQIFNQVD01MzUzIERQVD01MzUzJyA7OwogIDE4KSBsb2dnZXIgLXQga2VybmVsICduZl9jb25udHJhY2s6IGV4cGVjdGF0aW9uIHRhYmxlIGZ1bGwnIDs7CiAgMTkpIGxvZ2dlciAtdCBkaGNwZCAnREhDUERJU0NPVkVSIGZyb20gM2M6MjI6ZmI6MjU6NWY6NjUgdmlhIGV0aDE6IG5ldHdvcmsgMTcyLjE2LjIuMC8yNDogbm8gZnJlZSBsZWFzZXMnIDs7CiAgMjApIGxvZ2dlciAtdCBrZXJuZWwgJ25mX2Nvbm50cmFjazogZXhwZWN0YXRpb24gdGFibGUgZnVsbCcgOzsKICAyMSkgbG9nZ2VyIC10IGNoYXJvbiAnMDhbTkVUXSBlcnJvciB3cml0aW5nIHRvIHNvY2tldDogTmV0d29yayBpcyB1bnJlYWNoYWJsZScgOzsKICAyMikgbG9nZ2VyIC10IGZ3bG9nICdEUk9QIElOPWV0aDIgU1JDPTIwMy4wLjExMy4yMzUgRFNUPTE5OC4xOC40LjIgUFJPVE89VENQIFNQVD0yODc0MyBEUFQ9MjMnIDs7CiAgMjMpIGxvZ2dlciAtdCBkaGNwZCAnREhDUFJFUVVFU1QgZm9yIDE3Mi4xNi4yLjQ0IGZyb20gOWM6YjY6ZDA6ZTg6MmE6ZDYgdmlhIGV0aDE6IHVua25vd24gbGVhc2UgMTcyLjE2LjIuNDQnIDs7CiAgMjQpIGxvZ2dlciAtdCBzc2hkICdDb25uZWN0aW9uIGNsb3NlZCBieSAyMDMuMC4xMTMuOTkgcG9ydCAzMDEyOSBbcHJlYXV0aF0nIDs7CiAgMjUpIGxvZ2dlciAtdCBudXJzZSAnaGVhbHRoIGNoZWNrIGRpc2tfdXNhZ2U6IC92YXIvbG9nIGF0IDg1JSAod2FybmluZyB0aHJlc2hvbGQgODAlKScgOzsKICAyNikgbG9nZ2VyIC10IHNzaGQgJ0Nvbm5lY3Rpb24gY2xvc2VkIGJ5IDIwMy4wLjExMy4xMTAgcG9ydCAzNDUxNiBbcHJlYXV0aF0nIDs7CiAgMjcpIGxvZ2dlciAtdCBmd2xvZyAnRFJPUCBJTj1ldGgyIFNSQz0yMDMuMC4xMTMuMjI1IERTVD0xOTguMTguNC4yIFBST1RPPVRDUCBTUFQ9MjY2MjAgRFBUPTIzJyA7OwogIDI4KSBsb2dnZXIgLXQgbnVyc2UgJ2hlYWx0aCBjaGVjayBkaXNrX3VzYWdlOiAvdmFyL2xvZyBhdCA4NCUgKHdhcm5pbmcgdGhyZXNob2xkIDgwJSknIDs7CiAgMjkpIGxvZ2dlciAtdCBkaGNwZCAnREhDUERJU0NPVkVSIGZyb20gM2M6MjI6ZmI6ZGM6OWY6Y2YgdmlhIGV0aDE6IG5ldHdvcmsgMTcyLjE2LjIuMC8yNDogbm8gZnJlZSBsZWFzZXMnIDs7CiAgMzApIGxvZ2dlciAtdCBzc2hkICdDb25uZWN0aW9uIGNsb3NlZCBieSAyMDMuMC4xMTMuODUgcG9ydCA1Njk0NyBbcHJlYXV0aF0nIDs7CiAgMzEpIGxvZ2dlciAtdCBrZXJuZWwgJ25mX2Nvbm50cmFjazogZXhwZWN0YXRpb24gdGFibGUgZnVsbCcgOzsKICAzMikgbG9nZ2VyIC10IHNzaGQgJ0Nvbm5lY3Rpb24gY2xvc2VkIGJ5IDIwMy4wLjExMy4xNjYgcG9ydCA1MTc3OSBbcHJlYXV0aF0nIDs7CiAgMzMpIGxvZ2dlciAtdCBrZXJuZWwgJ25mX2Nvbm50cmFjazogZXhwZWN0YXRpb24gdGFibGUgZnVsbCcgOzsKICAzNCkgbG9nZ2VyIC10IGtlcm5lbCAnbmZfY29ubnRyYWNrOiBleHBlY3RhdGlvbiB0YWJsZSBmdWxsJyA7OwogIDM1KSBsb2dnZXIgLXQgZndsb2cgJ0RST1AgSU49ZXRoMiBTUkM9MjAzLjAuMTEzLjU3IERTVD0xOTguMTguNC4yIFBST1RPPVRDUCBTUFQ9NDczMTYgRFBUPTIzJyA7OwogIDM2KSBsb2dnZXIgLXQgZGhjcGQgJ0RIQ1BESVNDT1ZFUiBmcm9tIDNjOjIyOmZiOmViOjNjOjhmIHZpYSBldGgxOiBuZXR3b3JrIDE3Mi4xNi4yLjAvMjQ6IG5vIGZyZWUgbGVhc2VzJyA7OwogIDM3KSBsb2dnZXIgLXQga2VybmVsICduZl9jb25udHJhY2s6IGV4cGVjdGF0aW9uIHRhYmxlIGZ1bGwnIDs7CiAgMzgpIGxvZ2dlciAtdCBjaGFyb24gJzAxW05FVF0gZXJyb3Igd3JpdGluZyB0byBzb2NrZXQ6IE5ldHdvcmsgaXMgdW5yZWFjaGFibGUnIDs7CiAgMzkpIGxvZ2dlciAtdCBrZXJuZWwgJ25mX2Nvbm50cmFjazogZXhwZWN0YXRpb24gdGFibGUgZnVsbCcgOzsKIGVzYWMKIHNsZWVwICQoKFJBTkRPTSAlIDE2ICsgMSkpCmRvbmU= | base64 -d > /run/netsim/lognoise.sh; nohup sh /run/netsim/lognoise.sh >/dev/null 2>&1 </dev/null & echo $! > /run/netsim/lognoise.pid",
+     "rc": 0,
+     "err": null
+    }
+   ],
+   "apply_ok": true,
+   "t_reverted": null,
+   "active_at_end": 1796308444.695
+  },
+  {
+   "type": "log_noise",
+   "target": "aab-1",
+   "at_s": 0,
+   "duration_s": null,
+   "params": {
+    "seed": 59953,
+    "mean_interval_s": 8
+   },
+   "background": true,
+   "index": 16,
+   "t_applied": 1796308295.024,
+   "apply": [
+    {
+     "node": "aab-1",
+     "cmd": "echo d2hpbGUgOjsgZG8KIGNhc2UgJCgoUkFORE9NICUgNDApKSBpbgogIDApIGxvZ2dlciAtdCBrZXJuZWwgJ25mX2Nvbm50cmFjazogZXhwZWN0YXRpb24gdGFibGUgZnVsbCcgOzsKICAxKSBsb2dnZXIgLXQgZndsb2cgJ0RST1AgSU49ZXRoMSBPVVQ9ZXRoMiBTUkM9MTcyLjE2LjMuMTAwIERTVD0xOTguNTEuMTAwLjMgUFJPVE89VURQIFNQVD01MzUzIERQVD01MzUzJyA7OwogIDIpIGxvZ2dlciAtdCBzc2hkICdDb25uZWN0aW9uIGNsb3NlZCBieSAyMDMuMC4xMTMuNDIgcG9ydCA0NzgwMCBbcHJlYXV0aF0nIDs7CiAgMykgbG9nZ2VyIC10IGRoY3BkICdESENQUkVRVUVTVCBmb3IgMTcyLjE2LjMuMTM5IGZyb20gOWM6YjY6ZDA6NmM6Y2Q6OWUgdmlhIGV0aDE6IHVua25vd24gbGVhc2UgMTcyLjE2LjMuMTM5JyA7OwogIDQpIGxvZ2dlciAtdCBzc2hkICdDb25uZWN0aW9uIGNsb3NlZCBieSAyMDMuMC4xMTMuMTcxIHBvcnQgNTMyNTggW3ByZWF1dGhdJyA7OwogIDUpIGxvZ2dlciAtdCBudHBkICdubyByZXBseSBmcm9tIDE5OC41MS4xMDAuNjAsIHRyeWluZyBuZXh0IHNlcnZlcicgOzsKICA2KSBsb2dnZXIgLXQgc3NoZCAnQ29ubmVjdGlvbiBjbG9zZWQgYnkgMjAzLjAuMTEzLjE0MiBwb3J0IDQwODk2IFtwcmVhdXRoXScgOzsKICA3KSBsb2dnZXIgLXQgbnRwZCAnbm8gcmVwbHkgZnJvbSAxOTguNTEuMTAwLjExOSwgdHJ5aW5nIG5leHQgc2VydmVyJyA7OwogIDgpIGxvZ2dlciAtdCBzc2hkICdDb25uZWN0aW9uIGNsb3NlZCBieSAyMDMuMC4xMTMuMTU0IHBvcnQgNDczMCBbcHJlYXV0aF0nIDs7CiAgOSkgbG9nZ2VyIC10IGtlcm5lbCAnbmZfY29ubnRyYWNrOiBleHBlY3RhdGlvbiB0YWJsZSBmdWxsJyA7OwogIDEwKSBsb2dnZXIgLXQgc3NoZCAnQ29ubmVjdGlvbiBjbG9zZWQgYnkgMjAzLjAuMTEzLjk3IHBvcnQgOTE1MCBbcHJlYXV0aF0nIDs7CiAgMTEpIGxvZ2dlciAtdCBudXJzZSAnaGVhbHRoIGNoZWNrIGRpc2tfdXNhZ2U6IC92YXIvbG9nIGF0IDgzJSAod2FybmluZyB0aHJlc2hvbGQgODAlKScgOzsKICAxMikgbG9nZ2VyIC10IGRoY3BkICdESENQUkVRVUVTVCBmb3IgMTcyLjE2LjMuOTggZnJvbSA5YzpiNjpkMDo0OTo3ODo0MiB2aWEgZXRoMTogdW5rbm93biBsZWFzZSAxNzIuMTYuMy45OCcgOzsKICAxMykgbG9nZ2VyIC10IGtlcm5lbCAnbmZfY29ubnRyYWNrOiBleHBlY3RhdGlvbiB0YWJsZSBmdWxsJyA7OwogIDE0KSBsb2dnZXIgLXQgZGhjcGQgJ0RIQ1BESVNDT1ZFUiBmcm9tIDNjOjIyOmZiOjIyOmI0OmUwIHZpYSBldGgxOiBuZXR3b3JrIDE3Mi4xNi4zLjAvMjQ6IG5vIGZyZWUgbGVhc2VzJyA7OwogIDE1KSBsb2dnZXIgLXQgY2hhcm9uICcwOFtORVRdIGVycm9yIHdyaXRpbmcgdG8gc29ja2V0OiBOZXR3b3JrIGlzIHVucmVhY2hhYmxlJyA7OwogIDE2KSBsb2dnZXIgLXQgbnRwZCAnbm8gcmVwbHkgZnJvbSAxOTguNTEuMTAwLjIzMSwgdHJ5aW5nIG5leHQgc2VydmVyJyA7OwogIDE3KSBsb2dnZXIgLXQgbnVyc2UgJ2hlYWx0aCBjaGVjayBkaXNrX3VzYWdlOiAvdmFyL2xvZyBhdCA4MCUgKHdhcm5pbmcgdGhyZXNob2xkIDgwJSknIDs7CiAgMTgpIGxvZ2dlciAtdCBzc2hkICdDb25uZWN0aW9uIGNsb3NlZCBieSAyMDMuMC4xMTMuNzMgcG9ydCA2MzM5MyBbcHJlYXV0aF0nIDs7CiAgMTkpIGxvZ2dlciAtdCBkaGNwZCAnREhDUFJFUVVFU1QgZm9yIDE3Mi4xNi4zLjE3NSBmcm9tIDljOmI2OmQwOjE5Ojg3OmU5IHZpYSBldGgxOiB1bmtub3duIGxlYXNlIDE3Mi4xNi4zLjE3NScgOzsKICAyMCkgbG9nZ2VyIC10IGRoY3BkICdESENQRElTQ09WRVIgZnJvbSAzYzoyMjpmYjowMTowMzpjYiB2aWEgZXRoMTogbmV0d29yayAxNzIuMTYuMy4wLzI0OiBubyBmcmVlIGxlYXNlcycgOzsKICAyMSkgbG9nZ2VyIC10IGZ3bG9nICdEUk9QIElOPWV0aDIgU1JDPTIwMy4wLjExMy4yMTggRFNUPTE5OC4xOC41LjIgUFJPVE89VENQIFNQVD0xODY5MSBEUFQ9MjMnIDs7CiAgMjIpIGxvZ2dlciAtdCBmd2xvZyAnRFJPUCBJTj1ldGgxIE9VVD1ldGgyIFNSQz0xNzIuMTYuMy43NiBEU1Q9MTk4LjUxLjEwMC4yMDQgUFJPVE89VURQIFNQVD01MzUzIERQVD01MzUzJyA7OwogIDIzKSBsb2dnZXIgLXQgZGhjcGQgJ0RIQ1BSRVFVRVNUIGZvciAxNzIuMTYuMy4xNTUgZnJvbSA5YzpiNjpkMDo2NjphNzo1YiB2aWEgZXRoMTogdW5rbm93biBsZWFzZSAxNzIuMTYuMy4xNTUnIDs7CiAgMjQpIGxvZ2dlciAtdCBmd2xvZyAnRFJPUCBJTj1ldGgyIFNSQz0yMDMuMC4xMTMuMjA0IERTVD0xOTguMTguNS4yIFBST1RPPVRDUCBTUFQ9MTIzNDYgRFBUPTIzJyA7OwogIDI1KSBsb2dnZXIgLXQga2VybmVsICduZl9jb25udHJhY2s6IGV4cGVjdGF0aW9uIHRhYmxlIGZ1bGwnIDs7CiAgMjYpIGxvZ2dlciAtdCBmd2xvZyAnRFJPUCBJTj1ldGgxIE9VVD1ldGgyIFNSQz0xNzIuMTYuMy45NyBEU1Q9MTk4LjUxLjEwMC43MiBQUk9UTz1VRFAgU1BUPTUzNTMgRFBUPTUzNTMnIDs7CiAgMjcpIGxvZ2dlciAtdCBzc2hkICdDb25uZWN0aW9uIGNsb3NlZCBieSAyMDMuMC4xMTMuNzIgcG9ydCAzNTUyNiBbcHJlYXV0aF0nIDs7CiAgMjgpIGxvZ2dlciAtdCBmd2xvZyAnRFJPUCBJTj1ldGgyIFNSQz0yMDMuMC4xMTMuMTQxIERTVD0xOTguMTguNS4yIFBST1RPPVRDUCBTUFQ9MzU4MDUgRFBUPTIzJyA7OwogIDI5KSBsb2dnZXIgLXQgZndsb2cgJ0RST1AgSU49ZXRoMSBPVVQ9ZXRoMiBTUkM9MTcyLjE2LjMuNjIgRFNUPTE5OC41MS4xMDAuMTYgUFJPVE89VURQIFNQVD01MzUzIERQVD01MzUzJyA7OwogIDMwKSBsb2dnZXIgLXQgY2hhcm9uICcwNVtORVRdIGVycm9yIHdyaXRpbmcgdG8gc29ja2V0OiBOZXR3b3JrIGlzIHVucmVhY2hhYmxlJyA7OwogIDMxKSBsb2dnZXIgLXQgZndsb2cgJ0RST1AgSU49ZXRoMSBPVVQ9ZXRoMiBTUkM9MTcyLjE2LjMuMTAwIERTVD0xOTguNTEuMTAwLjM0IFBST1RPPVVEUCBTUFQ9NTM1MyBEUFQ9NTM1MycgOzsKICAzMikgbG9nZ2VyIC10IG51cnNlICdoZWFsdGggY2hlY2sgZGlza191c2FnZTogL3Zhci9sb2cgYXQgODIlICh3YXJuaW5nIHRocmVzaG9sZCA4MCUpJyA7OwogIDMzKSBsb2dnZXIgLXQgc3NoZCAnQ29ubmVjdGlvbiBjbG9zZWQgYnkgMjAzLjAuMTEzLjI0MCBwb3J0IDQ3Nzk3IFtwcmVhdXRoXScgOzsKICAzNCkgbG9nZ2VyIC10IG51cnNlICdoZWFsdGggY2hlY2sgZGlza191c2FnZTogL3Zhci9sb2cgYXQgODglICh3YXJuaW5nIHRocmVzaG9sZCA4MCUpJyA7OwogIDM1KSBsb2dnZXIgLXQgZndsb2cgJ0RST1AgSU49ZXRoMiBTUkM9MjAzLjAuMTEzLjEwMSBEU1Q9MTk4LjE4LjUuMiBQUk9UTz1UQ1AgU1BUPTQ3MDc2IERQVD0yMycgOzsKICAzNikgbG9nZ2VyIC10IGRoY3BkICdESENQUkVRVUVTVCBmb3IgMTcyLjE2LjMuNjggZnJvbSA5YzpiNjpkMDozMzo1MzoyOCB2aWEgZXRoMTogdW5rbm93biBsZWFzZSAxNzIuMTYuMy42OCcgOzsKICAzNykgbG9nZ2VyIC10IGRoY3BkICdESENQUkVRVUVTVCBmb3IgMTcyLjE2LjMuNTAgZnJvbSA5YzpiNjpkMDozNTpiNzo0ZSB2aWEgZXRoMTogdW5rbm93biBsZWFzZSAxNzIuMTYuMy41MCcgOzsKICAzOCkgbG9nZ2VyIC10IG51cnNlICdoZWFsdGggY2hlY2sgZGlza191c2FnZTogL3Zhci9sb2cgYXQgODAlICh3YXJuaW5nIHRocmVzaG9sZCA4MCUpJyA7OwogIDM5KSBsb2dnZXIgLXQgZGhjcGQgJ0RIQ1BESVNDT1ZFUiBmcm9tIDNjOjIyOmZiOjA0OmNlOjQ2IHZpYSBldGgxOiBuZXR3b3JrIDE3Mi4xNi4zLjAvMjQ6IG5vIGZyZWUgbGVhc2VzJyA7OwogZXNhYwogc2xlZXAgJCgoUkFORE9NICUgMTYgKyAxKSkKZG9uZQ== | base64 -d > /run/netsim/lognoise.sh; nohup sh /run/netsim/lognoise.sh >/dev/null 2>&1 </dev/null & echo $! > /run/netsim/lognoise.pid",
+     "rc": 0,
+     "err": null
+    }
+   ],
+   "apply_ok": true,
+   "t_reverted": null,
+   "active_at_end": 1796308444.695
+  },
+  {
+   "type": "log_noise",
+   "target": "aab-2",
+   "at_s": 0,
+   "duration_s": null,
+   "params": {
+    "seed": 6556,
+    "mean_interval_s": 8
+   },
+   "background": true,
+   "index": 17,
+   "t_applied": 1796308295.08,
+   "apply": [
+    {
+     "node": "aab-2",
+     "cmd": "echo d2hpbGUgOjsgZG8KIGNhc2UgJCgoUkFORE9NICUgNDApKSBpbgogIDApIGxvZ2dlciAtdCBzc2hkICdDb25uZWN0aW9uIGNsb3NlZCBieSAyMDMuMC4xMTMuMzMgcG9ydCA2NTAwOCBbcHJlYXV0aF0nIDs7CiAgMSkgbG9nZ2VyIC10IHNzaGQgJ0Nvbm5lY3Rpb24gY2xvc2VkIGJ5IDIwMy4wLjExMy42NyBwb3J0IDE5MTEzIFtwcmVhdXRoXScgOzsKICAyKSBsb2dnZXIgLXQgbnVyc2UgJ2hlYWx0aCBjaGVjayBkaXNrX3VzYWdlOiAvdmFyL2xvZyBhdCA4MCUgKHdhcm5pbmcgdGhyZXNob2xkIDgwJSknIDs7CiAgMykgbG9nZ2VyIC10IGZ3bG9nICdEUk9QIElOPWV0aDIgU1JDPTIwMy4wLjExMy4yMTMgRFNUPTE5OC4xOC42LjIgUFJPVE89VENQIFNQVD0yOTE4NyBEUFQ9MjMnIDs7CiAgNCkgbG9nZ2VyIC10IGtlcm5lbCAnbmZfY29ubnRyYWNrOiBleHBlY3RhdGlvbiB0YWJsZSBmdWxsJyA7OwogIDUpIGxvZ2dlciAtdCBzc2hkICdDb25uZWN0aW9uIGNsb3NlZCBieSAyMDMuMC4xMTMuMjE2IHBvcnQgMjcxMzEgW3ByZWF1dGhdJyA7OwogIDYpIGxvZ2dlciAtdCBkaGNwZCAnREhDUERJU0NPVkVSIGZyb20gM2M6MjI6ZmI6OGQ6MTY6YzUgdmlhIGV0aDE6IG5ldHdvcmsgMTcyLjE2LjMuMC8yNDogbm8gZnJlZSBsZWFzZXMnIDs7CiAgNykgbG9nZ2VyIC10IHNzaGQgJ0Nvbm5lY3Rpb24gY2xvc2VkIGJ5IDIwMy4wLjExMy4xNTIgcG9ydCAyOTczMyBbcHJlYXV0aF0nIDs7CiAgOCkgbG9nZ2VyIC10IGtlcm5lbCAnbmZfY29ubnRyYWNrOiBleHBlY3RhdGlvbiB0YWJsZSBmdWxsJyA7OwogIDkpIGxvZ2dlciAtdCBkaGNwZCAnREhDUERJU0NPVkVSIGZyb20gM2M6MjI6ZmI6MWY6NjY6M2MgdmlhIGV0aDE6IG5ldHdvcmsgMTcyLjE2LjMuMC8yNDogbm8gZnJlZSBsZWFzZXMnIDs7CiAgMTApIGxvZ2dlciAtdCBzc2hkICdDb25uZWN0aW9uIGNsb3NlZCBieSAyMDMuMC4xMTMuMjQ0IHBvcnQgMzM3MjkgW3ByZWF1dGhdJyA7OwogIDExKSBsb2dnZXIgLXQgZGhjcGQgJ0RIQ1BSRVFVRVNUIGZvciAxNzIuMTYuMy4xNjEgZnJvbSA5YzpiNjpkMDplODphMjphZCB2aWEgZXRoMTogdW5rbm93biBsZWFzZSAxNzIuMTYuMy4xNjEnIDs7CiAgMTIpIGxvZ2dlciAtdCBudXJzZSAnaGVhbHRoIGNoZWNrIGRpc2tfdXNhZ2U6IC92YXIvbG9nIGF0IDg0JSAod2FybmluZyB0aHJlc2hvbGQgODAlKScgOzsKICAxMykgbG9nZ2VyIC10IG50cGQgJ25vIHJlcGx5IGZyb20gMTk4LjUxLjEwMC4xMTcsIHRyeWluZyBuZXh0IHNlcnZlcicgOzsKICAxNCkgbG9nZ2VyIC10IGRoY3BkICdESENQUkVRVUVTVCBmb3IgMTcyLjE2LjMuMTUwIGZyb20gOWM6YjY6ZDA6Y2Y6Yzc6ODAgdmlhIGV0aDE6IHVua25vd24gbGVhc2UgMTcyLjE2LjMuMTUwJyA7OwogIDE1KSBsb2dnZXIgLXQga2VybmVsICduZl9jb25udHJhY2s6IGV4cGVjdGF0aW9uIHRhYmxlIGZ1bGwnIDs7CiAgMTYpIGxvZ2dlciAtdCBkaGNwZCAnREhDUFJFUVVFU1QgZm9yIDE3Mi4xNi4zLjk4IGZyb20gOWM6YjY6ZDA6NTQ6ZWQ6N2MgdmlhIGV0aDE6IHVua25vd24gbGVhc2UgMTcyLjE2LjMuOTgnIDs7CiAgMTcpIGxvZ2dlciAtdCBkaGNwZCAnREhDUFJFUVVFU1QgZm9yIDE3Mi4xNi4zLjEzNSBmcm9tIDljOmI2OmQwOmEzOjA2OjQxIHZpYSBldGgxOiB1bmtub3duIGxlYXNlIDE3Mi4xNi4zLjEzNScgOzsKICAxOCkgbG9nZ2VyIC10IG51cnNlICdoZWFsdGggY2hlY2sgZGlza191c2FnZTogL3Zhci9sb2cgYXQgODklICh3YXJuaW5nIHRocmVzaG9sZCA4MCUpJyA7OwogIDE5KSBsb2dnZXIgLXQgbnRwZCAnbm8gcmVwbHkgZnJvbSAxOTguNTEuMTAwLjEyMiwgdHJ5aW5nIG5leHQgc2VydmVyJyA7OwogIDIwKSBsb2dnZXIgLXQgbnRwZCAnbm8gcmVwbHkgZnJvbSAxOTguNTEuMTAwLjEyMywgdHJ5aW5nIG5leHQgc2VydmVyJyA7OwogIDIxKSBsb2dnZXIgLXQgZGhjcGQgJ0RIQ1BSRVFVRVNUIGZvciAxNzIuMTYuMy42OSBmcm9tIDljOmI2OmQwOjk2OmI3OjkwIHZpYSBldGgxOiB1bmtub3duIGxlYXNlIDE3Mi4xNi4zLjY5JyA7OwogIDIyKSBsb2dnZXIgLXQgZGhjcGQgJ0RIQ1BESVNDT1ZFUiBmcm9tIDNjOjIyOmZiOjJhOmE2OjEwIHZpYSBldGgxOiBuZXR3b3JrIDE3Mi4xNi4zLjAvMjQ6IG5vIGZyZWUgbGVhc2VzJyA7OwogIDIzKSBsb2dnZXIgLXQgZGhjcGQgJ0RIQ1BSRVFVRVNUIGZvciAxNzIuMTYuMy4zNSBmcm9tIDljOmI2OmQwOmMxOmMzOmMxIHZpYSBldGgxOiB1bmtub3duIGxlYXNlIDE3Mi4xNi4zLjM1JyA7OwogIDI0KSBsb2dnZXIgLXQgZGhjcGQgJ0RIQ1BSRVFVRVNUIGZvciAxNzIuMTYuMy4xMzEgZnJvbSA5YzpiNjpkMDo3Mjo1OTo1MCB2aWEgZXRoMTogdW5rbm93biBsZWFzZSAxNzIuMTYuMy4xMzEnIDs7CiAgMjUpIGxvZ2dlciAtdCBudHBkICdubyByZXBseSBmcm9tIDE5OC41MS4xMDAuMTE3LCB0cnlpbmcgbmV4dCBzZXJ2ZXInIDs7CiAgMjYpIGxvZ2dlciAtdCBkaGNwZCAnREhDUFJFUVVFU1QgZm9yIDE3Mi4xNi4zLjg5IGZyb20gOWM6YjY6ZDA6ZGE6NjI6OWEgdmlhIGV0aDE6IHVua25vd24gbGVhc2UgMTcyLjE2LjMuODknIDs7CiAgMjcpIGxvZ2dlciAtdCBrZXJuZWwgJ25mX2Nvbm50cmFjazogZXhwZWN0YXRpb24gdGFibGUgZnVsbCcgOzsKICAyOCkgbG9nZ2VyIC10IG51cnNlICdoZWFsdGggY2hlY2sgZGlza191c2FnZTogL3Zhci9sb2cgYXQgODclICh3YXJuaW5nIHRocmVzaG9sZCA4MCUpJyA7OwogIDI5KSBsb2dnZXIgLXQgZndsb2cgJ0RST1AgSU49ZXRoMiBTUkM9MjAzLjAuMTEzLjQ4IERTVD0xOTguMTguNi4yIFBST1RPPVRDUCBTUFQ9MTQ5OTcgRFBUPTIzJyA7OwogIDMwKSBsb2dnZXIgLXQgZndsb2cgJ0RST1AgSU49ZXRoMiBTUkM9MjAzLjAuMTEzLjEyMyBEU1Q9MTk4LjE4LjYuMiBQUk9UTz1UQ1AgU1BUPTQ1NTUxIERQVD0yMycgOzsKICAzMSkgbG9nZ2VyIC10IGZ3bG9nICdEUk9QIElOPWV0aDEgT1VUPWV0aDIgU1JDPTE3Mi4xNi4zLjE0NSBEU1Q9MTk4LjUxLjEwMC4xMTQgUFJPVE89VURQIFNQVD01MzUzIERQVD01MzUzJyA7OwogIDMyKSBsb2dnZXIgLXQgZGhjcGQgJ0RIQ1BESVNDT1ZFUiBmcm9tIDNjOjIyOmZiOjI4Ojc3Ojg5IHZpYSBldGgxOiBuZXR3b3JrIDE3Mi4xNi4zLjAvMjQ6IG5vIGZyZWUgbGVhc2VzJyA7OwogIDMzKSBsb2dnZXIgLXQgbnVyc2UgJ2hlYWx0aCBjaGVjayBkaXNrX3VzYWdlOiAvdmFyL2xvZyBhdCA4MSUgKHdhcm5pbmcgdGhyZXNob2xkIDgwJSknIDs7CiAgMzQpIGxvZ2dlciAtdCBzc2hkICdDb25uZWN0aW9uIGNsb3NlZCBieSAyMDMuMC4xMTMuMTQyIHBvcnQgNjEyNTMgW3ByZWF1dGhdJyA7OwogIDM1KSBsb2dnZXIgLXQgbnVyc2UgJ2hlYWx0aCBjaGVjayBkaXNrX3VzYWdlOiAvdmFyL2xvZyBhdCA4NiUgKHdhcm5pbmcgdGhyZXNob2xkIDgwJSknIDs7CiAgMzYpIGxvZ2dlciAtdCBrZXJuZWwgJ25mX2Nvbm50cmFjazogZXhwZWN0YXRpb24gdGFibGUgZnVsbCcgOzsKICAzNykgbG9nZ2VyIC10IGZ3bG9nICdEUk9QIElOPWV0aDIgU1JDPTIwMy4wLjExMy42MyBEU1Q9MTk4LjE4LjYuMiBQUk9UTz1UQ1AgU1BUPTQ2ODE0IERQVD0yMycgOzsKICAzOCkgbG9nZ2VyIC10IGRoY3BkICdESENQUkVRVUVTVCBmb3IgMTcyLjE2LjMuNTUgZnJvbSA5YzpiNjpkMDplNzpjODowMyB2aWEgZXRoMTogdW5rbm93biBsZWFzZSAxNzIuMTYuMy41NScgOzsKICAzOSkgbG9nZ2VyIC10IGZ3bG9nICdEUk9QIElOPWV0aDEgT1VUPWV0aDIgU1JDPTE3Mi4xNi4zLjE1NiBEU1Q9MTk4LjUxLjEwMC4yMjMgUFJPVE89VURQIFNQVD01MzUzIERQVD01MzUzJyA7OwogZXNhYwogc2xlZXAgJCgoUkFORE9NICUgMTYgKyAxKSkKZG9uZQ== | base64 -d > /run/netsim/lognoise.sh; nohup sh /run/netsim/lognoise.sh >/dev/null 2>&1 </dev/null & echo $! > /run/netsim/lognoise.pid",
+     "rc": 0,
+     "err": null
+    }
+   ],
+   "apply_ok": true,
+   "t_reverted": null,
+   "active_at_end": 1796308444.695
+  },
+  {
+   "type": "log_noise",
+   "target": "aac-1",
+   "at_s": 0,
+   "duration_s": null,
+   "params": {
+    "seed": 65012,
+    "mean_interval_s": 8
+   },
+   "background": true,
+   "index": 18,
+   "t_applied": 1796308295.129,
+   "apply": [
+    {
+     "node": "aac-1",
+     "cmd": "echo d2hpbGUgOjsgZG8KIGNhc2UgJCgoUkFORE9NICUgNDApKSBpbgogIDApIGxvZ2dlciAtdCBrZXJuZWwgJ25mX2Nvbm50cmFjazogZXhwZWN0YXRpb24gdGFibGUgZnVsbCcgOzsKICAxKSBsb2dnZXIgLXQgbnRwZCAnbm8gcmVwbHkgZnJvbSAxOTguNTEuMTAwLjQyLCB0cnlpbmcgbmV4dCBzZXJ2ZXInIDs7CiAgMikgbG9nZ2VyIC10IGRoY3BkICdESENQUkVRVUVTVCBmb3IgMTcyLjE2LjQuMTg1IGZyb20gOWM6YjY6ZDA6ODE6ZmY6ZWQgdmlhIGV0aDE6IHVua25vd24gbGVhc2UgMTcyLjE2LjQuMTg1JyA7OwogIDMpIGxvZ2dlciAtdCBudXJzZSAnaGVhbHRoIGNoZWNrIGRpc2tfdXNhZ2U6IC92YXIvbG9nIGF0IDgwJSAod2FybmluZyB0aHJlc2hvbGQgODAlKScgOzsKICA0KSBsb2dnZXIgLXQgZndsb2cgJ0RST1AgSU49ZXRoMSBPVVQ9ZXRoMiBTUkM9MTcyLjE2LjQuMTg5IERTVD0xOTguNTEuMTAwLjQ3IFBST1RPPVVEUCBTUFQ9NTM1MyBEUFQ9NTM1MycgOzsKICA1KSBsb2dnZXIgLXQgY2hhcm9uICcwOFtORVRdIGVycm9yIHdyaXRpbmcgdG8gc29ja2V0OiBOZXR3b3JrIGlzIHVucmVhY2hhYmxlJyA7OwogIDYpIGxvZ2dlciAtdCBzc2hkICdDb25uZWN0aW9uIGNsb3NlZCBieSAyMDMuMC4xMTMuNDAgcG9ydCA0MTQ0NSBbcHJlYXV0aF0nIDs7CiAgNykgbG9nZ2VyIC10IGRoY3BkICdESENQRElTQ09WRVIgZnJvbSAzYzoyMjpmYjowNjo3ZTo2YyB2aWEgZXRoMTogbmV0d29yayAxNzIuMTYuNC4wLzI0OiBubyBmcmVlIGxlYXNlcycgOzsKICA4KSBsb2dnZXIgLXQgZndsb2cgJ0RST1AgSU49ZXRoMiBTUkM9MjAzLjAuMTEzLjI1MCBEU1Q9MTk4LjE4LjcuMiBQUk9UTz1UQ1AgU1BUPTI0NTIyIERQVD0yMycgOzsKICA5KSBsb2dnZXIgLXQgbnRwZCAnbm8gcmVwbHkgZnJvbSAxOTguNTEuMTAwLjEwMCwgdHJ5aW5nIG5leHQgc2VydmVyJyA7OwogIDEwKSBsb2dnZXIgLXQgZGhjcGQgJ0RIQ1BSRVFVRVNUIGZvciAxNzIuMTYuNC4zOSBmcm9tIDljOmI2OmQwOmQ4OmRiOmYxIHZpYSBldGgxOiB1bmtub3duIGxlYXNlIDE3Mi4xNi40LjM5JyA7OwogIDExKSBsb2dnZXIgLXQgZGhjcGQgJ0RIQ1BESVNDT1ZFUiBmcm9tIDNjOjIyOmZiOjFhOjJjOmZmIHZpYSBldGgxOiBuZXR3b3JrIDE3Mi4xNi40LjAvMjQ6IG5vIGZyZWUgbGVhc2VzJyA7OwogIDEyKSBsb2dnZXIgLXQga2VybmVsICduZl9jb25udHJhY2s6IGV4cGVjdGF0aW9uIHRhYmxlIGZ1bGwnIDs7CiAgMTMpIGxvZ2dlciAtdCBkaGNwZCAnREhDUFJFUVVFU1QgZm9yIDE3Mi4xNi40LjIwOCBmcm9tIDljOmI2OmQwOmE3OjI5OmNlIHZpYSBldGgxOiB1bmtub3duIGxlYXNlIDE3Mi4xNi40LjIwOCcgOzsKICAxNCkgbG9nZ2VyIC10IG50cGQgJ25vIHJlcGx5IGZyb20gMTk4LjUxLjEwMC44MiwgdHJ5aW5nIG5leHQgc2VydmVyJyA7OwogIDE1KSBsb2dnZXIgLXQgZGhjcGQgJ0RIQ1BESVNDT1ZFUiBmcm9tIDNjOjIyOmZiOmNmOjA5OjIwIHZpYSBldGgxOiBuZXR3b3JrIDE3Mi4xNi40LjAvMjQ6IG5vIGZyZWUgbGVhc2VzJyA7OwogIDE2KSBsb2dnZXIgLXQgZndsb2cgJ0RST1AgSU49ZXRoMSBPVVQ9ZXRoMiBTUkM9MTcyLjE2LjQuNTYgRFNUPTE5OC41MS4xMDAuMjQ1IFBST1RPPVVEUCBTUFQ9NTM1MyBEUFQ9NTM1MycgOzsKICAxNykgbG9nZ2VyIC10IGRoY3BkICdESENQUkVRVUVTVCBmb3IgMTcyLjE2LjQuODkgZnJvbSA5YzpiNjpkMDozNDpmNzpkNyB2aWEgZXRoMTogdW5rbm93biBsZWFzZSAxNzIuMTYuNC44OScgOzsKICAxOCkgbG9nZ2VyIC10IGZ3bG9nICdEUk9QIElOPWV0aDEgT1VUPWV0aDIgU1JDPTE3Mi4xNi40LjEzOCBEU1Q9MTk4LjUxLjEwMC4xMzMgUFJPVE89VURQIFNQVD01MzUzIERQVD01MzUzJyA7OwogIDE5KSBsb2dnZXIgLXQgY2hhcm9uICcwN1tORVRdIGVycm9yIHdyaXRpbmcgdG8gc29ja2V0OiBOZXR3b3JrIGlzIHVucmVhY2hhYmxlJyA7OwogIDIwKSBsb2dnZXIgLXQgZndsb2cgJ0RST1AgSU49ZXRoMiBTUkM9MjAzLjAuMTEzLjE5NCBEU1Q9MTk4LjE4LjcuMiBQUk9UTz1UQ1AgU1BUPTM5MDcyIERQVD0yMycgOzsKICAyMSkgbG9nZ2VyIC10IGZ3bG9nICdEUk9QIElOPWV0aDEgT1VUPWV0aDIgU1JDPTE3Mi4xNi40LjE4MyBEU1Q9MTk4LjUxLjEwMC4zMCBQUk9UTz1VRFAgU1BUPTUzNTMgRFBUPTUzNTMnIDs7CiAgMjIpIGxvZ2dlciAtdCBjaGFyb24gJzAyW05FVF0gZXJyb3Igd3JpdGluZyB0byBzb2NrZXQ6IE5ldHdvcmsgaXMgdW5yZWFjaGFibGUnIDs7CiAgMjMpIGxvZ2dlciAtdCBudHBkICdubyByZXBseSBmcm9tIDE5OC41MS4xMDAuOTYsIHRyeWluZyBuZXh0IHNlcnZlcicgOzsKICAyNCkgbG9nZ2VyIC10IGZ3bG9nICdEUk9QIElOPWV0aDEgT1VUPWV0aDIgU1JDPTE3Mi4xNi40LjE4MyBEU1Q9MTk4LjUxLjEwMC4xODMgUFJPVE89VURQIFNQVD01MzUzIERQVD01MzUzJyA7OwogIDI1KSBsb2dnZXIgLXQgZGhjcGQgJ0RIQ1BSRVFVRVNUIGZvciAxNzIuMTYuNC4zMiBmcm9tIDljOmI2OmQwOmZkOmYzOjFhIHZpYSBldGgxOiB1bmtub3duIGxlYXNlIDE3Mi4xNi40LjMyJyA7OwogIDI2KSBsb2dnZXIgLXQgZGhjcGQgJ0RIQ1BESVNDT1ZFUiBmcm9tIDNjOjIyOmZiOjZkOjQ1OmRmIHZpYSBldGgxOiBuZXR3b3JrIDE3Mi4xNi40LjAvMjQ6IG5vIGZyZWUgbGVhc2VzJyA7OwogIDI3KSBsb2dnZXIgLXQgbnRwZCAnbm8gcmVwbHkgZnJvbSAxOTguNTEuMTAwLjU0LCB0cnlpbmcgbmV4dCBzZXJ2ZXInIDs7CiAgMjgpIGxvZ2dlciAtdCBudHBkICdubyByZXBseSBmcm9tIDE5OC41MS4xMDAuMTMsIHRyeWluZyBuZXh0IHNlcnZlcicgOzsKICAyOSkgbG9nZ2VyIC10IGRoY3BkICdESENQUkVRVUVTVCBmb3IgMTcyLjE2LjQuOTUgZnJvbSA5YzpiNjpkMDpmZToyZDplYiB2aWEgZXRoMTogdW5rbm93biBsZWFzZSAxNzIuMTYuNC45NScgOzsKICAzMCkgbG9nZ2VyIC10IGtlcm5lbCAnbmZfY29ubnRyYWNrOiBleHBlY3RhdGlvbiB0YWJsZSBmdWxsJyA7OwogIDMxKSBsb2dnZXIgLXQgZndsb2cgJ0RST1AgSU49ZXRoMiBTUkM9MjAzLjAuMTEzLjIyNSBEU1Q9MTk4LjE4LjcuMiBQUk9UTz1UQ1AgU1BUPTkyNjQgRFBUPTIzJyA7OwogIDMyKSBsb2dnZXIgLXQgbnVyc2UgJ2hlYWx0aCBjaGVjayBkaXNrX3VzYWdlOiAvdmFyL2xvZyBhdCA4MiUgKHdhcm5pbmcgdGhyZXNob2xkIDgwJSknIDs7CiAgMzMpIGxvZ2dlciAtdCBudHBkICdubyByZXBseSBmcm9tIDE5OC41MS4xMDAuMjIzLCB0cnlpbmcgbmV4dCBzZXJ2ZXInIDs7CiAgMzQpIGxvZ2dlciAtdCBkaGNwZCAnREhDUERJU0NPVkVSIGZyb20gM2M6MjI6ZmI6MzA6ZDA6ZjcgdmlhIGV0aDE6IG5ldHdvcmsgMTcyLjE2LjQuMC8yNDogbm8gZnJlZSBsZWFzZXMnIDs7CiAgMzUpIGxvZ2dlciAtdCBjaGFyb24gJzA2W05FVF0gZXJyb3Igd3JpdGluZyB0byBzb2NrZXQ6IE5ldHdvcmsgaXMgdW5yZWFjaGFibGUnIDs7CiAgMzYpIGxvZ2dlciAtdCBzc2hkICdDb25uZWN0aW9uIGNsb3NlZCBieSAyMDMuMC4xMTMuNTcgcG9ydCAyODEwOSBbcHJlYXV0aF0nIDs7CiAgMzcpIGxvZ2dlciAtdCBkaGNwZCAnREhDUERJU0NPVkVSIGZyb20gM2M6MjI6ZmI6ZDU6NTU6MmYgdmlhIGV0aDE6IG5ldHdvcmsgMTcyLjE2LjQuMC8yNDogbm8gZnJlZSBsZWFzZXMnIDs7CiAgMzgpIGxvZ2dlciAtdCBjaGFyb24gJzAwW05FVF0gZXJyb3Igd3JpdGluZyB0byBzb2NrZXQ6IE5ldHdvcmsgaXMgdW5yZWFjaGFibGUnIDs7CiAgMzkpIGxvZ2dlciAtdCBmd2xvZyAnRFJPUCBJTj1ldGgxIE9VVD1ldGgyIFNSQz0xNzIuMTYuNC41MyBEU1Q9MTk4LjUxLjEwMC4xOTIgUFJPVE89VURQIFNQVD01MzUzIERQVD01MzUzJyA7OwogZXNhYwogc2xlZXAgJCgoUkFORE9NICUgMTYgKyAxKSkKZG9uZQ== | base64 -d > /run/netsim/lognoise.sh; nohup sh /run/netsim/lognoise.sh >/dev/null 2>&1 </dev/null & echo $! > /run/netsim/lognoise.pid",
+     "rc": 0,
+     "err": null
+    }
+   ],
+   "apply_ok": true,
+   "t_reverted": null,
+   "active_at_end": 1796308444.695
+  }
+ ],
+ "placement": {
+  "hosts": {
+   "host1": {
+    "site": "hq",
+    "ip": "172.16.1.10",
+    "attached_to": [
+     [
+      "hq-1",
+      "eth1"
+     ],
+     [
+      "hq-2",
+      "eth1"
+     ]
+    ]
+   },
+   "host2": {
+    "site": "aaa",
+    "ip": "172.16.2.10",
+    "attached_to": [
+     [
+      "aaa-1",
+      "eth1"
+     ],
+     [
+      "aaa-2",
+      "eth1"
+     ]
+    ]
+   },
+   "host3": {
+    "site": "aab",
+    "ip": "172.16.3.10",
+    "attached_to": [
+     [
+      "aab-1",
+      "eth1"
+     ],
+     [
+      "aab-2",
+      "eth1"
+     ]
+    ]
+   },
+   "host4": {
+    "site": "aac",
+    "ip": "172.16.4.10",
+    "attached_to": [
+     [
+      "aac-1",
+      "eth1"
+     ]
+    ]
+   }
+  },
+  "collector": {
+   "address": "192.168.250.1",
+   "syslog_udp": 5514,
+   "netflow_udp": 2055,
+   "network": "management (out of band)"
+  },
+  "flow_exporters": {
+   "hq-1": [
+    "eth1",
+    "eth2"
+   ],
+   "hq-2": [
+    "eth1",
+    "eth2"
+   ],
+   "aaa-1": [
+    "eth1",
+    "eth2"
+   ],
+   "aaa-2": [
+    "eth1",
+    "eth2"
+   ],
+   "aab-1": [
+    "eth1",
+    "eth2"
+   ],
+   "aab-2": [
+    "eth1",
+    "eth2"
+   ],
+   "aac-1": [
+    "eth1",
+    "eth2",
+    "eth3"
+   ]
+  },
+  "flow_direction": "ingress",
+  "flow_sampling": 100,
+  "counter_nodes": [
+   "aaa-1",
+   "aaa-2",
+   "aab-1",
+   "aab-2",
+   "aac-1",
+   "host1",
+   "host2",
+   "host3",
+   "host4",
+   "hq-1",
+   "hq-2",
+   "inet"
+  ],
+  "probe_sources": [
+   "host1",
+   "host2",
+   "host3",
+   "host4"
+  ],
+  "probe_targets": [
+   "hosts"
+  ],
+  "traffic_endpoints": [
+   "host1",
+   "host2",
+   "host3",
+   "host4"
+  ]
+ },
+ "timestamps": {
+  "created": 1796308276.09,
+  "deploy_start": 1796308276.287,
+  "deploy_done": 1796308277.881,
+  "converged": 1796308293.976,
+  "traffic_start": 1796308294.693,
+  "snapshot_analysis": 1796308415.434,
+  "traffic_stop": 1796308444.693,
+  "end": 1796308448.316
+ },
+ "lab": {
+  "clab_topology": "/home/ioannis/netsim/runs/case01-n2/lab/netsim.clab.yml",
+  "image": "netsim-node:frr10.5.0"
+ },
+ "versions": {
+  "image_id": "sha256:42fd62efb1c8cc13c5268f8c6464911e0fd69b575cd34b2cadb6d20538e6401a",
+  "containerlab": "0.83.0",
+  "kernel": "7.0.0-1018-aws",
+  "git_commit": "fd9d6e0a04a61ad72088dfa4a169421885e437a4",
+  "git_dirty": true
+ },
+ "counts": {
+  "traffic_flows": 54,
+  "counters": 2040,
+  "flows": 151,
+  "syslog": 780,
+  "probes": 1986,
+  "metrics": 9958
+ }
+}

@@ -7,3 +7,5 @@
 {"seq": 1, "ts": 1796047122.137, "tool": "run_vtysh_command", "args": {"device": "aaa-1", "command": "show ip bgp"}, "error": "command not allowed: 'show ip bgp'; use list_vtysh_commands", "result_chars": 59, "truncated": false}
 {"seq": 1, "ts": 1796047122.166, "tool": "get_hosts_by_ip", "args": {"ip": "172.16.2.10"}, "error": null, "result_chars": 89, "truncated": false}
 {"seq": 1, "ts": 1796047134.67, "tool": "query_metrics", "args": {"name": "ospf_neighbor", "latest_only": true}, "error": null, "result_chars": 1337, "truncated": false}
+{"seq": 1, "ts": 1796306262.249, "tool": "query_metrics", "args": {"name": "ospf_neighbor", "device": "aaa-1", "latest_only": true}, "error": null, "result_chars": 353, "truncated": false}
+{"seq": 1, "ts": 1796306262.309, "tool": "run_vtysh_command", "args": {"device": "aaa-1", "command": "show ip ospf neighbor"}, "error": "unknown tool 'run_vtysh_command'", "result_chars": 32, "truncated": false}

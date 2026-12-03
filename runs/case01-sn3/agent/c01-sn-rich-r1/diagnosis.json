@@ -1,0 +1,22 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aaa-1",
+   "category": "mtu_mismatch",
+   "description": "After the second restart (about 14:23:26 UTC, following the power outage) aaa-1's GRE tunnels gre1, gre3, gre11 and gre12 came up with MTU 1400, while peers (hq-1, and aaa-2's own tunnels) use 1476. OSPF adjacencies to hq-1 (gre1) and aab-1 (gre11) are stuck in ExStart on aaa-1 (hq-1 sees Exchange), with 'Neighbor MTU 1476 is larger than interface MTU 1400' logged repeatedly. aaa-1 has no OSPF routes to remote LANs and 172.16.2.0/24 is missing from hq-1's table. aaa-1 is still VRRP master, so aaa-2 does not take over."
+  }
+ ],
+ "summary": "Site aaa (172.16.2.0/24) is still unreachable from HQ and from all other sites seen in probes: host1<->host2 loss has been 100% since about 14:23:10 UTC. The underlay and tunnel monitors are up, which is why the gateway looks healthy. The fault is an OSPF MTU mismatch: aaa-1's tunnel interfaces are at MTU 1400 after the reboot versus 1476 on peers, so database exchange never completes and no routes are learned or advertised. Before the last restart (14:22:13) the aaa-1 adjacencies with hq-1 and aab-1 reached Full. The intended FRR config shows no MTU setting, so the 1400 value is probably applied at OS/interface level at boot; I could not see where it comes from. gre3 (hq-2) and gre12 (aab-2) have the same 1400 MTU and would be expected to fail the same way if those peers became active.",
+ "recommended_actions": [
+  "On aaa-1, set the MTU of gre1, gre3, gre11 and gre12 back to 1476 (e.g. 'ip link set dev gre1 mtu 1476', likewise for the others).",
+  "Find and fix the persistent source of MTU 1400 on aaa-1 (boot/interface provisioning scripts, unsaved runtime change before the outage) so it does not return at the next reboot.",
+  "Verify that OSPF reaches Full on gre1 and gre11, that hq-1 has a route to 172.16.2.0/24, and that host1<->host2 probes recover.",
+  "If the MTU cannot be fixed quickly, fail the site over to aaa-2 (tunnels at 1476) by lowering or stopping VRRP on aaa-1. 'ip ospf mtu-ignore' is only a temporary alternative and can leave large-packet problems.",
+  "Consider HA tracking of OSPF adjacency so that a master without routing neighbours gives up mastership, and add monitoring for tunnel MTU drift."
+ ],
+ "confidence": 0.96,
+ "submitted_at": 1796308712.7492766,
+ "tool_calls_before": 28,
+ "profile": []
+}

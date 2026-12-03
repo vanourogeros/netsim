@@ -85,8 +85,10 @@ TOOLS = [
 
 
 class Server:
-    def __init__(self, run_dir, session=None, now_s=None):
-        self.run = Run(run_dir, now_s)
+    def __init__(self, run_dir, session=None, now_s=None, profile=()):
+        self.run = Run(run_dir, now_s, profile)
+        hidden = {"run_vtysh_command", "list_vtysh_commands"} if "no_cli" in self.run.profile else set()
+        self.tools = [t for t in TOOLS if t[0] not in hidden]
         self.session = session or time.strftime("s%Y%m%dT%H%M%SZ", time.gmtime())
         self.out = os.path.join(run_dir, "agent", self.session)
         os.makedirs(self.out, exist_ok=True)
@@ -99,7 +101,7 @@ class Server:
         try:
             if name == "submit_diagnosis":
                 result = self._submit(args)
-            elif name in {t_[0] for t_ in TOOLS}:
+            elif name in {t_[0] for t_ in self.tools}:
                 result = getattr(self.run, name)(**args)
             else:
                 raise ToolError(f"unknown tool {name!r}")
@@ -124,7 +126,8 @@ class Server:
             if c.get("category") not in CATEGORIES:
                 raise ToolError(f"unknown category {c.get('category')!r}")
         with open(p, "w") as f:
-            json.dump(dict(args, submitted_at=time.time(), tool_calls_before=self.n), f, indent=1)
+            json.dump(dict(args, submitted_at=time.time(), tool_calls_before=self.n,
+                           profile=sorted(self.run.profile)), f, indent=1)
         return {"accepted": True}
 
     # ---------------------------------------------------------------- MCP
@@ -141,7 +144,7 @@ class Server:
         elif method == "ping":
             res = {}
         elif method == "tools/list":
-            res = {"tools": [{"name": n, "description": d, "inputSchema": s} for n, d, s in TOOLS]}
+            res = {"tools": [{"name": n, "description": d, "inputSchema": s} for n, d, s in self.tools]}
         elif method == "tools/call":
             p = msg.get("params", {})
             text, is_err = self.call(p.get("name"), p.get("arguments"))
@@ -172,9 +175,11 @@ def main():
     ap.add_argument("--session")
     ap.add_argument("--now-s", type=float, help="override the analysis time (s after traffic start)")
     ap.add_argument("--call", help="call one tool and print the result")
+    ap.add_argument("--profile", default="", help="comma list of tool profiles: otto, no_cli")
     ap.add_argument("args", nargs="?", default="{}")
     a = ap.parse_intermixed_args()
-    srv = Server(a.run_dir, a.session or ("cli" if a.call else None), a.now_s)
+    srv = Server(a.run_dir, a.session or ("cli" if a.call else None), a.now_s,
+                 [p for p in a.profile.split(",") if p])
     if a.call:
         text, err = srv.call(a.call, json.loads(a.args))
         try:

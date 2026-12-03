@@ -1,0 +1,34 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aab-1",
+   "category": "device_reboot_or_power",
+   "description": "The primary gateway cold-restarted repeatedly: all services started afresh at 14:02:53 (initial bring-up), 14:03:45, 14:04:25 and 14:05:05, with zombie keepalived pid files. Telemetry gaps and no logs preceded the later restarts. This drove the VRRP flapping, with aab-2 master at 14:03:34, 14:04:14 and 14:04:54. No further restart seen after 14:05:05 up to 14:06:00. The trigger (power, hardware or crash) is not visible in telemetry."
+  },
+  {
+   "device": "aab-1",
+   "category": "misconfiguration",
+   "description": "The central config has 'route-map RM-OSPF-IN deny 10' with 'ip protocol ospf route-map RM-OSPF-IN', which stops all OSPF routes being installed in the FIB. aab-2 and aaa-1 configs do not have it. Since about 14:05:27 aab-1 is VRRP master with OSPF neighbours Full and 21 OSPF routes in the RIB, but 0 in the FIB and none in the kernel (15 before), so site aab is cut off. The time the filter took effect is inferred from route counts; no config-change log was found and the running config could not be read."
+  },
+  {
+   "device": "aab-2",
+   "category": "routing_daemon_failure",
+   "description": "ospfd on the secondary died at 14:04:35.8 (read returned EOF), removing 21 OSPF routes. watchfrr restarts failed at 14:04:41 and 14:05:41, and daemon_up is still 0. When aab-2 was master (14:04:54 to 14:05:09) it could not route to other sites, so there is no working standby."
+  }
+ ],
+ "summary": "Site aab (172.16.3.0/24) has an ongoing outage to and from other sites. The Pacemaker/VRRP alert (aab-2 became master) came from aab-1 repeatedly restarting. aab-2 could not take over properly because its ospfd died at 14:04:35 and will not restart. aab-1 is now back and master, but has had no OSPF routes in its forwarding table since about 14:05:27 (RIB 21, FIB 0), consistent with the OSPF deny route-map in its config. Probes host1->host3 show 100% loss from 14:05:30 to 14:06:00. In the last minute, probes between the other sites that were returned show 0% loss; aab-1's ISP line and tunnel monitors are up.",
+ "recommended_actions": [
+  "On aab-1, verify the running config, then remove 'ip protocol ospf route-map RM-OSPF-IN' and the route-map, correct the central intended config, and confirm OSPF routes return to the FIB and kernel.",
+  "On aab-2, find why ospfd died (core dump, memory, binary or pid file), then restore it and confirm adjacencies and routes when it is master. Do not fail over to aab-2 before this is fixed.",
+  "Investigate the repeated restarts of aab-1 (power supply, hypervisor or console logs, crash dumps) and consider replacing it once aab-2 is healthy.",
+  "Review change records for who added the route-map on aab-1 and when.",
+  "Verify with site-to-site probes to and from host3 and watch VRRP state for further flapping."
+ ],
+ "confidence": 0.75,
+ "submitted_at": 1796308023.5109124,
+ "tool_calls_before": 33,
+ "profile": [
+  "no_cli"
+ ]
+}

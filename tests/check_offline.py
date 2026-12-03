@@ -11,23 +11,25 @@ import sys
 import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from netsim.emu import faults as F, topo as T   # noqa: E402
+from netsim.emu import background as B, faults as F, topo as T   # noqa: E402
 
 failures = 0
 for path in sorted(glob.glob("scenarios/*.json")):
     sc = json.load(open(path))
     try:
         topo = T.build(sc)
-        F.validate(sc.get("faults", []), topo)
+        faults = sc.get("faults", []) + B.generate(sc, topo, 1)
+        F.validate(faults, topo)
         T.write_lab(topo, sc, tempfile.mkdtemp())
-        inj = F.Injector(topo, sc, {"faults": [dict(f, index=i) for i, f in enumerate(sc.get("faults", []))]},
+        inj = F.Injector(topo, sc, {"faults": [dict(f, index=i) for i, f in enumerate(faults)]},
                          None, lambda *_: None, lambda: None)
         for f in inj.gt["faults"]:
-            if f["type"] in F.NETWORK:
+            if f["type"] in F.NETWORK | F.NOISE:
                 assert inj._commands(f, True), f"{f['type']}: no apply commands"
                 if f["type"] not in F.ONE_SHOT:
                     assert inj._commands(f, False), f"{f['type']}: no revert commands"
-        print(f"ok   {path}: {len(topo['nodes'])} nodes, {len(sc.get('faults', []))} faults")
+        nb = sum(1 for f in faults if f.get("background"))
+        print(f"ok   {path}: {len(topo['nodes'])} nodes, {len(faults) - nb} faults, {nb} background")
     except Exception as e:
         failures += 1
         print(f"FAIL {path}: {e!r}")

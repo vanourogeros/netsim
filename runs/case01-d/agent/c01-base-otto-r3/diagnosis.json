@@ -1,0 +1,24 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aaa-1",
+   "category": "mtu_mismatch",
+   "description": "After aaa-1 restarted (about 13:56:52), its tunnels gre1, gre3, gre11 and gre12 came up with MTU 1400, while hq-1 and aaa-2 tunnels show 1476. OSPF adjacencies to hq-1 (gre1) and aab-1 (gre11) are stuck in ExStart, with repeated 'Neighbor MTU 1476 is larger than ... MTU 1400' logs. aaa-1 has no OSPF routes to remote sites and hq-1 has no route to 172.16.2.0/24. aaa-1 is VRRP master, so site aaa is cut off."
+  }
+ ],
+ "summary": "Site aaa (172.16.2.0/24) is unreachable from HQ and the other sites, and still was at 13:57:51. aaa-1 rebooted after the reported power outage and took back VRRP master. Its GRE tunnels are now at MTU 1400 against 1476 on the peers, so OSPF database exchange never completes (ExStart on aaa-1, Exchange on hq-1). Tunnel monitors show up, so the underlay and tunnels look healthy. host1->host2 probes were 0% loss at 13:55:50-13:56:30, while aaa-1 had its earlier adjacencies Full, and have been 100% lost from 13:56:40 onwards. aaa-2 also restarted (13:57:02) and is backup; its tunnels are at 1476.",
+ "recommended_actions": [
+  "Set MTU 1476 on aaa-1 gre1, gre3, gre11 and gre12 (e.g. 'ip link set dev gre1 mtu 1476'), matching the peers.",
+  "Fix the persistent or boot-time tunnel provisioning on aaa-1 so MTU 1400 does not come back after the next reboot.",
+  "Verify that OSPF reaches Full to hq-1 and aab-1, that hq-1 learns 172.16.2.0/24, and that host1->host2 probes recover.",
+  "If the fix is delayed, consider failing VRRP over to aaa-2, after confirming that its tunnels form adjacencies once it is master.",
+  "Avoid using 'ip ospf mtu-ignore' as the permanent fix, since it only hides the mismatch."
+ ],
+ "confidence": 0.95,
+ "submitted_at": 1796307950.1220276,
+ "tool_calls_before": 24,
+ "profile": [
+  "otto"
+ ]
+}
