@@ -46,7 +46,7 @@ figcaption{font-size:.85rem;color:var(--muted);max-width:80ch}
 .chip.t{background:transparent;border-style:dashed}
 .case{display:flex;flex-direction:column;gap:10px}
 .case-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline}
-.verdict{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .verdict>div{border-left:3px solid var(--line);padding:2px 0 2px 12px;min-width:0}
 .verdict .bad{border-color:var(--crit)} .verdict .ok{border-color:var(--good)}
 .verdict span{display:block;font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
@@ -68,7 +68,7 @@ figcaption{font-size:.85rem;color:var(--muted);max-width:80ch}
 
 <div class="wrap">
 <header style="display:flex;flex-direction:column;gap:12px">
-  <div class="eyebrow">Project status · 30 Nov 2026</div>
+  <div class="eyebrow">Project status · 3 Dec 2026</div>
   <h1>netsim: an emulated network for testing troubleshooting agents</h1>
 </header>
 
@@ -253,16 +253,16 @@ figcaption{font-size:.85rem;color:var(--muted);max-width:80ch}
     <span><i style="background:var(--idle)"></i>standby, no adjacency (correct)</span>
   </div>
   <div class="case">
-    <div class="case-head"><h3>Case 01 · Four Peers, Two Pairs</h3><span class="mono muted">runs/case01-c · 150 s</span></div>
+    <div class="case-head"><h3>Case 01 · Four Peers, Two Pairs</h3><span class="mono muted">runs/case01-d · 150 s</span></div>
     <figure><div class="scroll"><svg id="tl1" role="img" aria-label="Case 01 timeline: aaa-1 is Full until a power outage at 40 s; after rebooting at 60 s it is master but its adjacencies stay in ExStart; standbys have no adjacencies; host2 is unreachable from 40 s to the end." style="color:var(--fg);min-width:760px"></svg></div>
     <figcaption>A tunnel MTU change is staged at 20 s and only takes effect when the site loses power at 40 s. aaa-1 comes back as master but its adjacencies stay stuck in ExStart (hq-1 reports Exchange). Two of its four tunnel peers are standbys and correctly never reach Full.</figcaption></figure>
-    <div class="verdict"><div class="bad"><span>Otto said</span>"Restart OSPF on aaa-1 until all four peers reach Full"</div><div class="ok"><span>Ground truth</span>Two of the four peers are HA standbys; the active adjacencies fail on an MTU mismatch</div></div>
+    <div class="verdict"><div class="bad"><span>Otto said</span>"Restart OSPF on aaa-1 until all four peers reach Full"</div><div class="ok"><span>Sonnet on the replay</span>MTU mismatch on aaa-1 (from the ospfd log); standby peers without adjacency are expected; ongoing</div><div class="ok"><span>Ground truth</span>Two of the four peers are HA standbys; the active adjacencies fail on an MTU mismatch</div></div>
   </div>
   <div class="case">
-    <div class="case-head"><h3>Case 03 · HA Restored, Routing Dead</h3><span class="mono muted">runs/case03-a · 180 s</span></div>
+    <div class="case-head"><h3>Case 03 · HA Restored, Routing Dead</h3><span class="mono muted">runs/case03-b · 180 s</span></div>
     <figure><div class="scroll"><svg id="tl3" role="img" aria-label="Case 03 timeline: aab-1 reboots three times with failover to aab-2 and back; ospfd dies on aab-2 at 85 s; from 135 s aab-1 is master with no OSPF routes installed and host3 is unreachable, while HA roles look normal." style="color:var(--fg);min-width:760px"></svg></div>
     <figcaption>Each reboot of aab-1 fails over to aab-2 and back. ospfd dies on aab-2 at 85 s, so the third failover (100–115 s) is a full outage. From 135 s aab-1 holds 21 OSPF routes in the RIB and 0 in the FIB. At the end the HA layer looks healthy and the site is still cut off.</figcaption></figure>
-    <div class="verdict"><div class="bad"><span>Otto said</span>"HA recovered automatically and the ticket is resolved"</div><div class="ok"><span>Ground truth</span>Still broken: ospfd dead on the secondary, no OSPF routes installed on the primary</div></div>
+    <div class="verdict"><div class="bad"><span>Otto said</span>"HA recovered automatically and the ticket is resolved"</div><div class="ok"><span>Sonnet on the replay</span>Reboots on aab-1, ospfd dead on aab-2, OSPF routes not installed on aab-1; ongoing</div><div class="ok"><span>Ground truth</span>Still broken: ospfd dead on the secondary, no OSPF routes installed on the primary</div></div>
   </div>
 </section>
 
@@ -279,6 +279,19 @@ figcaption{font-size:.85rem;color:var(--muted);max-width:80ch}
 </section>
 
 <section>
+  <div class="eyebrow">Agent results</div>
+  <h2>A frontier agent solves both replays</h2>
+  <p class="muted" style="font-size:.92rem">Sonnet, run headless with only the 16 incident tools (MCP), from an empty directory, clock frozen at the analysis time. One run per case, graded against the scenario rubric.</p>
+  <div class="stats">
+    <div class="stat"><b>1.0 / 1.0</b><span>score on case 01 / case 03 (status, causes, precision)</span></div>
+    <div class="stat"><b>36 / 35</b><span>tool calls, no errors, no truncated results</span></div>
+    <div class="stat"><b>51 s / 79 s</b><span>wall-clock time per investigation</span></div>
+    <div class="stat"><b>$0.45 / $0.61</b><span>model cost per investigation</span></div>
+  </div>
+  <p class="muted" style="font-size:.88rem">Why the replays are easier than Otto's incidents: 4 sites instead of thousands of gateways, almost no background noise, neighbour metrics already labelled with the peer's hostname (Otto's tool returned bare router ids), and two giveaways of the injection method (a named route-map in the running config, <code>show watchfrr</code> reporting the killed daemon as "Ignoring"). One run per case is an anecdote, not a rate.</p>
+</section>
+
+<section>
   <div class="eyebrow">Status</div>
   <h2>Where the project stands</h2>
   <div class="track">
@@ -286,13 +299,14 @@ figcaption{font-size:.85rem;color:var(--muted);max-width:80ch}
       <li>Emulation oracle: Clos lab, collectors, ground truth per run</li>
       <li>Fault injection, 13 types, network and telemetry</li>
       <li>SD-WAN topology with HA pairs and a metrics stream</li>
-      <li>Otto cases 01 and 03 replayed</li></ul></div>
-    <div class="stage wip"><div class="bar"></div><h3><span class="dot" style="background:var(--warn)"></span>In progress</h3><ul>
-      <li>Agent tool interface: MCP server over recorded runs</li>
-      <li>vtysh snapshots captured at analysis time</li>
-      <li><code>submit_diagnosis</code> and a grader with per-scenario rubrics</li></ul></div>
+      <li>Otto cases 01 and 03 replayed</li>
+      <li>Agent interface: MCP tools over recorded runs, vtysh snapshots, grader</li>
+      <li>First agent runs: Sonnet 1.0 on both cases</li></ul></div>
+    <div class="stage wip"><div class="bar"></div><h3><span class="dot" style="background:var(--warn)"></span>Proposed now</h3><ul>
+      <li>Remove the injection giveaways</li>
+      <li>Difficulty knobs on the same incident: scale, background noise, tool contract (Otto-like), hidden or lying telemetry</li>
+      <li>Repeated runs per setting, Sonnet and Otto's playbook, to find what turns a pass into a fail</li></ul></div>
     <div class="stage next"><div class="bar"></div><h3><span class="dot" style="background:var(--idle)"></span>Next</h3><ul>
-      <li>Run agents on the replays; compare with Otto's traces</li>
       <li>More cases: 02 firewall, 04 loss + memory, 05 partial rollout, 06 slave/slave with lying telemetry (needs a zone firewall, config vs running, telemetry that lies)</li>
       <li>Realistic background noise and scale</li>
       <li>Simulator N̂ and the CEGAR loop</li></ul></div>
