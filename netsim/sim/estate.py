@@ -38,7 +38,13 @@ _CAT_B = ["bytes", "packets", "errors", "drops", "sessions", "requests", "latenc
           "timeouts", "cache_hits", "cache_misses", "open_fds", "threads", "restarts", "rx", "tx", "state",
           "last_change", "config_generation", "rekeys", "failures", "inflight", "utilisation_pct", "limit"]
 _CAT_C = ["total", "rate", "current", "max", "p50", "p99", "in", "out"]
-CATALOGUE = sorted({f"{a}_{b}_{c}" for a in _CAT_A for b in _CAT_B for c in _CAT_C})     # 6,400 names
+_CAT_D = ["", "_v4", "_v6", "_lan"]
+CATALOGUE = sorted({f"{a}_{b}_{c}{d}" for a in _CAT_A for b in _CAT_B for c in _CAT_C for d in _CAT_D})  # 25,600 names
+
+MISSABLE = ("tunnel_rtt_ms", "ha_state", "line_probe", "host_", "ipsec_ike_sa_up", "route_total")
+
+# tuned against the production overview with scripts/estate_scorecard.py
+REGION_SIZE, MESH_C, MESH_SIGMA, TUN_DEAD = 150, 0.08, 1.5, 0.04
 
 LOG_RATE_PER_MIN = 0.5      # background log lines per gateway per minute
 
@@ -52,6 +58,9 @@ def _u(*parts):
 
 
 class Estate:
+    """Topology is drawn once from the seed (a few thousand tunnels, cheap); all
+    state over time is computed on demand."""
+
     def __init__(self, seed, n_sites, taken_sites=(), log_rate=LOG_RATE_PER_MIN):
         self.seed, self.sites, self.devices = seed, {}, {}
         self.log_rate = log_rate          # background lines per gateway per minute
@@ -62,15 +71,19 @@ class Estate:
             s = "".join(rng.choice(letters) + rng.choice("aeiou") + rng.choice(letters))
             if s not in names and s not in taken_sites and s != "hq":
                 names.append(s)
+        region_size = REGION_SIZE
         k = 0
         for i, name in enumerate(names):
-            region = i // 40
-            hub = i % 40 == 0
-            ha = hub or rng.random() < 0.55
-            lines = 2 if rng.random() < 0.5 else 1
+            region = i // region_size
+            hub = i % region_size < 2                      # two hub sites per region
+            ha = hub or rng.random() < 0.52                # ~53% of sites run an HA pair
+            u = rng.random()
+            lines = 1 if u < 0.45 else 2 if u < 0.92 else 3
             lan = f"10.{64 + i // 250}.{i % 250}.0/24"
             site = {"name": name, "region": f"region-{region + 1}", "hub": hub, "ha": ha, "lan": lan,
-                    "gateways": []}
+                    "gateways": [], "lines": lines,
+                    # sociability: how densely the site is meshed inside its region (long tail)
+                    "weight": 3.0 if hub else rng.lognormvariate(0.0, MESH_SIGMA)}
             for inst in ([1, 2] if ha else [1]):
                 k += 1
                 dev = f"{name}-{inst}"
@@ -80,28 +93,44 @@ class Estate:
                     "ha": {1: "primary (clusterPrio=1)", 2: "secondary (clusterPrio=2)"}[inst] if ha
                           else "none (single gateway)",
                     "inst": inst, "is_ha": ha, "router_id": f"10.254.{k // 250}.{k % 250 + 1}",
-                    "lan": lan, "lan_vip": lan.replace(".0/24", ".1"), "lines": lines, "hub": hub}
+                    "lan": lan, "lan_vip": lan.replace(".0/24", ".1"), "lines": lines, "hub": hub,
+                    # some hosts lack whole metric families (not configured, or exporter broken)
+                    "missing": rng.choice(MISSABLE) if rng.random() < 0.06 else None}
             self.sites[name] = site
-        # tunnels: every spoke gateway to both gateways of its region's hub, on each line
         self.tunnels = {d: [] for d in self.devices}
-        n = 5000
+        self._n = 5000
         by_region = {}
         for s in self.sites.values():
             by_region.setdefault(s["region"], []).append(s)
-        for region, ss in by_region.items():
-            hubs = [g for s in ss if s["hub"] for g in s["gateways"]]
-            for s in ss:
-                if s["hub"]:
-                    continue
-                for g in s["gateways"]:
-                    for line in range(1, self.devices[g]["lines"] + 1):
-                        for hgw in hubs:
-                            n += 1
-                            part = f"{region}-{'primary' if line == 1 else 'secondary'}"
-                            for me, other in ((g, hgw), (hgw, g)):
-                                self.tunnels[me].append({"tunnel": f"t{n}", "iface": f"gre{n}",
-                                                         "remote_host": other, "partition": part,
-                                                         "line": line if me == g else 1})
+        hubs_all = []
+        for region, ss in sorted(by_region.items()):
+            hubs = [s for s in ss if s["hub"]]
+            hubs_all += hubs
+            spokes = [s for s in ss if not s["hub"]]
+            W = sum(s["weight"] for s in spokes) or 1.0
+            for s in spokes:                               # hub-and-spoke on every line the spoke has
+                for h in hubs:
+                    for line in range(1, min(s["lines"], 2) + 1):
+                        self._connect(s, h, f"{region}-{'primary' if line == 1 else 'secondary'}", line, 1, "ospf")
+            for i, x in enumerate(spokes):                 # regional mesh, denser between sociable sites
+                for y in spokes[i + 1:]:
+                    if rng.random() < min(1.0, MESH_C * x["weight"] * y["weight"]):
+                        self._connect(x, y, f"{region}-mesh", 1, 1, "ospf")
+                        if x["lines"] > 1 and y["lines"] > 1 and rng.random() < 0.5:
+                            self._connect(x, y, f"{region}-mesh-secondary", 2, 2, "ospf")
+        for i, x in enumerate(hubs_all):                   # core: hubs of different regions, BGP only
+            for y in hubs_all[i + 1:]:
+                if x["region"] != y["region"]:
+                    self._connect(x, y, "interregion-core", 1, 1, "bgp")
+
+    def _connect(self, sa, sb, partition, la, lb, kind):
+        for ga in sa["gateways"]:
+            for gb in sb["gateways"]:
+                self._n += 1
+                for me, other, ml, ol in ((ga, gb, la, lb), (gb, ga, lb, la)):
+                    self.tunnels[me].append({"tunnel": f"t{self._n}", "iface": f"gre{self._n}",
+                                             "remote_host": other, "partition": partition,
+                                             "line": ml, "rline": ol, "kind": kind})
 
     # ----------------------------------------------------------------- state
     def _episode(self, series, t, base_h):
@@ -120,37 +149,54 @@ class Estate:
         return (d["inst"] == 1) != flipped
 
     def line_up(self, dev, line, t):
-        if _u(self.seed, "line-dead", dev, line) < 0.12 and line > 1:
-            return False                                           # provisioned, not in use
-        i, _, _ = self._episode(("line", dev, line), t, 6)
-        return _u(self.seed, "line", dev, line, i) > 0.004
+        if line > 1 and _u(self.seed, "line-dead", dev, line) < 0.12:
+            return False                                           # provisioned, not in use (~6% of all lines)
+        unstable = _u(self.seed, "line-unstable", dev, line) < 0.06
+        i, _, _ = self._episode(("line", dev, line), t, 1.5 if unstable else 6)
+        return _u(self.seed, "line", dev, line, i) > (0.15 if unstable else 0.006)
 
     def tunnel_status(self, dev, tun, t):
-        """0 up, 1 slow, 3 down (tmon semantics), consistent on both ends' lines."""
-        a, b = sorted((dev, tun["remote_host"]))
-        if _u(self.seed, "tun-dead", tun["tunnel"]) < 0.035:
-            return 3                                               # long-term down
-        for d in (dev, tun["remote_host"]):
-            ln = tun["line"] if d == dev else 1
-            if not self.line_up(d, ln, t):
-                return 3
+        """tmon semantics: 0 up, 1 slow, 2 ISP outage, 3 down. Same answer from both ends
+        except that an ISP outage is reported as 2 by the end whose line is out."""
+        if _u(self.seed, "tun-dead", tun["tunnel"]) < TUN_DEAD:
+            return 3                                               # long-term down, cause unknown
+        if not self.line_up(dev, tun["line"], t):
+            return 2
+        if not self.line_up(tun["remote_host"], tun["rline"], t):
+            return 3
         i, _, _ = self._episode(("tun", tun["tunnel"]), t, 3)
         u = _u(self.seed, "tun", tun["tunnel"], i)
-        return 3 if u < 0.015 else 1 if u < 0.0225 else 0
+        return 3 if u < 0.012 else 1 if u < 0.02 else 0
+
+    def runs_ospf(self, dev, t):
+        """Masters and standalone gateways; and the rare standby that also runs OSPF."""
+        return self.is_master(dev, t) or _u(self.seed, "slave-ospf", dev) < 0.0015
 
     def neighbor_state(self, dev, tun, t):
-        """OSPF state name towards the tunnel peer, or None (no adjacency: a standby end)."""
-        if not (self.is_master(dev, t) and self.is_master(tun["remote_host"], t)):
+        """OSPF state name towards the tunnel peer, or None: a standby end, a tunnel
+        that is down, or a BGP-only core tunnel (up and peered, carries no OSPF)."""
+        if tun["kind"] != "ospf":
             return None
-        if self.tunnel_status(dev, tun, t) == 3:
+        if not (self.runs_ospf(dev, t) and self.runs_ospf(tun["remote_host"], t)):
             return None
+        if self.tunnel_status(dev, tun, t) >= 2:
+            return None
+        if _u(self.seed, "nbr-stuck", tun["tunnel"]) < 0.0006:
+            return "ExStart"                                       # long-lived, on a redundant tunnel
         i, _, _ = self._episode(("nbr", tun["tunnel"]), t, 2)
         u = _u(self.seed, "nbr", tun["tunnel"], i)
-        return "ExStart" if u < 0.001 else "Init" if u < 0.002 else "Full"
+        return "ExStart" if u < 0.0007 else "Init" if u < 0.0015 else "Full"
+
+    def bgp_up(self, dev, tun, t):
+        """Core peerings: about half are backup/standby peerings that are not established."""
+        if _u(self.seed, "bgp-standby", tun["tunnel"]) < 0.47:
+            return False
+        return self.tunnel_status(dev, tun, t) < 2
 
     # --------------------------------------------------------------- metrics
     def metric_names(self):
         return {"ha_state": ["state"], "daemon_up": ["daemon"], "ospf_neighbor": ["iface", "neighbor_id"],
+                "bgp_peer_up": ["peer", "peer_host"],
                 "ospf_neighbors_total": [], "tunnel_status": ["iface", "partition", "remote_host", "tunnel"],
                 "tunnel_loss_pct": ["iface", "partition", "remote_host", "tunnel"],
                 "line_probe_up": ["iface", "line_id", "target"], "line_probe_rtt_ms": ["iface", "line_id", "target"],
@@ -163,6 +209,11 @@ class Estate:
         """[(labels, value)] for one metric on one virtual device at time t."""
         d = self.devices[dev]
         tl = self.tunnels[dev]
+        if d["missing"] and name.startswith(d["missing"]):
+            return []                                              # this host does not export the family
+        if name == "bgp_peer_up":
+            return [({"peer": self.devices[x["remote_host"]]["router_id"], "peer_host": x["remote_host"]},
+                     float(self.bgp_up(dev, x, t))) for x in tl if x["kind"] == "bgp"]
         if name == "ha_state":
             st = "standalone" if not d["is_ha"] else "master" if self.is_master(dev, t) else "backup"
             return [({"state": st}, 1.0)]
@@ -171,7 +222,7 @@ class Estate:
         if name == "tunnel_rtt_ms":
             out = []
             for x in tl:
-                if self.tunnel_status(dev, x, t) != 3:
+                if self.tunnel_status(dev, x, t) < 2:
                     i, _, _ = self._episode(("rtt", x["tunnel"]), t, 0.25)
                     base = 4 + 90 * _u(self.seed, "rtt", x["tunnel"]) ** 2
                     out.append(({"tunnel": x["tunnel"], "iface": x["iface"], "remote_host": x["remote_host"],
@@ -189,8 +240,8 @@ class Estate:
                 lab = {"tunnel": x["tunnel"], "iface": x["iface"], "remote_host": x["remote_host"]}
                 if name != "ipsec_ike_sa_up":
                     lab["partition"] = x["partition"]
-                v = st if name == "tunnel_status" else (100.0 if st == 3 else 25.0 if st == 1 else 0.0) \
-                    if name == "tunnel_loss_pct" else float(st != 3)
+                v = st if name == "tunnel_status" else (100.0 if st >= 2 else 25.0 if st == 1 else 0.0) \
+                    if name == "tunnel_loss_pct" else float(st < 2 and _u(self.seed, "ike", x["tunnel"]) > 0.004)
                 out.append((lab, float(v)))
             return out
         if name in ("ospf_neighbor", "ospf_neighbors_total"):
@@ -212,7 +263,7 @@ class Estate:
                 if name == "pathsel_link_state":
                     out.append((lab, 0.0 if up else 2.0))
                     continue
-                for k in (1, 2, 3):
+                for k in range(1, 10):                             # nine public resolvers per line
                     tl_ = dict(lab, target=f"198.18.255.{k}")
                     if name == "line_probe_up":
                         out.append((tl_, float(up)))
@@ -277,6 +328,39 @@ class Estate:
         return round(rx, 3), round(tx, 3)
 
     # ------------------------------------------------------------------ logs
+    # ---------------------------------------------------------------- alerts
+    def alerts(self, dev, a, b):
+        """Alert events of one virtual gateway in [a, b]: derived from line state for
+        outages, drawn at the production mix for the rest. About a third cancel
+        themselves (resolved before being ticketed)."""
+        out = []
+        d = self.devices[dev]
+        for ln in range(1, d["lines"] + 1):
+            _, start, length = self._episode(("line", dev, ln), a, 1.5 if _u(self.seed, "line-unstable", dev, ln) < 0.06 else 6)
+            t, prev = start, None
+            while t <= b:
+                up = self.line_up(dev, ln, t + 1)
+                if prev is True and not up and a <= t <= b:
+                    flap = _u(self.seed, "line-unstable", dev, ln) < 0.06
+                    out.append({"ts": t + 120, "device": dev, "type": "ISP flapping" if flap else "ISP outage",
+                                "text": f"line eth{ln + 1}: all probes lost"})
+                elif prev is False and up and a <= t <= b:
+                    out.append({"ts": t + 60, "device": dev, "type": "ISP outage (recovered)",
+                                "text": f"line eth{ln + 1}: probes answering again"})
+                prev, t = up, t + length
+        for day in range(int(a // 86400), int(b // 86400) + 1):
+            rng = random.Random(_h(self.seed, "alert", dev, day))
+            for _ in range(3):
+                if rng.random() < 0.035:
+                    typ, text = rng.choices(_ALERTS, weights=[w for w, _, _ in _ALERTS])[0][1:]
+                    ts = day * 86400 + rng.random() * 86400
+                    if a <= ts <= b:
+                        out.append({"ts": ts, "device": dev, "type": typ, "text": text})
+        for x in out:
+            u = _u(self.seed, "alert-status", dev, int(x["ts"]))
+            x["status"] = "cancelled (resolved before ticketing)" if u < 0.33 else "ticketed" if u < 0.82 else "open"
+        return out
+
     def log_lines(self, dev, minute, facts):
         """Background log lines of one gateway in one minute bucket (deterministic)."""
         rng = random.Random(_h(self.seed, "log", dev, minute))
@@ -285,21 +369,52 @@ class Estate:
         out = []
         net = facts.get("lan", "10.0.0.0/24").rsplit(".", 2)[0]
         for _ in range(n):
-            sev, prog, msg = rng.choice(_TEMPLATES)
+            if rng.random() < 0.3:                       # one of ~190 platform daemons
+                prog = rng.choice(DAEMONS)
+                sev, msg = rng.choice(_GENERIC)
+            else:
+                sev, prog, msg = rng.choice(_TEMPLATES)
             msg = msg.format(a=rng.randrange(1, 250), b=rng.randrange(1, 250), c=rng.randrange(1, 9),
                              p=rng.randrange(1024, 65000), net=net, t=rng.randrange(5001, 9000),
-                             ms=rng.randrange(120, 900))
+                             ms=rng.randrange(120, 900), z1=rng.choice(ZONES), z2=rng.choice(ZONES))
             out.append({"ts": minute * 60 + rng.random() * 60, "node": dev, "program": prog,
                         "severity": sev, "msg": msg})
         return out
 
 
+ZONES = ["LAN", "Guest", "DMZ", "WLAN", "Printers", "Production", "Management", "Surveillance",
+         "Building", "Servers", "VoIP", "ClientVPN", "Internal"]
+DAEMONS = sorted({f"{a}{b}" for a in ("proxy", "icap-av", "ids", "ndr", "dns", "dhcp-relay", "ztna", "cvpn", "mail",
+                                      "bwc", "wanopt", "patch", "rollback", "telemetry", "logship", "auth", "casb",
+                                      "tls-inspect", "url-filter", "ike-watchdog", "linkmon", "tmon", "pathd",
+                                      "nurse", "dynip", "ntp", "snmp", "lldp", "hwmon", "raid", "smart", "cron")
+                 for b in ("d", "-agent", "-watchdog", "-exporter", "-sync", "-helper")})        # 192 names
+_GENERIC = [(6, "periodic task completed in {ms} ms"), (6, "config generation {t} loaded"),
+            (5, "worker {c} restarted (exit code 0)"), (4, "queue length {a} above soft limit"),
+            (4, "request to upstream timed out after {ms} ms, retrying"), (3, "failed to write state file: retry {c}"),
+            (6, "heartbeat ok"), (4, "clock skew {ms} ms detected"), (6, "session table: {p} entries")]
+_ALERTS = [(535, "ISP outage", "all probes lost on a line"), (250, "ISP flapping", "line flapping"),
+           (150, "HA cluster down", "cluster peer unreachable"), (120, "DHCP config error", "DHCP configuration error"),
+           (135, "site down", "all gateways of the site unreachable"), (175, "interface link up/down", "NIC link state changed"),
+           (33, "T2EE tunnel down", "tunnel to external entity down"), (33, "all IPsec tunnels down", "all IPsec tunnels down on host"),
+           (24, "WAN tunnel down", "WAN tunnel down"), (50, "HA role change", "HA:VRRP:SEC:MASTER"),
+           (30, "DNS resolution", "DNS resolution failing"), (60, "resource", "memory or disk above threshold")]
+_ALERTS = [a for a in _ALERTS if not a[1].startswith("ISP")]      # ISP alerts come from line state
+
 _TEMPLATES = [
     (4, "dhcpd", "DHCPDISCOVER from 3c:22:fb:{a:02x}:{b:02x}:1c via eth1: network {net}.0.0/24: no free leases"),
     (6, "dhcpd", "DHCPACK on {net}.{a}.{b} to 9c:b6:d0:{a:02x}:{b:02x}:1f via eth1"),
-    (4, "fwlog", "DROP IN=eth1 OUT=eth2 SRC={net}.{a}.{b} DST=198.51.100.{a} PROTO=UDP SPT=5353 DPT=5353"),
-    (4, "fwlog", "DROP IN=eth2 SRC=203.0.113.{a} DST=198.18.{b}.2 PROTO=TCP SPT={p} DPT=23"),
-    (6, "fwlog", "ACCEPT IN=eth1 OUT=eth2 SRC={net}.{a}.{b} DST=198.51.100.{b} PROTO=TCP SPT={p} DPT=443"),
+    (4, "fwlog", "action=DROP section={t} rule=default zones={z1}->External SRC={net}.{a}.{b} DST=198.51.100.{a} PROTO=UDP SPT=5353 DPT=5353"),
+    (4, "fwlog", "action=DROP section={t} rule=default zones=External->{z1} SRC=203.0.113.{a} DST=198.18.{b}.2 PROTO=TCP SPT={p} DPT=23"),
+    (4, "fwlog", "action=DROP section={t} rule=default zones={z1}->{z2} SRC={net}.{a}.{b} DST={net}.{b}.{a} PROTO=TCP SPT={p} DPT=445"),
+    (4, "fwlog", "action=REJECT section={t} rule=r{p} zones={z1}->{z2} SRC={net}.{a}.{b} DST={net}.{b}.{c} PROTO=TCP SPT={p} DPT=3389"),
+    (6, "fwlog", "action=ACCEPT section={t} rule=r{p} zones={z1}->External SRC={net}.{a}.{b} DST=198.51.100.{b} PROTO=TCP SPT={p} DPT=443"),
+    (6, "fwlog", "action=ACCEPT section={t} rule=r{p} zones={z1}->{z2} SRC={net}.{a}.{b} DST={net}.{c}.{a} PROTO=TCP SPT={p} DPT=443"),
+    # path selection: looks like a fault, is configured behaviour
+    (5, "path_decision", "link eth2 brownout detected (loss {c}%, rtt {ms} ms); member 'internet' is outage-only: no failover (applications: [])"),
+    (5, "path_decision", "link eth2 brownout cleared; hold-down {a} s"),
+    (4, "pacemaker-controld", "notice: State transition S_IDLE -> S_POLICY_ENGINE"),
+    (6, "corosync", "[TOTEM ] A new membership was formed. Members joined: {c}"),
     (4, "nurse", "health check disk_usage: /var/log at 8{c}% (warning threshold 80%)"),
     (3, "nurse", "health check ntp_offset failed: offset {ms} ms exceeds 500 ms"),
     (4, "ntpd", "no reply from 198.51.100.{a}, trying next server"),

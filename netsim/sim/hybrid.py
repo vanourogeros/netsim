@@ -27,7 +27,7 @@ class HybridRun(Run):
     def __init__(self, run_dir, now_s=None, profile=(), ticket=None, lie=None):
         est = next((p for p in profile if p.startswith("estate")), "estate")
         super().__init__(run_dir, now_s, [p for p in profile if not p.startswith("estate")], ticket, lie)
-        n = int(est.split(":")[1]) if ":" in est else 300
+        n = int(est.split(":")[1]) if ":" in est else 250
         gt = json.load(open(f"{run_dir}/ground_truth.json"))
         self.estate = Estate(gt["seed"], n, {x.get("site") for x in self.topo["nodes"].values()},
                              self._measured_log_rate())
@@ -45,7 +45,7 @@ class HybridRun(Run):
             return 0.5
         span = max(60.0, recs[-1]["ts"] - recs[0]["ts"]) / 60
         per = sorted(sum(1 for r in recs if r["node"] == g) / span for g in gws)
-        return max(0.5, per[len(per) // 2])
+        return min(8.0, max(0.5, per[len(per) // 2]))      # capped: start-up bursts inflate short runs
 
     def _virtual(self, device):
         return device in self.estate.devices
@@ -220,7 +220,8 @@ class HybridRun(Run):
         for dev in sorted(self.estate.devices):
             if device and dev != device:
                 continue
-            for lab, pts in self.estate.series(name, dev, a, b, latest_only, otto).items():
+            full = len(rows) >= cap and not labels       # past the cap only the series count matters
+            for lab, pts in self.estate.series(name, dev, a, b, latest_only or full, otto).items():
                 add(dev, lab, pts)
         rows.sort(key=lambda r: r["device"])
         return {"total": total, "returned": len(rows), "truncated": total > len(rows), "items": rows,
@@ -245,7 +246,7 @@ class HybridRun(Run):
         sim, scanned = [], 0
         m_hi, m_lo = int(b // 60), int(a // 60)
         m = m_hi
-        budget = 400000                                   # device-minutes generated per call
+        budget = 60000                                    # device-minutes generated per call
         while m >= m_lo and len(sim) < cap and scanned < budget:
             for d in gws:
                 sim += [r for r in self.estate.log_lines(d, m, self.estate.devices[d]) if a <= r["ts"] <= b and keep(r)]
@@ -262,6 +263,17 @@ class HybridRun(Run):
                   "severity": r["severity"], "msg": r["msg"]} for r in allr[:cap]]
         return {"returned": len(items), "truncated": len(allr) > cap or not complete,
                 "order": "newest first", "items": items, "start": iso(a), "end": iso(b)}
+
+    def _alerts(self, a, b, device, site):
+        out = super()._alerts(max(a, self.t_lab), b, device if device in self.emulated else None, None) \
+            if (not device or device in self.emulated) else []
+        if site:
+            out = [x for x in out if self.topo["nodes"][x["device"]].get("site") == site]
+        for dev, d in self.estate.devices.items():
+            if (device and dev != device) or (site and d["site"] != site):
+                continue
+            out += self.estate.alerts(dev, a, b)
+        return out
 
     def query_interface_counters(self, device, interface=None, start=None, end=None, limit=None):
         if not self._virtual(device):
@@ -301,7 +313,7 @@ class HybridRun(Run):
                         or (port and int(port) not in (r["sport"], r["dport"])))
         gws = [d for d in sorted(self.estate.devices) if not device or d == device]
         sim, m, m_lo, scanned = [], int(b // 60), int(a // 60), 0
-        while m >= m_lo and len(sim) < cap and scanned < 400000:
+        while m >= m_lo and len(sim) < cap and scanned < 60000:
             for d in gws:
                 sim += [r for r in self.estate.flow_records(d, m) if a <= r["ts"] <= b and keep(r)]
             scanned += len(gws)

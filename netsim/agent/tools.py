@@ -471,6 +471,54 @@ class Run:
         res.update(start=iso(a), end=iso(b))
         return res
 
+    def _real_alerts(self, a, b):
+        """Alerts the monitoring would raise for emulated devices, from their telemetry:
+        HA role changes, a host going silent, a tunnel going down."""
+        if "alerts" not in self._cache:
+            recs, _ = self._stream("metrics")
+            out, ha, tun, last = [], {}, {}, {}
+            for r in recs:
+                n = r["node"]
+                if n in last and r["ts"] - last[n] > 12:
+                    out.append({"ts": last[n] + 60, "device": n, "type": "host down",
+                                "text": "host stopped reporting", "status": "ticketed"})
+                    out.append({"ts": r["ts"] + 30, "device": n, "type": "host down (recovered)",
+                                "text": "host reporting again", "status": "cancelled (resolved before ticketing)"})
+                last[n] = r["ts"]
+                if r["name"] == "ha_state":
+                    st = r["labels"]["state"]
+                    if n in ha and ha[n] != st and st in ("master", "backup"):
+                        prio = self.topo["nodes"][n].get("cluster_prio")
+                        code = f"HA:VRRP:{'PRI' if prio == 1 else 'SEC'}:{'MASTER' if st == 'master' else 'SLAVE'}"
+                        out.append({"ts": r["ts"] + 20, "device": n, "type": "HA role change", "text": code,
+                                    "status": "ticketed" if code.endswith("SEC:MASTER") else "cancelled (resolved before ticketing)"})
+                    ha[n] = st
+                elif r["name"] == "tunnel_status":
+                    k = (n, r["labels"]["tunnel"])
+                    if tun.get(k, 0) != 3 and r["value"] == 3 and k in tun:
+                        out.append({"ts": r["ts"] + 90, "device": n, "type": "WAN tunnel down",
+                                    "text": f"tunnel {r['labels']['tunnel']} to {r['labels']['remote_host']} down",
+                                    "status": "open"})
+                    tun[k] = r["value"]
+            self._cache["alerts"] = [x for x in out if x["ts"] <= self.now]
+        return [x for x in self._cache["alerts"] if a <= x["ts"] <= b]
+
+    def list_alerts(self, device=None, site=None, type=None, start=None, end=None, limit=None):
+        """Monitoring alerts, newest first. About a third cancel themselves."""
+        a, b = self._time(start, self.now - 86400), self._time(end, self.now)
+        al = self._alerts(a, b, device, site)
+        if type:
+            al = [x for x in al if type.lower() in x["type"].lower()]
+        al.sort(key=lambda x: -x["ts"])
+        res = self._cap([{"time": iso(x["ts"]), "device": x["device"], "type": x["type"], "text": x["text"],
+                          "status": x["status"]} for x in al], limit)
+        res.update(start=iso(a), end=iso(b), order="newest first")
+        return res
+
+    def _alerts(self, a, b, device, site):
+        return [x for x in self._real_alerts(a, b) if (not device or x["device"] == device)
+                and (not site or self.topo["nodes"][x["device"]].get("site") == site)]
+
     def list_vtysh_commands(self):
         return {"commands": V.commands(self.topo),
                 "note": "read-only; run on one device at a time; no arguments beyond these"}

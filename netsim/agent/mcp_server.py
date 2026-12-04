@@ -67,6 +67,10 @@ TOOLS = [
     ("query_probes", "Site-to-site ping probes between LAN hosts, summarised per pair and time bucket.",
      _schema({"src": {"type": "string"}, "dst": {"type": "string"}, "start": TIME, "end": TIME,
               "bucket_s": {"type": "integer"}, "limit": LIMIT})),
+    ("list_alerts", "Monitoring alert events (ISP outage, HA role change, tunnel down, host down, ...), newest first. "
+     "Default window: last 24 h.",
+     _schema({"device": DEV, "site": {"type": "string"}, "type": {"type": "string", "description": "substring of the alert type"},
+              "start": TIME, "end": TIME, "limit": LIMIT})),
     ("list_vtysh_commands", "Read-only vtysh commands that can be run on a router.", _schema()),
     ("run_vtysh_command", "Run one read-only vtysh command on a router, now.",
      _schema({"device": DEV, "command": {"type": "string"}}, ["device", "command"])),
