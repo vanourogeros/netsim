@@ -1,0 +1,50 @@
+{
+ "session": "n2-nocli-vague-r2",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "Full-size tunnel packets from remote sites are discarded on arrival. Small packets get through, so ping, OSPF and the tunnel monitor all look healthy."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "there is a path MTU black hole inbound on **aaa-1 eth2** (LINE-0031, 198.18.3.2)... aaa-1 eth2 `rx_dropped` rose to 1779 and 1246"
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "large packets to site aaa are being dropped at aaa-1 (still ongoing)... It was still dropping packets in the latest samples, up to 14:40:27."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "Small packets get through, so ping, OSPF and the tunnel monitor all look healthy."
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "Inventory still shows eth2 at 1500 and the tunnels at 1476... I couldn't read the running MTU. The 1400 figure is inferred."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "there is a path MTU black hole inbound on **aaa-1 eth2** (LINE-0031, 198.18.3.2)"
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports an ongoing, size-dependent inbound drop localised to aaa-1 eth2, flags the MTU cause and its ISP-versus-device origin as unconfirmed, and lists other issues only as separate findings."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.024238
+}

@@ -1,0 +1,1 @@
+{"seq": 1, "ts": 1796397893.885, "tool": "query_interface_counters", "args": {"device": "aaa-1", "interface": "eth2", "start": "now-30s"}, "error": null, "result_chars": 1263, "truncated": false}

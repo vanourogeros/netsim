@@ -1,0 +1,25 @@
+{
+ "status": "Still ongoing at 14:40:29Z. aaa-1 eth2 was still dropping inbound packets in the latest polls (14, 29, 4 and 14 rx_dropped per 5 s interval from 14:40:12 to 14:40:27), and no change or recovery is visible in the telemetry.",
+ "diagnosis": "MTU black hole on the WAN interface of aaa-1, the active gateway at site aaa (eth2, LINE-0031, 198.18.3.2). aaa-1 eth2 appears to be running with an effective MTU of about 1400, while inventory says 1500 and the GRE tunnels are recorded at 1476. Peers still send full-size GRE packets (1476 inner, about 1500 outer), and these are dropped on receipt at aaa-1 eth2. The senders apparently get no usable fragmentation-needed signal, so large transfers toward aaa stall. Small packets and ping pass, and aaa's own sending adapts to the smaller size, so uploads work.\n\nOnset: between about 14:38:30 and 14:38:57Z on 2026-12-04. aaa-1 was still sending 1476-byte packets at 14:38:26-28, and the first eth2 rx_dropped appears in the poll at 14:38:57.\n\nEvidence:\n1. aaa-1 eth2 rx_dropped was 0 until 14:38:52, then recurred at low rates (1-16 per 5 s in most polls).\n2. A large-packet UDP stream from bax (172.16.28.10 to 172.16.2.10, 1476-byte packets, about 14:39:42-49) matches the drops. bax-1 eth2 sent about 3,000 packets above baseline, and aaa-1 eth2 recorded 1779 + 1246 = 3025 rx_dropped in the polls at 14:39:47 and 14:39:52. Those packets do not show in aaa-1's received rate.\n3. Packets sent by aaa host 172.16.2.10 were 1476 bytes at 14:38:26-28 (to aac, baa), but 1376 bytes from 14:39:03 (to bab, bak) and 1352-byte UDP at 14:39:52. 1376 + 24 bytes of GRE overhead = 1400.\n4. TCP transfers toward aaa from bad (14:38:51, a single 1500-byte packet sampled) and bau (14:39:21, a single 1476-byte packet sampled) show no sustained data afterwards in the sampled flows. This is consistent with hangs, though sampling is 1:100.\n5. aaa-1 eth2 is up with no rx errors, and aaa-2 eth2 shows no drops (it is the standby and carries little traffic).\n\nLimits: I could not read the running interface MTU (no router CLI or MTU metric), and no log records an MTU change. The 1400 figure and the local-interface cause are inferred from the drop counter and packet sizes. An MTU or size restriction on the ISP handoff of LINE-0031 is less likely, because the drops are counted on aaa-1's own interface.",
+ "recommended_actions": [
+  "On aaa-1, check the running MTU (ip link show eth2; ip -d link show for the gre interfaces). If eth2 is below 1500, restore it to 1500.",
+  "Find what changed the MTU around 14:38:30-14:38:57Z (change records, shell history, automation) and make 1500 persistent.",
+  "After the fix, verify with DF pings of 1476 bytes inner from HQ to 172.16.2.10 and a large download to aaa. Confirm eth2 rx_dropped stops rising and check that tunnel MTUs and cached path MTUs return to 1476.",
+  "If eth2 is already 1500, open a case with the ISP for LINE-0031 about the handoff MTU and test with DF pings across the underlay.",
+  "Interim workaround if the fix is delayed: move traffic to aaa-2 (LINE-0041). A VRRP failover alone may not move the return path, so also drain or cost out aaa-1's tunnels. Alternatively, clamp TCP MSS for traffic toward aaa to fit a 1376-byte tunnel MTU; this does not help large UDP.",
+  "Add monitoring of interface MTU against inventory, and alert on rx_dropped on WAN interfaces."
+ ],
+ "other_findings": "None of these is shown to cause this ticket:\n- WAN tunnel-down alerts open between 14:39:32 and 14:40:07, including aaa-1 t124 to bag-2 and t134 to baj-2, and the matching aaa-2 tunnels. bag-2 and baj-2 lose tunnels to several hubs at once, so check those remote devices separately.\n- Around 14:37-14:38 there were FRR and keepalived restarts at aaa, and HA master alerts across many sites (already cancelled).\n- aaa-1 and aaa-2 log intermittent noise: nf_conntrack table full, DHCP 'no free leases', disk usage on /var/log at 81-88%, ISP probe losses and brownouts, and NTP health-check failures.\n- The flow exporter on the aaa gateways logged both 192.168.250.1 and 10.250.0.1 as collector; worth checking that this is intended.",
+ "confidence": 0.92,
+ "submitted_at": 1796397961.1045313,
+ "tool_calls_before": 34,
+ "profile": [
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

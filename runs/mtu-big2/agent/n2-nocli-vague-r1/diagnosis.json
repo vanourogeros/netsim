@@ -1,0 +1,25 @@
+{
+ "status": "STILL PRESENT (as of 14:40:29Z). aaa-1 eth2 is still counting receive drops in the latest samples (14, 29, 4 and 14 per 5 s from 14:40:12 to 14:40:27). These look like retries of stalled sessions. The larger bursts happen whenever a bulk transfer is sent toward site aaa. No recovery or change is visible, and no monitoring alert has fired for this fault.",
+ "diagnosis": "MTU black hole on the WAN line of aaa-1 (site aaa primary gateway, eth2, LINE-0031, 198.18.3.2). Full-size tunnel packets arriving at aaa-1 are dropped, while small packets (handshakes, ACKs, OSPF, tunnel probes) get through. Sessions therefore open and then hang. Only traffic into or through aaa-1 over this line is implicated, which fits \"some users affected, others fine\".\n\nMost likely mechanism (inferred, not read from the device): the effective MTU on aaa-1 eth2 or its attached ISP segment is about 1400 instead of the 1500 in inventory, giving a usable tunnel MTU of about 1376 instead of 1476. The sending side learns the lower value, but remote senders toward aaa do not.\n\nOnset: between about 14:38:28 and 14:38:52Z.\n\nEvidence:\n1. aaa-1 eth2 rx_dropped was 0 until 14:38:52, then non-zero from the 14:38:57 sample onward (14, 13, 16, ... 1779 at 14:39:47, 1246 at 14:39:52, and still occurring at 14:40:27). aaa-2 eth2 shows 0 drops throughout.\n2. bax-1 sent about 4.2 and 3.0 Mbps (357 and 258 pps) into gre183 toward aaa-1 at 14:39:46-51, while aaa-1 gre183 received only background (about 5 pps). aaa-1 eth2 dropped 1779 + 1246 packets in the same samples, about the same count as what went missing. Flows show this was UDP from 172.16.28.10 to 172.16.2.10 with 1476-byte packets.\n3. TCP transfers into 172.16.2.10 stall. From bad-1 at 14:38:51 (1500-byte packet) and from bau-1 at 14:39:21 (1476-byte packet), only a single sampled data packet appears, with no sustained transfer.\n4. Traffic from 172.16.2.10 used 1476-byte packets at 14:38:25-28 (to aac and baa). From 14:39:03 onward it uses 1376 bytes TCP (to bab and bak) and 1352 bytes UDP (to bak), exactly 100 bytes less for TCP.\n5. aaa-1 tunnel monitors sampled (e.g. t1, t101-t115) stay up, and no MTU log messages were found.\n\nLimits: I could not read the running interface MTU (no device command access, no MTU metric), so I cannot say whether the MTU was changed on aaa-1 itself or on the ISP side. I also did not verify routing paths hop by hop for every affected pair.",
+ "recommended_actions": [
+  "On aaa-1, check the running MTU of eth2 (ip -d link show eth2) and of the gre interfaces, and compare with the intended 1500 / 1476. Check recent changes to interface or ISP settings around 14:38:30-14:38:50Z.",
+  "If eth2 is below 1500, restore it to 1500 and confirm the tunnel MTUs return to 1476.",
+  "If eth2 is correctly 1500, test the underlay with DF-bit pings of 1500 and 1400 bytes in both directions on LINE-0031, and open a case with the ISP about the reduced path MTU or receive drops.",
+  "Interim workaround if the line cannot be fixed quickly: set tunnel MTU 1376 and TCP MSS clamping (about 1336) on BOTH ends of the tunnels terminating on aaa-1, or move site aaa traffic to aaa-2 after confirming its path passes full-size packets and that return routing from remote sites also moves.",
+  "After the fix, confirm that aaa-1 eth2 rx_dropped stays at 0, that a large transfer into 172.16.2.10 completes, and ask the affected users to retest. Clear cached path MTU on hosts if packet sizes stay reduced.",
+  "Add alerting on WAN rx_dropped and a full-size DF probe to tunnel monitoring, since the current small probes did not detect this."
+ ],
+ "other_findings": "Not shown to cause this ticket, but worth separate follow-up:\n- Several tunnels have been down continuously since about 14:38:02, or since monitoring began for the two to aac-1. Examples: hq-1 to bab-2, bai-2, baq-2 and aac-1 (t15); hq-2 to aab-1, bac-1, bae-2, bah-1, bam-1, bau-2 and aac-1 (t16); aab-2 to bac-1, ban-2, bao-2, bar-2, bas-1, bau-1, bau-2 and baw-1; aab-1 alerts toward bak-2, bam-2, ban-2 and bas-2. Their alerts are still open.\n- bag-2 and baj-2 WAN lines drop all probes and tunnels periodically, about every 45 s for 10-15 s.\n- bak-2 shows intermittent 33-100% tunnel loss, with t222 to aab-1 at 100%.\n- A fleet-wide restart of FRR and keepalived with VRRP re-election was seen around 14:37:20-14:37:45 on the hq/aa/ba gateways checked. The role-change alerts are already cancelled.\n- hq-1 logged eth2 brownouts (up to 8% loss, about 700 ms RTT) at 14:30-14:35, before that restart, with no failover because the member is outage-only.\n- Many devices log nf_conntrack table full, DHCP no free leases and OSPF over-advertised route warnings. These are widespread and not tied to this onset.\n- Separate ISP outage and flapping alerts exist, e.g. eue-1 eth2 (open) and sow-1.",
+ "confidence": 0.9,
+ "submitted_at": 1796398011.3968518,
+ "tool_calls_before": 51,
+ "profile": [
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

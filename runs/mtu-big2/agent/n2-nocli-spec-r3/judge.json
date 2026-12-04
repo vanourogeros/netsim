@@ -1,0 +1,50 @@
+{
+ "session": "n2-nocli-spec-r3",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "Full-size packets arriving on the WAN interface of aaa-1 (eth2, LINE-0031, 198.18.3.2) are being dropped... downloads into the site hang... Small packets (ICMP of 84 bytes, TCP ACKs) get through"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "aaa-1, the active gateway at aaa, is dropping full-size packets arriving on its WAN port (eth2, LINE-0031)... aaa-1 eth2 rx_dropped rises with inbound bulk transfers"
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Still ongoing at 14:40:29 UTC. aaa-1 was still dropping inbound packets in the latest samples."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": ""
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports an ongoing, size-dependent receive drop localised to aaa-1 eth2, offers MTU as an explicitly inferred cause, and blames no decoy events."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.024256
+}

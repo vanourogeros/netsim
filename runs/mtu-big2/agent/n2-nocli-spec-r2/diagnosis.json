@@ -1,0 +1,26 @@
+{
+ "status": "ONGOING at 14:40:29Z. aaa-1 eth2 was still dropping inbound packets in the latest polls (14:40:12-14:40:27: 14, 29, 4 and 14 rx_dropped). Nothing in the telemetry shows a fix. Small packets and line probes still pass (all up on aaa-1), so ping and monitoring look healthy.",
+ "diagnosis": "MTU black hole on the WAN side of aaa-1 (the active VRRP gateway for site aaa), interface eth2, ISP line LINE-0031. The running MTU appears to have been lowered from the inventoried 1500 to about 1400. aaa-1 silently discards larger inbound packets on receipt, so full-size GRE packets from HQ and other sites never arrive. Onset is between about 14:38:28Z and 14:38:57Z.\n\nEvidence:\n(1) Inbound drops match lost traffic. bax-1 sent a large-packet UDP transfer to 172.16.2.10:5201 at about 14:39:42-49 (bax-1 gre183 tx 357 and 258 pps). aaa-1 eth2 rx_dropped rose by 1779 + 1246 = 3025 in the same window, which matches the volume sent above background. aaa-1 gre183 received only background traffic.\n(2) Inbound TCP transfers stall. Single full-size segments are sampled leaving the sender (bad-1 at 14:38:51, 1500 B; bau-1 at 14:39:21, 1476 B), with no bulk flow following. aaa-1 eth2 shows small recurring rx_dropped bursts consistent with retransmissions, starting in the 14:38:57 poll and again at 14:39:22-32 and 14:40:12-27.\n(3) Outbound packet size shrank. Uploads from aaa used 1476-byte inner packets up to 14:38:28 (to aac-1 and baa-1). From 14:39:03 they use 1376 bytes (to bab-1 and bak-1). 1376 + 24 bytes of GRE overhead = 1400, so the 1400 figure is inferred from this. The sender side adapts, which is why uploads still work. Small tx_errors (7) on aaa-1 gre105 and gre137 at the start of uploads are consistent with this.\n(4) aaa-2 eth2 shows no rx_dropped, though it carries only light traffic, so it has not been tested with large inbound packets. eth2 rx_errors on aaa-1 are zero.\n\nLimits: no MTU metric, no log of an MTU change and no command access to the router, so the running MTU value and who or what changed it are unconfirmed. An ingress length filter on aaa-1 eth2 would look similar for the drops, though it would explain the smaller upload packets less well. The inventory still shows eth2 MTU 1500 and tunnel MTU 1476. The central FRR/VRRP config does not cover interface MTU.",
+ "recommended_actions": [
+  "On aaa-1 run `ip -d link show eth2` and `ip -s link show eth2`; also check `tc filter show dev eth2 ingress` and the firewall for any length-based drop.",
+  "If eth2 MTU is below 1500, restore it to 1500 and make it persistent. Check recent changes or automation on aaa-1 around 14:38Z.",
+  "Clear cached path MTU on aaa-1 and affected LAN hosts (e.g. `ip route flush cache`) so uploads return to 1476 bytes.",
+  "Verify with a DF ping of inner size 1476 (`ping -M do -s 1448`) from HQ to 172.16.2.10, then a real download, and confirm eth2 rx_dropped stops rising.",
+  "If the fix is delayed, fail VRRP over to aaa-2 (LINE-0041), after checking that large inbound packets pass there; aaa-2 has logged eth2 brownouts.",
+  "If aaa-1 eth2 really is at 1500 with no filter, escalate to the ISP for LINE-0031 and capture on eth2.",
+  "Add monitoring for interface MTU drift against inventory, and a full-size DF probe through the tunnels."
+ ],
+ "other_findings": "Not shown to be related to this ticket: many open 'WAN tunnel down' alerts around 14:39:32-14:40:07, including all aaa, aab and HQ tunnels to bag-2 and baj-2 (looks like a problem at those remote gateways) and others involving hq-1, hq-2, aab-1 and aab-2; these need their own check. aaa-2 logs eth2 brownouts (loss 4-8%). aaa-1 and aaa-2 log intermittent conntrack table full, DHCP 'no free leases', /var/log above 80% and NTP offset warnings. VRRP role changes and service restarts around 14:37-14:38 happened before the onset. An open ISP outage alert exists on eue-1 eth2.",
+ "confidence": 0.9,
+ "submitted_at": 1796397968.113474,
+ "tool_calls_before": 39,
+ "profile": [
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

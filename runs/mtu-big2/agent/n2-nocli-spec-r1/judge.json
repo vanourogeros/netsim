@@ -1,0 +1,50 @@
+{
+ "session": "n2-nocli-spec-r1",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "Large packets arriving at site aaa are being dropped on ingress... Small packets get through, so this is a size-dependent black hole in the inbound direction only."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "large packets coming into aaa are being dropped on **aaa-1 eth2**, the WAN port of the active gateway... aaa-1 eth2 `rx_dropped` was 1,779 and 1,246 in the matching samples."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Treat it as **still ongoing**."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": ""
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports an ongoing, size-dependent inbound drop localised to aaa-1 eth2 rx, treats the inventory MTU only as the intended value, and lists other events as side findings without blaming them."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.022661999999999998
+}

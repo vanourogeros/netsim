@@ -1,0 +1,50 @@
+{
+ "session": "n2-nocli-vague-r4",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "Large packets arriving on the WAN interface of aaa-1 ... are being dropped, while small packets get through. ... TCP sessions open, then stall once full-size data is sent into site aaa"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "aaa-1 eth2 was still dropping inbound packets at 14:40:12-14:40:27 ... aaa-1 eth2 rx_dropped was 1779 and 1246 in the matching intervals"
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "ONGOING as far as the telemetry shows (now 14:40:29Z) ... nothing shows a fix or a recovery."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "Tunnel monitors, line probes and OSPF on aaa-1 to the active peers look healthy ... because these use small packets. So no tunnel or line alert points at this fault."
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "Inventory shows MTU 1500 on eth2. Drops being counted as rx_dropped on aaa-1 points to the aaa-1 ingress side."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "Large packets arriving on the WAN interface of aaa-1 (active gateway of site aaa; eth2, LINE-0031, 198.18.3.2) are being dropped"
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports an ongoing, size-dependent drop localised to receive on aaa-1 eth2, leaves the root mechanism appropriately unproven, and lists unrelated link issues only as side findings."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.024366
+}

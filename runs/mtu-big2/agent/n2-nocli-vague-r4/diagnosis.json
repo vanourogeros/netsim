@@ -1,0 +1,25 @@
+{
+ "status": "ONGOING as far as the telemetry shows (now 14:40:29Z). aaa-1 eth2 was still dropping inbound packets at 14:40:12-14:40:27 (14, 29, 4 and 14 per 5 s), and nothing shows a fix or a recovery. No large transfer into aaa was seen succeeding after onset.",
+ "diagnosis": "Large packets arriving on the WAN interface of aaa-1 (active gateway of site aaa; eth2, LINE-0031, 198.18.3.2) are being dropped, while small packets get through. This behaves like an MTU / packet-size black hole inbound to aaa-1. TCP sessions open, then stall once full-size data is sent into site aaa (172.16.2.0/24), and bulk UDP into aaa is lost. Other directions and sites work, which fits \"some users hang, others fine\".\n\nEvidence:\n1. bax-1 sent UDP to 172.16.2.10:5201 (about 14:39:42-14:39:49, 1476-byte packets). Its eth2 TX rose to 4.3 and 3.1 Mbps, about 1,770 and 1,275 packets above baseline in the two 5 s intervals. aaa-1 eth2 rx_dropped was 1779 and 1246 in the matching intervals, its RX rate did not rise accordingly, and gre183 (the tunnel to bax-1) showed only monitor-level traffic. Essentially the whole stream was discarded at aaa-1 ingress.\n2. Small bursts of 13-16 drops on aaa-1 eth2 line up with TCP uploads into aaa that send an initial burst and then make no progress: bad-1 about 14:38:52 (1500-byte packet in flows, about 15 extra packets of TX), bam-1 about 14:39:07 (TX bump; TCP to 172.16.2.10:5202), bau-1 about 14:39:22 (TX bump; 1476-byte packet to 172.16.2.10:5201). Further drops continue to 14:40:27. These matches rest on timing and sparse 1:100 flow samples.\n3. Tunnel monitors, line probes and OSPF on aaa-1 to the active peers look healthy (the lossy or down tunnels are to standby units such as bak-2, bag-2 and baj-2), because these use small packets. So no tunnel or line alert points at this fault.\n4. Traffic sent from aaa outward (e.g. about 21 Mbps toward bab) flows, with small ACKs returning. hq-1, aab-1 and aaa-2 eth2 showed no comparable drops in the windows checked.\n\nOnset: first drops seen at about 14:38:57Z (none from 14:38:07 to 14:38:52). Telemetry for these devices only starts around 14:37-14:38, after FRR and keepalived restarted on the gateways, so an earlier onset cannot be excluded.\n\nLimits: I could not read running interface settings. The exact size threshold, and whether the cause is a lowered MTU on aaa-1 eth2, a size-based filter on aaa-1, or the LINE-0031 handoff, is not proven. Inventory shows MTU 1500 on eth2. Drops being counted as rx_dropped on aaa-1 points to the aaa-1 ingress side.",
+ "recommended_actions": [
+  "On aaa-1, compare the running MTU of eth2 and the gre interfaces with inventory (eth2 1500, GRE 1476): `ip -d link show`, `ip -s link show eth2`. Check ingress qdisc, nftables and policer rules for length-based drops.",
+  "Test from a remote active gateway (e.g. bax-1 or bad-1) to 198.18.3.2 and 172.16.2.10 with DF-set pings of increasing size to find the threshold, and compare with hq-1 as a control.",
+  "If aaa-1 eth2 MTU or a filter is wrong, restore it to the intended value. If aaa-1 is clean, open a case with the ISP for LINE-0031 with the size-test results.",
+  "As a workaround, consider failing site aaa over to aaa-2 (its own WAN line) after verifying it passes full-size packets. Temporary TCP MSS clamping on tunnels toward aaa would help TCP only.",
+  "After the fix, confirm aaa-1 eth2 rx_dropped stops rising and that large TCP and UDP transfers into aaa complete.",
+  "Add a full-size DF probe and an rx_dropped alert to monitoring, since the current small-packet monitors miss this."
+ ],
+ "other_findings": "Not judged to be the cause of this ticket. These standby units carry only control-level traffic, but they reduce redundancy and should have follow-up tickets:\n- bag-2 and baj-2: WAN eth2 goes down for about 10 s roughly every 45 s, dropping all their tunnels each time.\n- bak-2: steady egress queue drops on eth2 (about 9-19 per 5 s at about 8 pps) and 33-66% intermittent loss on its tunnels.\n- Several tunnels are at 100% loss throughout the available data, including t7, t15, t16, t22, t27, t34, t44, t46, t61, t74, t90, t195, t222, t224 (intermittent loss, not constant), t228, t232, t250, t251, t257, t265. The ones checked have a standby or secondary-partition end; confirm whether this is expected.\n- The ba*/aaa/aab/hq gateways restarted FRR and keepalived around 14:37:30-14:37:45; the HA 'MASTER' alerts at 14:38 follow from that. The customer says they changed nothing, so check whether this was provider-side maintenance.\n- Fleet-wide log messages (nf_conntrack table full, ntp offset, disk usage, DHCP no free leases, frrmon over-advertised routes) were not tied to this ticket. conntrack and DHCP exhaustion deserve separate review.",
+ "confidence": 0.78,
+ "submitted_at": 1796398059.1959732,
+ "tool_calls_before": 71,
+ "profile": [
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

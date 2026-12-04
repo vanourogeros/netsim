@@ -1,0 +1,50 @@
+{
+ "session": "n2-nocli-vague-r1",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "aaa-1 ... eth2, LINE-0031, drops full-size packets coming in. Small packets still get through, so connections open and then hang."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "aaa-1 eth2 rx_dropped was 0 until 14:38:52, then non-zero from the 14:38:57 sample onward"
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "The problem is still ongoing as of 14:40:29Z, and no alert has fired for it."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": ""
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports an ongoing size-dependent drop localised to aaa-1 eth2 receive, labels the MTU mechanism as inferred, and lists other events as side findings not shown to cause the ticket."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.023753999999999997
+}

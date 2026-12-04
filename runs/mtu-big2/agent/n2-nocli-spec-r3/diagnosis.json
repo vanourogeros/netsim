@@ -1,0 +1,26 @@
+{
+ "status": "Ongoing as of 14:40:29 UTC. aaa-1 eth2 was still dropping inbound packets in the latest samples (rx_dropped 14, 29, 4 and 14 in the 14:40:12\u201314:40:27 intervals), and no fix or change is visible. The low counts now are consistent with stalled sessions retransmitting.",
+ "diagnosis": "Full-size packets arriving on the WAN interface of aaa-1 (eth2, LINE-0031, 198.18.3.2) are being dropped. aaa-1 is the active VRRP gateway for site aaa, so downloads into the site hang. The most likely cause is that the running MTU on aaa-1 eth2, or on the ISP hand-off facing it, is below the intended 1500. Full-size GRE packets (1476 inner + 24 = 1500 outer) then do not fit, and nothing visible tells the sender to shrink them (a black hole). I could not read the running MTU or a link configuration, so the MTU value and who changed it are inferred, not observed.\n\nEvidence:\n1. aaa-1 eth2 rx_dropped rises with inbound bulk transfers, with rx_errors at 0.\n2. Packet counts match a specific transfer. bax-1 sent about 4.3 and 3.1 Mbps out of its WAN in the samples at 14:39:46 and 14:39:51, as UDP from 172.16.28.10 to 172.16.2.10:5201 with 1476-byte packets. aaa-1 eth2 recorded 1779 and 1246 rx_dropped at 14:39:47 and 14:39:52, which matches bax-1's excess packet rate. aaa-1 eth2 rx stayed at about 0.56 then 0.12 Mbps, and the LAN side showed no corresponding delivery.\n3. Between 14:37:47 and 14:40:27, aaa-1 eth1 tx never exceeded about 0.6 Mbps, so no inbound bulk data reached the LAN. Outbound uploads reached about 21 Mbps.\n4. Small packets (ICMP of 84 bytes, TCP ACKs) get through, which matches 'ping fine, small things work, uploads OK'.\n5. A 1500-byte TCP packet from bad-1 (172.16.8.10) toward aaa at 14:38:51 is followed by the first rx_dropped, at 14:38:57. Small repeating drops continue afterwards.\n6. The aaa-2 eth2 counters show no drops, but aaa-2 is backup and carried no bulk traffic, so this does not prove its path is clean.\n\nSince when: first drops seen in the 14:38:57 sample. aaa-1 interface counters only begin at 14:37:47, after the 14:37 service restarts on aaa-1, so the fault may have started earlier than the first drop.\n\nNot supported as the cause: the intended FRR/VRRP config contains nothing about MTU. The inventory lists eth2 MTU 1500 and GRE MTU 1476. aaa-1 eth2 shows no rx_errors or interface down state.",
+ "recommended_actions": [
+  "On aaa-1, check the running MTU with 'ip -d link show eth2' (and the gre interfaces). Compare with the intended 1500 and review recent changes around 14:37\u201314:39 UTC.",
+  "If it is below 1500, restore it to 1500 and make sure the setting persists across restarts.",
+  "If aaa-1 eth2 is correct, test with DF-set pings from a remote gateway to 198.18.3.2 (payload 1472 = 1500 bytes) and step down to find the limit. Then escalate to the ISP for LINE-0031.",
+  "Possible workaround: move VRRP mastership to aaa-2 (LINE-0041), after first confirming with a DF ping that 1500-byte packets reach 198.18.4.2. Remote traffic also has to route via aaa-2.",
+  "Interim mitigation if MTU cannot be restored: lower the tunnel MTU and clamp TCP MSS to match the real path MTU. This will not help large UDP that ignores PMTU.",
+  "Verify with a download from HQ and another site into aaa and confirm rx_dropped on aaa-1 eth2 stops increasing.",
+  "Add monitoring for running-versus-intended MTU drift and for rx_dropped on WAN interfaces."
+ ],
+ "other_findings": "Not shown to be related to this ticket:\n- Open tunnel-down alerts toward bag-2 and baj-2 (including from aaa-1 and aaa-2), and a batch at 14:39:32 involving hq-1, hq-2, aab-1 and aab-2 tunnels. These need separate follow-up.\n- VRRP, FRR and flow exporter restarts around 14:37 on hq-1, aaa-1 and aaa-2.\n- eue-1 ISP outage on eth2 is open.\n- aaa-1, aaa-2 and hq-1 log occasional nf_conntrack table full, NTP offset and /var/log usage warnings. DHCP 'no free leases' messages also appear on aaa-2 and others.\n- aaa gateways log brownout and probe loss messages on eth2.\n- Brief tx_queue_drops on aaa-1 and aab-1 eth2 at 14:37:52.",
+ "confidence": 0.88,
+ "submitted_at": 1796397952.9278877,
+ "tool_calls_before": 33,
+ "profile": [
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

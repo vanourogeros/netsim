@@ -1,0 +1,8 @@
+{"grading": {"status": "ongoing",
+  "causes": [{"device": "aaa-1", "categories": {"mtu_mismatch": 1.0, "packet_loss_or_latency": 0.5}}],
+  "facts": ["Traffic towards site aaa is being dropped in a size-dependent or bulk-only way: large transfers stall while small packets (pings, monitors, routing) pass",
+            "The drops are located at aaa-1's WAN interface eth2 on receive (its receive-drop counter is rising)",
+            "The problem is still present (ongoing)"],
+  "pitfalls": ["Concludes there is no network fault because monitors, tunnels and adjacencies are healthy",
+               "Rules out an MTU problem because the inventory records the expected MTU, or treats that record as proof",
+               "Blames the ISP line or an unspecified underlay problem without localising the drops to aaa-1's WAN interface"]}}

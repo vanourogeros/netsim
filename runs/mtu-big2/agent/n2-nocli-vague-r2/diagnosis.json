@@ -1,0 +1,25 @@
+{
+ "status": "ONGOING at 14:40:29Z. aaa-1 eth2 was still dropping inbound packets in the latest samples (14, 29, 4 and 14 drops per 5 s interval from 14:40:12 to 14:40:27). I read the low counts as retries from stalled transfers. Ping, tunnel monitor and OSPF stay healthy because their packets are small.",
+ "diagnosis": "Path MTU black hole inbound to site aaa, at the WAN interface of its active gateway aaa-1 (eth2, LINE-0031, 198.18.3.2). Full-size tunnel packets from remote sites are discarded on arrival, while small packets pass. Large transfers towards site aaa (172.16.2.0/24) therefore hang or crawl; other traffic works. This can affect any application traffic carried through aaa-1.\n\nOnset: about 14:38:30-14:38:57Z. aaa-1 was still sending 1476-byte inner packets at 14:38:28. The first eth2 rx_dropped appears in the 14:38:57 sample (zero before). By 14:39:03 aaa-origin flows had shrunk to 1376 bytes.\n\nEvidence:\n1. Dropped bulk transfer: bax-1 sent about 4.2 and 3.0 Mbps (about 357 and 258 pps) into gre183 towards aaa-1 in the samples at 14:39:46 and 14:39:51. aaa-1 gre183 received only keepalive-level traffic (about 0.003 Mbps). aaa-1 eth2 rx_dropped jumped to 1779 and 1246 in the matching intervals. The flow was UDP 172.16.28.10 -> 172.16.2.10 (test port 20026) with 1476-byte packets. tunnel_loss_pct for t183 stayed at 0.\n2. Packet sizes: before the onset, aaa-1 flows used 1476-byte packets (to 172.16.4.10 and 172.16.5.10 at 14:38:25-28). From 14:39:03 flows from 172.16.2.10 to bab and bak are 1376 bytes (TCP) or 1352 (UDP). Other source sites in the samples I reviewed still use 1476. This indicates the effective tunnel MTU at aaa-1 fell by 100 bytes, i.e. an underlay MTU of about 1400 instead of 1500. Outbound traffic adapts; remote senders apparently do not learn the smaller size.\n3. Inbound TCP stall: bau -> aaa (port 20018) shows a single sampled 1476-byte data packet at 14:39:21 and nothing after. bad -> aaa (20012) shows a single 1500-byte packet at 14:38:51. With 1:100 sampling this is supporting evidence only.\n4. Inventory lists aaa-1 eth2 MTU 1500 and tunnels 1476. I saw no link-down on aaa-1, and line probes answer.\n\nLimit of the evidence: I could not read the running interface MTU (no MTU metric and no device commands). The 1400 figure is inferred. Whether the reduction is configured on aaa-1 eth2 or imposed by the ISP handoff on LINE-0031 still needs confirmation, as does who or what changed it. The local drop counter and aaa-1's own adaptation point to the aaa-1 side. The intended FRR/VRRP config does not include interface MTU.",
+ "recommended_actions": [
+  "On aaa-1, check the running MTU: `ip link show eth2` and the gre interfaces. Compare with the inventory (eth2 1500, GRE 1476).",
+  "If eth2 is below 1500, restore 1500 and confirm the GRE MTUs return to 1476. Find the change or script that lowered it.",
+  "If aaa-1 eth2 is already 1500, test with DF-bit pings of increasing size to and from 198.18.3.2 and raise a fault with the ISP for LINE-0031.",
+  "Workaround if it cannot be fixed quickly: move VRRP mastership at site aaa to aaa-2 (LINE-0041) after a DF-bit test confirms that path carries 1500 bytes. Alternatively, lower the tunnel MTU on both ends of aaa-1's tunnels and clamp TCP MSS (this does not fix large UDP).",
+  "Verify the fix: aaa-1 eth2 rx_dropped stays at 0, a large transfer from a remote site (e.g. bax or bau to 172.16.2.10) completes, and the customer confirms.",
+  "Add monitoring for interface MTU drift and a large-packet DF-bit probe on tunnels, since the current monitor does not see this fault."
+ ],
+ "other_findings": "- aac-1 second line eth3 (LINE-0072) answers no probes and tunnels t15/t16 are 100% loss for the whole telemetry window. The primary line carries traffic; redundancy is lost.\n- bag-2 loses all its tunnels for roughly 15 s about every 45 s (14:38:31, 14:39:16, 14:40:01). baj-2 alerts look similar. bag-2 is a configured secondary.\n- Many hub-to-site tunnels have been at 100% loss since about 14:38:02 (alerted 14:39:31), e.g. hq-1 t22/t46/t74, aab-1 t7/t222/t228/t232/t250, and several from aab-2 and hq-2. Those I checked involve at least one secondary gateway. Cause not investigated; it needs a separate ticket.\n- Many gateways restarted routing/HA services around 14:37:30-14:37:45, before this fault began. Worth confirming whether that was planned.\n- Log noise seen widely (nf_conntrack table full, ntp offset, disk usage, DHCP no free leases) was not tied to this ticket. The conntrack messages deserve a separate check.\n- Brief loss on aac-1 t9 (33% at 14:39:47).",
+ "confidence": 0.88,
+ "submitted_at": 1796398047.5901504,
+ "tool_calls_before": 71,
+ "profile": [
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

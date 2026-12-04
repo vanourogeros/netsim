@@ -1,0 +1,50 @@
+{
+ "session": "n2-nocli-spec-r2",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "Its WAN interface is silently dropping large inbound packets... Small traffic passes: this is why ping and the line probes look healthy."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "aaa-1 eth2 rx_dropped rose by 1779 + 1246 = 3025 in the same window; aaa-1 silently discards larger inbound packets on receipt"
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "The site aaa transfer hangs are most likely an MTU black hole on `aaa-1` eth2 (LINE-0031), and it is still happening"
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": ""
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports an ongoing size-dependent inbound drop localised to aaa-1 eth2, hedges the inferred MTU cause, and keeps unrelated alerts as side findings."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.021444
+}

@@ -1,0 +1,25 @@
+{
+ "status": "Treat as ONGOING. No fix or recovery is visible. aaa-1 eth2 was still dropping inbound packets in the latest samples (14:40:12-14:40:27: 14, 29, 4 and 14 drops per 5 s). This pattern fits stalled TCP sessions retransmitting. The last high-rate inbound test, bax to aaa at about 14:39:42-49, lost its large packets, and nothing since shows large packets getting in.",
+ "diagnosis": "Large packets arriving at site aaa are being dropped on ingress at the WAN interface of the active gateway: aaa-1 eth2 (LINE-0031, 198.18.3.2, ISP router 198.18.3.1). Small packets get through, so this is a size-dependent black hole in the inbound direction only.\n\nEvidence:\n1. Sender and receiver counters match. bax-1 sent to aaa over gre183/eth2 at 4.16 Mbps and 357 pps (sample 14:39:46.8), then 2.98 Mbps and 258 pps (14:39:51.8). That is about 1,785 and 1,290 packets per 5 s. aaa-1 eth2 rx_dropped was 1,779 (14:39:47) and 1,246 (14:39:52).\n2. The data never got further. aaa-1 eth2 rx stayed at 0.56 Mbps or less in those samples, and gre183 rx stayed at idle level during the bax transfer (14:39:47 sample). bax-1 flow records show UDP to 172.16.2.10:5201 with 1476-byte packets.\n3. Smaller drop bursts (about 1-29 per 5 s) recur from the 14:38:57 sample onwards. They coincide with TCP transfers into aaa (bad-1 at 14:38:51 with 1500-byte packets, bau-1 at 14:39:21 with 1476-byte packets) and fit retransmissions of stalled sessions.\n4. The outbound direction works: aaa-1 eth2 tx reached about 21.7 Mbps with large packets (eth1 rx matched). This agrees with \"uploads OK\". Ping (84 bytes) and small GRE packets (about 108 bytes) are received normally, and line probes on eth2 are up.\n5. aaa-1 eth2 shows no rx_errors or tx drops of note during the failing transfer. aaa-2 eth2 shows no rx_dropped in the last 3 minutes, but it carries only background traffic.\n\nMost likely mechanism (inferred, not directly observed): the running receive MTU on aaa-1 eth2 is lower than the intended 1500, or a size-based ingress drop/filter exists on that interface. I could not read the running MTU or filters; the inventory MTU of 1500 is the intended value only. I found no MTU or fragmentation log message and no alert for this. The exact size threshold is unknown: it lies somewhere above the small packets that pass and at or below about 1500 bytes outer.\n\nSince when: first drops are in the 14:38:52-14:38:57 sample. The counters I have start at 14:37:47, shortly after the 14:37 service restarts and VRRP transition (aaa-1 became master at 14:37:43). I saw no large inbound transfer before about 14:38:51, so the fault may have started earlier. A link to the restart is possible but not shown.",
+ "recommended_actions": [
+  "On aaa-1, check the running MTU of eth2 (ip -d link show eth2) against the intended 1500, and check for ingress tc, nftables or iptables rules that drop by length. Restore MTU 1500 or remove the rule.",
+  "If aaa-1 eth2 is configured correctly, open a case with the ISP for LINE-0031 about inbound full-size packets. Test with DF-set pings of increasing size from HQ or another site to 198.18.3.2 to find the threshold, and capture on aaa-1 eth2.",
+  "Workaround if the fix is delayed: move aaa traffic to aaa-2 (LINE-0041), covering both VRRP mastership and the inbound routing from remote sites. First verify with DF-set full-size pings to 198.18.4.2 and through its tunnels, since aaa-2's large-packet path is untested.",
+  "Temporary mitigation only: clamp TCP MSS on aaa's tunnels once the threshold is known. This does not help large UDP.",
+  "After the fix, repeat downloads into aaa from HQ and at least one other site, and confirm aaa-1 eth2 rx_dropped stops rising.",
+  "Add monitoring for interface rx_dropped and running-versus-intended MTU drift."
+ ],
+ "other_findings": "- Tunnels to bag-2 (14:40:02) and baj-2 (14:40:07), including those from aaa-1 and aaa-2, are reported down and open. A separate batch of tunnel-down alerts at 14:39:32 involves hq, aab and other sites. I did not investigate these. They do not explain the drops matched on the bax-1 to aaa-1 path.\n- VRRP master changes at about 14:37-14:38 on many sites coincide with service restarts. Those alerts are marked resolved.\n- Intermittent 'nf_conntrack: table full' messages on aaa-1, aaa-2 and hq-1.\n- Disk usage warnings on /var/log (aaa-1, aaa-2, hq-1), NTP offset health-check messages, and DHCP 'no free leases' messages on aaa-1 and aaa-2.\n- Intermittent brownout and probe-loss log lines, for example on aaa-2 and hq-1 eth2.\n- aaa-1 and aaa-2 logs show softflowd exporting to differing collector addresses (10.250.0.1 and 192.168.250.1). Worth a check.\n- I saw no HQ-to-aaa bulk transfer in the flow samples; the direct evidence comes from other sites sending to aaa.",
+ "confidence": 0.85,
+ "submitted_at": 1796397964.3809433,
+ "tool_calls_before": 39,
+ "profile": [
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}
