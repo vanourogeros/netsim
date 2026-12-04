@@ -1,0 +1,50 @@
+{
+ "session": "big-spec-r2",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "all 26 aaa-1 neighbours are in ExStart (state 5). hq-1 shows aaa-1 in Exchange (6), while its other neighbours are Full. aab-1 and baa-1 show aaa-1 in ExStart... OSPF over the SD-WAN GRE tunnels never re-established after the power cycle"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "The tunnels are up, hellos and packets flow both ways on gre1 with no errors, and neighbours are seen. The failure is in database exchange only."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Site aaa unreachable from HQ: still ongoing at 10:53:07 UTC"
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "aaa-2 is not currently a backup path. It has no OSPF neighbours, which is expected for a standby"
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "The tunnels are up, hellos and packets flow both ways on gre1 with no errors"
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer states all three required facts and blames no decoys; its inferred, explicitly unconfirmed MTU mismatch on aaa-1's GRE interfaces is a hypothesis about OSPF database exchange rather than a claim of tunnel or underlay failure, and the ISP line is not explicitly discussed."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.029424
+}

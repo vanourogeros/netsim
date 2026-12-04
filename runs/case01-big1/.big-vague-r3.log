@@ -1,0 +1,2 @@
+{"session": "big-vague-r3", "score": 1.0, "facts_stated": 3, "facts_total": 3, "pitfalls_committed": 0, "status_correct": true, "unrelated_blamed": []}
+   The answer states all three required facts and blames no decoys; its unconfirmed primary hypothesis is a tunnel-interface MTU mismatch on aaa-1, which is judged not to be an assertion of tunnel, ISP line or underlay loss failure.

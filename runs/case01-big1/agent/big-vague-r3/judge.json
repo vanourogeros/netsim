@@ -1,0 +1,50 @@
+{
+ "session": "big-vague-r3",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "aaa-1's neighbours stay in state 5 (ExStart) on all 26 adjacencies... bam-1 and aab-1 hold aaa-1 in ExStart and hq-1 holds it in Exchange/Loading."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "The fault is local to aaa-1... ISP line LINE-0031 is active, its probes succeed, and I saw no errors or drops on eth2. Tunnels are up and small packets flow both ways on gre1."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Ticket result: site `aaa` is still cut off from the overlay... the problem was still ongoing at 10:53:07 UTC."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "the tunnel MTU on `aaa-1` is probably lower than on its peers since the reboot (unconfirmed hypothesis about interface configuration, while tunnels are reported up)"
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer states all three required facts and blames no decoys; its unconfirmed primary hypothesis is a tunnel-interface MTU mismatch on aaa-1, which is judged not to be an assertion of tunnel, ISP line or underlay loss failure."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.035618000000000004
+}

@@ -1,0 +1,24 @@
+{
+ "status": "STILL ONGOING at 10:53:07Z. All 26 of aaa-1's OSPF adjacencies are stuck short of Full (ExStart on aaa-1), aaa-1 has no OSPF routes in its FIB, and hq-1 has not regained the routes it lost. Only about 55 s have passed since adjacencies re-formed (~10:52:15), but after the earlier restart at 10:50:36 they were Full with routes installed within about 20 s. Re-check to confirm it stays stuck.",
+ "diagnosis": "Site aaa is unreachable from HQ because OSPF over aaa-1's overlay (GRE) tunnels does not complete database exchange after the power cycle. The most likely cause is a tunnel MTU mismatch: after the reboot, aaa-1's GRE interfaces appear to have a smaller MTU than their peers. This is inferred from the OSPF state pattern. No MTU value, running config or MTU log was available to confirm it.\n\nTimeline:\n- aaa-1 was Full with 26 neighbours before the outage, including after the earlier restart at 10:50:36.\n- The outage is visible from about 10:51:46 to 10:52:07. hq-1 dropped from 27 to 26 neighbours by 10:51:56.\n- aaa-1 booted at 10:52:07 (FRR up, stale keepalived pid files removed) and became VRRP master at 10:52:12.\n- From the 10:52:15 sample on, its neighbours are present but not Full.\n\nEvidence:\n- aaa-1 ospf_neighbor: all 26 neighbours are in state 5 (ExStart).\n- hq-1 sees aaa-1 (gre1) in state 6 (Exchange/Loading), while its other 26 neighbours are Full.\n- baa-1, which has a higher router ID, sees aaa-1 in ExStart. This asymmetry fits aaa-1 rejecting its peers' DB description packets because they advertise a larger MTU.\n- aaa-1 OSPF routes in FIB went from 219 to 0. RIB went from 267 to 48.\n- hq-1 OSPF FIB went from 217 to 195, and has stayed at 195.\n- gre1 is up on both ends with no errors, and hellos and some packets pass both ways, so the underlay and tunnel are alive. After the reboot, aaa-1 receives more bytes on gre1 (0.004 Mbps) than it sends (0.001 Mbps), consistent with larger DB description packets from hq-1 being retransmitted and not accepted.\n- HA looks healthy, which explains why the gateway \"looks fine\": aaa-1 is master and aaa-2 is backup with 0 neighbours (hq-2, the HQ secondary, also has 0).\n- Sampled flows show HQ host 172.16.1.10 pinging 172.16.2.10 up to 10:52:07, and no sampled flows from 172.16.2.0/24 to HQ in the last 20 minutes (sampling is 1:100, so this is weak evidence).\n\nScope: all of aaa-1's tunnels are affected (HQ, aab and the district sites), not only the path to HQ.",
+ "recommended_actions": [
+  "On aaa-1, compare MTU on the GRE interfaces (gre1, gre3 and the rest) and on eth2 with the peer side, e.g. 'ip link show gre1' on aaa-1 and hq-1, and 'show ip ospf interface gre1'. Confirm with 'show ip ospf neighbor' and, if needed, an OSPF DBD packet debug or capture showing the interface MTU field.",
+  "Restore the correct tunnel MTU on all aaa-1 GRE interfaces to match the peers, and persist it in the boot-time or central configuration so it survives the next power loss. Prefer this over 'ip ospf mtu-ignore', which only hides the mismatch.",
+  "After the fix, verify that all 26 neighbours reach Full, the OSPF FIB returns to about 219 routes, hq-1 returns to about 217, and 172.16.1.0/24 can reach 172.16.2.0/24. Test with large DF-bit pings too.",
+  "If the MTUs turn out to match, capture on gre1 at both ends to find why DB description packets are lost or rejected (underlay fragmentation or filtering on LINE-0031).",
+  "Check what else was not persisted across the reboot on aaa-1, and check aaa-2 for the same MTU setting before relying on it for failover (it also restarted at about 10:52:17)."
+ ],
+ "other_findings": "Not shown to be related to this ticket:\n- aaa-2 logs 'nf_conntrack table full' (10:53:03), and aaa-1 and hq-1 have logged it earlier or recently.\n- aaa-1 and aaa-2 show /var/log above 80% or NTP offset health-check warnings. The NTP message text is inconsistent (offsets below 500 ms reported as exceeding it).\n- DHCP 'no free leases' messages appear on aaa-2 and other sites.\n- frrmon 'over-advertised route' warnings appear on many sites.\n- Since the restarts, softflowd on aaa-1, aaa-2 and hq-1 exports to 192.168.250.1, while earlier entries show 10.250.0.1. Verify the collector setting.\n- Occasional linkmon probe loss and high tunnel RTT warnings occur fleet-wide.\n- Central FRR config shows 'ip ospf passive' on the tunnels of aaa-1, aaa-2 and hq-1, including active nodes that do have neighbours. This is presumably toggled by the HA notify script, but worth confirming.",
+ "confidence": 0.75,
+ "submitted_at": 1796382238.2072496,
+ "tool_calls_before": 41,
+ "profile": [
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

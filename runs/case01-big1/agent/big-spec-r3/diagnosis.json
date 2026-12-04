@@ -1,0 +1,24 @@
+{
+ "status": "STILL ONGOING at 10:53:07Z. About 55 s after aaa-1 restarted, all its OSPF adjacencies are still in ExStart and it has no OSPF routes in the FIB. After the earlier start at 10:50:45, adjacencies reached Full within about 5 s and routes were installed within about 10 s. The observation window since the restart is short, so re-check.",
+ "diagnosis": "Site aaa (172.16.2.0/24) is cut off because the active gateway aaa-1 cannot complete OSPF database exchange with any of its overlay neighbours after the power outage. This is an SD-WAN routing failure; the tunnels and ISP line are up.\n\nTimeline: aaa-1 was healthy from about 10:50:50 to 10:51:45 (26 neighbours, Full on gre1, 219 OSPF FIB routes). It then went down in the outage. FRR restarted at 10:52:07, and VRRP made aaa-1 master at 10:52:12. aaa-2 restarted at about 10:52:17 and is backup.\n\nEvidence since about 10:52:15:\n- aaa-1: all 26 neighbours in state 5 (ExStart). OSPF FIB routes fell from 219 to 0 and RIB routes from 267 to 48.\n- Peers' view of aaa-1: hq-1 (lower router ID) is in Exchange/Loading (6). aab-1 and baa-1 (higher router IDs) are in ExStart (5). All were Full before.\n- hq-1 lost 22 OSPF routes (FIB 217 to 195), consistent with losing the paths to or through aaa.\n- aaa-1's tunnel monitor shows all tunnels up (status 0, including t1 to hq-1 and t3 to hq-2). eth2 is up, with no errors on eth2 or gre1. OSPF packets are still passing both ways on gre1.\n- hq-1 flows show ICMP echo from 172.16.1.10 to 172.16.2.10, last sampled at 10:52:07. Many other sites also ping 172.16.2.10. No flows from aaa-1 were sampled after 10:51:46, and aaa-1 LAN tx fell to about 1 pps.\n- aaa-2 has no OSPF adjacencies as backup (the same before the outage, and also seen on aab-2), so it provides no alternative path while it is backup.\n\nMost likely cause (inferred, not directly observed): the tunnel interface MTU on aaa-1 is lower than on its peers after the reboot, for example a runtime MTU setting that was not persisted. aaa-1 then rejects every neighbour's Database Description packet and stays in ExStart. A lower-ID peer accepts aaa-1's DBD and moves to Exchange, while higher-ID peers stay in ExStart, which matches what is seen. No MTU metric, MTU log message or live router command was available, and the central config sets no MTU. Another fault that makes aaa-1 discard incoming DBD packets (such as a local filter) is not excluded.",
+ "recommended_actions": [
+  "On aaa-1, compare the MTU of gre1 and gre3 (and the other gre interfaces, plus eth2) with the peer ends on hq-1 and hq-2: `ip link show`, `show ip ospf interface`, `show ip ospf neighbor`.",
+  "Confirm with `debug ospf packet dd` or a capture on gre1, looking for the interface MTU in the DBD packets, MTU mismatch rejects and repeated DBD retransmits. If MTU matches, check local firewall rules, duplicate router ID and the running FRR config against intent.",
+  "Restore the correct tunnel MTU on aaa-1 and make it persistent so it survives a reboot. Use `ip ospf mtu-ignore` only as a temporary workaround.",
+  "If it cannot be fixed quickly, consider a controlled VRRP failover to aaa-2 after checking its tunnel MTU. It may share the same defect after its own reboot.",
+  "Verify that neighbours reach Full, that hq-1 and hq-2 learn 172.16.2.0/24, and that 172.16.1.0/24 can reach 172.16.2.10."
+ ],
+ "other_findings": "Not shown to be related to this ticket: ntp_offset health check messages and /var/log disk usage of 81-89% on aaa-1, aaa-2 and hq-1. nf_conntrack 'table full' drops on aaa-2 (10:53:03) and hq-1. aaa-2 tunnel t140 (to bak-2) has monitor status 1 (slow). Occasional linkmon probe loss. Internet scan drops on port 23. The intended FRR config shows 'ip ospf passive' on tunnels on both aaa and HQ, although adjacencies form on active gateways, presumably because the HA scripts toggle it; worth confirming in the running config.",
+ "confidence": 0.72,
+ "submitted_at": 1796382249.8665237,
+ "tool_calls_before": 54,
+ "profile": [
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

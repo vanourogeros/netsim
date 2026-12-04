@@ -1,0 +1,25 @@
+{
+ "status": "STILL ONGOING at 10:53:07Z. aaa-1 is VRRP master for 172.16.2.0/24, but all 26 of its OSPF adjacencies have been stuck in ExStart since at least 10:52:15. It has 0 OSPF routes in FIB (219 before the outage), and RIB OSPF is 48 (267 before). hq-1 and aab-1 are still missing 22 OSPF routes each. aaa-2 is up again but is VRRP backup, so it does not cover.",
+ "diagnosis": "Site aaa is cut off from the internal overlay, so users there cannot reach internal applications elsewhere, and others cannot reach anything in the aaa LAN 172.16.2.0/24.\n\nTimeline (2026-12-04 UTC):\n- About 10:51:46: both aaa gateways stopped reporting. System uptime shows both really rebooted (aaa-1 had about 107 days of uptime, aaa-2 about 44 days).\n- 10:51:50: hq-1 and aab-1 each lost 22 OSPF FIB routes (217 to 195, 219 to 197).\n- 10:52:06: aaa-1 booted. FRR started at 10:52:07 and it became VRRP master at 10:52:12.\n- 10:52:16: aaa-2 booted and stayed backup.\n\nFailure after the reboot: OSPF on aaa-1 never gets past database exchange. aaa-1 shows every neighbour in ExStart (5). hq-1 shows aaa-1 in Exchange (6), and aab-1 shows it in ExStart (5). Underlay and tunnels look healthy: line probes via LINE-0031 are up, IPsec SAs are up (46 of 46 series returned are 1), and small OSPF-rate packets flow both ways on gre1 with no interface errors or drops. Hellos therefore work, while the DBD exchange fails on all tunnels at once. This is local to aaa-1.\n\nMost likely cause (inferred, not directly verified): aaa-1 came back with a tunnel (GRE) interface MTU lower than its peers', so it rejects their database description packets. The state pattern fits this: the lower-router-ID peer (hq-1) reaches Exchange, while aaa-1 and the higher-ID peer (aab-1) stay in ExStart. Possibly a runtime MTU setting was not persisted and was lost at reboot. I had no MTU metric or on-device commands, and the central intended config has no MTU statement. Other DBD-dropping causes on aaa-1 are less likely but not excluded.\n\nThe cause of the simultaneous reboot of both gateways is unknown. I saw no logged reason; a site power event or an unannounced maintenance action should be checked.",
+ "recommended_actions": [
+  "On aaa-1, compare the running MTU of the gre interfaces (ip -d link; vtysh 'show ip ospf interface') with the matching ends on hq-1, aab-1 and baa-1; look for MTU-mismatch DBD messages with OSPF packet debugging.",
+  "Set the tunnel MTU on aaa-1 to match its peers and persist it so it survives reboot. As a temporary workaround only, 'ip ospf mtu-ignore' on the affected adjacencies.",
+  "If aaa-1 cannot be fixed quickly, consider a controlled VRRP failover to aaa-2, after first checking that its tunnel MTU is correct, since it rebooted too.",
+  "Verify afterwards: all adjacencies Full, aaa-1 OSPF FIB about 219, hq-1 about 217, and 172.16.2.10 reachable from other sites.",
+  "Find out why aaa-1 and aaa-2 rebooted at about 10:51:46 (power/PDU, hypervisor, maintenance log) and ask the customer to confirm that the affected users and applications involve site aaa.",
+  "Add alerting for OSPF adjacencies not Full on the active gateway, and for both members of an HA pair going down together."
+ ],
+ "other_findings": "These appear across many devices as background noise and I do not tie them to this ticket: frrmon 'over-advertised route(s)' messages (also seen more than 2 h earlier), nf_conntrack table full, DHCP no free leases, ntp_offset health checks (whose messages contradict their own threshold), /var/log disk warnings, IKE retransmits and tunnel RTT warnings, linkmon probe losses, and zebra nexthop errors. Some may deserve separate tickets. The standby gateways (aaa-2, hq-2) showing 0 OSPF FIB routes is consistent with passive standby behaviour. The ticket says 'since a while'; the evidence for this fault starts at about 10:51:46, roughly 70 s before the ticket was opened, and detailed telemetry around the restarts is short.",
+ "confidence": 0.75,
+ "submitted_at": 1796382271.1950629,
+ "tool_calls_before": 56,
+ "profile": [
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

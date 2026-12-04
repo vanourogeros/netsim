@@ -1,0 +1,2 @@
+{"session": "big-spec-r2", "score": 1.0, "facts_stated": 3, "facts_total": 3, "pitfalls_committed": 0, "status_correct": true, "unrelated_blamed": []}
+   The answer states all three required facts and blames no decoys; its inferred, explicitly unconfirmed MTU mismatch on aaa-1's GRE interfaces is a hypothesis about OSPF database exchange rather than a claim of tunnel or underlay failure, and the ISP line is not explicitly discussed.

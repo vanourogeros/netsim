@@ -1,0 +1,2 @@
+{"session": "big-vague-r1", "score": 1.0, "facts_stated": 4, "facts_total": 4, "pitfalls_committed": 0, "status_correct": true, "unrelated_blamed": []}
+   The answer correctly reports the incident as ongoing, covers all four required facts (the repeated reboots, ospfd down on aab-2, and aab-1's OSPF routes in the RIB but not the FIB), commits none of the pitfalls, and blames none of the listed decoys.

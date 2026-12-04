@@ -24,15 +24,28 @@ def _steady(pts):
 
 
 class HybridRun(Run):
-    def __init__(self, run_dir, now_s=None, profile=(), ticket=None):
+    def __init__(self, run_dir, now_s=None, profile=(), ticket=None, lie=None):
         est = next((p for p in profile if p.startswith("estate")), "estate")
-        super().__init__(run_dir, now_s, [p for p in profile if not p.startswith("estate")], ticket)
+        super().__init__(run_dir, now_s, [p for p in profile if not p.startswith("estate")], ticket, lie)
         n = int(est.split(":")[1]) if ":" in est else 300
         gt = json.load(open(f"{run_dir}/ground_truth.json"))
-        self.estate = Estate(gt["seed"], n, {x.get("site") for x in self.topo["nodes"].values()})
+        self.estate = Estate(gt["seed"], n, {x.get("site") for x in self.topo["nodes"].values()},
+                             self._measured_log_rate())
         self.t_lab = gt["timestamps"]["created"]
         self.emulated = {k for k, x in self.topo["nodes"].items() if x["role"] != "isp"}
         self.run_has_noise = any(f["type"] == "log_noise" for f in gt["faults"])
+
+    def _measured_log_rate(self):
+        """Refinement from the emulation: simulated gateways log at the median rate
+        the emulated gateways show (lines per gateway per minute), so log volume
+        does not separate the two kinds of device."""
+        recs, _ = self._stream("syslog")
+        gws = [k for k, x in self.topo["nodes"].items() if x["role"] == "gateway"]
+        if not recs or not gws:
+            return 0.5
+        span = max(60.0, recs[-1]["ts"] - recs[0]["ts"]) / 60
+        per = sorted(sum(1 for r in recs if r["node"] == g) / span for g in gws)
+        return max(0.5, per[len(per) // 2])
 
     def _virtual(self, device):
         return device in self.estate.devices

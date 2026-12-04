@@ -1,0 +1,55 @@
+{
+ "session": "big-vague-r3",
+ "score": 1.0,
+ "facts_stated": 4,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "ospfd on aab-2 died at 10:58:13 (watchfrr: read returned EOF). Restarts failed at 10:58:18 and 10:59:23... At 10:59:38 it was still down"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "aab-1 is not installing any OSPF routes... It shows 267 OSPF routes learned and 0 installed (\"show ip route summary\" gives OSPF 267 routes, FIB 0)"
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Ticket not resolved: don't close it as \"fine now\"... HQ and other remote sites should be unreachable over the overlay."
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "primary gateway aab-1 rebooted three times, at about 10:57:22, 10:58:02 and 10:58:42Z"
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": ""
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports the incident as ongoing, covers all four required facts (ospfd down on aab-2, OSPF routes not installed on aab-1, unresolved, repeated reboots), commits none of the pitfalls, and blames no unrelated background events."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.022344
+}

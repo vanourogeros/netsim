@@ -1,0 +1,55 @@
+{
+ "session": "big-spec-r3",
+ "score": 1.0,
+ "facts_stated": 4,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "The standby aab-2 has ospfd down (live check)"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "aab-1 shows OSPF neighbours Full but installs 0 of 267 OSPF routes in its forwarding table"
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "STILL PRESENT / not safe to close ... there is currently no healthy gateway for site aab."
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "the primary aab-1 is rebooting repeatedly... It rebooted three times, about 40 s apart."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": ""
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports the incident as ongoing, states all four required facts, avoids all pitfalls, and lists background issues only as side findings not tied to the ticket."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.021358
+}

@@ -1,0 +1,26 @@
+{
+ "status": "STILL ONGOING at the last telemetry (about 10:53:06Z). aaa-1 is VRRP master for site aaa but has 0 OSPF routes in its FIB. All 26 of its OSPF adjacencies are stuck below Full. Other gateways have not regained the routes they lost. No recovery had been seen about 50 s after the adjacencies reappeared.",
+ "diagnosis": "Site aaa (LAN 172.16.2.0/24, VIP 172.16.2.1, active gateway aaa-1) is cut off from the internal overlay.\n\nTimeline (2026-12-04 UTC):\n- ~10:51:46: aaa-1 drops out of routing. Between 10:51:45 and 10:51:56, OSPF FIB routes at other gateways fell by 22 (hq-1 217->195, bad-1 259->237, aab-1 219->197).\n- 10:52:07: aaa-1's FRR daemons all start again (watchfrr 'restart all'). Keepalived restarts at 10:52:08 and aaa-1 is VRRP master again at 10:52:12. The cause of the restart is not logged.\n- From ~10:52:15: aaa-1 sees all 26 neighbours in ExStart (state 5) and never reaches Full. The peers with higher router IDs that I queried also show ExStart (5) towards 10.255.0.3, and hq-1 (lower router ID) shows Exchange (6). aaa-1 OSPF FIB went 219->0 and RIB 267->48.\n\nImpact:\n- aaa-1 holds the LAN VIP without internal routes, so users at aaa cannot reach applications at hq or other sites.\n- Other sites still send traffic to 172.16.2.10 (sampled echo requests), and no flows sourced from 172.16.2.0/24 appear after the 10:51:46 export.\n- aaa-2 is VRRP backup with OSPF inactive (0 neighbours, normal for backups here). VRRP does not react to the routing failure, so no failover happens. aaa-2 also had its FRR and keepalived restarted at 10:52:17-18.\n- During the restart window, aaa-1 LAN ingress and WAN egress both rose to about 1.4-2.3 Mbps. This may be internal-bound traffic following the default route to the ISP, but I did not confirm it with flows.\n\nProbable root cause (inferred, not directly verified): an OSPF database-description failure on aaa-1's tunnels, most likely an MTU mismatch with aaa-1's tunnel MTU lower than its peers'. Hellos pass, and on hq-1/aaa-1 gre1 traffic arrives with no errors or drops. aaa-1 stays in ExStart while the lower-ID peer hq-1 advances to Exchange, which fits aaa-1 rejecting peers' DBD packets. No MTU metric or running configuration was available. A path or underlay problem on LINE-0031 dropping larger packets towards aaa-1 is a less likely alternative. eth2 shows up with no errors or drops.\n\nScope: I found the fault on aaa-1. The other primaries I checked still hold OSPF routes. I did not exhaustively check all 570 devices, and the ticket names no locations.",
+ "recommended_actions": [
+  "On aaa-1, compare the running MTU on gre1, gre3, gre11 to gre183 and eth2 with the peers' (ip link, 'show ip ospf interface', 'show ip ospf neighbor'), and capture OSPF DBD packets on gre1 to confirm the mismatch.",
+  "Compare aaa-1's running config with the intended config, and find what restarted FRR and keepalived on aaa-1 at about 10:51:46-10:52:08 and on aaa-2 at 10:52:17 (change, automation or reboot).",
+  "Restore the correct tunnel/WAN MTU on aaa-1. Use 'ip ospf mtu-ignore' only as a temporary workaround, because large packets may still fail.",
+  "If aaa-1 cannot be fixed quickly, move the VIP to aaa-2 (stop keepalived or lower priority on aaa-1), after checking that aaa-2 has the correct MTU and that its OSPF activates and reaches Full.",
+  "Verify that all adjacencies are Full, the aaa-1 OSPF FIB is back to about 219 routes, other gateways regain the 22 routes, and users at aaa can reach the applications.",
+  "Add VRRP tracking of OSPF adjacency/route health, and alert on neighbours stuck below Full.",
+  "Check with the customer which locations and applications are affected, to confirm they match site aaa."
+ ],
+ "other_findings": "These appear across many devices and I did not tie any of them to this ticket: 'ospf consistency: over-advertised routes' (also present more than 2 h earlier), nf_conntrack table full, DHCP 'no free leases' (including on aaa-2), NTP offset and disk usage warnings, tunnel RTT warnings, IKE retransmits, 'Network is unreachable' socket errors and ISP probe losses. The FRR/VRRP starts at about 10:50:35-47 happened across hq, aa* and ba* devices and routes converged afterwards. The central config marks tunnels 'ip ospf passive' even on active gateways that have neighbours, so intended and running config appear to differ by HA role.",
+ "confidence": 0.8,
+ "submitted_at": 1796382281.7900841,
+ "tool_calls_before": 56,
+ "profile": [
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

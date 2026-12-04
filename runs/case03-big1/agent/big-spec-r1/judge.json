@@ -1,0 +1,55 @@
+{
+ "session": "big-spec-r1",
+ "score": 1.0,
+ "facts_stated": 4,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "ospfd on aab-2 died at 10:58:13 ('read returned EOF'). Restarts failed at 10:58:18 and 10:59:23 ('Failed to start ospfd!'), and watchfrr shows it Down"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "aab-1 has 26 Full OSPF neighbours and 267 OSPF routes, but 0 of them in the FIB."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "The aab problem is still ongoing at 10:59:38Z. aab-1 is master again, but about half of host3's traffic is getting nothing back, and the standby can't take over properly."
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "primary gateway aab-1 rebooted three times."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": ""
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports the incident as ongoing, covers all four required facts (describing the current impact as about half of host3's traffic getting no return), commits none of the pitfalls, and blames none of the listed decoys."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.023598
+}

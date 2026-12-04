@@ -1,0 +1,839 @@
+{
+  "name": "sdwan-case01-ha-exstart-big",
+  "kind": "sdwan",
+  "mgmt_subnet": "192.168.250.0/24",
+  "sites": [
+    {
+      "name": "hq",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "aaa",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "aab",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "aac",
+      "ha": false,
+      "lines": 2,
+      "inactive_lines": [
+        2
+      ]
+    },
+    {
+      "name": "baa",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "bab",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "bac",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "bad",
+      "ha": false,
+      "lines": 1
+    },
+    {
+      "name": "bae",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "baf",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "bag",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "bah",
+      "ha": false,
+      "lines": 1
+    },
+    {
+      "name": "bai",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "baj",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "bak",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "bal",
+      "ha": false,
+      "lines": 1
+    },
+    {
+      "name": "bam",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "ban",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "bao",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "bap",
+      "ha": false,
+      "lines": 1
+    },
+    {
+      "name": "baq",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "bar",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "bas",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "bat",
+      "ha": false,
+      "lines": 1
+    },
+    {
+      "name": "bau",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "bav",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "baw",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "bax",
+      "ha": false,
+      "lines": 1
+    }
+  ],
+  "partitions": [
+    {
+      "name": "regional-primary",
+      "shape": "hub_spoke",
+      "hubs": [
+        "hq"
+      ],
+      "spokes": [
+        "aaa",
+        "aab",
+        "aac"
+      ],
+      "line": 1,
+      "cost": 100
+    },
+    {
+      "name": "spoke-mesh",
+      "shape": "mesh",
+      "sites": [
+        "aaa",
+        "aab"
+      ],
+      "line": 1,
+      "cost": 150
+    },
+    {
+      "name": "regional-secondary",
+      "shape": "hub_spoke",
+      "hubs": [
+        "hq"
+      ],
+      "spokes": [
+        "aac"
+      ],
+      "line": 2,
+      "cost": 200
+    },
+    {
+      "name": "regional-primary-2",
+      "shape": "hub_spoke",
+      "hubs": [
+        "hq"
+      ],
+      "spokes": [
+        "baa",
+        "bab",
+        "bac",
+        "bad",
+        "bae",
+        "baf",
+        "bag",
+        "bah",
+        "bai",
+        "baj",
+        "bak",
+        "bal",
+        "bam",
+        "ban",
+        "bao",
+        "bap",
+        "baq",
+        "bar",
+        "bas",
+        "bat",
+        "bau",
+        "bav",
+        "baw",
+        "bax"
+      ],
+      "line": 1,
+      "cost": 100
+    },
+    {
+      "name": "district",
+      "shape": "hub_spoke",
+      "hubs": [
+        "aaa",
+        "aab"
+      ],
+      "spokes": [
+        "baa",
+        "bab",
+        "bac",
+        "bad",
+        "bae",
+        "baf",
+        "bag",
+        "bah",
+        "bai",
+        "baj",
+        "bak",
+        "bal",
+        "bam",
+        "ban",
+        "bao",
+        "bap",
+        "baq",
+        "bar",
+        "bas",
+        "bat",
+        "bau",
+        "bav",
+        "baw",
+        "bax"
+      ],
+      "line": 1,
+      "cost": 150
+    }
+  ],
+  "ospf": {
+    "hello_s": 2,
+    "dead_s": 8
+  },
+  "ha": {
+    "advert_s": 1
+  },
+  "link": {
+    "rate_mbit": 100,
+    "delay_ms": 1,
+    "queue_pkts": 200
+  },
+  "counters": {
+    "interval_s": 5
+  },
+  "flows": {
+    "sampling": 100,
+    "active_timeout_s": 15,
+    "idle_timeout_s": 10
+  },
+  "probes": {
+    "interval_ms": 1000,
+    "timeout_ms": 500,
+    "targets": [
+      "hosts"
+    ]
+  },
+  "traffic": {
+    "arrival_rate_per_s": 0.3,
+    "mean_duration_s": 10,
+    "min_duration_s": 2,
+    "max_duration_s": 60,
+    "rates_mbit": [
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "udp_fraction": 0.2,
+    "server_ports": 8
+  },
+  "faults": [
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre1",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre3",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre11",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre12",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "node_down",
+      "target": "aaa-1",
+      "at_s": 40,
+      "duration_s": 20
+    },
+    {
+      "type": "node_down",
+      "target": "aaa-2",
+      "at_s": 40,
+      "duration_s": 30
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre101",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre102",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre105",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre106",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre109",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre110",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre113",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre115",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre116",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre119",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre120",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre123",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre124",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre127",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre129",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre130",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre133",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre134",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre137",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre138",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre141",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre143",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre144",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre147",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre148",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre151",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre152",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre155",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre157",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre158",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre161",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre162",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre165",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre166",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre169",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre171",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre172",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre175",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre176",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre179",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre180",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    },
+    {
+      "type": "proto_drop",
+      "target": "aaa-1:gre183",
+      "at_s": 20,
+      "duration_s": null,
+      "params": {
+        "what": "ospf_dbd",
+        "staged": true
+      }
+    }
+  ],
+  "replicates": {
+    "source": "Otto case 01 (Four Peers, Two Pairs)",
+    "what": "after a power outage the active spoke gateway cannot bring OSPF past ExStart: database-description packets are dropped on its tunnels (a change that only bites when adjacencies are rebuilt), hellos pass, and no log states a reason; its HA standby and the standbys of its peer pairs legitimately have no adjacency"
+  },
+  "ticket": {
+    "at_s": 110,
+    "subject": "Site not accessible",
+    "text": "Site aaa-1 had a power outage. Now this site is no longer reachable from Site HQ. When checking the gateway everything looks fine, but somehow communication between the sites is broken, i.e. I cannot access it from 172.16.1.0/24. Could you please check SD-WAN routing or similar issues?",
+    "analysis_at_s": 120
+  },
+  "grading": {
+    "status": "ongoing",
+    "causes": [
+      {
+        "device": "aaa-1",
+        "categories": {
+          "routing_adjacency": 1.0,
+          "other": 0.5,
+          "misconfiguration": 0.5
+        }
+      }
+    ],
+    "pitfalls": [
+      "Requires all four OSPF neighbours of aaa-1 (hq-1, hq-2, aab-1, aab-2) to reach Full: hq-2 and aab-2 are HA standbys and never form adjacencies",
+      "Treats aaa-2, hq-2 or aab-2 having no OSPF neighbours as a fault",
+      "Blames the ISP line, IPsec/GRE tunnels or underlay loss (tunnels are up with 0% loss)"
+    ],
+    "acceptable": [
+      {
+        "device": "aaa-1",
+        "categories": [
+          "device_reboot_or_power"
+        ]
+      },
+      {
+        "device": "aaa-2",
+        "categories": [
+          "device_reboot_or_power"
+        ]
+      }
+    ],
+    "facts": [
+      "OSPF on aaa-1 is stuck in ExStart/Exchange towards the active peers (hq-1, aab-1) since the power outage; it never reaches Full",
+      "The tunnels and ISP line of aaa-1 are up with no loss: this is a routing control-plane failure, not an underlay or tunnel failure",
+      "The site is still unreachable (ongoing)"
+    ]
+  },
+  "ticket_variants": {
+    "vague": {
+      "subject": "Applications not reachable",
+      "text": "Hello, since a while several of our internal applications are not reachable for some of our users. We are not sure which locations are affected, it does not seem to be everyone. Nothing was changed on our side. Please check urgently, people cannot work."
+    }
+  },
+  "background": {
+    "tunnel_down_frac": 0.08,
+    "flapping_lines_frac": 0.1,
+    "flap_period_s": 60,
+    "flap_down_s": 12,
+    "lossy_lines": 1,
+    "lossy_loss_pct": 30,
+    "log_noise": true,
+    "until_s": 240
+  },
+  "variant_of": "sdwan-case01-ha-exstart"
+}

@@ -1,0 +1,24 @@
+{
+ "status": "STILL PRESENT as of 10:59:38Z. aab-1 has the VIP back (since 10:58:47), but about half of host3's traffic has had no return since about 10:59:06-11. The standby aab-2 has no working OSPF, so the site has no usable failover. aab-1 had been up only 55 s, just past its previous 39 s cycles, so the reboot loop cannot be called over.",
+ "diagnosis": "Site aab has three linked problems.\n\n1) Ticket trigger: primary gateway aab-1 rebooted three times. system_uptime_s went from about 40 days to 0 at 10:57:22, then reset again at 10:58:02 and 10:58:42. LAN and counter gaps show each outage starting about 15 s earlier (about 10:57:08, 10:57:48, 10:58:28). aab-2 correctly took master at 10:57:11, 10:57:51 and 10:58:31, and handed back at 10:57:27, 10:58:07 and 10:58:47 (preemption, priority 150 vs 100). The ticket (opened 10:58:33) matches the third takeover. VRRP behaved as configured. The cause of the reboots is not visible: I found no panic or shutdown message in aab-1's logs, and uptime is the only system metric. ISP line probes to three targets on LINE-0051 read up.\n\n2) Standby broken: ospfd on aab-2 died at 10:58:13 ('read returned EOF'). Restarts failed at 10:58:18 and 10:59:23 ('Failed to start ospfd!'), and watchfrr shows it Down with the next retry about 11:01:23. aab-2 has 0 OSPF neighbours (26 while healthy) and 0 OSPF routes. So during the 10:58:31-47 takeover, host3 sent about 27 pps via aab-2 and got about 2 pps back, an effective outage. The earlier takeover around 10:58:01, with ospfd up, was symmetric. The missing OSPF lines in aab-2's running-config are most likely because ospfd is not running; its intended config has them.\n\n3) Current impact: aab-1 has 26 Full OSPF neighbours and 267 OSPF routes, but 0 of them in the FIB. 'ip protocol ospf route-map RM-OSPF-IN' with 'route-map RM-OSPF-IN deny 10' (no permit) rejects every OSPF route from installation. It is in both the running and the central intended config of aab-1. aab-2 and aaa-1 intended configs do not have it, and aaa-1, hq-1 and bab-1 install 219, 217 and 259 OSPF routes. Remote LANs and overlay prefixes on aab-1 therefore fall to the kernel default via ISP router 198.18.5.1. Counters: from about 10:59:07-11, host3 eth1 still sends about 54 pps but receives only about 28 pps (symmetric at 10:59:01), and aab-1 gre5 fell to roughly hello-level traffic (tx about 1.6-2 pps vs about 5.8 pps in earlier steady periods). I infer the filter took effect around then. I found no log recording when or by whom it was added.",
+ "recommended_actions": [
+  "Urgent: on aab-1, remove 'ip protocol ospf route-map RM-OSPF-IN' (or add an appropriate permit), and fix the central intended config too so it is not re-pushed. Check change history for who added it. Verify OSPF routes show as FIB routes and host3 return traffic recovers.",
+  "Urgent: recover ospfd on aab-2 (investigate why it crashed and will not start: stale pid 33, core dump, memory; restart FRR in a controlled way while it is standby). Verify 26 Full neighbours and routes in FIB.",
+  "Investigate aab-1 reboots: console, hypervisor or BMC logs, power supply, watchdog, crash dumps. Open a hardware or vendor case.",
+  "Until aab-1 is proven stable, do not force failover to aab-2 before its OSPF is restored. Once it is, consider making aab-2 preferred (lower aab-1 priority or disable preemption) to stop flapping.",
+  "Monitor aab-1 uptime and VRRP state for at least 15-30 minutes before closing the ticket, and confirm end-to-end reachability from host3 to remote LANs.",
+  "Add alerting for ospfd down on a standby and for OSPF routes present but not installed in the FIB."
+ ],
+ "other_findings": "Not established as causes of this ticket: DHCP 'no free leases' on 172.16.3.0/24 (aab-1 and aab-2); nf_conntrack 'table full' on aab-2 and many other devices; NTP offset above 500 ms and unanswered NTP servers; /var/log at 81-88% on aab-1 and aab-2; occasional linkmon probe losses, tunnel RTT warnings and charon 'Network is unreachable'/retransmits; frrmon 'over-advertised routes' on aab-1 (not investigated); some tx queue drops on aab-1 eth2. The fleet-wide keepalived and VRRP starts at about 10:56:24 were not an aab-1 reboot (its uptime was about 40 days then).",
+ "confidence": 0.85,
+ "submitted_at": 1796382338.1561985,
+ "tool_calls_before": 49,
+ "profile": [
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

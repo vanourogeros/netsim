@@ -1,0 +1,25 @@
+{
+ "status": "STILL ONGOING at 10:53:07 UTC. Both aaa gateways are back up, but aaa-1 (VRRP master) has not re-formed any Full OSPF adjacency: all 26 are stuck in ExStart, it has 0 OSPF routes in its FIB, and other sites still lack the 22 routes lost at the outage. This is only about 60 s after aaa-1 booted, but at the earlier start-up (about 10:50:45-10:51:00) adjacencies reached Full within about 5-15 s, so these do not look like normal convergence.",
+ "diagnosis": "Site aaa (LAN 172.16.2.0/24, including host 172.16.2.10, which many sites talk to) is cut off from the overlay.\n\nTimeline (2026-12-04 UTC):\n- About 10:51:46: both gateways went silent. aaa-1's last log is 10:51:47 and aaa-2's is 10:51:45.\n- About 10:51:50: remote devices lost 22 OSPF routes (hq-1, aab-1, bam-1 and aac-1; rib 267 -> 245 on each).\n- system_uptime_s reset on aaa-1 at about 10:52:06 and on aaa-2 at about 10:52:16, so both rebooted. FRR and keepalived restarted, with zombie pid files. aaa-1 became VRRP master again at 10:52:12; aaa-2 is backup.\n- From 10:52:15 to 10:53:05: aaa-1's neighbours stay in state 5 (ExStart) on all 26 adjacencies. OSPF rib is 48 and fib 0, against rib 267 / fib 219 before the reboot. Seen from the far side, bam-1 and aab-1 hold aaa-1 in ExStart and hq-1 holds it in Exchange/Loading.\n\nThe fault is local to aaa-1: peers' adjacencies with other sites that I checked are Full. ISP line LINE-0031 is active, its probes succeed, and I saw no errors or drops on eth2. Tunnels are up and small packets flow both ways on gre1.\n\nMost likely mechanism (inferred, not directly observed): after the reboot, aaa-1's tunnel interfaces have a lower MTU than its peers', so database-description exchange fails. The pattern fits: aaa-1 sits in ExStart, hq-1 (lower router ID) reaches Exchange, and bam-1 (higher router ID) stays in ExStart. I had no MTU metric, no MTU log message and no running config or CLI access, so this is unconfirmed. Something else in aaa-1's running state that breaks DBD exchange, such as large-packet loss on the underlay, is not fully excluded.\n\nThe reason both gateways rebooted at nearly the same time is unknown. A shared cause such as site power or an uncoordinated maintenance action is plausible but unproven.\n\nImpact: remote sites cannot reach applications at aaa, and flow records show their pings to 172.16.2.10 continuing, with no flows from 172.16.2.0/24 seen after 10:52:20. Users at aaa cannot reach other sites over the overlay. aaa-2 is passive as backup, so it gives no alternative path. The ticket does not name the applications; linking them to site aaa is based on timing and routing evidence.",
+ "recommended_actions": [
+  "On aaa-1, check 'show ip ospf neighbor' and 'show ip ospf interface', and compare the running gre interface MTU (ip -d link) with the far end on hq-1, aab-1 and bam-1.",
+  "If the MTU differs, restore the correct tunnel MTU on aaa-1 and make it persistent across reboots. Check aaa-2 too, since it would hit the same problem on failover. Do not use 'ip ospf mtu-ignore' as the permanent fix.",
+  "If the MTU matches, capture OSPF DBD packets on gre1 on both aaa-1 and hq-1, and test the path with DF-set pings of increasing size over LINE-0031.",
+  "Do not fail over to aaa-2 without checking its tunnel MTU and running config first.",
+  "Find out why aaa-1 and aaa-2 both rebooted at about 10:51:46-10:52:16 (power or UPS, console and boot reason, change or automation records), and compare running config with intended config.",
+  "Verify recovery: all aaa-1 adjacencies Full, OSPF routes back to about 267 rib, 172.16.2.0/24 present on remote sites, and the customer's applications reachable. Confirm with the customer which applications and locations they mean."
+ ],
+ "other_findings": "- The t15 adjacency (hq-1 to aac-1, regional-secondary, LINE-0072) was not present in the neighbour data I saw from start-up onwards: aac-1 has only 1 neighbour (gre9). This is a possible loss of redundancy and worth a separate check.\n- hq-2 OSPF rib dropped from 50 to 44 at about 10:51:11, before the aaa outage. I did not explain this.\n- Many devices log conntrack table full, DHCP pools with no free leases, NTP offset or no reply, /var/log above 80%, IKE retransmits, 'Network is unreachable' from charon, tunnel RTT warnings and 'ospf consistency: over-advertised route(s)'. These are widespread, and the over-advertised messages were already occurring hours earlier, so I do not link them to this ticket. Several deserve their own tickets.\n- Many ba* gateways and others restarted services around 10:50:35-10:50:45, before this fault, and then converged normally.",
+ "confidence": 0.75,
+ "submitted_at": 1796382292.8215055,
+ "tool_calls_before": 67,
+ "profile": [
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

@@ -1,0 +1,25 @@
+{
+ "status": "STILL ONGOING at 10:53:07Z. All 26 OSPF adjacencies on aaa-1 are stuck in ExStart in the latest samples (about 55 s after it came back), and aaa-1 has 0 OSPF routes in its FIB. HQ has not regained the 22 routes it lost. The window since reboot is short, but after the earlier start at 10:50 adjacencies reached Full and routes installed within about 20 s.",
+ "diagnosis": "Site aaa (172.16.2.0/24) is unreachable from HQ (172.16.1.0/24) because OSPF over the SD-WAN GRE tunnels never re-established after the power cycle of the site's gateways.\n\nTimeline (UTC, 2026-12-04):\n- 10:50:55-10:51:00: normal state after the earlier start. aaa-1 had 219 OSPF routes in the FIB. HQ-to-aaa pings and aaa-1 LAN traffic to other sites appear in flows.\n- About 10:51:46-10:52:07: aaa-1 outage (telemetry gap). HQ's OSPF FIB drops from 217 to 195 at 10:51:50, and aab-1's from 219 to 197.\n- 10:52:07: aaa-1 FRR restarts. It becomes VRRP master at 10:52:12. aaa-2 restarts at 10:52:17 and is backup.\n- 10:52:15-10:53:05: all 26 aaa-1 neighbours are in ExStart (state 5). hq-1 shows aaa-1 in Exchange (6), while its other neighbours are Full. aab-1 and baa-1 show aaa-1 in ExStart. aaa-1's OSPF FIB stays at 0 (RIB 48).\n\nThe tunnels are up, hellos and packets flow both ways on gre1 with no errors, and neighbours are seen. The failure is in database exchange only.\n\nMost likely cause (inferred, not directly observed): an OSPF MTU mismatch, with aaa-1's tunnel interfaces coming back after the reboot with a smaller MTU than its peers expect. aaa-1 then rejects their Database Description packets. This fits the state pattern: hq-1 (lower router ID, slave) accepts aaa-1's DBD and moves to Exchange, while aaa-1 never accepts the reply. Higher-router-ID peers stay in ExStart on both ends. It also fits gre1 traffic, where HQ-to-aaa-1 packets are on average much larger than the reverse, consistent with repeated DBD replies.\n\nNo MTU telemetry or CLI access was available. An inbound filter or drop of larger OSPF packets on aaa-1 would be the main alternative.\n\naaa-2 provides no alternative path. It is VRRP backup with 0 OSPF neighbours, as it also had before the outage, which fits the passive-tunnel standby design in the intended config.",
+ "recommended_actions": [
+  "On aaa-1, confirm with 'show ip ospf neighbor', 'show ip ospf interface gre1' and 'ip -d link show' (gre1, gre3, eth2). Compare the MTU with hq-1 gre1 and one other peer.",
+  "If the MTU differs, restore the correct tunnel MTU on all aaa-1 GRE interfaces and make it persistent in the boot or provisioning config so the next power cycle does not revert it. Check aaa-2 too before it ever takes over.",
+  "If the MTUs match, capture OSPF (IP protocol 89) on aaa-1 gre1 and check firewall INPUT rules and drop counters, and enable OSPF packet debugging for DBD rejects.",
+  "Do not use 'ip ospf mtu-ignore' as the permanent fix, since it can hide a real path MTU problem. Use it only as an agreed temporary workaround.",
+  "As an interim option, consider a controlled VRRP failover to aaa-2 only after verifying its tunnel MTU and settings.",
+  "Verify the fix: adjacencies Full on aaa-1, hq-1 regains the missing routes including 172.16.2.0/24, and a ping from 172.16.1.10 to 172.16.2.10 gets replies."
+ ],
+ "other_findings": "Not shown to be related to this ticket: aaa-1 /var/log at about 87% and recurring ntp_offset health-check messages; occasional linkmon probe loss; nf_conntrack table-full messages on aaa-2 and many other gateways; DHCP 'no free leases' on several LANs including aaa; 'ospf consistency: over-advertised route(s)' and tunnel RTT warnings across many devices. Most of these look like fleet-wide background noise. The aaa-1 OSPF metrics before 10:50:45 are flat and inconsistent (26 neighbours but 0 OSPF FIB routes), so I did not rely on them as a baseline.",
+ "confidence": 0.75,
+ "submitted_at": 1796382256.0074615,
+ "tool_calls_before": 49,
+ "profile": [
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

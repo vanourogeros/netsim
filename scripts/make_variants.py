@@ -5,6 +5,9 @@
                 standby lines, log chatter); see netsim/emu/background.py
   -scale-noise  plus EXTRA more sites (2/3 HA pairs, some with an inactive second
                 line), hub-and-spoke to the hubs and regional meshes of 4 sites
+  -big          the incident's own size: BIG more emulated sites, all tunnelled to the
+                hub and to the incident sites (aaa, aab become regional hubs), so the
+                incident gateway has dozens of real peers; background noise on
   -long-decoy   scale + noise + decoys, with LEAD seconds of history before the
                 incident (incident faults, ticket and analysis time shifted)
 
@@ -55,6 +58,38 @@ def scale(sc, extra):
     return sc
 
 
+def big(base, n):
+    """More emulated sites around the incident: every new site has tunnels to the
+    hub and to both incident-region sites. Interface-level faults on a gateway's
+    tunnels are extended to all of its tunnels, so the incident stays the same."""
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    from netsim.emu import topo as T
+    sc = copy.deepcopy(base)
+    old = T.build(sc)
+    existing = {s["name"] for s in sc["sites"]}
+    new = names(existing | {"hq"}, n)
+    for i, nm in enumerate(new):
+        sc["sites"].append({"name": nm, "ha": i % 4 != 3, "lines": 1})
+    hub = next(p for p in sc["partitions"] if p["shape"] == "hub_spoke" and p.get("line", 1) == 1)
+    sc["partitions"].append(dict(hub, name=hub["name"] + "-2", spokes=new))
+    mesh = next(p for p in sc["partitions"] if p["shape"] == "mesh")
+    sc["partitions"].append({"name": "district", "shape": "hub_spoke", "hubs": list(mesh["sites"]),
+                             "spokes": new, "line": 1, "cost": 150})
+    topo = T.build(sc)
+    extra = []
+    for f in sc["faults"]:
+        node, _, ifn = f["target"].partition(":")
+        if f["type"] in ("proto_drop", "if_mtu") and old["nodes"][node]["interfaces"].get(ifn, {}).get("kind") == "tunnel":
+            have = {x["target"] for x in sc["faults"] + extra if x["type"] == f["type"]}
+            for i2, x in topo["nodes"][node]["interfaces"].items():
+                if x["kind"] == "tunnel" and f"{node}:{i2}" not in have:
+                    extra.append(dict(copy.deepcopy(f), target=f"{node}:{i2}"))
+    sc["faults"] += extra
+    sc["background"] = dict(NOISE)
+    return sc
+
+
 def long_decoy(base, extra, lead):
     sc = scale(base, extra)
     for f in sc["faults"]:
@@ -74,12 +109,14 @@ def main():
     ap.add_argument("scenario")
     ap.add_argument("--extra", type=int, default=12)
     ap.add_argument("--lead", type=int, default=1500)
+    ap.add_argument("--big", type=int, default=24)
     a = ap.parse_args()
     base = json.load(open(a.scenario))
     stem = os.path.splitext(a.scenario)[0]
     for suffix, sc in (("noise", dict(copy.deepcopy(base), background=NOISE)),
                        ("scale-noise", dict(scale(base, a.extra), background=NOISE)),
-                       ("long-decoy", long_decoy(base, a.extra, a.lead))):
+                       ("long-decoy", long_decoy(base, a.extra, a.lead)),
+                       ("big", big(base, a.big))):
         sc["name"] = f"{base['name']}-{suffix}"
         sc["variant_of"] = base["name"]
         path = f"{stem}-{suffix}.json"

@@ -1,0 +1,55 @@
+{
+ "session": "big-spec-r2",
+ "score": 1.0,
+ "facts_stated": 4,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "on aab-2, ospfd died at 10:58:13 ('read returned EOF'). Restarts failed at 10:58:18 and 10:59:23 ('Failed to start ospfd')"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "aab-1 has been VRRP master again since 10:58:47, but since about 10:59:02-10:59:07 it has had no OSPF routes in its forwarding table (RIB 267, FIB 0)."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "STILL ONGOING at 10:59:38Z, although the HA state looks recovered... Site aab (172.16.3.0/24) has therefore lost working connectivity to remote sites."
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "the primary gateway aab-1 restarted uncleanly three times, 40 s apart."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "aab-1 being master again does **not** mean the site has recovered."
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "'show ip route' shows OSPF routes unselected... on aab-2, ospfd died at 10:58:13"
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "Current outage: aab-1 installs no OSPF routes because of `ip protocol ospf route-map RM-OSPF-IN`, a bare `deny 10`"
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports the incident as ongoing, states all four required facts, avoids all three pitfalls, and blames none of the unrelated background events."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.022576
+}

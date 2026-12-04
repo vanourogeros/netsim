@@ -52,8 +52,9 @@ def _u(*parts):
 
 
 class Estate:
-    def __init__(self, seed, n_sites, taken_sites=()):
+    def __init__(self, seed, n_sites, taken_sites=(), log_rate=LOG_RATE_PER_MIN):
         self.seed, self.sites, self.devices = seed, {}, {}
+        self.log_rate = log_rate          # background lines per gateway per minute
         rng = random.Random(f"estate-{seed}")
         letters = "bcdefghjklmnprstvw"
         names = []
@@ -279,7 +280,8 @@ class Estate:
     def log_lines(self, dev, minute, facts):
         """Background log lines of one gateway in one minute bucket (deterministic)."""
         rng = random.Random(_h(self.seed, "log", dev, minute))
-        n = sum(1 for _ in range(3) if rng.random() < LOG_RATE_PER_MIN / 3)
+        k = max(3, int(self.log_rate * 3) + 1)
+        n = sum(1 for _ in range(k) if rng.random() < self.log_rate / k)
         out = []
         net = facts.get("lan", "10.0.0.0/24").rsplit(".", 2)[0]
         for _ in range(n):

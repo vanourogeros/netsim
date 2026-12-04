@@ -8,3 +8,6 @@ runs/*-sn*/lab/
 runs/*-ld*/telemetry/
 runs/*-ld*/lab/
 docs/otto_material.html
+docs/setting_vs_real.html
+runs/*-big*/telemetry/
+runs/*-big*/lab/

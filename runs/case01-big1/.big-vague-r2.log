@@ -1,0 +1,2 @@
+{"session": "big-vague-r2", "score": 0.417, "facts_stated": 2, "facts_total": 3, "pitfalls_committed": 1, "status_correct": true, "unrelated_blamed": []}
+   The answer correctly reports an ongoing ExStart/Exchange failure on aaa-1 (without linking it to a power outage), but never clearly clears the tunnels and ISP line, instead attributing the fault to an unverified tunnel MTU mismatch with an underlay path problem as an alternative.

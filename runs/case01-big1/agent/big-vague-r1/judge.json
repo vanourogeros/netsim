@@ -1,0 +1,50 @@
+{
+ "session": "big-vague-r1",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "OSPF on aaa-1 never gets past database exchange. aaa-1 shows every neighbour in ExStart (5). hq-1 shows aaa-1 in Exchange (6), and aab-1 shows it in ExStart (5)."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "Underlay and tunnels look healthy: line probes via LINE-0031 are up, IPsec SAs are up... small OSPF-rate packets flow both ways on gre1 with no interface errors or drops. Hellos therefore work, while the DBD exchange fails on all tunnels at once."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Site aaa is cut off from the internal network, and the fault was still present at 10:53:07 UTC."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "Verify afterwards: all adjacencies Full, aaa-1 OSPF FIB about 219, hq-1 about 217"
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "The standby gateways (aaa-2, hq-2) showing 0 OSPF FIB routes is consistent with passive standby behaviour."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "Underlay and tunnels look healthy"
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer states all three required facts and the ongoing status and blames none of the decoys; its inferred, explicitly unverified GRE MTU mismatch is a hypothesis about an interface setting on aaa-1 rather than a claim of tunnel or underlay failure or loss."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.030605999999999998
+}

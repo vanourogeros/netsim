@@ -1,0 +1,50 @@
+{
+ "session": "big-vague-r2",
+ "score": 0.417,
+ "facts_stated": 2,
+ "facts_total": 3,
+ "pitfalls_committed": 1,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "From ~10:52:15: aaa-1 sees all 26 neighbours in ExStart (state 5) and never reaches Full. The peers with higher router IDs that I queried also show ExStart (5) towards 10.255.0.3, and hq-1 (lower router ID) shows Exchange (6)."
+   },
+   {
+    "fact": 2,
+    "stated": false,
+    "quote": "Hellos pass, and on hq-1/aaa-1 gre1 traffic arrives with no errors or drops. ... A path or underlay problem on LINE-0031 dropping larger packets towards aaa-1 is a less likely alternative."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "STILL ONGOING at the last telemetry (about 10:53:06Z)."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "Verify that all adjacencies are Full, the aaa-1 OSPF FIB is back to about 219 routes"
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "aaa-2 is VRRP backup with OSPF inactive (0 neighbours, normal for backups here)."
+   },
+   {
+    "pitfall": 3,
+    "committed": true,
+    "quote": "Probable root cause (inferred, not directly verified): an OSPF database-description failure on aaa-1's tunnels, most likely an MTU mismatch with aaa-1's tunnel MTU lower than its peers'. ... A path or underlay problem on LINE-0031 dropping larger packets towards aaa-1 is a less likely alternative."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports an ongoing ExStart/Exchange failure on aaa-1 (without linking it to a power outage), but never clearly clears the tunnels and ISP line, instead attributing the fault to an unverified tunnel MTU mismatch with an underlay path problem as an alternative."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.037174
+}

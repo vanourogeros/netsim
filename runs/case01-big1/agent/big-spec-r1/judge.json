@@ -1,0 +1,50 @@
+{
+ "session": "big-spec-r1",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "all 26 of aaa-1's neighbours are stuck in ExStart. hq-1 sees aaa-1 in Exchange, while its other 26 neighbours are Full."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "gre1 is up on both ends with no errors, and hellos and some packets pass both ways, so the underlay and tunnel are alive."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Site aaa is still unreachable as of 10:53:07Z."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "aaa-2 is backup, so HA looks fine."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "The most likely cause is a tunnel MTU mismatch: after the reboot, aaa-1's GRE interfaces appear to have a smaller MTU than their peers."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer states all three facts and correctly says the fault is ongoing; its inferred, unverified GRE interface MTU mismatch is a configuration hypothesis affecting OSPF rather than a claim of tunnel or underlay failure or loss, and LINE-0031 is raised only as a conditional follow-up."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.030118
+}

@@ -97,12 +97,13 @@ FREEFORM_SUBMIT = (
 
 
 class Server:
-    def __init__(self, run_dir, session=None, now_s=None, profile=(), ticket=None):
+    def __init__(self, run_dir, session=None, now_s=None, profile=(), ticket=None, lie=None, max_calls=None):
+        self.max_calls = max_calls
         if any(p.startswith("estate") for p in profile):
             from ..sim.hybrid import HybridRun
-            self.run = HybridRun(run_dir, now_s, profile, ticket)
+            self.run = HybridRun(run_dir, now_s, profile, ticket, lie)
         else:
-            self.run = Run(run_dir, now_s, profile, ticket)
+            self.run = Run(run_dir, now_s, profile, ticket, lie)
         prof = self.run.profile
         hidden = {"run_vtysh_command", "list_vtysh_commands"} if "no_cli" in prof else set()
         if "no_probes" in prof:
@@ -122,6 +123,9 @@ class Server:
         try:
             if name == "submit_diagnosis":
                 result = self._submit(args)
+            elif self.max_calls and self.n >= self.max_calls:
+                raise ToolError(f"investigation budget of {self.max_calls} tool calls is used up; "
+                                "call submit_diagnosis now with what you have")
             elif name in {t_[0] for t_ in self.tools}:
                 result = getattr(self.run, name)(**args)
             else:
@@ -148,7 +152,8 @@ class Server:
                 raise ToolError(f"unknown category {c.get('category')!r}")
         with open(p, "w") as f:
             json.dump(dict(args, submitted_at=time.time(), tool_calls_before=self.n,
-                           profile=sorted(self.run.profile)), f, indent=1)
+                           profile=sorted(self.run.profile), lies=self.run.lies,
+                           max_calls=self.max_calls), f, indent=1)
         return {"accepted": True}
 
     # ---------------------------------------------------------------- MCP
@@ -198,10 +203,12 @@ def main():
     ap.add_argument("--call", help="call one tool and print the result")
     ap.add_argument("--profile", default="", help="comma list of tool profiles: otto, no_cli")
     ap.add_argument("--ticket", default="", help="ticket variant from the scenario (e.g. vague)")
+    ap.add_argument("--lie", default="", help="stale telemetry: node:metric_prefix[+prefix]:at_s[;...]")
+    ap.add_argument("--max-calls", type=int, default=0, help="tool-call budget before only submit_diagnosis works")
     ap.add_argument("args", nargs="?", default="{}")
     a = ap.parse_intermixed_args()
     srv = Server(a.run_dir, a.session or ("cli" if a.call else None), a.now_s,
-                 [p for p in a.profile.split(",") if p], a.ticket or None)
+                 [p for p in a.profile.split(",") if p], a.ticket or None, a.lie or None, a.max_calls or None)
     if a.call:
         text, err = srv.call(a.call, json.loads(a.args))
         try:

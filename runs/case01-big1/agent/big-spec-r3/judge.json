@@ -1,0 +1,50 @@
+{
+ "session": "big-spec-r3",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "all its OSPF adjacencies are still in ExStart ... hq-1 (lower router ID) is in Exchange/Loading (6). aab-1 and baa-1 (higher router IDs) are in ExStart (5). All were Full before."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "This is an SD-WAN routing failure; the tunnels and ISP line are up. ... aaa-1's tunnel monitor shows all tunnels up (status 0...). eth2 is up, with no errors on eth2 or gre1."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "STILL ONGOING at 10:53:07Z ... Site aaa (172.16.2.0/24) is cut off"
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "Verify that neighbours reach Full, that hq-1 and hq-2 learn 172.16.2.0/24, and that 172.16.1.0/24 can reach 172.16.2.10."
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "aaa-2 has no OSPF adjacencies as backup (the same before the outage, and also seen on aab-2)"
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "This is an SD-WAN routing failure; the tunnels and ISP line are up."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer states all three required facts with the correct ongoing status and commits none of the pitfalls; its tunnel-interface MTU cause is explicitly labelled as inferred and unconfirmed, and no listed decoy is blamed."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.0293
+}

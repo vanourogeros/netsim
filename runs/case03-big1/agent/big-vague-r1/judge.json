@@ -1,0 +1,55 @@
+{
+ "session": "big-vague-r1",
+ "score": 1.0,
+ "facts_stated": 4,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "ospfd on aab-2 died at 10:58:13.4 (\"read returned EOF\"). watchfrr restarts failed at 10:58:18 and 10:59:23 (\"Failed to start ospfd!\"). It is still down"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "aab-1 is VRRP master with OSPF neighbours up, but has had 0 OSPF routes in its forwarding table since about 10:59:05 ... \"show ip route summary\" shows 267 OSPF routes in the RIB, 0 in the FIB"
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "STILL BROKEN at 10:59:38 UTC... aab-1 is VRRP master with OSPF neighbours up... so the site has no routes over the overlay to hq or other sites"
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "aab-1 rebooted three times. system_uptime_s reset at about 10:57:23 (after about 40 days up), 10:58:03 and 10:58:43."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "The problem is not over."
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "ospfd on aab-2 died... route_total{ospf,fib} on aab-1 went from 219 at 10:59:02 to 0 at 10:59:07 and stayed there"
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "Current outage: aab-1 has \"route-map RM-OSPF-IN deny 10\" with \"ip protocol ospf route-map RM-OSPF-IN\", which rejects every OSPF route from the FIB."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports the incident as ongoing, covers all four required facts (the repeated reboots, ospfd down on aab-2, and aab-1's OSPF routes in the RIB but not the FIB), commits none of the pitfalls, and blames none of the listed decoys."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.023781999999999998
+}

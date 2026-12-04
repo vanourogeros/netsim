@@ -1,0 +1,55 @@
+{
+ "session": "big-vague-r2",
+ "score": 1.0,
+ "facts_stated": 4,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "`ospfd` on the standby, aab-2, has been down since 10:58:13. Restarts failed at 10:58:18 and 10:59:23, so there is no working failover."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "aab-1 is master but installs none of its OSPF routes. All 26 neighbours are up, but 0 of 267 routes are in the forwarding table"
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "NOT resolved, despite the customer's impression. As of 10:59:38Z aab-1 is VRRP master with 26 OSPF neighbours Full, but installs 0 of 267 OSPF routes in its forwarding table, so traffic from site aab to other sites has only the ISP default route."
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "aab-1 rebooted three times, after about 40 days of uptime before the first."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": ""
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports the incident as ongoing, identifies ospfd down on aab-2, OSPF routes not installed on aab-1 and the repeated reboots, and blames none of the listed background noise."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.024201999999999998
+}

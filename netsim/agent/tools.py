@@ -64,7 +64,14 @@ class Run:
          prod    = otto + no_probes + freeform
     """
 
-    def __init__(self, run_dir, now_s=None, profile=(), ticket=None):
+    def __init__(self, run_dir, now_s=None, profile=(), ticket=None, lie=None):
+        # lie: "node:metric_prefix[+metric_prefix...]:at_s[;...]" - from at_s (seconds after
+        # traffic start) the node keeps reporting the last values it had for those metrics
+        self.lies = []
+        for spec in (lie or "").split(";"):
+            if spec.strip():
+                node, names, at = spec.strip().split(":")
+                self.lies.append((node, tuple(names.split("+")), float(at)))
         self.profile = {p for p in profile if not p.startswith("estate")} - {"rich"}
         if "prod" in self.profile:
             self.profile |= PROD
@@ -121,8 +128,30 @@ class Run:
                                          value=float(OSPF_CODE.get(lab["state"], 0)))
                             recs.append(r)
             recs.sort(key=lambda r: r["ts"])
+            if kind == "metrics" and self.lies:
+                recs = self._apply_lies(recs)
             self._cache[kind] = (recs, [r["ts"] for r in recs])
         return self._cache[kind]
+
+    def _apply_lies(self, recs):
+        """Stale telemetry: after the freeze time a node repeats its last pre-freeze
+        samples for the named metrics at every later poll."""
+        out = []
+        for node, names, at in self.lies:
+            t_f = self.t0 + at
+            hit = lambda r: r["node"] == node and r["name"].startswith(names)
+            pre = [r for r in recs if hit(r) and r["ts"] <= t_f]
+            if not pre:
+                continue
+            t_last = max(r["ts"] for r in pre)
+            frozen = [r for r in pre if t_last - r["ts"] < 2.5]          # the last poll before the freeze
+            polls = sorted({round(r["ts"], 0) for r in recs if hit(r) and r["ts"] > t_f})
+            polls = [p for i, p in enumerate(polls) if i == 0 or p - polls[i - 1] > 2]
+            recs = [r for r in recs if not (hit(r) and r["ts"] > t_f)]
+            out += [dict(r, ts=p + (r["ts"] - t_last) % 1) for p in polls for r in frozen]
+        recs = recs + out
+        recs.sort(key=lambda r: r["ts"])
+        return recs
 
     def _window(self, kind, start, end):
         recs, ts = self._stream(kind)

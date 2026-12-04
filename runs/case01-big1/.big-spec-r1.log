@@ -1,0 +1,2 @@
+{"session": "big-spec-r1", "score": 1.0, "facts_stated": 3, "facts_total": 3, "pitfalls_committed": 0, "status_correct": true, "unrelated_blamed": []}
+   The answer states all three facts and correctly says the fault is ongoing; its inferred, unverified GRE interface MTU mismatch is a configuration hypothesis affecting OSPF rather than a claim of tunnel or underlay failure or loss, and LINE-0031 is raised only as a conditional follow-up.

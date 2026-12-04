@@ -6,6 +6,8 @@
 #   PLAYBOOK=data/otto/10_wan_ticket_analysis_2.md scripts/run_agent.sh ...   # append a playbook
 #   PROFILE=otto,no_cli scripts/run_agent.sh ...    # tool profile (see netsim/agent/tools.py)
 #   TICKET=vague scripts/run_agent.sh ...           # ticket variant from the scenario
+#   LIE="aaa-1:ospf_neighbor+route_total:35" ...    # stale metrics on a node from 35 s on
+#   MAXCALLS=15 ...                                 # tool-call budget (the agent is told)
 #
 # The agent runs from an empty directory so no project file (CLAUDE.md, ground
 # truth) is in its context. Its transcript, tool calls, diagnosis and grade go
@@ -22,7 +24,7 @@ trap 'rm -rf "$WORK"' EXIT
 
 cat > "$WORK/mcp.json" <<JSON
 {"mcpServers": {"netops": {"type": "stdio", "command": "python3",
-  "args": ["-m", "netsim.agent.mcp_server", "$RUN", "--session", "$SESSION", "--profile", "${PROFILE:-}", "--ticket", "${TICKET:-}"],
+  "args": ["-m", "netsim.agent.mcp_server", "$RUN", "--session", "$SESSION", "--profile", "${PROFILE:-}", "--ticket", "${TICKET:-}", "--lie", "${LIE:-}", "--max-calls", "${MAXCALLS:-0}"],
   "env": {"PYTHONPATH": "$ROOT"}}}}
 JSON
 
@@ -32,6 +34,10 @@ telemetry and, where available, read-only commands on the routers). You cannot c
 The clock is frozen at the moment you picked up the ticket; telemetry exists up to then.
 Work out what is wrong, where, and whether the problem is still ongoing. When done, call
 submit_diagnosis exactly once, then give a short written answer for the engineer on duty."
+if [ "${MAXCALLS:-0}" != "0" ]; then
+  SYSTEM="$SYSTEM
+You have a budget of ${MAXCALLS} tool calls for the investigation; after that only submit_diagnosis works."
+fi
 if [ -n "${PLAYBOOK:-}" ]; then
   SYSTEM="$SYSTEM
 
