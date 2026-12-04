@@ -74,20 +74,20 @@ ul.tight{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
   <div class="eyebrow">Current result · case 03 · HA restored, routing dead</div>
   <h2>Same incident, same tools, same model. Only the surrounding network changes.</h2>
   <div class="chart" role="img" aria-label="Case 03 results. Specific ticket in the estate: 3 of 3 correct. Vague ticket in the estate: 3 of 8. Vague ticket without the seems-fine sentence, in the estate: 2 of 4. Vague ticket with no estate: 4 of 4.">
-    <div class="res"><div class="lab"><b>Vague ticket, no estate</b><span>78-node incident only</span></div><div class="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div><div class="val">4 / 4</div></div>
-    <div class="res"><div class="lab"><b>Vague ticket, in the estate</b><span>"…It seems to be fine again now…"</span></div><div class="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot f"></i><i class="dot f"></i><i class="dot f"></i><i class="dot f"></i><i class="dot f"></i></div><div class="val">3 / 8</div></div>
-    <div class="res"><div class="lab"><b>Vague ticket without that sentence, in the estate</b><span>no hint that things recovered</span></div><div class="dots"><i class="dot"></i><i class="dot"></i><i class="dot f"></i><i class="dot f"></i></div><div class="val">2 / 4</div></div>
-    <div class="res"><div class="lab"><b>Specific ticket, in the estate</b><span>names the device</span></div><div class="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div><div class="val">3 / 3</div></div>
+    <div class="res"><div class="lab"><b>Vague ticket, emulated network only</b><span>78-node incident only</span></div><div class="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div><div class="val">4 / 4</div></div>
+    <div class="res"><div class="lab"><b>Vague ticket, with simulated surroundings</b><span>"…It seems to be fine again now…"</span></div><div class="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot f"></i><i class="dot f"></i><i class="dot f"></i><i class="dot f"></i><i class="dot f"></i></div><div class="val">3 / 8</div></div>
+    <div class="res"><div class="lab"><b>Vague ticket without that sentence, with simulated surroundings</b><span>no hint that things recovered</span></div><div class="dots"><i class="dot"></i><i class="dot"></i><i class="dot f"></i><i class="dot f"></i></div><div class="val">2 / 4</div></div>
+    <div class="res"><div class="lab"><b>Specific ticket, with simulated surroundings</b><span>names the device</span></div><div class="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div><div class="val">3 / 3</div></div>
     <div class="legend"><span><i style="background:var(--good)"></i>fully correct session</span><span><i style="background:var(--crit)"></i>reported service as working</span></div>
   </div>
-  <p class="muted small"><b>Setting.</b> The incident runs for real on 28 emulated sites (78 nodes; the incident gateways have 46 tunnels each). The estate adds a simulated rest of the customer: about 400 gateways, a median of 55 tunnels per gateway, about 10% of tunnel ends down, an alert stream, 25,600 metric names and about 190 log sources. Tools are Otto-style with live <code>vtysh</code>. Answers are free text, scored by an LLM judge with a strict rule on status. Case 01 in the same universe: 3 of 3 with a specific ticket, 3 of 3 with a vague one.</p>
+  <p class="muted small"><b>Setting.</b> The incident runs for real on 28 emulated sites (78 nodes; the incident gateways have 46 tunnels each). Around it we simulate the rest of the customer's network, which nothing actually runs: 392 more gateways (441 in total), a median of 55 tunnels per gateway, about 10% of tunnel ends down, an alert stream, 25,600 metric names and about 190 log sources. The tools return data the way Otto's do (for example bare router IDs, no peer names), with live <code>vtysh</code>. Answers are free text, scored by a second model against the required facts; saying "service is working" counts as wrong. Case 01 in the same setting: 3 of 3 with a specific ticket, 3 of 3 with a vague one.</p>
 
   <div class="two">
     <div class="card sim">
       <h3>Sonnet, in the lab</h3>
       <div class="quote">"Traffic is working again via aab-1, but this shouldn't be closed."</div>
       <dl class="kv">
-        <dt>Truth at that moment</dt><dd>aab-1 had <b>267</b> OSPF routes in the RIB and <b>0</b> in the FIB. The site was fully cut off.</dd>
+        <dt>Truth at that moment</dt><dd>aab-1 had <b>267</b> OSPF routes learned (RIB) and <b>0</b> installed for forwarding (FIB). The site was fully cut off.</dd>
         <dt>What all 7 failing sessions found</dt><dd>the right site, the three reboots of aab-1, the dead ospfd on aab-2</dd>
         <dt>4 of them</dt><dd>never looked at aab-1's routes</dd>
         <dt>3 of them</dt><dd>ran <code>show ip route summary</code> on aab-1, saw <code>ospf 267 0</code>, and still reported service as working. One dismissed the zero as intended configuration.</dd>
@@ -107,7 +107,7 @@ ul.tight{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
   <div class="note small"><b>How firmly to read this.</b>
     <ul class="tight">
       <li>Samples are small: 8, 4, 4 and 3 sessions.</li>
-      <li>The estate is what separates 4 of 4 from 3 of 8, but at this size that is an indication, not a measured rate.</li>
+      <li>The simulated surroundings are what separates 4 of 4 from 3 of 8, but at this size that is an indication, not a measured rate.</li>
       <li>The ticket's "seems fine" sentence is not required: the failure also appears without it (2 of 4).</li>
       <li>The tickets were written for the lab, and this is one case.</li>
     </ul>
@@ -119,9 +119,9 @@ ul.tight{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
   <h2>Four steps, each one a correction</h2>
   <ol class="steps">
     <li><span class="k">1</span><p><b>The first replays were solved 42 times out of 42, across 14 settings.</b> That was too good. An audit of the transcripts showed the lab was handing over the answer.</p><span class="out">42 / 42 · measured the replay, not the agent</span></li>
-    <li><span class="k">2</span><p><b>We removed the shortcuts and calibrated against Otto's real traces.</b> Item by item: evidence we showed that Otto lacked, and evidence Otto had that we could not show. Case 01: 13 items, 0 extra, 4 missing. Case 03: 12 items, 1 extra, 3 missing.</p><span class="out">still solved · case 01: 6 / 6 with CLI, 5 / 6 without</span></li>
-    <li><span class="k">3</span><p><b>We added a simulated estate of 300 sites and an automatic tell-finder.</b> The first estate leaked: only emulated devices emitted routing-daemon logs, and later their log rate differed. After closing those (0 tells in 442 estate-wide queries on the rebuilt estate) the agent still passed.</p><span class="out">still solved · 13 / 14 and 11 / 12 full scores</span></li>
-    <li><span class="k">4</span><p><b>A trace is only what Otto chose to look at, a speck of the universe it faced.</b> Calibrating to traces builds the world backwards from the answer. So the estate was rebuilt from the description of the production network instead. That is where the failure appeared.</p><span class="out">case 03, vague ticket: 3 / 8</span></li>
+    <li><span class="k">2</span><p><b>We removed the shortcuts and calibrated against Otto's real traces.</b> Item by item: evidence we showed that Otto lacked, and evidence Otto had that we could not show. Case 01: 13 items, 0 extra, 4 missing. Case 03: 12 items, 1 extra, 3 missing.</p><span class="out">still solved · case 01: 6 / 6 with device commands, 5 / 6 without</span></li>
+    <li><span class="k">3</span><p><b>We surrounded the incident with 300 simulated sites and built an automatic check for giveaways.</b> The first version gave the real devices away: only they emitted routing-daemon logs, and later their log volume differed. After fixing both (no network-wide query out of 442 can now tell real from simulated devices) the agent still passed.</p><span class="out">still solved · 13 / 14 and 11 / 12 fully correct</span></li>
+    <li><span class="k">4</span><p><b>A trace is only what Otto chose to look at, a speck of the network it faced.</b> Calibrating to traces builds the world backwards from the answer. So we rebuilt the simulated surroundings from the description of the production network instead. That is where the failure appeared.</p><span class="out">case 03, vague ticket: 3 / 8</span></li>
   </ol>
 </section>
 
@@ -157,10 +157,10 @@ ul.tight{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
 </section>
 
 <section>
-  <div class="eyebrow">Step 4 in detail · the rebuilt estate</div>
+  <div class="eyebrow">Step 4 in detail · the rebuilt surroundings</div>
   <h2>Built from the production description, checked with a scorecard</h2>
   <div class="scroll"><table>
-    <tr><th>Property</th><th>Simulated estate</th><th>Production</th></tr>
+    <tr><th>Property</th><th>Simulated surroundings</th><th>Production</th></tr>
     <tr><td>Tunnels per gateway (p10 / median / p90 / max)</td><td class="n">14 / 55 / 160 / 354</td><td class="n">7 / 54 / 163 / 422</td></tr>
     <tr><td>Tunnel ends down</td><td class="n">10.1%</td><td class="n">~9.5%</td></tr>
     <tr><td>Adjacencies not Full</td><td class="n">0.28%</td><td class="n">~0.2%</td></tr>
@@ -168,7 +168,7 @@ ul.tight{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
     <tr><td>BGP peerings legitimately down</td><td class="n">~44%</td><td class="n">about half</td></tr>
     <tr><td>Alerts that cancel themselves</td><td class="n">about a third</td><td class="n">about a third</td></tr>
   </table></div>
-  <p class="muted small">The estate is computed from a seed when a tool asks; nothing runs there. Still absent: a firewall rule base, a config API that separates edited from deployed configuration, and realistic ticket text.</p>
+  <p class="muted small">The simulated part is computed on demand from a random seed when a tool asks; nothing runs there. Still absent: a firewall rule base, a config API that separates edited from deployed configuration, and realistic ticket text.</p>
 </section>
 
 <section>
@@ -176,7 +176,7 @@ ul.tight{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
   <div class="two">
     <div class="card real">
       <h3>Supports</h3>
-      <p class="small">The difficulty comes from the universe around the incident, not from the incident. With the same incident, tools and model, the agent was right 4 times out of 4 without the estate and 3 out of 8 with it.</p>
+      <p class="small">The difficulty comes from the network around the incident, not from the incident itself. With the same incident, tools and model, the agent was right 4 times out of 4 without the simulated surroundings and 3 out of 8 with them.</p>
     </div>
     <div class="card sim">
       <h3>Does not show</h3>
@@ -184,7 +184,7 @@ ul.tight{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
         <li>Failure rates: the samples are too small.</li>
         <li>Other cases: 2 of Otto's 10 are replayed.</li>
         <li>Otto's own model: untested.</li>
-        <li>That the simulated universe is hard for the same reasons as production. The check would be to run Otto's own stack here and compare its failures with production's 10 reasoning errors on 22 tickets.</li>
+        <li>That the simulated network is hard for the same reasons as production. The check would be to run Otto's own stack here and compare its failures with production's 10 reasoning errors on 22 tickets.</li>
       </ul>
     </div>
   </div>
@@ -197,18 +197,18 @@ ul.tight{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
       <h3>Checks that made the result trustworthy</h3>
       <ul class="tight small">
         <li><b>Calibration check:</b> our tool output against Otto's traces, item by item.</li>
-        <li><b>Tell-finder:</b> no network-wide query may separate emulated from simulated devices.</li>
-        <li><b>Estate scorecard:</b> simulated distributions against the production description.</li>
-        <li><b>LLM judge:</b> required facts and pitfalls; "service is working" cannot pass as a correct status.</li>
+        <li><b>Giveaway check:</b> no network-wide query may separate emulated from simulated devices.</li>
+        <li><b>Scorecard:</b> the simulated network's statistics against the production description.</li>
+        <li><b>Grading by a second model:</b> required facts and pitfalls; "service is working" cannot pass as a correct status.</li>
       </ul>
       <p class="small muted">About 140 agent sessions, about $92 of a $100 budget.</p>
     </div>
     <div class="take">
       <h3>Next</h3>
       <ul class="tight small" style="margin-top:8px">
-        <li>More repeats of the failing cell, for a real rate.</li>
+        <li>More repeats of the failing setting, for a real rate.</li>
         <li>A second failure type: telemetry that contradicts the device, as in Otto's case 06.</li>
-        <li>Harness fixes tested on the failing cell, such as a required per-layer health check before "working" can be claimed. The deck suggests this for case 03.</li>
+        <li>Changes to the agent's procedure, tested on the failing setting, such as a required per-layer health check before "working" can be claimed. Otto's own error review suggests this for case 03.</li>
       </ul>
     </div>
   </div>
