@@ -1,0 +1,24 @@
+{
+ "status": "STILL ONGOING at 10:53:07 UTC. Since aaa-1 came back from its second restart (about 10:52:07), none of its OSPF adjacencies has reached Full. All 26 listed neighbours on aaa-1 were ExStart in the latest sample (10:53:05), with gre1 to hq-1 stuck since the 10:52:15 sample. This is only about 1 minute of observation. After the earlier start at 10:50:36-45, the adjacencies were Full by 10:50:50.",
+ "diagnosis": "Site aaa is unreachable from HQ (172.16.1.0/24 to 172.16.2.0/24) because aaa-1, the current VRRP master for 172.16.2.1, cannot complete OSPF database exchange over its GRE overlay tunnels after the power-cycle. It therefore installs no remote routes and does not give HQ a usable path to its LAN.\n\nMost likely cause (inferred, not directly read): the running tunnel MTU on aaa-1 is lower than on its peers after the reboot, for example a setting that was not persisted. aaa-1 then rejects their Database Description packets.\n\nEvidence:\n- aaa-1 ospf_neighbor is 5 (ExStart) on all tunnels. Neighbour count is 26, so hellos work.\n- The far ends are stuck too: hq-1 gre1 shows 6 (Exchange) for 10.255.0.3, while aab-1 gre11 and baa-1 gre101 show 5 (ExStart). This fits aaa-1 (router-id .3) ignoring peers' DD packets: the lower-ID hq-1 advances on aaa-1's DD, and higher-ID peers never get a slave reply.\n- aaa-1 gre1 receives about 0.004 Mbps from hq-1 while sending about 0.001 Mbps, both about 2 pps, so the peer's packets arrive but are not progressing the exchange.\n- Underlay is healthy: eth2 up with no errors, all three line probes on LINE-0031 answering, gre1 up with no errors or drops. eth1 (LAN) is up.\n- aaa-1 route_total for ospf fell from 267 rib / 219 fib (10:51:00-10:51:45) to 48 rib / 0 fib from 10:52:10 onwards. The kernel OSPF route series has no samples after 10:51:45.\n- hq-1 OSPF fib routes dropped from 217 to 195 at 10:51:50 and have not recovered, although its neighbour count returned to 27 at 10:52:15.\n- Sampled flows show HQ host 172.16.1.10 pinging 172.16.2.10 via hq-1 (latest 10:52:07). No 172.16.2.0/24 to 172.16.1.0/24 flows were found. Sampling is 1:100, so this is weak evidence.\n\nNot verified: no interface MTU metric, log message or running-config read was available, so the MTU values themselves are unconfirmed. The intended FRR config shows no mtu-ignore and does not state a tunnel MTU. Tunnel interfaces show \"ip ospf passive\" in the intended config; since adjacencies do form on the master, this appears to be changed at runtime by HA. If MTU checks out, verify that and compare running with intended config.\n\naaa-2 also restarted (about 10:52:17) and is VRRP backup with 0 OSPF neighbours, as before the outage. VRRP does not react to the OSPF failure, so there is no automatic failover.",
+ "recommended_actions": [
+  "On aaa-1 compare tunnel MTUs with the peers: 'ip -d link show gre1', 'show ip ospf interface gre1' and the same on hq-1 gre1; also check 'show ip ospf neighbor' and 'debug ospf packet dd' for MTU mismatch messages.",
+  "If mismatched, restore the correct MTU on all aaa-1 GRE tunnels and persist it so it survives a reboot. Then confirm neighbours reach Full, OSPF fib routes return (about 219) and ping 172.16.1.10 <-> 172.16.2.10 works.",
+  "If MTU matches, compare the running FRR config with the intended one and capture OSPF packets on gre1 to find why DD packets are rejected or lost.",
+  "Temporary workaround only if the proper fix is delayed: 'ip ospf mtu-ignore' on the affected tunnels (both ends if needed). Alternatively fail VRRP over to aaa-2 after checking that its tunnels and MTU are healthy; it went through the same power event.",
+  "Follow up on boot persistence and consider HA tracking of OSPF adjacency state so a master without routing gives up the role."
+ ],
+ "other_findings": "- aaa-1 restarted twice in the window (about 10:50:36 and 10:52:07), and an HA SLAVE/MASTER role change was alerted at 10:52:30/35.\n- aaa-2 logs DHCP 'no free leases' for 172.16.2.0/24 (10:51:35).\n- aaa-1 and aaa-2 show /var/log disk usage warnings and NTP offset health-check messages. Both also have earlier nf_conntrack table-full messages and eth2 brownout messages.\n- Many 'WAN tunnel down' alerts opened around 10:52:40-10:53:00 on hq-1, hq-2, aab-1, aab-2 and other sites, including bak-2 t138 to aaa-1. Most do not involve aaa and were not investigated.\n- Unrelated ISP and site-down alerts exist at other sites.\n- Flow exporters log 192.168.250.1 as target after the restarts, versus 10.250.0.1 in earlier log lines (also on hq-1). Worth checking.",
+ "confidence": 0.7,
+ "submitted_at": 1796384179.6788116,
+ "tool_calls_before": 43,
+ "profile": [
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

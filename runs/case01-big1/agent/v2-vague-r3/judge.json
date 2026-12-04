@@ -1,0 +1,50 @@
+{
+ "session": "v2-vague-r3",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "aaa-1 shows state 5 (ExStart) on all 26 neighbours. hq-1 shows state 6 (Exchange/Loading) towards aaa-1. aab-1 and baa-1 show state 5 towards aaa-1 ... its OSPF neighbours never reach Full."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "From 10:52:15: tunnels to aaa are up again and the line probes on aaa-1 eth2 are good, but OSPF is stuck."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "STILL ONGOING at 10:53:07 UTC ... Users at aaa cannot reach applications across the overlay, and other sites cannot reach anything hosted at aaa."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": ""
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports an ongoing OSPF control-plane failure on aaa-1 with tunnels and line probes recovered; it attributes onset to an unexplained restart rather than a power outage, and its tunnel MTU mismatch (or database-description packet loss) cause is explicitly labelled unverified rather than a claim of tunnel or underlay failure."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.033912
+}

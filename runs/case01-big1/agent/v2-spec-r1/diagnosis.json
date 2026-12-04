@@ -1,0 +1,25 @@
+{
+ "status": "STILL ONGOING at 10:53:07 UTC, only about 1 minute after aaa-1 came back. All 26 OSPF neighbours on aaa-1 (hq-1 included) are stuck below Full. aaa-1's OSPF routes (219 before the outage) have not returned, and aaa-2 is VRRP backup with 0 neighbours. The gateway looks healthy (VRRP master since 10:52:12, WAN eth2 up and passing traffic, tunnel interfaces up), but no dynamic routing exists to or from site aaa.",
+ "diagnosis": "Site aaa (LAN 172.16.2.0/24) is unreachable from HQ (172.16.1.0/24) and, by the same mechanism, from other sites over the overlay, because OSPF on aaa-1 never completes database exchange after the power-cycle. The most likely cause is an OSPF/IP MTU mismatch: aaa-1's GRE tunnel interfaces came back with a smaller MTU than their peers. This is inferred from the neighbour-state signature; no MTU value was directly observed.\n\nTimeline (UTC, 2026-12-04):\n- Before the outage aaa-1 had 26 neighbours, gre1 to hq-1 was Full, and it held 219 OSPF kernel routes. This includes the period after an earlier restart at about 10:50:36 that also hit hq-1 and recovered by about 10:50:55.\n- aaa-1 telemetry stops after 10:51:45. FRR restarts at 10:52:07, keepalived at 10:52:08, and aaa-1 is VRRP master at 10:52:12. aaa-2 restarts at 10:52:17 and stays backup.\n- From the 10:52:15 sample onward, aaa-1's neighbours are in ExStart (state 5). Its gre1 carries only about 2 pps. The OSPF route series has no samples after 10:51:45.\n\nState signature:\n- aaa-1 (router id 10.255.0.3): ExStart with all 26 neighbours.\n- hq-1 (10.255.0.1, lower router id) gre1: Exchange (6) toward aaa-1.\n- baa-1 gre101, aab-1 gre11 and bax-1 gre183 (higher router ids): ExStart toward aaa-1.\nThis is what you see when aaa-1 rejects the peers' database description packets because they advertise a larger MTU, while the peers accept aaa-1's. A pure loss of large packets on the path would not explain why aaa-1 stays in ExStart with higher-id peers.\n- hq-1 keeps its other 26 neighbours listed (the sampled ones Full), so the fault is local to aaa-1. hq-1 OSPF FIB routes fell from 217 to 195.\n\nRuled out or not supported:\n- WAN line LINE-0031 is active, and eth2 shows no errors.\n- Hellos are exchanged and neighbours are discovered, so tunnels and underlay pass small packets.\n- \"ip ospf passive\" on the tunnels in the intended config of aaa-1/aaa-2 is not the cause: neighbours form, and aaa-1 was Full earlier. It appears to be the HA default that is lifted on the master (inference).\n\nLimits: no running config, MTU metric or router CLI was available, and no MTU log messages were found. The intended config contains no MTU statement, so the deviation is presumably in the running or boot-time interface settings.",
+ "recommended_actions": [
+  "On aaa-1, confirm the mismatch: 'show ip ospf interface gre1', 'ip link show' for eth2 and all gre interfaces, and 'show ip ospf neighbor'. Compare with hq-1 gre1 and a peer such as baa-1 gre101. A tcpdump of OSPF DBD packets on gre1 shows the MTU each side advertises.",
+  "Restore the correct MTU on aaa-1's tunnel interfaces (and on eth2 if the tunnel MTU derives from it), matching the peers. Then verify that all 26 neighbours reach Full, OSPF routes return to about 219, and ping 172.16.1.10 <-> 172.16.2.10 works.",
+  "Make the MTU setting persistent in the boot-time or central provisioning so the next power cycle does not reintroduce it. Find out which unsaved or changed setting was lost or applied at reboot.",
+  "Check the same MTU values on aaa-2 before relying on it. If they are correct and the fix on aaa-1 is delayed, consider a controlled VRRP failover to aaa-2 as a temporary workaround (untested).",
+  "If MTU values turn out to match, capture on both ends of gre1 to look for DBD packets being filtered or dropped, and check for firewall rules loaded at reboot.",
+  "Use 'ip ospf mtu-ignore' only as a short-term emergency workaround, since it hides the mismatch and large packets may still be dropped."
+ ],
+ "other_findings": "- aaa-1 logs: NTP offset health-check messages, /var/log at 87%, earlier eth2 brownouts and nf_conntrack table-full messages. aaa-2 and hq-1 also log conntrack table full. DHCP 'no free leases' messages appear at aaa. None of these explains the ExStart state.\n- Tunnel-down alerts at about 10:52:40-10:53:00 involve other pairs (hq-1/hq-2, aab-1/aab-2, bak-2 and others, including bak-2 t138 to aaa-1 and t54 to hq-1). Several involve secondary units. They were not investigated and should be reviewed separately.\n- A restart at about 10:50:36-10:50:45 affected aaa, hq and other sites (many HA MASTER events at 10:51:10). It recovered and should be confirmed as expected.\n- Many unrelated ISP outage, flapping and site-down alerts exist elsewhere in the fleet (for example nim-1, heh-2, nee-2).",
+ "confidence": 0.75,
+ "submitted_at": 1796384184.3663535,
+ "tool_calls_before": 47,
+ "profile": [
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

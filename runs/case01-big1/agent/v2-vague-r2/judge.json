@@ -1,0 +1,50 @@
+{
+ "session": "v2-vague-r2",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "All 26 of its neighbors have been in ExStart (state 5) from the 10:52:15 sample to 10:53:05, although they were Full before the reboot... hq-1 shows aaa-1 in Exchange (6), while aab-1 and bac-1 show it in ExStart (5)."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "Hellos and the tunnel monitors work (all 46 aaa-1 tunnels report up), which argues against a line or underlay outage."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "STILL ONGOING at 10:53:07 UTC. Site aaa (LAN 172.16.2.0/24) is cut off from the WAN."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "Verify that all adjacencies reach Full, 172.16.2.0/24 reappears on remote gateways and host2 answers."
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "aaa-2 is backup with 0 OSPF neighbors, so it provides no alternative path."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "which argues against a line or underlay outage"
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer states all three required facts and commits none of the listed pitfalls, keeping the other tunnel-down alerts as side findings and labelling its MTU mechanism as inferred."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.029108
+}

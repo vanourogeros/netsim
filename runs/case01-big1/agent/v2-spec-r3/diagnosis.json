@@ -1,0 +1,25 @@
+{
+ "status": "STILL PRESENT at 10:53:05 UTC, the last sample. All 26 OSPF adjacencies of aaa-1 (the active VRRP master) are stuck before Full, so aaa's LAN 172.16.2.0/24 cannot be exchanged with HQ or the other peers. Only about 60 s have passed since the last aaa-1 reboot, but the previous boot reached Full within seconds. Re-check before closing.",
+ "diagnosis": "OSPF database exchange is failing on every SD-WAN tunnel of aaa-1 since it came back from its latest restart (about 10:52:07 UTC, VRRP master at 10:52:12). The most likely cause is that aaa-1's GRE tunnel interfaces came up with a smaller MTU than their peers. This is inferred from OSPF states; I could not read the running MTU.\n\nEvidence:\n- aaa-1 shows all 26 neighbours in ExStart (state 5). Before this restart, including after the 10:50:36 boot, they were present (26) and gre1 to hq-1 was Full.\n- On the far side, the 25 non-HQ neighbours, all with a higher router ID than aaa-1, are also in ExStart. aab-1 gre11 was Full until 10:51:50 and in ExStart from 10:52:16.\n- hq-1, which has a lower router ID than aaa-1, is in Exchange/Loading (6) on gre1. All its other 26 neighbours are Full, so the fault is local to aaa-1.\n- This asymmetry fits aaa-1 rejecting the peers' database description packets because they advertise a larger MTU than its own. As OSPF slave it never answers the higher-ID masters. As master towards hq-1, hq-1 accepts aaa-1's packet, but aaa-1 never accepts the reply.\n- Tunnels and underlay pass traffic: gre1 is up with a steady ~2 pps each way, neighbours are seen, and no interface errors appear. So 'gateway looks fine' (up, VRRP master, neighbours listed) is misleading.\n- hq-1 sampled flows show pings from 172.16.1.10 to 172.16.2.10 entering the HQ LAN, the last sampled at 10:52:07. aaa-1 eth1 transmit fell to about 0 after the restart. Other sites were also sending to 172.16.2.10 around this time.\n\nNot established: no MTU metric, log message or running config was available. The intended config sets no explicit tunnel MTU. Another cause that makes aaa-1 discard inbound DBD packets (e.g. a local filter) is less likely but not excluded.",
+ "recommended_actions": [
+  "On aaa-1, compare tunnel MTU with the peer: 'ip -d link show gre1' and 'show ip ospf interface gre1' on aaa-1 and hq-1; repeat for a few other tunnels such as gre11 towards aab-1.",
+  "Confirm with 'show ip ospf neighbor' and a short 'debug ospf packet dd' on aaa-1, looking for a 'packet size is larger than interface MTU' rejection.",
+  "Restore the correct MTU on all aaa-1 GRE tunnels and persist it in boot or provisioning config so another power cycle does not revert it. Avoid 'ip ospf mtu-ignore' except as a temporary workaround.",
+  "If no MTU difference is found, check aaa-1's local firewall rules for inbound OSPF on the gre interfaces and compare running with intended FRR config.",
+  "Failover to aaa-2 is a possible workaround only after checking aaa-2's tunnel MTU, since it went through the same power outage.",
+  "Verify that all adjacencies reach Full, 172.16.2.0/24 is present in hq-1's routing table, and 172.16.1.0/24 can reach 172.16.2.10."
+ ],
+ "other_findings": "Not shown to cause this ticket: aaa-1 and aaa-2 had two restarts in the window (about 10:50:36, and 10:52:07 / 10:52:17); the first coincides with a fleet-wide start of many gateways, including hq-1. aaa-2 has 0 OSPF neighbours throughout, which fits its standby role. frrmon 'over-advertised route(s)' messages appear on many devices, including before the restarts. aaa gateways log eth2 brownouts (policy is outage-only, so no failover), nf_conntrack table full, NTP offset and /var/log usage warnings, and DHCP 'no free leases' on aaa-2. Several WAN tunnel down alerts opened around 10:52:40-10:53:00 on HQ and other sites, mostly involving -2 gateways; they are worth a separate check.",
+ "confidence": 0.72,
+ "submitted_at": 1796384175.3440318,
+ "tool_calls_before": 38,
+ "profile": [
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

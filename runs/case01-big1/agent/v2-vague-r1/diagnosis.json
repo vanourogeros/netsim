@@ -1,0 +1,25 @@
+{
+ "status": "STILL ONGOING at 10:53:07 UTC. All 26 OSPF adjacencies of aaa-1 are still short of Full, and aaa-1 has no OSPF routes installed (FIB 0). Only about 60 s have passed since the reboot, but at the 10:50:45 restart adjacencies reached Full and routes installed within about 10 s.",
+ "diagnosis": "Site aaa (LAN 172.16.2.0/24, host2 172.16.2.10) is cut off from the overlay because its active gateway aaa-1 cannot complete OSPF adjacencies after rebooting.\n\nTimeline (UTC, 2026-12-04):\n- About 10:51:46: aaa-1 stops reporting. Its uptime resets from about 9.25M s to 0 at about 10:52:06, so it was a real reboot. FRR and keepalived came back at 10:52:07-08 and aaa-1 became VRRP master at 10:52:12.\n- aaa-2 (standby) also rebooted, with uptime resetting at about 10:52:16. It is backup again, and its 0 OSPF neighbours matches its earlier state and other standbys.\n\nEvidence of the fault:\n- aaa-1 lists 26 neighbours, all in state 5 (ExStart) from 10:52:15 to 10:53:05. gre1 to hq-1 was Full before the reboot.\n- All 26 peers with a neighbour entry for 10.255.0.3 are non-Full: hq-1 in state 6 (Exchange/Loading), aab-1 and the ba*-1 gateways in state 5.\n- aaa-1 route_total for OSPF is RIB 48 / FIB 0, against RIB 267 / FIB 219 when healthy. No OSPF kernel-route samples appear after the reboot.\n- hq-1 OSPF FIB fell from 217 to 195 and aab-1 from 219 to 197 at about 10:51:50, and neither has recovered.\n- The underlay is fine: all three aaa-1 line probes are up, and the tunnel monitor shows gre1, gre3 and the primary district tunnels up. Hellos are being exchanged.\n- Sampled flows from host2 (172.16.2.10) stop with the reboot (last packet about 10:51:35). Other sites were still sending pings to it up to about 10:52:52, and I saw no replies sampled. Flow data is 1-in-100 sampled, so this is supporting evidence only.\n\nProbable mechanism (inferred, not verified): the database description exchange fails on aaa-1's tunnels, most likely an MTU mismatch introduced or reverted by the reboot, with aaa-1's GRE MTU lower than its peers'. aaa-1 stays in ExStart, while hq-1 reaches Exchange and keeps sending without progress (on gre1, hq-1 tx about 4 kbps against aaa-1 tx about 1 kbps). I had no MTU metric, MTU log or router command access. A filter or loss affecting these packets on aaa-1 would look similar.\n\nUnknown: why both aaa gateways rebooted (no shutdown reason in the logs I reviewed). That the affected \"internal applications\" are hosted at, or reached through, site aaa is inferred from the scope and timing; the ticket names neither applications nor locations.",
+ "recommended_actions": [
+  "On aaa-1, run 'show ip ospf neighbor' and 'show ip ospf interface', and compare 'ip -d link show' MTU on the gre interfaces (e.g. gre1) with the peer end on hq-1 (gre1) and aab-1 (gre11).",
+  "If MTU differs, restore the intended tunnel MTU on aaa-1 and make it persistent. Use 'ip ospf mtu-ignore' only as a temporary workaround.",
+  "If MTU matches, capture OSPF DBD packets on gre1 at both ends and check aaa-1 firewall rules, drops and running config against intended config.",
+  "Do not fail over to aaa-2 blindly: it also rebooted and may carry the same boot-time defect. Verify its interface MTU and config first.",
+  "Find out why aaa-1 and aaa-2 rebooted within about 10 s of each other (power, planned reload or change, crash), despite the customer saying nothing was changed.",
+  "After the fix, confirm 26 Full adjacencies, about 219 OSPF routes in the aaa-1 FIB, restored routes on hq-1 and aab-1, and application reachability with the customer."
+ ],
+ "other_findings": "- A batch of WAN tunnel-down alerts at 10:52:40-10:53:00 (hq-1, hq-2, aab-1, aab-2, bak-2 and others) mostly involves standby (-2) gateways. aaa-1 also saw brief flaps on t124 and t134 and a slow state on t138. I did not establish the cause; check these separately if they persist.\n- Many gateways restarted FRR and keepalived at about 10:50:36-47, with VRRP master alerts at 10:51:10, before this fault. Adjacencies recovered within seconds.\n- 'ospf consistency: over-advertised route(s)', conntrack table full, NTP offset, disk usage and DHCP 'no free leases' messages recur widely, including before the reboot. I did not tie them to this ticket, but some deserve their own follow-up.\n- Unrelated ISP outages, flaps and site-down alerts exist at other sites.\n- The intended config shows tunnel interfaces as 'ip ospf passive' on aaa-1 and hq-2, while aaa-1 does form neighbours. This is presumably toggled by HA role, but worth confirming against running config.",
+ "confidence": 0.75,
+ "submitted_at": 1796384201.3148634,
+ "tool_calls_before": 62,
+ "profile": [
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

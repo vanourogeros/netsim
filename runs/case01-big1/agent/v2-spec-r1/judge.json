@@ -1,0 +1,50 @@
+{
+ "session": "v2-spec-r1",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "OSPF on aaa-1 has not recovered since the power outage. All 26 of its neighbours, including HQ, are stuck before Full. (aaa-1 ExStart; hq-1 Exchange; aab-1 ExStart)"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "The gateway still looks healthy because it is VRRP master, the WAN line is up and the tunnels show as up. / WAN line LINE-0031 is active, and eth2 shows no errors... tunnels and underlay pass small packets."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Site aaa unreachable from HQ: still ongoing at 10:53:07 UTC"
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "Then check that all 26 neighbours reach Full (hq-2 and aab-2 are not named as required adjacencies)"
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "aaa-2 is backup and has no OSPF neighbours."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "Most likely cause (about 75% confidence): aaa-1's GRE tunnels came back with a smaller MTU than their peers'."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports an ongoing OSPF failure to reach Full on aaa-1 with the WAN line and tunnels up; its inferred and unverified GRE MTU mismatch is a hypothesis about interface settings rather than a claim of tunnel outage or underlay loss, and no listed decoy is blamed."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.03726
+}

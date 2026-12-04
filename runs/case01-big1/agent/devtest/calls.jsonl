@@ -1,0 +1,3 @@
+{"seq": 1, "ts": 1796384067.583, "tool": "list_alerts", "args": {"limit": 5}, "error": null, "result_chars": 811, "truncated": true}
+{"seq": 1, "ts": 1796384068.159, "tool": "query_metrics", "args": {"name": "ospf_neighbor", "latest_only": true, "limit": 1000}, "error": null, "result_chars": 120715, "truncated": true}
+{"seq": 1, "ts": 1796384069.135, "tool": "query_logs", "args": {"start": "now-1h", "max_severity": 4, "limit": 5}, "error": null, "result_chars": 955, "truncated": true}

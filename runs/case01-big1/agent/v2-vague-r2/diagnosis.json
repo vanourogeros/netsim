@@ -1,0 +1,25 @@
+{
+ "status": "STILL ONGOING at 10:53:07 UTC. Site aaa (LAN 172.16.2.0/24) is cut off from the WAN. aaa-1 is VRRP master but has no OSPF-learned routes in its FIB, and its adjacencies have been stuck below Full since its reboot.",
+ "diagnosis": "WHAT/WHERE: Both gateways of site aaa rebooted. aaa-1 uptime reset from about 107 days to 0 at about 10:52:06, after it stopped reporting and forwarding around 10:51:46-50. aaa-2 reset at about 10:52:16. I saw no orderly shutdown messages, and the cause of the reboot is unknown.\n\nAfter coming back, aaa-1 (VRRP master since 10:52:12) cannot complete OSPF adjacencies. All 26 of its neighbors have been in ExStart (state 5) from the 10:52:15 sample to 10:53:05, although they were Full before the reboot. aaa-1's OSPF FIB routes went from 219 to 0 (RIB 267 to 48). Peers agree: hq-1 shows aaa-1 in Exchange (6), while aab-1 and bac-1 show it in ExStart (5). Those peers' other adjacencies that I checked are Full. hq-1's OSPF FIB routes dropped from 217 to 195 when aaa-1 disappeared and have not recovered.\n\nLIKELY MECHANISM (inferred, not directly measured): the OSPF interface MTU on aaa-1's GRE tunnels is now smaller than on its peers. aaa-1 rejects their database description packets. The lower router-ID peer (hq-1, .1) advances to Exchange, while higher router-ID peers and aaa-1 stay in ExStart. Hellos and the tunnel monitors work (all 46 aaa-1 tunnels report up), which argues against a line or underlay outage. A likely explanation is a runtime MTU setting lost or a wrong one applied at boot. No MTU metric or log exists to confirm it, and the intended FRR config does not set MTU.\n\nIMPACT: Applications in 172.16.2.0/24 are unreachable from other sites. Flow records show no traffic sourced from 172.16.2.0/24 after the 10:51:46 export. Other sites (e.g. bah-1, bae-1, bas-1) were still sending echo requests to 172.16.2.10 up to about 10:52:52. aaa-1 eth1 receives about 27 pps from the LAN but sends only about 1 pps back. aaa-2 is backup with 0 OSPF neighbors, so it provides no alternative path. Users and applications elsewhere are not shown to be affected by this, which fits \"not everyone\".",
+ "recommended_actions": [
+  "On aaa-1, compare the GRE interface MTU (ip link show; vtysh 'show ip ospf interface' and 'show ip ospf neighbor') with the peer ends such as hq-1 gre1 and aab-1 gre11. Confirm the mismatch, for example with 'debug ospf packet dd'.",
+  "Restore the correct tunnel MTU on aaa-1 and make it persistent in boot configuration. Verify that all adjacencies reach Full, 172.16.2.0/24 reappears on remote gateways and host2 answers.",
+  "Check aaa-2's tunnel MTU before any failover, since it rebooted too. If it is correct, a controlled VRRP failover to aaa-2 is a possible interim workaround.",
+  "Use 'ip ospf mtu-ignore' only as a short emergency workaround if the MTU cannot be fixed quickly; large packets may still fail.",
+  "Find out why both aaa gateways rebooted within about 10 s of each other (site power, UPS, hypervisor, crash dumps, anyone working on site), and ask the customer about this.",
+  "Separately follow up the WAN tunnels reported down since about 10:51:11 on pairs involving backup gateways, to restore redundancy."
+ ],
+ "other_findings": "1) About 23 tunnel-down alerts (monitor loss 100% on the two I sampled, from about 10:51:11) involve hq-1, hq-2, aab-1, aab-2, bak-2 and various spokes. Every pair I checked has at least one backup gateway at one end, and the hq-1 and aab-1 neighbor counts did not drop at that time. They began before the aaa reboot and are not shown to cause this ticket, but they reduce redundancy and their cause is unexplained. The aaa-1/bak-2 tunnel (t138) alerted down from bak-2 but showed up from aaa-1 in the latest sample.\n2) Monitoring raised many HA MASTER events around 10:51:10, and most devices logged daemon restarts around 10:50:40. These appear unrelated.\n3) Fleet-wide log messages such as nf_conntrack table full, disk usage, NTP offset, 'over-advertised route' and linkmon probe loss also appear on unrelated devices. I did not link them to this fault.\n4) aaa-1 logged eth2 brownouts before the reboot.\n5) The aaa-1 'host down' alerts at 10:52:45 lag the actual reboot.",
+ "confidence": 0.8,
+ "submitted_at": 1796384217.0373511,
+ "tool_calls_before": 56,
+ "profile": [
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

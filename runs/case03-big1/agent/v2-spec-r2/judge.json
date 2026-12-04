@@ -1,0 +1,55 @@
+{
+ "session": "v2-spec-r2",
+ "score": 1.0,
+ "facts_stated": 4,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "Redundancy is lost: ospfd on the secondary aab-2 is still down."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "aab-1 (primary) has been VRRP master again since 10:58:47 ... aab-1 has 0 of 267 OSPF routes in its FIB"
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "At risk and not resolved. ... overlay reachability through it is very likely broken even while it is master."
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "aab-1 rebooted at about 10:57:22, 10:58:02 and 10:58:42, after roughly 40 days of uptime before the first."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": ""
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports the incident as unresolved and identifies the repeated aab-1 reboots, the dead ospfd on aab-2 and the empty OSPF FIB on aab-1, though it hedges the current loss of reachability as 'very likely' and frames the reboots as the ticket's cause."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.027770000000000003
+}

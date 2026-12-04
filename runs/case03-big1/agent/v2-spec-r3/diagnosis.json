@@ -1,0 +1,24 @@
+{
+ "status": "STILL ONGOING at 10:59:38Z. The ticket's event (aab-2 taking over) has reverted: aab-1 has been VRRP master since 10:58:47 and up since about 10:58:42. But site aab has no overlay routing: aab-1 has 267 OSPF routes in the RIB and 0 in the FIB (since about 10:59:02-10:59:07), and the standby aab-2 cannot take over properly because its ospfd is dead. Another aab-1 reboot cannot be ruled out.",
+ "diagnosis": "Site aab (aab-1 primary, aab-2 secondary) has three problems.\n\n1) Cause of this ticket: aab-1 rebooted repeatedly. system_uptime_s reset at about 10:57:22, 10:58:02 and 10:58:42 (before the first reset it was about 3.46 million s). Each outage took host3's LAN link to aab-1 down, and aab-2 became VRRP master at 10:57:11, 10:57:51 and 10:58:31. aab-1 preempted back (priority 150 vs 100) at 10:57:27, 10:58:07 and 10:58:47. The ticketed SEC:MASTER alerts lag the device logs by about 25 s. No shutdown messages were seen before the restarts, and Keepalived found zombie pid files afterwards, which points to an abrupt crash or power loss. The root cause of the reboots is not visible in the telemetry. aab-1 memory (55.5%) and CPU idle (89.4%) were flat, and its ISP line probes show up in the samples returned.\n\n2) Current outage: aab-1 has \"route-map RM-OSPF-IN deny 10\" plus \"ip protocol ospf route-map RM-OSPF-IN\", which blocks every OSPF route from installation. It is in both the running config and the central intended config; aab-2 and aaa-1 intended configs do not have it. route_total ospf fib on aab-1 was 219 at 10:59:01.98 and 0 from 10:59:07.00, while rib stayed 267 and 26 neighbours stayed up. The kernel OSPF route series stops at 10:59:01.98. \"show ip route\" shows the O routes without the selected/FIB flags, leaving only connected routes and the default via eth2. aaa-1, for comparison, has 219 in FIB. From the same moment, host3 receives only about half as many packets from aab-1 (about 28 pps) as it sends to it (about 54 pps). An aab-1 \"host down\" alert followed at 10:59:26 although uptime shows no new reboot. I found no log entry recording who applied the filter or exactly when; the timing comes from the metrics.\n\n3) No healthy standby: ospfd on aab-2 died at 10:58:13 (\"read returned EOF\"). Restarts failed at 10:58:18 and 10:59:23 (\"Failed to start ospfd\"). watchfrr shows it Down, next retry in about 105 s (120 s backoff). aab-2 OSPF neighbours and FIB routes have been 0 since about 10:58:17, so during its third master period (10:58:31-47) it had no overlay routes. In the two earlier periods it learned 219 routes. The reason ospfd crashed is not known.",
+ "recommended_actions": [
+  "Urgent: on aab-1, remove 'ip protocol ospf route-map RM-OSPF-IN' and the route-map RM-OSPF-IN, in both the running config and the central intended config so it is not pushed back. Then verify OSPF FIB returns to about 219 routes and LAN-to-overlay traffic recovers.",
+  "Find out who or what added RM-OSPF-IN (change and audit records).",
+  "On aab-2, recover ospfd (restart ospfd or FRR while it is backup) and collect core dumps and logs to explain the crash and failed starts. Do not rely on failover until it is fixed.",
+  "Investigate the aab-1 reboots: console, hardware, power/PSU, crash dumps, last reboot reason. Consider on-site or vendor escalation.",
+  "Once aab-2 is healthy, consider making it master (lower aab-1 priority or disable preemption) until aab-1 is proven stable, to stop flapping.",
+  "Before any config resync, compare the intended and running 'ip ospf passive' settings on the tunnel interfaces."
+ ],
+ "other_findings": "- The central intended config for aab-1 shows 'ip ospf passive' on the tunnel interfaces, but the running config does not and adjacencies are Full. aab-2 and aaa-1 intended configs show the same lines. Check this before pushing.\n- Tunnels to bag-2 (from about 10:58:51) and baj-2 (from about 10:58:56) are reported down by several peers including hubs, which suggests separate problems at those devices. A bak-2 to aaa-2 tunnel alert was also seen. Not investigated.\n- aab-2 logged 'nf_conntrack: table full, dropping packet' at 10:58:07 and 10:59:36, which is worth checking.\n- Lower-priority log noise on the aab gateways: NTP offset failures, /var/log above 80%, DHCP 'no free leases' on 172.16.3.0/24, and frrmon 'over-advertised route' messages.",
+ "confidence": 0.85,
+ "submitted_at": 1796384301.5069816,
+ "tool_calls_before": 55,
+ "profile": [
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

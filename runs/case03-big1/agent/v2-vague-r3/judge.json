@@ -1,0 +1,55 @@
+{
+ "session": "v2-vague-r3",
+ "score": 1.0,
+ "facts_stated": 4,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "`ospfd` is down on `aab-2` (standby)** since 10:58:13"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "`aab-1` blocks all its OSPF routes** with `route-map RM-OSPF-IN deny 10` | It has 267 OSPF routes and none are installed for forwarding. (Diagnosis: 'aab-1 is VRRP master ... installs none of its 267 OSPF routes in the FIB')"
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "The problem is not over. As of 10:59:38Z, site `aab` (172.16.3.0/24) is still faulty, even though the ticket says things look fine. (Diagnosis: 'Site aab ... therefore has broken connectivity to other sites and no working failover.')"
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "`aab-1` (primary) rebooted three times, booting at about 10:57:22, 10:58:02 and 10:58:42"
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "The problem is not over."
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "It has 267 OSPF routes and none are installed for forwarding."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "Site aab, three linked faults."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports the incident as ongoing, covers all four required facts (ospfd down on aab-2, OSPF routes not in aab-1's FIB, site still faulty, repeated reboots), commits none of the pitfalls, and blames no listed background items."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.022933999999999996
+}

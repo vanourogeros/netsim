@@ -1,0 +1,55 @@
+{
+ "session": "v2-vague-r1",
+ "score": 0.5,
+ "facts_stated": 2,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "The standby aab-2 has ospfd DOWN right now and cannot route over the overlay."
+   },
+   {
+    "fact": 2,
+    "stated": false,
+    "quote": ""
+   },
+   {
+    "fact": 3,
+    "stated": false,
+    "quote": "Service at site aab is working again via aab-1, but the problem is not resolved."
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "Primary gateway aab-1 rebooted three times."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "this shouldn't be closed."
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "'show watchfrr' at 10:59:38 shows ospfd Down ... 'show ip ospf neighbor' returns 'ospfd is not running'"
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "There are two faults."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly keeps the incident open and identifies the aab-1 reboots and the dead ospfd on aab-2, but it wrongly says service is working again via aab-1 and misses that aab-1's OSPF routes are in the RIB but not installed in the FIB."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.028694
+}

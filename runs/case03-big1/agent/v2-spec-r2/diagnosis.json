@@ -1,0 +1,24 @@
+{
+ "status": "At risk and not resolved. aab-1 (primary) has been VRRP master again since 10:58:47. At 10:59:38 its uptime was about 55 s, with 26 OSPF neighbours Full and eth1/eth2 counters continuous. The next reboot expected on the 40 s rhythm (silent about 10:59:07, boot about 10:59:22) did not show in uptime, counters or VRRP logs. A 'host down' alert stamped 10:59:26 conflicts with that data, and under a minute of stability does not show the loop has ended. Redundancy is lost: ospfd on the secondary aab-2 is still down. Separately, aab-1 has 0 of 267 OSPF routes in its FIB, so overlay reachability through it is very likely broken even while it is master.",
+ "diagnosis": "Cause of the ticket: the primary gateway aab-1 is repeatedly restarting, and aab-2 correctly takes over VRRP each time.\n\nEvidence:\n- system_uptime_s on aab-1 fell from about 40 days (3.46M s) to 0 at about 10:57:22, then reset again at about 10:58:02 and 10:58:42, each after only 39 s.\n- Each boot shows watchfrr and keepalived starting from scratch, with 'Remove a zombie pid file' (unclean stop) on keepalived.\n- aab-1 interface counters have gaps of about 20 s before each boot (about 10:57:07-10:57:26, 10:57:47-10:58:06, 10:58:27-10:58:46).\n- aab-2 became VRRP master at 10:57:11, 10:57:51 and 10:58:31 (the ticket; alert stamped 10:58:56). It returned to backup at 10:57:27, 10:58:07 and 10:58:47 when aab-1 (priority 150 vs 100) came back.\n- Peers raised tunnel-down alerts toward aab-1 in matching waves.\n\nWhy aab-1 restarts is not established. I saw no reboot command or SSH login in the logs searched and no kernel panic message. Memory (55.5%) and CPU idle (89.4%) were flat in samples, and aab-1's ISP line probes show up. aab-2 did not reboot. Power, hardware, hypervisor or watchdog need out-of-band checking.\n\nCompounding fault on aab-2: ospfd died at 10:58:13 ('read returned EOF'). Restarts at 10:58:18 and 10:59:23 failed ('Failed to start ospfd!'), and watchfrr is backing off for 120 s. In the 10:57:11 and 10:57:51 takeovers aab-2 reached 26 OSPF neighbours. In the 10:58:31-10:58:47 takeover it had 0, so the site had no overlay routing then. If aab-1 fails again now, the same will happen. aab-2 having 0 neighbours and no OSPF in running-config while ospfd is down is expected from the dead daemon.\n\nAdditional serious defect on aab-1: both running and intended config contain 'route-map RM-OSPF-IN deny 10' with 'ip protocol ospf route-map RM-OSPF-IN', which denies every OSPF route from the kernel. 'show ip route summary' gives OSPF 267 routes, FIB 0, compared with 219 on aaa-1 and 259 on bag-1. aab-2's intended config has no such route-map. It does not explain the reboots or the VRRP takeover. When it was introduced is unknown, and no flow records from 172.16.3.0/24 were available to measure the traffic impact.",
+ "recommended_actions": [
+  "Escalate aab-1 now: check console, hypervisor/BMC, power and watchdog records and any crash dump for the restarts at about 10:57:22, 10:58:02 and 10:58:42; involve onsite hands or vendor, and prepare a replacement if hardware",
+  "Restore ospfd on aab-2 first or in parallel: run it with debug to find why start fails (stale pid or socket, core file, disk space with /var/log at 88%), then confirm OSPF comes up on takeover",
+  "Once aab-2 OSPF is proven healthy, consider holding mastership on aab-2 (lower aab-1 VRRP priority or disable its VRRP) until aab-1 is stable; do not do this while aab-2 ospfd is down",
+  "Urgently review RM-OSPF-IN on aab-1 with the config owner; if unintended, remove 'ip protocol ospf route-map RM-OSPF-IN' and the route-map from both the central intended config and the router, then verify OSPF routes enter the FIB",
+  "Monitor aab-1 uptime and VRRP state for at least 15-30 minutes before closing",
+  "Confirm end-user reachability from host3 / 172.16.3.0/24 to HQ and other sites"
+ ],
+ "other_findings": "- Tunnels to bag-2 and baj-2 were reported down from many gateways (about 10:58:51 to 10:59:37). Their uptime shows no reboot; this needs its own investigation.\n- DHCP 'no free leases' for 172.16.3.0/24 on aab-1.\n- Intermittent 'nf_conntrack table full' on both aab gateways over the past hour, predating the reboots.\n- NTP offset health-check failures; /var/log at 81% on aab-1 and 88% on aab-2.\n- watchfrr 'restart ospfd' messages also appear on both gateways before the incident.\n- Alert timestamps lag device events by roughly 20-40 s.",
+ "confidence": 0.8,
+ "submitted_at": 1796384288.6259727,
+ "tool_calls_before": 58,
+ "profile": [
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

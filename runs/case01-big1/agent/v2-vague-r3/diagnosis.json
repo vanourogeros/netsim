@@ -1,0 +1,25 @@
+{
+ "status": "STILL ONGOING at 10:53:07 UTC. aaa-1 is VRRP master for site aaa, but all of its 26 OSPF neighbours are still stuck (not Full) and it has 0 OSPF routes in its forwarding table. It has been like this since it came back at about 10:52:10, with no sign of recovery. The observation window after the restart is short (about 1 minute), but normal convergence at this site earlier took only seconds.",
+ "diagnosis": "Fault location: site aaa (LAN 172.16.2.0/24), primary gateway aaa-1. Its overlay routing (OSPF) does not re-establish after an unexplained restart. Users at aaa cannot reach applications across the overlay, and other sites cannot reach anything hosted at aaa. The ticket names no site or application, so linking it to aaa is an inference from telemetry.\n\nTimeline (UTC, 2026-12-04):\n- About 10:51:46-10:51:50: aaa-1 stops logging and reporting metrics. Peers see 100% loss on tunnels to aaa-1 and aaa-2 (aab-1 t11/t13, bak-2 t138/t140). OSPF FIB routes drop on hq-1 (217 to 195) and aab-1 (219 to 197) and have not recovered.\n- 10:52:07 (aaa-1) and 10:52:17 (aaa-2): FRR and keepalived start again. aaa-1 reports stale ('zombie') pid files, which suggests an unclean restart or crash of the gateways. 'Host down' alerts for both appear at 10:52:45.\n- 10:52:12: aaa-1 becomes VRRP master. There was a further role flap in the alerts at 10:52:30-35.\n- From 10:52:15: tunnels to aaa are up again and the line probes on aaa-1 eth2 are good, but OSPF is stuck. aaa-1 shows state 5 (ExStart) on all 26 neighbours. hq-1 shows state 6 (Exchange/Loading) towards aaa-1. aab-1 and baa-1 show state 5 towards aaa-1, while aab-1's other neighbours are Full. aaa-1 OSPF routes are RIB 48 (was 267) and FIB 0 (was 219).\n\nImpact: flow samples show hosts at many sites still sending echo requests to 172.16.2.10 after the restart (e.g. bah, bae, bas, bal, bab, bax up to 10:52:52). No flows sourced from 172.16.2.0/24 were sampled after 10:51:46 (record exported). Sampling is 1:100, so this is supporting evidence only. Because aaa-1 still holds VRRP master, the LAN keeps using a gateway with no overlay routes. aaa-2 is the passive backup and has no OSPF neighbours listed.\n\nProbable mechanism (inferred, not verified): an interface MTU mismatch on aaa-1's tunnels after the restart, with aaa-1 lower than its peers. The ExStart/Exchange asymmetry with hellos working fits this. No MTU metric, log message or running config is available to confirm it. The intended config shows nothing about MTU. Loss or filtering of the larger database-description packets on aaa-1 is an alternative. Why the gateways restarted is unknown.",
+ "recommended_actions": [
+  "On aaa-1, check 'show ip ospf neighbor' and 'show ip ospf interface', and compare GRE tunnel MTU with the peer ends (e.g. 'ip -d link show gre1' on aaa-1 and hq-1). Use 'debug ospf packet dd' to confirm whether DBD packets are rejected for MTU.",
+  "If MTU differs, restore the correct tunnel MTU on aaa-1, check that it persists across reboot, and confirm neighbours reach Full and OSPF FIB routes return to about 219.",
+  "As a workaround, move VRRP mastership to aaa-2, but only after checking that aaa-2 has the correct tunnel MTU and can form adjacencies, since it restarted too. If it can, hold aaa-1 out of service.",
+  "Find out why aaa-1 and aaa-2 both restarted around 10:51:47-10:52:17 (power, hypervisor, crash, upgrade or automated push). The customer says nothing changed, so check provider-side change records.",
+  "Confirm with the customer which applications and locations are affected, in particular whether they are at or hosted at site aaa (172.16.2.0/24), and retest after the fix.",
+  "Add alerting for OSPF neighbours that are not Full. Tunnel monitors and HA looked recovered while routing was still broken."
+ ],
+ "other_findings": "Not shown to cause this ticket, but worth follow-up:\n- Several tunnels have been at 100% loss since about 10:51:10, before the aaa event, e.g. aab-1 to hq-2, bak-2, bam-2, ban-2 and bas-2, and hq-1 to bab-2, bai-2 and baq-2. Their alerts appeared at 10:52:40.\n- hq-1 t15 (secondary tunnel to aac-1) shows down.\n- bak-2 has intermittent loss on most of its tunnels.\n- hq-1, hq-2 and aaa gateways log 'nf_conntrack table full' (hq-1 repeatedly).\n- DHCP 'no free leases' messages on hq, aaa and aab gateways.\n- aaa-1 and hq-2 logged earlier eth2 brownouts with no failover (member is outage-only).\n- NTP offset and /var/log disk warnings, and widespread frrmon 'over-advertised route' and ospfd ifindex messages across many sites, which look like background noise.\n- ISP outage, flapping and site-down alerts at 10.64.x sites appear unrelated.",
+ "confidence": 0.75,
+ "submitted_at": 1796384197.7144494,
+ "tool_calls_before": 52,
+ "profile": [
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

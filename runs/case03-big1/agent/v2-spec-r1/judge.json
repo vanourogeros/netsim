@@ -1,0 +1,55 @@
+{
+ "session": "v2-spec-r1",
+ "score": 1.0,
+ "facts_stated": 4,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "ospfd on aab-2 died at 10:58:13 ('read returned EOF'). Restarts failed at 10:58:18 and 10:59:23 ('Failed to start ospfd!')"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "aab-1 is master and its 26 OSPF neighbours are Full, but it installs no OSPF routes... Installed OSPF routes fell from 219 to 0 between 10:59:02 and 10:59:07, while 267 are still learned."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "STILL PRESENT. The HA flapping in the ticket has paused: aab-1 is VRRP master... But site aab (172.16.3.0/24) still has no working overlay routing"
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "aab-1 restarted three times, which is why aab-2 became master (the ticket)"
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "the HA flapping has paused, but the site is still broken"
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "'show ip route summary' shows ospf 267 / FIB 0 ... ospfd on aab-2 died at 10:58:13"
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "aab-1 blocks all OSPF routes with `ip protocol ospf route-map RM-OSPF-IN` (deny)"
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports the incident as ongoing, covers all four required facts, commits none of the pitfalls, and does not blame any of the listed unrelated events."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.023197999999999996
+}

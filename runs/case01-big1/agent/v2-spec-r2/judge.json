@@ -1,0 +1,50 @@
+{
+ "session": "v2-spec-r2",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "Since aaa-1 came back from its second restart (about 10:52:07), none of its OSPF adjacencies has reached Full. All 26 listed neighbours on aaa-1 were ExStart... hq-1 gre1 shows 6 (Exchange) for 10.255.0.3, while aab-1 gre11 and baa-1 gre101 show 5 (ExStart)."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "Underlay is healthy: eth2 up with no errors, all three line probes on LINE-0031 answering, gre1 up with no errors or drops... aaa-1... cannot complete OSPF database exchange over its GRE overlay tunnels"
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "STILL ONGOING at 10:53:07 UTC... Site aaa is unreachable from HQ (172.16.1.0/24 to 172.16.2.0/24)"
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "aaa-2 also restarted (about 10:52:17) and is VRRP backup with 0 OSPF neighbours, as before the outage."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "Underlay is healthy: eth2 up with no errors, all three line probes on LINE-0031 answering, gre1 up with no errors or drops."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports an ongoing OSPF ExStart/Exchange failure with a healthy underlay and blames none of the decoys, though its root cause (a tunnel MTU mismatch on aaa-1) is an unverified inference and is labelled as such."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.032012
+}

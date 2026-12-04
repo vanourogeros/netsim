@@ -1,0 +1,50 @@
+{
+ "session": "v2-spec-r3",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "All 26 of its OSPF neighbours are stuck in ExStart ... hq-1 shows aaa-1 in Exchange/Loading ... The other 25 aaa-1 peers are in ExStart; aaa-1 restarted around 10:52:07 after the power outage, and 'Confirm adjacencies reach Full'."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "Tunnels and underlay pass traffic: gre1 is up with a steady ~2 pps each way, neighbours are seen, and no interface errors appear. ... OSPF database exchange is failing on every SD-WAN tunnel of aaa-1."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "The problem was still present at the last sample (10:53:05 UTC) ... 172.16.2.0/24 can't be exchanged with HQ or other sites."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "aaa-2 has 0 OSPF neighbours throughout, which fits its standby role."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "Tunnels and underlay pass traffic: gre1 is up with a steady ~2 pps each way... and no interface errors appear."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports an ongoing OSPF ExStart/Exchange failure on aaa-1 with tunnels passing traffic, offers a hedged MTU-mismatch hypothesis, and keeps unrelated events as side findings, though it does not explicitly cite ISP line loss figures."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.02221
+}

@@ -1,0 +1,24 @@
+{
+ "status": "STILL PRESENT. The HA flapping in the ticket has paused: aab-1 is VRRP master, up since about 10:58:42. But site aab (172.16.3.0/24) still has no working overlay routing, because aab-1 has installed 0 OSPF routes since between 10:59:02 and 10:59:07. The standby aab-2 also has ospfd down, so there is no usable failover.",
+ "diagnosis": "Three faults at site aab.\n\n1) Trigger of the ticket: aab-1 (primary) restarted repeatedly. system_uptime_s was about 3.46M s until 10:57:21, then reset at about 10:57:22, 10:58:02 and 10:58:42, each earlier cycle lasting about 40 s. There are matching telemetry gaps, host3's link to aab-1 going down, and Keepalived/watchfrr cold starts with 'zombie pid file' messages. I saw no orderly shutdown messages. Each time, aab-2 took over as VRRP master (about 10:57:11, 10:57:51, 10:58:31) and handed back when aab-1 returned (10:57:27, 10:58:07, 10:58:47). The cause of the restarts is not identified; memory was flat at 55.5%. The expected next restart at about 10:59:22 did not happen (uptime 55 s at 10:59:38), but that is too short to call it fixed. Monitoring alerts lag device events by about 25 s or more, so the latest 'host down' and tunnel-down alerts appear to reflect the earlier restart.\n\n2) Current outage on aab-1: it has 'route-map RM-OSPF-IN deny 10' with 'ip protocol ospf route-map RM-OSPF-IN', which denies every OSPF route from being installed. After the last restart, OSPF FIB routes were 219 (10:58:51 to 10:59:01), then 0 from 10:59:07, while the RIB stayed at 267. All 26 adjacencies are Full, so tunnel and neighbour monitoring looks healthy. 'show ip route summary' shows ospf 267 / FIB 0, and remote LANs such as 172.16.1.0/24 and 172.16.2.0/24 are not installed. Only the default route via 198.18.5.1 (ISP) remains, so traffic to other sites should be leaving unencapsulated and being lost. host3 received traffic drops to about half of what it sends from about 10:59:07-10:59:11, and aab-1 eth1 tx halves at the same time. The statements are in both the running config and the centrally held config for aab-1. aaa-1 and aab-2 intended configs do not have them, and aaa-1 and hq-1 install about 217-219 OSPF routes. I found no log entry showing who or what applied it.\n\n3) Standby broken: ospfd on aab-2 died at 10:58:13 ('read returned EOF'). Restarts failed at 10:58:18 and 10:59:23 ('Failed to start ospfd!'), and watchfrr is in 120 s backoff. When aab-2 became master at about 10:58:31-10:58:47 it had 0 OSPF neighbours, so the site had no overlay during that takeover. It still has no OSPF.",
+ "recommended_actions": [
+  "Urgent: on aab-1 remove 'ip protocol ospf route-map RM-OSPF-IN' (and the RM-OSPF-IN route-map), then confirm OSPF FIB routes return to about 219 and host3 reaches remote sites",
+  "Remove the same statements from the centrally held aab-1 config so a push or restart does not reapply them; check change and audit history for who added them",
+  "Restore ospfd on aab-2: collect core dump and logs, check for a stale pid or socket ('pid 33 not running'), start ospfd and verify neighbours. Do not rely on failover until then",
+  "Find why aab-1 restarted three times: console, hypervisor or power logs, crash dumps, watchdog records. Replace or escalate the hardware or VM if unexplained",
+  "Keep watching aab-1 uptime for at least 10-15 minutes. If it restarts again before aab-2 is repaired, the site loses overlay connectivity",
+  "Do not fail over to aab-2 or reboot aab-1 as a workaround while aab-2 ospfd is down"
+ ],
+ "other_findings": "Sites bag and baj logged HA role-change and tunnel-down alerts. Some of the tunnel-down alerts are towards aab-1 and line up with its restarts; those towards bag-2 and baj-2 were not investigated and should be checked separately. Background log messages on the aab gateways, not shown to be related: DHCP 'no free leases' on 172.16.3.0/24, nf_conntrack table full, NTP offset, /var/log above 80%, eth2 brownout messages and occasional eth2 tx queue drops. ISP probes on aab-1 LINE-0051 were up in the last 3 minutes.",
+ "confidence": 0.85,
+ "submitted_at": 1796384311.0626554,
+ "tool_calls_before": 64,
+ "profile": [
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

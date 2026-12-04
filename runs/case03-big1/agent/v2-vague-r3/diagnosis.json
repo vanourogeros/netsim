@@ -1,0 +1,23 @@
+{
+ "status": "STILL PRESENT as of 10:59:38Z, although the ticket says it seems fine. aab-1 is VRRP master and up since about 10:58:42, but it installs none of its 267 OSPF routes in the FIB. The standby aab-2 has ospfd down. Site aab (LAN 172.16.3.0/24) therefore has broken connectivity to other sites and no working failover. The reboots have not recurred in the last ~55 s, which is too short to call the loop over. The ticket names no site; I identified aab from the telemetry.",
+ "diagnosis": "Site aab, three linked faults.\n\n1) aab-1 (primary) rebooted three times, booting at about 10:57:22, 10:58:02 and 10:58:42Z. system_uptime_s fell from ~3.46M s (about 40 days) to 0, then reset twice more after ~39 s each. aab-2 took over at 10:57:11, 10:57:51 and 10:58:31. aab-1 preempted back at 10:57:27, 10:58:07 and 10:58:47. These are the short interruptions, roughly 16 s from each takeover to each failback, plus reconvergence. Keepalived removed zombie pid files after the 10:57:22 boot, which suggests an unclean shutdown. I found no logged reason, so the root cause of the reboots (power, hardware, hypervisor, crash) is unknown.\n\n2) aab-2 ospfd died at 10:58:13 (\"read returned EOF\"). Restarts fail (\"Failed to start ospfd!\" at 10:58:18 and 10:59:23), and watchfrr is in 120 s backoff. 'show ip route summary' has no OSPF routes and ospf_neighbors_total has been 0 since 10:58:17. So the third takeover (10:58:31-10:58:47) had no overlay routing. Any further failover would too until this is fixed.\n\n3) aab-1 has 'route-map RM-OSPF-IN deny 10' with 'ip protocol ospf route-map RM-OSPF-IN' in both running and centrally intended config. It has 26 Full neighbours and 267 OSPF routes, 0 in the FIB (hq-1 has 217 in FIB, aaa-1 219). The intended configs of aaa-1 and bab-1 have no such route-map. Overlay-bound traffic from the aab LAN would follow the default route to the ISP (eth2) and be lost. Impact evidence: aab-1 eth1 tx was about equal to rx while it was master earlier, but from about 10:59:11 tx is only ~22-28 pps against ~53 pps rx. Sampled ICMP echo replies from other sites to host3 (172.16.3.10) are last seen starting about 10:59:03, while echo requests toward host3 continue. When the filter was applied or took effect is not logged; the timing from counters and sampled flows is an inference.",
+ "recommended_actions": [
+  "Urgent: remove 'ip protocol ospf route-map RM-OSPF-IN' (and the deny route-map) on aab-1, in both the running and the central intended config so it is not pushed again. Find out who added it and why. Then confirm OSPF routes are in the FIB and test from 172.16.3.10 to hq and other sites.",
+  "Restore ospfd on aab-2: collect crash logs or core first, then restart ospfd/FRR. Verify its OSPF config loads and that it forms adjacencies when master. Its running config currently shows no OSPF config because the daemon is down.",
+  "Investigate the aab-1 reboots: power supply and cabling, console or hypervisor events, hardware health, crash dumps. Escalate to on-site staff or the vendor and consider replacement if they recur.",
+  "Until aab-1 is proven stable, consider disabling VRRP preemption or lowering its priority, but only after aab-2 ospfd is healthy.",
+  "Ask the customer to confirm the affected site and the times of earlier interruptions, and re-test with them after the fixes. Monitor aab-1 uptime and VRRP transitions."
+ ],
+ "other_findings": "- At 10:56:16-10:56:28 FRR and keepalived started on essentially all devices in the hq/aaa/aab/ba* network (hosts too), without uptime resetting on aab-1 or aab-2. Cause not established; worth checking for a platform or maintenance action.\n- aab-1 logged 'VRRP backup' lines earlier today (e.g. 10:29, 10:52) with no matching master transitions, and I saw no aab alerts before 10:56 in the 48 h aab-1 / 24 h aab-2 views. I could not tie earlier interruptions to a fault.\n- Tunnel-down alerts toward standby gateways such as bag-2 (0 OSPF neighbours) look consistent with standby passive posture; not investigated in depth.\n- DHCP 'no free leases' on aab-1 for 172.16.3.0/24 (and for 172.16.0.0/24 in other lines) should be checked separately.\n- Recurring background messages: conntrack table full, eth2 brownouts on hq-1/aab, NTP offset, /var/log above 80%, 'ospf consistency: over-advertised routes'.\n- Many ISP and site alerts on other (10.254.x) sites appear unrelated to this ticket.",
+ "confidence": 0.72,
+ "submitted_at": 1796384361.9218183,
+ "tool_calls_before": 63,
+ "profile": [
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}
