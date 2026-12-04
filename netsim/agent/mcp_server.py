@@ -39,7 +39,7 @@ TOOLS = [
     ("get_ticket", "The support ticket under investigation, when it was opened, and the current time.", _schema()),
     ("get_current_time", "Current time (UTC). Telemetry exists up to this moment only.", _schema()),
     ("list_devices", "Managed devices: role, site, HA role from configuration (clusterPrio), router id, LAN.",
-     _schema({"site": {"type": "string"}})),
+     _schema({"site": {"type": "string"}, "limit": LIMIT})),
     ("get_hosts_by_ip", "Which device/interface owns an IP address (longest prefix match).",
      _schema({"ip": {"type": "string"}}, ["ip"])),
     ("get_device_interfaces", "Configured interfaces of a device: LAN, ISP lines, overlay tunnels with peer, "
@@ -97,7 +97,11 @@ FREEFORM_SUBMIT = (
 
 class Server:
     def __init__(self, run_dir, session=None, now_s=None, profile=(), ticket=None):
-        self.run = Run(run_dir, now_s, profile, ticket)
+        if any(p.startswith("estate") for p in profile):
+            from ..sim.hybrid import HybridRun
+            self.run = HybridRun(run_dir, now_s, profile, ticket)
+        else:
+            self.run = Run(run_dir, now_s, profile, ticket)
         prof = self.run.profile
         hidden = {"run_vtysh_command", "list_vtysh_commands"} if "no_cli" in prof else set()
         if "no_probes" in prof:

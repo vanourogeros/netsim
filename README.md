@@ -143,6 +143,23 @@ A replay is only useful if the agent sees what the real agent saw, no more and n
 - An audit of the first 60 sessions (rich profile, MTU variant) showed the answer was in a log line by
   tool call 4-7 in every session; those 42/42 results measure the replay's shortcuts, not the agent.
 
+## Simulated estate (first piece of N-hat)
+
+`netsim/sim/estate.py` is a seeded, query-driven model of what is not emulated: hundreds of other
+sites, days of history, and telemetry layers the lab lacks (IPsec SA state, host CPU/memory,
+path-selection link state). Nothing is stored; every value is a function of (seed, device, series,
+time) computed when a tool asks, so the same query always returns the same data.
+`netsim/sim/hybrid.py` splices it with an emulated run behind the same tools:
+
+    PROFILE=prod,no_cli,estate scripts/run_agent.sh runs/<id>      # 300 simulated sites, 7 days
+    PROFILE=prod,estate:600 ...                                     # other sizes
+
+Simulated sites sit in other regions with their own hubs, so emulated device state stays true.
+Background rates are set from the production overview (now: 7.1% of tunnel ends down, 0.5% slow,
+0.25% of adjacencies not Full; targets 9.5%, 0.75%, 0.2%). For emulated gateways the extra layers
+are derived from real telemetry so they cannot contradict it. Known tells: simulated devices have
+no CLI, flows or interface counters.
+
 Injection giveaways removed: a killed daemon's restarts crash (watchfrr logs "Failed to start"), and
 the FIB block is a plausibly named route-map that is also in the intended config.
 

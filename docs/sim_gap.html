@@ -1,0 +1,189 @@
+<title>Why the replays were too easy</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single reading column (~980px); evidence blocks stacked; tables and charts scroll sideways on phones. */
+:root{
+  --bg:#f6f7f8; --panel:#ffffff; --fg:#14181c; --muted:#5b6670; --line:#d9dee3; --grid:#e7eaed;
+  --accent:#0f6e8c; --accent-soft:#dcedf2; --bar:#2a7f9e;
+  --good:#0a8f24; --warn:#b86e00; --crit:#c9302f; --crit-soft:#fbe9e8; --good-soft:#e4f4e7; --warn-soft:#fbf0dc;
+  --display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111417; --panel:#181c20; --fg:#e6eaee; --muted:#9aa5af; --line:#2c3238; --grid:#252b30;
+  --accent:#5cb8d6; --accent-soft:#16323c; --bar:#4fa6c4;
+  --good:#3cc45a; --warn:#f2a93b; --crit:#ef5b5b; --crit-soft:#3a1c1c; --good-soft:#15301c; --warn-soft:#352813; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111417; --panel:#181c20; --fg:#e6eaee; --muted:#9aa5af; --line:#2c3238; --grid:#252b30;
+  --accent:#5cb8d6; --accent-soft:#16323c; --bar:#4fa6c4;
+  --good:#3cc45a; --warn:#f2a93b; --crit:#ef5b5b; --crit-soft:#3a1c1c; --good-soft:#15301c; --warn-soft:#352813; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--body)}
+.wrap{max-width:980px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:44px}
+h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:2.3rem;letter-spacing:-.01em} h2{font-size:1.45rem} h3{font-size:1.05rem}
+p{margin:0;max-width:70ch}
+.eyebrow{font:500 .72rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.muted{color:var(--muted)} .small{font-size:.88rem}
+code,.mono{font-family:var(--mono);font-size:.88em}
+section{display:flex;flex-direction:column;gap:14px}
+header{display:flex;flex-direction:column;gap:14px}
+.lede{font-size:1.08rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.two>*{min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.card.real{border-top:3px solid var(--good)} .card.sim{border-top:3px solid var(--crit)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:.92rem}
+.kv dt{color:var(--muted)} .kv dd{margin:0;font-variant-numeric:tabular-nums}
+.quote{font:400 .82rem/1.5 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px 10px;overflow-wrap:anywhere}
+.big{font:600 2rem/1 var(--display);font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:640px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;font:500 .72rem var(--mono);padding:2px 7px;border-radius:3px;white-space:nowrap}
+.tag.ok{background:var(--good-soft);color:var(--good)} .tag.extra{background:var(--crit-soft);color:var(--crit)} .tag.miss{background:var(--warn-soft);color:var(--warn)}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.row{display:grid;grid-template-columns:150px 1fr 64px;gap:10px;align-items:center;font-size:.86rem}
+.row .lab{color:var(--muted)}
+.track{position:relative;height:14px;border-left:1px solid var(--line)}
+.fill{height:100%;background:var(--bar);border-radius:0 4px 4px 0}
+.row .val{font-variant-numeric:tabular-nums;text-align:right}
+.row:hover .fill{filter:brightness(1.15)}
+.axis{display:grid;grid-template-columns:150px 1fr 64px;gap:10px;font:400 .72rem var(--mono);color:var(--muted)}
+.axis div:nth-child(2){display:flex;justify-content:space-between}
+.solved{font:500 .78rem var(--mono);color:var(--good)}
+.take{background:var(--accent-soft);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.take ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+ul.tight{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
+@media (max-width:720px){.two{grid-template-columns:1fr}h1{font-size:1.8rem}.row,.axis{grid-template-columns:104px 1fr 52px}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">netsim · sim-to-real audit · 4 Dec 2026</div>
+  <h1>A replayed incident can be solved for the wrong reasons</h1>
+  <p class="lede">We replayed two incidents that a production troubleshooting agent (Otto) got wrong, and a frontier agent solved them 42 times out of 42. The network fault had reproduced faithfully. The evidence had not: our lab handed the agent things the real environment never had, so 42/42 measured the replay, not the agent.</p>
+  <p class="muted">The gap is in the <b>observation surface</b> (what the tools return), not in how the emulated network behaves.</p>
+</header>
+
+<section>
+  <div class="eyebrow">The clearest example · Case 01</div>
+  <h2>The real trace never states a cause. Our replay printed it in a log line.</h2>
+  <div class="two">
+    <div class="card real">
+      <h3>Otto, real incident</h3>
+      <dl class="kv">
+        <dt>Trace</dt><dd>71 entries, 298k characters of tool output</dd>
+        <dt>"is larger than" (MTU reason)</dt><dd><b>0</b> occurrences</dd>
+        <dt>ospfd lines about the adjacency</dt><dd>none; only daemon start/stop</dd>
+        <dt>Live device commands used</dt><dd>none</dd>
+      </dl>
+      <div class="quote">"The underlying reason OSPF remains stuck … has not yet been proven."</div>
+    </div>
+    <div class="card sim">
+      <h3>Our first replay</h3>
+      <dl class="kv">
+        <dt>Cause first surfaced</dt><dd>tool call <b>4–7</b> in almost every session (16 at the latest)</dd>
+        <dt>Via</dt><dd>one <code>query_logs</code> call</dd>
+        <dt>Long run, whole network</dt><dd><b>197 of 264</b> warning-level log lines were this line</dd>
+      </dl>
+      <div class="quote">Packet[DD]: Neighbor 10.255.0.1 MTU 1476 is larger than [gre1:10.100.0.3]'s MTU 1400</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">The symptom</div>
+  <h2>Nothing we varied changed the outcome. Only effort moved.</h2>
+  <p class="muted small">First matrix: 2 incidents × 7 settings × 3 runs = 42 Sonnet sessions. Every cell was solved 3 out of 3. Bars show mean tool calls per session. A result this flat should have been read as a warning about the test.</p>
+  <div class="two" id="charts"></div>
+</section>
+
+<section>
+  <div class="eyebrow">The audit · 60 session transcripts</div>
+  <h2>Where the replay was more generous than production</h2>
+  <div class="scroll"><table>
+    <tr><th>Shortcut</th><th>In our sessions</th><th>What Otto had</th></tr>
+    <tr><td><b>The log states the root cause</b></td><td>The MTU line reached the agent by call 4–7</td><td>No such line; cause never established</td></tr>
+    <tr><td><b>The whole network fits in one query</b></td><td>Vague-ticket sessions opened with "all probes, last hour" and "all warnings, last hour" and had the site and cause by call 4</td><td>About 8,500 hosts; no query can cover them</td></tr>
+    <tr><td><b>A reachability matrix exists</b></td><td><code>query_probes</code> shows directly which site is cut off</td><td>No site-to-site probe tool</td></tr>
+    <tr><td><b>The answer form is a hint list</b></td><td>Categories to pick from: <code>mtu_mismatch</code>, <code>fib_programming</code>, <code>routing_daemon_failure</code>, …</td><td>Free text</td></tr>
+    <tr><td><b>Few metrics</b></td><td>12 metric names; agents list them all by call 3–6</td><td>About 25,000 metric names</td></tr>
+    <tr><td><b>Nothing benign ever happens</b></td><td>The network is created minutes before the incident, so every change is an injected fault</td><td>Years of history, changes and noise</td></tr>
+    <tr><td><b>The fault is frozen and total</b></td><td>At analysis time the site is 100% down and stays down</td><td>Case 03's alert had already cleared; the evidence was minutes old</td></tr>
+  </table></div>
+  <p class="muted small">Internal inconsistencies found in the same pass: lab paths (<code>/etc/netsim/…</code>) in 267 tool results; a ticket naming PACEMAKER while the devices run VRRP; background log noise cycling through 40 fixed lines; configuration served as of the end of the run. The agent's prompt and working directory were clean.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Calibration · our tools vs Otto's trace, case 01</div>
+  <h2>Measuring the gap item by item</h2>
+  <p class="muted small"><span class="tag extra">EXTRA</span> = evidence we show that Otto lacked (a shortcut). <span class="tag miss">MISSING</span> = evidence Otto had that we cannot show (lost realism). The corrected replay removes every shortcut; four layers are still missing.</p>
+  <div class="scroll"><table>
+    <tr><th>Evidence</th><th>Otto</th><th>First replay</th><th>Corrected replay</th></tr>
+    <tr><td>Neighbour state metric shows ExStart on the active gateway</td><td>yes</td><td><span class="tag ok">ok</span></td><td><span class="tag ok">ok</span></td></tr>
+    <tr><td>Neighbour metric names the peer by hostname</td><td>no</td><td><span class="tag extra">EXTRA</span></td><td><span class="tag ok">ok</span></td></tr>
+    <tr><td>Standby's neighbour query returns nothing</td><td>yes</td><td><span class="tag ok">ok</span></td><td><span class="tag ok">ok</span></td></tr>
+    <tr><td>ospfd logs a reason for the stall</td><td>no</td><td><span class="tag extra">EXTRA</span></td><td><span class="tag ok">ok</span></td></tr>
+    <tr><td>Daemon start/stop lines in logs</td><td>yes</td><td><span class="tag ok">ok</span></td><td><span class="tag ok">ok</span></td></tr>
+    <tr><td>Tunnel monitor: tunnels up</td><td>yes</td><td><span class="tag ok">ok</span></td><td><span class="tag ok">ok</span></td></tr>
+    <tr><td>ISP line monitor: line available</td><td>yes</td><td><span class="tag ok">ok</span></td><td><span class="tag ok">ok</span></td></tr>
+    <tr><td>HA role metric per gateway</td><td>yes</td><td><span class="tag ok">ok</span></td><td><span class="tag ok">ok</span></td></tr>
+    <tr><td>Site-to-site reachability probes</td><td>no</td><td><span class="tag extra">EXTRA</span></td><td><span class="tag ok">ok</span></td></tr>
+    <tr><td>IPsec / IKE state and logs</td><td>yes</td><td><span class="tag miss">MISSING</span></td><td><span class="tag miss">MISSING</span></td></tr>
+    <tr><td>Firewall drop logs</td><td>yes</td><td><span class="tag miss">MISSING</span></td><td><span class="tag miss">MISSING</span></td></tr>
+    <tr><td>Host resource metrics</td><td>yes</td><td><span class="tag miss">MISSING</span></td><td><span class="tag miss">MISSING</span></td></tr>
+    <tr><td>Path-selection state</td><td>yes</td><td><span class="tag miss">MISSING</span></td><td><span class="tag miss">MISSING</span></td></tr>
+    <tr><td><b>Items that agree</b></td><td></td><td class="n"><b>6 of 13</b></td><td class="n"><b>9 of 13</b></td></tr>
+  </table></div>
+</section>
+
+<section>
+  <div class="eyebrow">After the fix</div>
+  <h2>Still solved, and a new difference appeared</h2>
+  <div class="two">
+    <div class="card">
+      <div class="big">6 / 6</div>
+      <p class="small">Corrected case 01: the stall is now a drop of OSPF database-exchange packets that bites only after the reboot, logs are quiet, tools return bare router ids, no probes, and the answer is free text scored by an LLM judge. 3 runs with a neutral prompt, 3 with Otto's playbook; 41–57 calls; $0.60–0.78 each. All left the root cause open rather than inventing one.</p>
+    </div>
+    <div class="card">
+      <div class="big">19–26</div>
+      <p class="small">live <code>vtysh</code> commands per session, starting at call 6–13. Otto's real trace used none: it worked from metrics and logs only. Removing live device access is the next test (in progress).</p>
+    </div>
+  </div>
+  <h3>The one setting that did hurt, and its caveat</h3>
+  <ul class="tight small">
+    <li>With a vague ticket over 25 minutes of history seeded with look-alike faults, the agent found the real incident every time but listed decoys as causes: full solves 1 of 3 and 0 of 3, 13 decoy blames in 6 sessions.</li>
+    <li>Part of that was our own answer form. Re-judged on the written answer, a session that "blamed" decoys had in fact framed them as other findings.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="eyebrow">What to take from this</div>
+  <div class="take"><ol>
+    <li><b>Treat "too good" as a counterexample.</b> A flat 100% across every setting says the test is not exercising what you varied.</li>
+    <li><b>Calibrate the evidence, not only the behaviour.</b> Compare tool output with real traces item by item: EXTRA is a shortcut, MISSING is lost realism.</li>
+    <li><b>This is the CEGAR loop applied to the observation surface.</b> The agent is the distinguisher; a session that behaves differently from the real one points at the abstraction to refine.</li>
+    <li><b>Simulate what cannot be emulated at the level the agent observes.</b> Scale, months of history and 10⁹ packets never reach the agent as such. It sees flow records, counters and log lines, which can be generated lazily from a seed.</li>
+  </ol></div>
+</section>
+</div>
+
+<script>
+(function(){
+  const S=['Baseline','Otto-style tools','No CLI','Background noise','Scale + noise','… + Otto tools','… + Otto playbook'];
+  const D={'Case 01 · MTU / HA standbys':[25,24,21,42,37,33,54],'Case 03 · reboots / dead daemon / routes not installed':[37,35,27,31,38,33,52]};
+  const max=60, host=document.getElementById('charts');
+  for(const [name,v] of Object.entries(D)){
+    const c=document.createElement('div');c.className='chart';
+    c.innerHTML=`<h3>${name}</h3><div class="solved">solved 21 / 21 · 3 of 3 in every setting</div>`+
+      v.map((x,i)=>`<div class="row" title="${S[i]}: ${x} tool calls on average, 3/3 solved"><span class="lab">${S[i]}</span><div class="track"><div class="fill" style="width:${100*x/max}%"></div></div><span class="val">${x}</span></div>`).join('')+
+      `<div class="axis"><div></div><div><span>0</span><span>30</span><span>60 calls</span></div><div></div></div>`;
+    host.appendChild(c);
+  }
+})();
+</script>

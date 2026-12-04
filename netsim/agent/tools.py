@@ -64,7 +64,7 @@ class Run:
     """
 
     def __init__(self, run_dir, now_s=None, profile=(), ticket=None):
-        self.profile = set(profile) - {"rich"}
+        self.profile = {p for p in profile if not p.startswith("estate")} - {"rich"}
         if "prod" in self.profile:
             self.profile |= PROD
         bad = self.profile - PROFILES
