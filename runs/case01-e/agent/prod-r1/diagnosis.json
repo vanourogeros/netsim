@@ -1,0 +1,24 @@
+{
+ "status": "Still ongoing at 2026-12-04T08:28:11Z. hq-1 has no OSPF route to 172.16.2.0/24, so traffic from 172.16.1.0/24 only matches the ISP default route. aaa-1 has no Full OSPF adjacency and no learned routes, only its own LSA. The snapshot is only about 55 s after the adjacencies restarted, so re-check. At the first start that morning they reached Full within seconds.",
+ "diagnosis": "SD-WAN routing to site aaa is down because OSPF on the active gateway aaa-1 cannot complete database exchange after the restart.\n\nTimeline:\n- All devices logged a start at about 08:26:00, and aaa-1 became VRRP master at 08:26:04. Its adjacencies to hq-1 and aab-1 were Full within seconds.\n- Tunnel monitors toward the aaa site went down at about 08:26:52 (the outage).\n- aaa-1 restarted at 08:27:11 and became master again at 08:27:15. aaa-2 restarted at 08:27:21 and is backup.\n- Tunnel monitors recovered by 08:27:12 (aaa-1) and 08:27:22 (aaa-2).\n- Since about 08:27:16 the aaa-1 adjacencies have been stuck.\n\nEvidence:\n- aaa-1 neighbors hq-1 (gre1) and aab-1 (gre11) are both in ExStart.\n- hq-1 sees aaa-1 in Exchange, with 11 LSA retransmissions and 1 LSA still unacknowledged. aab-1 sees it in ExStart.\n- aaa-1's LSDB holds only its own router LSA. hq-1 still holds aaa-1's old LSA at MaxAge (3600).\n- Neither hq-1 nor aaa-1 has a route to the other's LAN.\n\nWhat is healthy:\n- LINE-0031 probes are up and aaa-1's tunnels show 0% loss.\n- GRE, OSPF interface and peer MTUs are all 1476.\n- Interface counters show no errors or drops.\n- Hellos are received in both directions (dead timers keep refreshing).\n- aaa-1's running config has the expected area, timers, network type and costs.\n- The missing \"passive\" on aaa-1's tunnels compared with the central config is expected for the VRRP master. Backups (aaa-2, hq-2, aab-2) are passive, which is why there are no neighbors toward them.\n\nInterpretation (inference): database description packets from the neighbors are apparently not being received or accepted by aaa-1, while hellos are. aaa-1's packets do reach hq-1, since hq-1 advanced to Exchange. Two independent peers fail the same way, so the common point is aaa-1's inbound side (aaa-1 itself, or less likely its underlay line LINE-0031). The exact drop mechanism is NOT proven. Candidates are a local packet filter or other kernel/ospfd rejection on aaa-1 after the power cycle, or a path problem on LINE-0031 affecting these packets. A plain MTU problem is not supported by the interface values, and a size limit would not explain loss of the small initial DBD while larger hellos pass. Underlay path MTU has not been tested. ospfd logs at \"errors\" level only, so a rejection reason would not appear in syslog. The tools cannot show firewall rules or captures.",
+ "recommended_actions": [
+  "Re-check 'show ip ospf neighbor' on aaa-1, hq-1 and aab-1 to confirm the adjacencies are still stuck",
+  "On aaa-1, capture on eth2 and gre1 for OSPF (IP proto 89) and check whether DB description packets from 10.100.0.2 arrive",
+  "On aaa-1, inspect nftables/iptables rules and drop counters for protocol 89 or GRE, especially anything loaded or lost at boot",
+  "Temporarily enable 'debug ospf packet dd' and 'debug ospf nsm' with informational logging on aaa-1 to see any DBD rejection reason, such as MTU",
+  "Test path MTU between 198.18.1.2 and 198.18.3.2 with DF-bit pings, and ask the ISP about LINE-0031 if packets are lost before aaa-1",
+  "If nothing is found, restart ospfd or clear the neighbors on aaa-1",
+  "If service must be restored urgently, do a controlled VRRP failover to aaa-2, which uses LINE-0041, then verify adjacencies reach Full and hq-1 learns 172.16.2.0/24",
+  "Verify end to end with ping and application tests from 172.16.1.10 to 172.16.2.10"
+ ],
+ "other_findings": "- aac-1 secondary tunnels t15 and t16 are down. They run on LINE-0072, which is provisioned but not in use. This is unrelated.\n- Green tunnel and line monitors do not show that OSPF is working. Alerting on adjacency state would catch this.\n- aaa-2 logged two ospfd 'unknown ifindex 0' errors at the 08:26:00 start. No impact has been shown.\n- aaa-2 also restarted (08:27:21) and is VRRP backup with passive tunnels, which is expected.",
+ "confidence": 0.55,
+ "submitted_at": 1796373137.4791489,
+ "tool_calls_before": 44,
+ "profile": [
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ]
+}

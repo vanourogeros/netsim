@@ -132,20 +132,33 @@ def _decoys(topo, prot, rng, bg):
 
 
 def log_noise_script(node, params):
-    """Shell loop (busybox ash) emitting unrelated syslog lines on a gateway."""
+    """Shell loop (busybox ash) emitting unrelated syslog lines on a gateway.
+    Addresses, ports and numbers vary per line; severities are mixed, so a
+    severity filter does not separate noise from signal."""
     lan = node.get("lan_if", "eth1")
     wan = node["lines"][0]["if"] if node.get("lines") else "eth2"
     wanip = node["lines"][0]["ip"] if node.get("lines") else "0.0.0.0"
     net = ".".join(node.get("lan_ip", "172.16.0.1").split(".")[:3])
-    rng = random.Random(params.get("seed", 0))
-    msgs = []
-    for _ in range(40):
-        prog, tpl = rng.choice(LOG_TEMPLATES)
-        msgs.append((prog, tpl.format(a=rng.randrange(1, 255), b=rng.randrange(256), c=rng.randrange(256),
-                                      d=rng.randrange(10), p=rng.randrange(1024, 65535), lan=lan, wan=wan,
-                                      wanip=wanip, net=f"{net}.0/24",
-                                      host=f"{net}.{rng.randrange(20, 250)}")))
+    R = lambda n: f"$((RANDOM % {n} + 1))"
+    msgs = [
+        ("daemon.warning", "dhcpd", f"DHCPDISCOVER from 3c:22:fb:$(printf %02x {R(250)}):$(printf %02x {R(250)}):$(printf %02x {R(250)}) via {lan}: network {net}.0/24: no free leases"),
+        ("daemon.info", "dhcpd", f"DHCPACK on {net}.{R(230)} to 9c:b6:d0:$(printf %02x {R(250)}):$(printf %02x {R(250)}):1f via {lan}"),
+        ("kern.warning", "fwlog", f"DROP IN={lan} OUT={wan} SRC={net}.{R(230)} DST=198.51.100.{R(250)} PROTO=UDP SPT=5353 DPT=5353"),
+        ("kern.warning", "fwlog", f"DROP IN={wan} SRC=203.0.113.{R(250)} DST={wanip} PROTO=TCP SPT=$((RANDOM + 1024)) DPT=23"),
+        ("kern.info", "fwlog", f"ACCEPT IN={lan} OUT={wan} SRC={net}.{R(230)} DST=198.51.100.{R(250)} PROTO=TCP SPT=$((RANDOM + 1024)) DPT=443"),
+        ("daemon.warning", "nurse", f"health check disk_usage: /var/log at 8{R(9)}% (warning threshold 80%)"),
+        ("daemon.err", "nurse", f"health check ntp_offset failed: offset {R(900)} ms exceeds 500 ms"),
+        ("daemon.warning", "ntpd", f"no reply from 198.51.100.{R(250)}, trying next server"),
+        ("daemon.err", "charon", f"{R(16)}[NET] error writing to socket: Network is unreachable"),
+        ("daemon.info", "charon", f"{R(16)}[IKE] sending keep alive to 198.18.{R(30)}.2[4500]"),
+        ("daemon.warning", "charon", f"{R(16)}[IKE] retransmit {R(4)} of request with message ID {R(40)}"),
+        ("kern.warning", "kernel", "nf_conntrack: nf_conntrack: table full, dropping packet"),
+        ("auth.info", "sshd", f"Connection closed by 203.0.113.{R(250)} port $((RANDOM + 1024)) [preauth]"),
+        ("daemon.err", "frrmon", f"ospf consistency: {R(3)} over-advertised route(s) in area 0.0.0.0"),
+        ("daemon.warning", "tmon", f"tunnel t{R(120)} rtt {R(400)} ms above threshold"),
+        ("daemon.warning", "linkmon", f"probe 198.18.255.{R(3)} via {wan} lost ({R(3)} of 3)"),
+    ]
     mean = max(1, int(params.get("mean_interval_s", 8)))
-    body = "\n".join(f"  {i}) logger -t {p} '{m}' ;;" for i, (p, m) in enumerate(msgs))
-    return (f"while :; do\n case $((RANDOM % {len(msgs)})) in\n{body}\n esac\n"
+    body = "\n".join(f'  {i}) logger -p {pri} -t {prog} "{m}" ;;' for i, (pri, prog, m) in enumerate(msgs))
+    return (f"RANDOM={params.get('seed', 1)}\nwhile :; do\n case $((RANDOM % {len(msgs)})) in\n{body}\n esac\n"
             f" sleep $((RANDOM % {2 * mean} + 1))\ndone")

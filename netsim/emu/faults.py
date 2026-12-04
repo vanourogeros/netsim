@@ -20,7 +20,7 @@ from .background import log_noise_script
 from .sdwan import TUNNEL_MTU
 from .util import dexec
 
-NETWORK = {"link_down", "link_loss", "link_delay", "link_rate", "if_mtu", "bgp_session_shutdown",
+NETWORK = {"link_down", "link_loss", "link_delay", "link_rate", "if_mtu", "proto_drop", "bgp_session_shutdown",
            "daemon_freeze", "daemon_kill", "route_blackhole", "fib_install_block", "node_down"}
 TELEMETRY = {"telemetry_silence", "counters_freeze"}
 NOISE = {"log_noise"}               # background chatter, see background.py
@@ -28,6 +28,16 @@ TYPES = NETWORK | TELEMETRY | NOISE
 STREAMS = ("counters", "flows", "syslog", "probes", "metrics")
 FRR_ROLES = ("spine", "leaf", "gateway")
 DAEMONS = ("bgpd", "ospfd", "zebra", "staticd")
+# proto_drop: ingress filter on one interface for one kind of control packet
+# (u32 offsets assume a 20-byte IP header; OSPF packet type is the 2nd OSPF byte)
+PROTO_MATCH = {
+    "ospf_dbd": "match ip protocol 89 0xff match u8 2 0xff at 21",      # database description
+    "ospf_hello": "match ip protocol 89 0xff match u8 1 0xff at 21",
+    "ospf_lsu": "match ip protocol 89 0xff match u8 4 0xff at 21",
+    "ospf_all": "match ip protocol 89 0xff",
+    "bgp": "match ip protocol 6 0xff match ip dport 179 0xffff",
+    "icmp": "match ip protocol 1 0xff",
+}
 ONE_SHOT = set()                  # events with nothing to revert (none yet)
 
 
@@ -50,7 +60,7 @@ def validate(faults, topo):
         if t in ("link_loss", "link_delay", "link_rate"):
             if rest not in ifs or ifs[rest]["kind"] == "tunnel":
                 raise ValueError(f"{where}: target must be node:ifname of a link (not a tunnel)")
-        elif t in ("link_down", "if_mtu"):
+        elif t in ("link_down", "if_mtu", "proto_drop"):
             if rest not in ifs:
                 raise ValueError(f"{where}: target must be node:ifname")
         elif t == "bgp_session_shutdown":
@@ -62,6 +72,8 @@ def validate(faults, topo):
             raise ValueError(f"{where}: target must be a gateway")
         if t in ONE_SHOT and f.get("duration_s") is not None:
             raise ValueError(f"{where}: one-shot fault, duration_s must be null")
+        if t == "proto_drop" and p.get("what") not in PROTO_MATCH:
+            raise ValueError(f"{where}: params.what in {sorted(PROTO_MATCH)}")
         if t == "if_mtu" and not 68 <= p.get("mtu", 0) <= 9000:
             raise ValueError(f"{where}: params.mtu in [68, 9000]")
         if t in ("daemon_freeze", "daemon_kill") and p.get("daemon", "bgpd") not in DAEMONS:
@@ -109,6 +121,24 @@ class Injector:
         return over
 
     def _commands(self, f, apply):
+        """Commands for fault f. With params.staged the change is only written to
+        the node's boot config (an edited, not yet deployed change): it takes
+        effect at the node's next boot, and stays across later boots."""
+        cmds = self._commands_now(f, apply)
+        p = f.get("params", {})
+        if not p.get("staged") or f["type"] == "if_mtu":     # if_mtu stages itself
+            return cmds
+        mark = f"# local change {f['index']}"
+        out = []
+        for node, cmd in cmds:
+            if apply:
+                b64 = base64.b64encode(f"{cmd} {mark}\n".encode()).decode()
+                out.append((node, f"echo {b64} | base64 -d >> /etc/gwos/boot.sh"))
+            else:
+                out.append((node, f"sed -i '/{mark}$/d' /etc/gwos/boot.sh; {cmd}"))
+        return out
+
+    def _commands_now(self, f, apply):
         """Return [(node, shell command)] that apply or revert fault f."""
         t, p = f["type"], f.get("params", {})
         node, _, rest = f["target"].partition(":")
@@ -117,7 +147,7 @@ class Injector:
             if apply:
                 return [(node, f"ip link set dev {rest} down")]
             return [(node, f"ip link set dev {rest} up; "
-                           "[ -f /etc/netsim/routes.sh ] && sh /etc/netsim/routes.sh >/dev/null 2>&1; true")]
+                           "[ -f /etc/gwos/routes.sh ] && sh /etc/gwos/routes.sh >/dev/null 2>&1; true")]
         if t == "if_mtu":
             # persist: also written to the node's boot config, so it survives a reboot.
             # staged: only written to the boot config (an edited, undeployed change);
@@ -129,9 +159,16 @@ class Injector:
             if p.get("staged") and apply:
                 cmd = "true"
             if p.get("persist") or p.get("staged"):
-                cmd += (f"; echo 'ip link set dev {rest} mtu {p['mtu']} {mark}' >> /etc/netsim/boot.sh" if apply
-                        else f"; sed -i '/{mark}$/d' /etc/netsim/boot.sh")
+                cmd += (f"; echo 'ip link set dev {rest} mtu {p['mtu']} {mark}' >> /etc/gwos/boot.sh" if apply
+                        else f"; sed -i '/{mark}$/d' /etc/gwos/boot.sh")
             return [(node, cmd)]
+        if t == "proto_drop":
+            pref = 100 + f["index"]
+            if apply:
+                return [(node, f"tc qdisc add dev {rest} ingress 2>/dev/null; "
+                               f"tc filter add dev {rest} parent ffff: pref {pref} protocol ip u32 "
+                               f"{PROTO_MATCH[p['what']]} action drop")]
+            return [(node, f"tc filter del dev {rest} parent ffff: pref {pref} 2>/dev/null; true")]
         if t == "node_down":
             return [(node, f"netsim-power {'off' if apply else 'on'}")]
         if t == "daemon_kill":
@@ -146,7 +183,7 @@ class Injector:
                                f"kill -KILL $(cat /var/run/frr/{d}.pid)")]
             return [(node, f"[ -e {keep} ] && mv {keep} {b}; "
                            f"pgrep -f '^{b} ' >/dev/null || (. /usr/lib/frr/frrcommon.sh; daemon_start {d}) "
-                           f">/dev/null 2>&1 </dev/null; sleep 1; sh /etc/netsim/ha-apply.sh >/dev/null 2>&1; true")]
+                           f">/dev/null 2>&1 </dev/null; sleep 1; sh /etc/gwos/ha-apply.sh >/dev/null 2>&1; true")]
         if t == "fib_install_block":
             # zebra keeps the routes in the RIB but installs none: a zebra route-map
             # pushed as configuration (also in the intended config, so comparing
@@ -183,10 +220,10 @@ class Injector:
         if t == "log_noise":
             if apply:
                 b64 = base64.b64encode(log_noise_script(n, p).encode()).decode()
-                return [(node, f"echo {b64} | base64 -d > /run/netsim/lognoise.sh; "
-                               "nohup sh /run/netsim/lognoise.sh >/dev/null 2>&1 </dev/null & "
-                               "echo $! > /run/netsim/lognoise.pid")]
-            return [(node, "kill $(cat /run/netsim/lognoise.pid) 2>/dev/null; true")]
+                return [(node, f"echo {b64} | base64 -d > /run/gwos/lognoise.sh; "
+                               "nohup sh /run/gwos/lognoise.sh >/dev/null 2>&1 </dev/null & "
+                               "echo $! > /run/gwos/lognoise.pid")]
+            return [(node, "kill $(cat /run/gwos/lognoise.pid) 2>/dev/null; true")]
         if t in NETWORK | NOISE:
             raise ValueError(f"no commands for fault type {t}")
         return []                    # telemetry faults act in the collectors

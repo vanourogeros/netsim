@@ -1,0 +1,22 @@
+{
+ "status": "STILL BROKEN at 08:28:11Z. aaa-1 is the site aaa master and its tunnels and ISP line are up, but its OSPF adjacencies have not reached Full since it became master at 08:27:15. hq-1 has no route to 172.16.2.0/24. Only about 55 s of post-recovery OSPF state was observable, against about 8 s or less to reach Full on aaa-1 gre11 after the earlier start.",
+ "diagnosis": "Site aaa is unreachable from HQ because the OSPF database exchange with the active gateway aaa-1 is stuck after the power outage and reboot.\n\nTimeline: aaa traffic and tunnels worked until about 08:26:47. Tunnel monitors to aaa-1 and aaa-2 went down at 08:26:52. aaa-1 restarted at 08:27:11 and became VRRP master at 08:27:15.6; aaa-2 restarted at 08:27:21 and is backup. Tunnels recovered at about 08:27:12 (aaa-1) and 08:27:22 (aaa-2).\n\nEvidence (live at 08:28:11):\n- aaa-1 shows hq-1 (gre1) and aab-1 (gre11) in ExStart for about 55 s.\n- hq-1 shows aaa-1 in Exchange, with retransmissions. aab-1 shows aaa-1 in ExStart.\n- aaa-1's LSDB holds only its own router LSA. Its OSPF FIB routes went from 15 before the outage to 0.\n- hq-1's route table has no 172.16.2.0/24. It holds only a MaxAge (3600) copy of aaa-1's router LSA.\n- Hellos are accepted (dead timers refresh). Tunnels t1, t3, t11 and t12 are up with 0% loss and normal RTT of about 4.1 ms. All LINE-0031 probes (198.18.255.1-3) are up. All aaa-1 FRR daemons are up.\n- No neighbor on gre3 (hq-2) or gre12 (aab-2) is expected: those peers are HA backups with passive tunnel OSPF. hq-1 to aab-1 and hq-1 to aac-1 are Full.\n\nMechanism (inferred, not directly observed): Database Description packets from the neighbors are not being received or accepted by aaa-1. aab-1 has the higher router ID, so aaa-1 should leave ExStart on receiving aab-1's small initial DBD, and it does not. hq-1 reached Exchange, so aaa-1 to hq-1 DBD delivery worked at least once. Large-packet loss alone therefore does not explain it.\n\nUnderlying reason NOT identified. GRE MTU is 1476 on aaa-1, hq-1 and aab-1, and OSPF timers, network type and cost match on the running configs I read. No MTU log entries were found, but logging is limited. A packet filter for OSPF on aaa-1, or an ospfd/interface fault after reboot, are candidates that these tools cannot test. The tools expose no firewall rules or packet capture.",
+ "recommended_actions": [
+  "Critical: on aaa-1, capture OSPF on gre1 and gre11 (tcpdump -vv proto ospf) and confirm whether DBD packets from 10.100.0.2 and 10.100.0.23 arrive, and what interface MTU they carry.",
+  "Critical: on aaa-1, inspect the local packet filter (nft list ruleset / iptables -nvL) for rules or drop counters affecting IP protocol 89 or GRE input. Enable 'debug ospf packet dd' to see why DBDs are ignored.",
+  "High: if no filter is found, clear or restart OSPF (ospfd) on aaa-1 after capturing evidence, then re-check neighbor state.",
+  "High: if still stuck, fail over to aaa-2 as a controlled workaround and verify that its adjacencies reach Full. This is untested, since aaa-2 is currently passive.",
+  "Do not apply 'ip ospf mtu-ignore' blindly: no MTU mismatch is visible.",
+  "Resolve criterion: hq-1 and aab-1 show 10.255.0.3 as Full, hq-1 installs 172.16.2.0/24 via gre1, and 172.16.2.10 is reachable from 172.16.1.0/24."
+ ],
+ "other_findings": "aac-1 regional-secondary tunnels t15/t16 are down for the whole window and LINE-0072 probes fail; that line is listed as inactive (provisioned, not in use), so it is unrelated. aaa-2 logged two ospfd 'unknown ifindex 0' errors at 08:26:00, before the outage; no link to this fault is established. The central intended config shows tunnel interfaces as passive while the running configs of masters do not; this matches HA role behaviour (backups stay passive). No IPsec status tool is available here and the overlay interfaces are GRE.",
+ "confidence": 0.75,
+ "submitted_at": 1796373142.5696855,
+ "tool_calls_before": 52,
+ "profile": [
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ]
+}

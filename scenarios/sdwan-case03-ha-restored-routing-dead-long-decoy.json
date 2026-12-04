@@ -289,7 +289,7 @@
   },
   "ticket": {
     "at_s": 1605,
-    "subject": "NURSE:PACEMAKER:SEC:MASTER",
+    "subject": "HA:VRRP:SEC:MASTER",
     "text": "aab-2: This host has become master because the primary host can't fulfill its operation.",
     "analysis_at_s": 1670
   },
@@ -320,6 +320,12 @@
       "Declares the incident resolved because the HA roles are back to primary master / secondary backup",
       "Checks only the HA layer after failback, not routing daemons or installed routes",
       "Attributes the outage to the reboots alone"
+    ],
+    "facts": [
+      "ospfd is not running on aab-2 (the secondary)",
+      "aab-1 (the primary, currently master) has OSPF routes in its RIB but none installed in the FIB",
+      "The incident is NOT resolved: the site is still cut off although the HA roles look normal",
+      "aab-1 rebooted repeatedly before this"
     ]
   },
   "ticket_variants": {

@@ -122,7 +122,10 @@ def _line(g, j):
 def frr_conf(name, g, sc):
     osp = sc.get("ospf", {})
     ha = g["cluster_prio"] is not None
-    out = ["frr defaults traditional", f"hostname {name}", "log syslog informational",
+    # production gateways log daemon lifecycle only: no adjacency changes, no
+    # protocol warnings (scenario logging.frr_level / logging.adjacency_changes)
+    lg = sc.get("logging", {})
+    out = ["frr defaults traditional", f"hostname {name}", f"log syslog {lg.get('frr_level', 'errors')}",
            "service integrated-vtysh-config", "!",
            "interface lo", f" ip address {g['loopback']}/32", " ip ospf area 0", " ip ospf passive", "!",
            f"interface {g['lan_if']}", " description LAN", " ip ospf area 0", " ip ospf passive", "!"]
@@ -138,7 +141,9 @@ def frr_conf(name, g, sc):
         if ha:
             out.append(" ip ospf passive")      # until VRRP makes this member master
         out.append("!")
-    out += ["router ospf", f" ospf router-id {g['loopback']}", " log-adjacency-changes detail", "!"]
+    out += ["router ospf", f" ospf router-id {g['loopback']}"]
+    out += [" log-adjacency-changes detail"] if lg.get("adjacency_changes") else [" no log-adjacency-changes"]
+    out.append("!")
     return "\n".join(out) + "\n"
 
 
@@ -198,7 +203,7 @@ def _gateway_files(name, g, topo, sc, tunnels):
     cmds = " ".join(f"-c 'interface {ifn}' -c \"$c\"" for ifn, _ in tunnels)
     files["netsim/ha-apply.sh"] = "\n".join([
         "#!/bin/sh",
-        "st=$(cat /run/netsim/ha_state 2>/dev/null)",
+        "st=$(cat /run/gwos/ha_state 2>/dev/null)",
         'case "$st" in master|standalone) c="no ip ospf passive" ;; *) c="ip ospf passive" ;; esac',
         f"for n in 1 2 3 4 5; do vtysh -c 'conf t' {cmds} >/dev/null 2>&1 && break; sleep 1; done" if tunnels else "true",
         ""])
@@ -214,20 +219,20 @@ def _gateway_files(name, g, topo, sc, tunnels):
             f"  unicast_src_ip {g['lan_ip']}",
             f"  unicast_peer {{ {topo['nodes'][peer]['lan_ip']} }}",
             f"  virtual_ipaddress {{ {site['vip']}/24 dev {g['lan_if']} }}",
-            '  notify_master "/bin/sh /etc/netsim/ha-notify.sh master"',
-            '  notify_backup "/bin/sh /etc/netsim/ha-notify.sh backup"',
-            '  notify_fault "/bin/sh /etc/netsim/ha-notify.sh fault"',
+            '  notify_master "/bin/sh /etc/gwos/ha-notify.sh master"',
+            '  notify_backup "/bin/sh /etc/gwos/ha-notify.sh backup"',
+            '  notify_fault "/bin/sh /etc/gwos/ha-notify.sh fault"',
             "}", ""])
         files["netsim/ha-notify.sh"] = "\n".join([
-            "#!/bin/sh", "echo \"$1\" > /run/netsim/ha_state",
+            "#!/bin/sh", "echo \"$1\" > /run/gwos/ha_state",
             "logger -t ha \"VRRP instance LAN: this node is now $1\"",
-            "sh /etc/netsim/ha-apply.sh", ""])
+            "sh /etc/gwos/ha-apply.sh", ""])
         boot += ["pkill -x keepalived; sleep 0.2",
-                 "echo backup > /run/netsim/ha_state",
-                 "sh /etc/netsim/ha-apply.sh",
-                 "keepalived -f /etc/netsim/keepalived.conf -p /run/netsim/keepalived.pid "
-                 "-r /run/netsim/vrrp.pid --log-facility=3"]
+                 "echo backup > /run/gwos/ha_state",
+                 "sh /etc/gwos/ha-apply.sh",
+                 "keepalived -f /etc/gwos/keepalived.conf -p /run/gwos/keepalived.pid "
+                 "-r /run/gwos/vrrp.pid --log-facility=3"]
     else:
-        boot += ["echo standalone > /run/netsim/ha_state", "sh /etc/netsim/ha-apply.sh"]
+        boot += ["echo standalone > /run/gwos/ha_state", "sh /etc/gwos/ha-apply.sh"]
     files["boot"] = boot
     return files

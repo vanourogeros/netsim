@@ -1,0 +1,22 @@
+{
+ "status": "Still ongoing at 2026-12-04T08:28:11Z. aaa-1 is VRRP master and its lines and tunnels are up, but its OSPF adjacencies to hq-1 (gre1) and aab-1 (gre11) have been stuck for about 55 s without reaching Full. aaa-1 has no OSPF-learned routes, and hq-1 has no route to 172.16.2.0/24. The observation window since the reboot is only about 1 minute, so re-check before acting. Before the outage the same adjacencies reached Full within seconds of mastership.",
+ "diagnosis": "Site aaa is cut off from HQ (and from the other sites over the SD-WAN) because OSPF database exchange does not complete on the active gateway aaa-1 after the power outage.\n\nTimeline (UTC):\n- About 08:26:47-08:26:52: tunnels to both aaa gateways go down (power outage).\n- 08:27:11: aaa-1 restarts.\n- 08:27:15.5: aaa-1 becomes VRRP master. aaa-2 restarts at 08:27:21 and is backup.\n- From about 08:27:16: the adjacencies are stuck.\n\nEvidence:\n- aaa-1 shows neighbors hq-1 (gre1) and aab-1 (gre11) in ExStart, with DB Description retransmission on.\n- hq-1 shows aaa-1 in Exchange, with 11 LSA retransmissions. aab-1 shows aaa-1 in ExStart.\n- aaa-1 has router ID 10.255.0.3. hq-1 (.1) moved to Exchange, so it received aaa-1's initial DBD, but aaa-1 never progressed on hq-1's reply. With aab-1 (.5, which should be master) aaa-1 also never left ExStart. This points to aaa-1 not receiving, or rejecting, the peers' DB Description packets, while hellos still arrive and keep the dead timer alive. This is an inference; no packet capture was available.\n- aaa-1's LSDB holds only its own LSA, and its route table has only connected routes and the ISP default. hq-1 has routes to aab and aac LANs but none to 172.16.2.0/24. It holds only a MaxAge (3600) copy of aaa-1's old LSA.\n\nRuled out:\n- ISP line LINE-0031: all three probes up.\n- Tunnels t1, t3, t11, t12: tunnel monitor up with 0% loss since 08:27:12. This is small-probe evidence only.\n- Interface MTU: GRE is 1476 on aaa-1 and hq-1, and aab-1 OSPF interfaces also show 1476.\n- OSPF timers, area, network type and cost: consistent.\n- Interface errors and drops: none on aaa-1.\n- No missing neighbor on gre3 or gre12 is a fault: hq-2 and aab-2 are HA backups. Passive tunnels on backup gateways, including aaa-2, and in the centrally held config are consistent with HA behaviour. aaa-1's running config has correctly removed passive as master.\n\nRoot cause not established: the telemetry shows where the failure is (OSPF DB exchange toward aaa-1) but not why the DBD packets are lost or ignored. Candidates are a packet filter or firewall state on aaa-1 or its underlay path affecting OSPF non-hello packets, a size-dependent drop not visible in interface MTU, or a wedged ospfd after the restart.",
+ "recommended_actions": [
+  "Re-check 'show ip ospf neighbor' on aaa-1, hq-1 and aab-1 to confirm the adjacencies are still stuck.",
+  "Capture OSPF (IP protocol 89) on aaa-1 gre1 and eth2 (GRE from 198.18.1.2) and on hq-1 gre1, to see whether hq-1's DB Description packets arrive at aaa-1. Enable 'debug ospf packet dd' and 'debug ospf nsm' on aaa-1.",
+  "On aaa-1, check nftables/iptables and any filters restored or lost at boot, and the effective kernel MTU on gre and eth2. Test with DF-set pings of increasing size across t1 and t11 in both directions.",
+  "If packets arrive but ospfd ignores them, clear the OSPF neighbors or restart ospfd on aaa-1 (change approval needed).",
+  "To restore service quickly, consider a controlled VRRP failover to aaa-2 so it forms adjacencies over t2 and t13. Verify they reach Full, since it is not yet proven that the fault is local to aaa-1.",
+  "After the fix, verify that hq-1 learns 172.16.2.0/24 and that host 172.16.1.10 reaches 172.16.2.10."
+ ],
+ "other_findings": "aac-1 secondary tunnels t15 and t16 are down, and probes on LINE-0072 (eth3) fail. That line is listed as provisioned but not in use, and it is unrelated to this ticket. aaa-2 logged 'zebra_interface_link_params_read: unknown ifindex 0' errors at the 08:26:00 startup. Keepalived reports 'script_security not enabled' on the gateways. All devices also started around 08:26:00, which looks like initial startup of the environment rather than part of this incident.",
+ "confidence": 0.65,
+ "submitted_at": 1796373118.4781168,
+ "tool_calls_before": 40,
+ "profile": [
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ]
+}

@@ -67,6 +67,7 @@ telemetry faults change only what an observer sees.
 |---|---|---|---|
 | `link_loss` / `link_delay` / `link_rate` | `node:if` | `loss_pct` / `delay_ms`, `jitter_ms` / `rate_mbit` | gray failure on that interface's egress (netem) |
 | `link_down` | `node:if` | | interface admin down; peer loses carrier |
+| `proto_drop` | `node:if` (incl. tunnels) | `what`: `ospf_dbd`, `ospf_hello`, `ospf_lsu`, `ospf_all`, `bgp`, `icmp` | ingress drop of one kind of control packet; any fault takes `staged: true` to apply only at the node's next boot |
 | `if_mtu` | `node:if` (incl. tunnels) | `mtu`, `persist`, `staged` | MTU change; `staged` only edits the boot config, so it bites at the next reboot |
 | `node_down` | `node` | | power off (daemons stop, tunnels vanish, links down, telemetry silent); revert = power on and boot |
 | `daemon_kill` | `node` | `daemon` | daemon dies and watchfrr does not restart it (`vtysh`: "ospfd is not running") |
@@ -123,6 +124,24 @@ incident's tunnel ids and fault targets stay valid.
 
 `scripts/run_matrix.py results/matrix1.json` runs agents over (run x profile x playbook) cells with
 repeats, resumable and budget-capped, and writes `results/matrix1.summary.md`.
+
+## Sim-to-real checks
+
+A replay is only useful if the agent sees what the real agent saw, no more and no less.
+
+- `PROFILE=prod` (= `otto` + `no_probes` + `freeform`): neighbour metrics as bare router ids and numeric
+  states, no site-to-site probes (production has none), and a free-text diagnosis instead of a category
+  list (the list was a hint). Free-text answers are scored by `python3 -m netsim.agent.judge RUN SESSION`
+  against `grading.facts` and `grading.pitfalls` (LLM judge; pitfalls cost 0.25 each).
+- `scripts/calibrate.py scenarios/calibration/case01.json runs/<id>` compares, item by item, the evidence
+  in Otto's real trace with what our tools return: EXTRA = a shortcut we offer, MISSING = realism we lack.
+- Gateways log like production (`logging.frr_level`, default `errors`; no adjacency-change lines), so
+  routing state is visible only as metrics. Config is served as of analysis time. Log noise varies per
+  line and mixes severities.
+- Case 01 is now a staged `proto_drop` of OSPF database-description packets: the adjacency sticks in
+  ExStart after the reboot and nothing states why, as in the real incident (cause never established).
+- An audit of the first 60 sessions (rich profile, MTU variant) showed the answer was in a log line by
+  tool call 4-7 in every session; those 42/42 results measure the replay's shortcuts, not the agent.
 
 Injection giveaways removed: a killed daemon's restarts crash (watchfrr logs "Failed to start"), and
 the FIB block is a plausibly named route-map that is also in the intended config.

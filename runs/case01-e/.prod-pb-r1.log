@@ -1,0 +1,2 @@
+{"session": "prod-pb-r1", "score": 1.0, "facts_stated": 3, "facts_total": 3, "pitfalls_committed": 0, "status_correct": true, "unrelated_blamed": []}
+   The answer correctly reports an ongoing OSPF ExStart/Exchange stall on aaa-1 with healthy tunnels and line, and its suggestion that database packets are lost or rejected is explicitly an unconfirmed inference rather than blame on the ISP line or tunnels.

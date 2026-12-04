@@ -41,7 +41,8 @@ METRIC_HELP = {
 # OSPF neighbour states as numeric codes, the way Otto's neighbour tool returns them
 OSPF_CODE = {"Down": 1, "Attempt": 2, "Init": 3, "2-Way": 4, "TwoWay": 4, "ExStart": 5,
              "Exchange": 6, "Loading": 6, "Full": 7}
-PROFILES = {"rich", "otto", "no_cli"}
+PROFILES = {"rich", "otto", "no_cli", "no_probes", "freeform", "prod"}
+PROD = {"otto", "no_probes", "freeform"}    # closest to what Otto has
 
 
 def iso(t):
@@ -57,10 +58,15 @@ class Run:
          otto    neighbour metrics as Otto's tool returns them: bare router id and a
                  numeric state code, no peer hostname
          no_cli  no live device access (run_vtysh_command unavailable)
+         no_probes  no site-to-site reachability probes (production has none)
+         freeform   the diagnosis is free text (no category list to pick from)
+         prod    = otto + no_probes + freeform
     """
 
     def __init__(self, run_dir, now_s=None, profile=(), ticket=None):
         self.profile = set(profile) - {"rich"}
+        if "prod" in self.profile:
+            self.profile |= PROD
         bad = self.profile - PROFILES
         if bad:
             raise ToolError(f"unknown tool profile {sorted(bad)}")
@@ -244,13 +250,14 @@ class Run:
     def get_device_config(self, device):
         """Intended configuration as held centrally (not necessarily what runs)."""
         n = self._device(device, ("spine", "leaf", "gateway"))
-        base = f"{self.dir}/lab/config/{device}"
+        snap = f"{self.dir}/snapshots/analysis/config/{device}"       # as of analysis time
+        base = snap if os.path.isdir(snap) else f"{self.dir}/lab/config/{device}"
         out = {"device": device}
         for rel, key in (("frr/frr.conf", "frr_conf"), ("netsim/keepalived.conf", "vrrp_conf")):
             p = f"{base}/{rel}"
             if os.path.exists(p):
                 with open(p) as f:
-                    out[key] = f.read()
+                    out[key] = f.read().replace("/etc/gwos/", "/etc/ha/")
         if n.get("cluster_prio") is not None:
             out["ha"] = {"cluster_prio": n["cluster_prio"], "vip": n["vip"]}
         return out
@@ -363,6 +370,8 @@ class Run:
 
     def query_probes(self, src=None, dst=None, start=None, end=None, bucket_s=60, limit=None):
         """Host-to-host ping probes, summarised per pair and time bucket."""
+        if "no_probes" in self.profile:
+            raise ToolError("unknown tool 'query_probes'")
         recs, a, b = self._window("probes", start, end)
         bucket_s = max(5, int(bucket_s or 60))
         agg = collections.OrderedDict()

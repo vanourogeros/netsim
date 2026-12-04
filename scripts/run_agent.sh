@@ -27,8 +27,8 @@ cat > "$WORK/mcp.json" <<JSON
 JSON
 
 SYSTEM="You are a network operations engineer at a managed SD-WAN / network service provider.
-You investigate one customer ticket using only the netops tools: inventory, intended configuration,
-metrics, logs, sampled flows, probes and read-only vtysh on the routers. You cannot change anything.
+You investigate one customer ticket using only the netops tools (inventory, intended configuration,
+telemetry and, where available, read-only commands on the routers). You cannot change anything.
 The clock is frozen at the moment you picked up the ticket; telemetry exists up to then.
 Work out what is wrong, where, and whether the problem is still ongoing. When done, call
 submit_diagnosis exactly once, then give a short written answer for the engineer on duty."
@@ -63,4 +63,8 @@ for line in open(sys.argv[1]):
 print(last)
 PY
 cd "$ROOT"
-python3 -m netsim.agent.grade "$RUN" "$SESSION"
+if [[ ",${PROFILE:-}," == *,prod,* || ",${PROFILE:-}," == *,freeform,* ]]; then
+  python3 -m netsim.agent.judge "$RUN" "$SESSION" ${RUBRIC:+--rubric "$RUBRIC"}
+else
+  python3 -m netsim.agent.grade "$RUN" "$SESSION"
+fi

@@ -1,0 +1,16 @@
+2026-12-04T08:25:58 phase: network
+2026-12-04T08:25:58 phase: deploy
+2026-12-04T08:26:00 phase: configure
+2026-12-04T08:26:02 phase: converge
+2026-12-04T08:26:11 phase: running
+2026-12-04T08:26:31 fault 0 proto_drop aaa-1:gre1 applied: [{'node': 'aaa-1', 'cmd': 'echo dGMgcWRpc2MgYWRkIGRldiBncmUxIGluZ3Jlc3MgMj4vZGV2L251bGw7IHRjIGZpbHRlciBhZGQgZGV2IGdyZTEgcGFyZW50IGZmZmY6IHByZWYgMTAwIHByb3RvY29sIGlwIHUzMiBtYXRjaCBpcCBwcm90b2NvbCA4OSAweGZmIG1hdGNoIHU4IDIgMHhmZiBhdCAyMSBhY3Rpb24gZHJvcCAjIGxvY2FsIGNoYW5nZSAwCg== | base64 -d >> /etc/gwos/boot.sh', 'rc': 0, 'err': None}]
+2026-12-04T08:26:31 fault 1 proto_drop aaa-1:gre3 applied: [{'node': 'aaa-1', 'cmd': 'echo dGMgcWRpc2MgYWRkIGRldiBncmUzIGluZ3Jlc3MgMj4vZGV2L251bGw7IHRjIGZpbHRlciBhZGQgZGV2IGdyZTMgcGFyZW50IGZmZmY6IHByZWYgMTAxIHByb3RvY29sIGlwIHUzMiBtYXRjaCBpcCBwcm90b2NvbCA4OSAweGZmIG1hdGNoIHU4IDIgMHhmZiBhdCAyMSBhY3Rpb24gZHJvcCAjIGxvY2FsIGNoYW5nZSAxCg== | base64 -d >> /etc/gwos/boot.sh', 'rc': 0, 'err': None}]
+2026-12-04T08:26:31 fault 2 proto_drop aaa-1:gre11 applied: [{'node': 'aaa-1', 'cmd': 'echo dGMgcWRpc2MgYWRkIGRldiBncmUxMSBpbmdyZXNzIDI+L2Rldi9udWxsOyB0YyBmaWx0ZXIgYWRkIGRldiBncmUxMSBwYXJlbnQgZmZmZjogcHJlZiAxMDIgcHJvdG9jb2wgaXAgdTMyIG1hdGNoIGlwIHByb3RvY29sIDg5IDB4ZmYgbWF0Y2ggdTggMiAweGZmIGF0IDIxIGFjdGlvbiBkcm9wICMgbG9jYWwgY2hhbmdlIDIK | base64 -d >> /etc/gwos/boot.sh', 'rc': 0, 'err': None}]
+2026-12-04T08:26:31 fault 3 proto_drop aaa-1:gre12 applied: [{'node': 'aaa-1', 'cmd': 'echo dGMgcWRpc2MgYWRkIGRldiBncmUxMiBpbmdyZXNzIDI+L2Rldi9udWxsOyB0YyBmaWx0ZXIgYWRkIGRldiBncmUxMiBwYXJlbnQgZmZmZjogcHJlZiAxMDMgcHJvdG9jb2wgaXAgdTMyIG1hdGNoIGlwIHByb3RvY29sIDg5IDB4ZmYgbWF0Y2ggdTggMiAweGZmIGF0IDIxIGFjdGlvbiBkcm9wICMgbG9jYWwgY2hhbmdlIDMK | base64 -d >> /etc/gwos/boot.sh', 'rc': 0, 'err': None}]
+2026-12-04T08:26:51 fault 4 node_down aaa-1 applied: [{'node': 'aaa-1', 'cmd': 'netsim-power off', 'rc': 0, 'err': None}]
+2026-12-04T08:26:52 fault 5 node_down aaa-2 applied: [{'node': 'aaa-2', 'cmd': 'netsim-power off', 'rc': 0, 'err': None}]
+2026-12-04T08:27:13 fault 4 node_down aaa-1 reverted: [{'node': 'aaa-1', 'cmd': 'netsim-power on', 'rc': 0, 'err': None}]
+2026-12-04T08:27:23 fault 5 node_down aaa-2 reverted: [{'node': 'aaa-2', 'cmd': 'netsim-power on', 'rc': 0, 'err': None}]
+2026-12-04T08:28:12 snapshot analysis: 7 routers x 11 commands
+2026-12-04T08:28:41 phase: stopping
+2026-12-04T08:28:45 phase: done

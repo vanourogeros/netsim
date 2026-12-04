@@ -1,0 +1,50 @@
+{
+ "session": "prod-pb-r1",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "08:27:17 to 08:28:11: stuck. aaa-1 is ExStart to both hq-1 and aab-1. hq-1 is Exchange toward aaa-1 ... aab-1 is ExStart toward aaa-1."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "aaa-1 tunnels t1, t3, t11 and t12 are status 0 with 0% loss and about 4.1 ms RTT... LINE-0031 (aaa-1 eth2) probes ... are up. / Site aaa is cut off at the SD-WAN routing layer"
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Site aaa is **still cut off**."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": ""
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports an ongoing OSPF ExStart/Exchange stall on aaa-1 with healthy tunnels and line, and its suggestion that database packets are lost or rejected is explicitly an unconfirmed inference rather than blame on the ISP line or tunnels."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.031082
+}

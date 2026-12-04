@@ -65,10 +65,10 @@ class Run:
         self.stamp("deploy_done")
 
     def configure(self):
-        """Run every node's boot script (generated, in /etc/netsim) in parallel."""
+        """Run every node's boot script (generated, in /etc/gwos) in parallel."""
         names = list(self.topo["nodes"])
         with ThreadPoolExecutor(len(names)) as pool:
-            res = list(pool.map(lambda n: dexec(self.topo, n, "sh /etc/netsim/boot.sh",
+            res = list(pool.map(lambda n: dexec(self.topo, n, "sh /etc/gwos/boot.sh",
                                                 check=False, timeout=120), names))
         bad = [(n, r.stderr.strip()[-300:]) for n, r in zip(names, res) if r.returncode]
         if bad:
@@ -116,6 +116,9 @@ class Run:
         routers = [k for k, n in self.topo["nodes"].items() if n["role"] in ("spine", "leaf", "gateway")]
         with ThreadPoolExecutor(len(routers)) as pool:
             list(pool.map(one, routers))
+        # intended config as it stands now (faults may edit it later)
+        run(["cp", "-r", f"{self.dir}/lab/config", f"{out_dir}/config"], check=False)
+        run(["chown", "-R", f"{os.getuid()}:{os.getgid()}", out_dir], check=False)
         self.gt["timestamps"][f"snapshot_{label}"] = round(time.time(), 3)
         write_json(self.gt_path, self.gt)
         self.log(f"snapshot {label}: {len(routers)} routers x {len(cmds)} commands")

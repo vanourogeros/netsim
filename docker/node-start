@@ -1,7 +1,7 @@
 #!/bin/sh
-# Container entrypoint. Node setup lives in /etc/netsim/boot.sh, which the run
+# Container entrypoint. Node setup lives in /etc/gwos/boot.sh, which the run
 # controller executes once links exist (and netsim-power re-executes on power-on).
-mkdir -p /run/netsim
+mkdir -p /run/gwos
 [ -n "$SYSLOG_TARGET" ] && syslogd -R "$SYSLOG_TARGET"
 if [ -s /etc/frr/daemons ]; then
   /usr/lib/frr/frrinit.sh start

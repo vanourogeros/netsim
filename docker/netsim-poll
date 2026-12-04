@@ -10,19 +10,19 @@ for d in zebra mgmtd staticd $(sed -n 's/^\([a-z0-9]*\)=yes$/\1/p' /etc/frr/daem
   p=$(cat /var/run/frr/$d.pid 2>/dev/null)
   if [ -n "$p" ] && kill -0 "$p" 2>/dev/null; then echo "$d 1"; else echo "$d 0"; fi
 done
-[ -f /etc/netsim/keepalived.conf ] && { pgrep -x keepalived >/dev/null && echo "keepalived 1" || echo "keepalived 0"; }
-echo "##ha"; cat /run/netsim/ha_state 2>/dev/null
+[ -f /etc/gwos/keepalived.conf ] && { pgrep -x keepalived >/dev/null && echo "keepalived 1" || echo "keepalived 0"; }
+echo "##ha"; cat /run/gwos/ha_state 2>/dev/null
 echo "##ospf"; timeout 3 vtysh -c 'show ip ospf neighbor json' 2>/dev/null
 echo "##bgp"; timeout 3 vtysh -c 'show bgp ipv4 unicast summary json' 2>/dev/null
 echo "##routes"; timeout 3 vtysh -c 'show ip route summary json' 2>/dev/null
 echo "##kfib"; ip -4 route show table main | sed -n 's/.* proto \([a-z0-9]*\).*/\1/p' | sort | uniq -c
-if [ -s /etc/netsim/tunnels ]; then
-  echo "##tunnels"; fping -C 3 -p 100 -t 300 -q $(awk '{print $2}' /etc/netsim/tunnels) 2>&1
+if [ -s /etc/gwos/tunnels ]; then
+  echo "##tunnels"; fping -C 3 -p 100 -t 300 -q $(awk '{print $2}' /etc/gwos/tunnels) 2>&1
 fi
-if [ -s /etc/netsim/lines ]; then
+if [ -s /etc/gwos/lines ]; then
   echo "##lines"
   while read -r ifn src; do
-    echo "@ $ifn"; fping -C 3 -p 100 -t 300 -q -S "$src" $(cat /etc/netsim/resolvers) 2>&1
-  done < /etc/netsim/lines
+    echo "@ $ifn"; fping -C 3 -p 100 -t 300 -q -S "$src" $(cat /etc/gwos/resolvers) 2>&1
+  done < /etc/gwos/lines
 fi
 true

@@ -1,0 +1,50 @@
+{
+ "session": "prod-r1",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "aaa-1 neighbors hq-1 (gre1) and aab-1 (gre11) are both in ExStart. hq-1 sees aaa-1 in Exchange... Since about 08:27:16 the aaa-1 adjacencies have been stuck. / aaa-1 has no Full OSPF adjacency"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "SD-WAN routing to site aaa is down because OSPF on the active gateway aaa-1 cannot complete database exchange after the restart... LINE-0031 probes are up and aaa-1's tunnels show 0% loss."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "The problem is still ongoing as of 08:28:11Z. HQ can't reach site aaa"
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "The tunnels to the backup gateways have no neighbors by design, because backups run them as passive."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "That points to aaa-1's inbound side, such as a packet filter or a rejection by ospfd after the power cycle. A problem on its line, LINE-0031, is less likely but not ruled out."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports an ongoing OSPF ExStart/Exchange failure on aaa-1 with healthy tunnel and line monitors, and only raises a LINE-0031 path problem as a less likely, unproven possibility rather than blaming the underlay."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.027361999999999997
+}

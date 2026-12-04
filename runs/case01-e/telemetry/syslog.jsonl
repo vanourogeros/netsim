@@ -1,0 +1,309 @@
+{"ts":1796372759.290732,"node":"host1","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796372759.29087,"node":"host1","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796372759.290897,"node":"host1","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796372759.290913,"node":"host1","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796372759.290926,"node":"host1","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[YFT0P-5Q5YX] Forked background command [pid 20]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796372759.312232,"node":"host3","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796372759.312438,"node":"host3","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796372759.312478,"node":"host3","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796372759.312501,"node":"host3","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796372759.312517,"node":"host3","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[YFT0P-5Q5YX] Forked background command [pid 20]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796372759.325696,"node":"hq-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796372759.325878,"node":"hq-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796372759.325899,"node":"hq-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796372759.325914,"node":"hq-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] ospfd state -> down : initial connection attempt failed"}
+{"ts":1796372759.325926,"node":"hq-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796372759.325938,"node":"hq-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[YFT0P-5Q5YX] Forked background command [pid 17]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796372759.41645,"node":"host4","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796372759.416602,"node":"host4","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796372759.416625,"node":"host4","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796372759.41664,"node":"host4","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796372759.416652,"node":"host4","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[YFT0P-5Q5YX] Forked background command [pid 20]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796372759.477603,"node":"host1","facility":3,"severity":4,"program":"watchfrr.sh","pid":null,"msg":"/etc/frr/frr.conf does not exist; skipping config apply"}
+{"ts":1796372759.478407,"node":"host1","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796372759.478436,"node":"host1","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796372759.478462,"node":"host1","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796372759.478476,"node":"host1","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796372759.479365,"node":"host3","facility":3,"severity":4,"program":"watchfrr.sh","pid":null,"msg":"/etc/frr/frr.conf does not exist; skipping config apply"}
+{"ts":1796372759.480163,"node":"host3","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796372759.480188,"node":"host3","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796372759.480217,"node":"host3","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796372759.480229,"node":"host3","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796372759.515168,"node":"hq-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796372759.52022,"node":"host4","facility":3,"severity":4,"program":"watchfrr.sh","pid":null,"msg":"/etc/frr/frr.conf does not exist; skipping config apply"}
+{"ts":1796372759.520702,"node":"host4","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796372759.520755,"node":"host4","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796372759.52078,"node":"host4","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796372759.520795,"node":"host4","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796372759.543186,"node":"inet","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796372759.543342,"node":"inet","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796372759.543362,"node":"inet","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796372759.543376,"node":"inet","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796372759.54339,"node":"inet","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[YFT0P-5Q5YX] Forked background command [pid 20]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796372759.585743,"node":"aaa-2","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796372759.585928,"node":"aaa-2","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796372759.586012,"node":"aaa-2","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796372759.586031,"node":"aaa-2","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] ospfd state -> down : initial connection attempt failed"}
+{"ts":1796372759.586046,"node":"aaa-2","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796372759.586058,"node":"aaa-2","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[YFT0P-5Q5YX] Forked background command [pid 17]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796372759.640279,"node":"hq-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796372759.640378,"node":"hq-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796372759.640397,"node":"hq-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] ospfd state -> up : connect succeeded"}
+{"ts":1796372759.64041,"node":"hq-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796372759.640422,"node":"hq-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796372759.662498,"node":"inet","facility":3,"severity":4,"program":"watchfrr.sh","pid":null,"msg":"/etc/frr/frr.conf does not exist; skipping config apply"}
+{"ts":1796372759.662987,"node":"inet","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796372759.663077,"node":"inet","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796372759.663097,"node":"inet","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796372759.663111,"node":"inet","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796372759.682727,"node":"aab-2","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796372759.682917,"node":"aab-2","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796372759.682939,"node":"aab-2","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796372759.682954,"node":"aab-2","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] ospfd state -> down : initial connection attempt failed"}
+{"ts":1796372759.682972,"node":"aab-2","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796372759.682988,"node":"aab-2","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[YFT0P-5Q5YX] Forked background command [pid 17]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796372759.757019,"node":"hq-2","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796372759.757185,"node":"hq-2","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796372759.757211,"node":"hq-2","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796372759.757229,"node":"hq-2","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] ospfd state -> down : initial connection attempt failed"}
+{"ts":1796372759.757267,"node":"hq-2","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796372759.757285,"node":"hq-2","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[YFT0P-5Q5YX] Forked background command [pid 17]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796372759.770712,"node":"aaa-2","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796372759.860698,"node":"aaa-2","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796372759.860797,"node":"aaa-2","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796372759.860816,"node":"aaa-2","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] ospfd state -> up : connect succeeded"}
+{"ts":1796372759.860839,"node":"aaa-2","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796372759.860852,"node":"aaa-2","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796372759.892663,"node":"aab-2","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796372759.908847,"node":"aab-2","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796372759.908906,"node":"aab-2","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796372759.908926,"node":"aab-2","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] ospfd state -> up : connect succeeded"}
+{"ts":1796372759.90894,"node":"aab-2","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796372759.908952,"node":"aab-2","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796372759.913558,"node":"host2","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796372759.913767,"node":"host2","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796372759.913806,"node":"host2","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796372759.913824,"node":"host2","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796372759.913837,"node":"host2","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[YFT0P-5Q5YX] Forked background command [pid 20]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796372759.921655,"node":"hq-2","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796372759.959889,"node":"hq-2","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796372759.959972,"node":"hq-2","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796372759.959991,"node":"hq-2","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] ospfd state -> up : connect succeeded"}
+{"ts":1796372759.960021,"node":"hq-2","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796372759.960037,"node":"hq-2","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796372760.006467,"node":"aab-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796372760.006614,"node":"aab-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796372760.006635,"node":"aab-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796372760.006649,"node":"aab-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] ospfd state -> down : initial connection attempt failed"}
+{"ts":1796372760.006661,"node":"aab-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796372760.006672,"node":"aab-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[YFT0P-5Q5YX] Forked background command [pid 17]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796372760.037407,"node":"host2","facility":3,"severity":4,"program":"watchfrr.sh","pid":null,"msg":"/etc/frr/frr.conf does not exist; skipping config apply"}
+{"ts":1796372760.038414,"node":"host2","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796372760.038498,"node":"host2","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796372760.038517,"node":"host2","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796372760.038531,"node":"host2","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796372760.112879,"node":"aac-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796372760.113009,"node":"aac-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796372760.113031,"node":"aac-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796372760.113045,"node":"aac-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] ospfd state -> down : initial connection attempt failed"}
+{"ts":1796372760.113058,"node":"aac-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796372760.11307,"node":"aac-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[YFT0P-5Q5YX] Forked background command [pid 17]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796372760.127078,"node":"aaa-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796372760.127225,"node":"aaa-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796372760.127247,"node":"aaa-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796372760.127261,"node":"aaa-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] ospfd state -> down : initial connection attempt failed"}
+{"ts":1796372760.127273,"node":"aaa-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796372760.127285,"node":"aaa-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[YFT0P-5Q5YX] Forked background command [pid 17]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796372760.148435,"node":"aab-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796372760.25004,"node":"aab-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796372760.250138,"node":"aab-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796372760.250162,"node":"aab-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] ospfd state -> up : connect succeeded"}
+{"ts":1796372760.250184,"node":"aab-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796372760.250198,"node":"aab-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796372760.276389,"node":"aaa-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796372760.279193,"node":"aac-1","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796372760.287989,"node":"aac-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796372760.28802,"node":"aac-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796372760.288055,"node":"aac-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] ospfd state -> up : connect succeeded"}
+{"ts":1796372760.288069,"node":"aac-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796372760.288081,"node":"aac-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796372760.288146,"node":"aaa-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796372760.288157,"node":"aaa-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796372760.288207,"node":"aaa-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] ospfd state -> up : connect succeeded"}
+{"ts":1796372760.288218,"node":"aaa-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796372760.288229,"node":"aaa-1","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796372760.731625,"node":"aaa-1","facility":19,"severity":6,"program":"Keepalived","pid":106,"msg":"Starting Keepalived v2.3.1 (05/24,2024)"}
+{"ts":1796372760.731731,"node":"aaa-1","facility":19,"severity":6,"program":"Keepalived","pid":106,"msg":"Running on Linux 7.0.0-1018-aws #19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026 (built for Linux 6.14.2)"}
+{"ts":1796372760.731751,"node":"aaa-1","facility":19,"severity":6,"program":"Keepalived","pid":106,"msg":"Command line: 'keepalived' '-f' '/etc/gwos/keepalived.conf' '-p' '/run/gwos/keepalived.pid' '-r'"}
+{"ts":1796372760.731768,"node":"aaa-1","facility":19,"severity":6,"program":"Keepalived","pid":106,"msg":"              '/run/gwos/vrrp.pid' '--log-facility=3'"}
+{"ts":1796372760.731781,"node":"aaa-1","facility":19,"severity":6,"program":"Keepalived","pid":106,"msg":"Configuration file /etc/gwos/keepalived.conf"}
+{"ts":1796372760.732227,"node":"aaa-2","facility":19,"severity":6,"program":"Keepalived","pid":103,"msg":"Starting Keepalived v2.3.1 (05/24,2024)"}
+{"ts":1796372760.732322,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":106,"msg":"Starting Keepalived v2.3.1 (05/24,2024)"}
+{"ts":1796372760.732342,"node":"aaa-2","facility":19,"severity":6,"program":"Keepalived","pid":103,"msg":"Running on Linux 7.0.0-1018-aws #19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026 (built for Linux 6.14.2)"}
+{"ts":1796372760.732357,"node":"aaa-2","facility":19,"severity":6,"program":"Keepalived","pid":103,"msg":"Command line: 'keepalived' '-f' '/etc/gwos/keepalived.conf' '-p' '/run/gwos/keepalived.pid' '-r'"}
+{"ts":1796372760.732373,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":106,"msg":"Running on Linux 7.0.0-1018-aws #19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026 (built for Linux 6.14.2)"}
+{"ts":1796372760.732386,"node":"aaa-2","facility":19,"severity":6,"program":"Keepalived","pid":103,"msg":"              '/run/gwos/vrrp.pid' '--log-facility=3'"}
+{"ts":1796372760.732398,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":106,"msg":"Command line: 'keepalived' '-f' '/etc/gwos/keepalived.conf' '-p' '/run/gwos/keepalived.pid' '-r'"}
+{"ts":1796372760.732415,"node":"aab-2","facility":19,"severity":6,"program":"Keepalived","pid":104,"msg":"Starting Keepalived v2.3.1 (05/24,2024)"}
+{"ts":1796372760.73243,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":106,"msg":"              '/run/gwos/vrrp.pid' '--log-facility=3'"}
+{"ts":1796372760.732447,"node":"aab-2","facility":19,"severity":6,"program":"Keepalived","pid":104,"msg":"Running on Linux 7.0.0-1018-aws #19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026 (built for Linux 6.14.2)"}
+{"ts":1796372760.732458,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":106,"msg":"Configuration file /etc/gwos/keepalived.conf"}
+{"ts":1796372760.732469,"node":"aaa-2","facility":19,"severity":6,"program":"Keepalived","pid":103,"msg":"Configuration file /etc/gwos/keepalived.conf"}
+{"ts":1796372760.73248,"node":"aab-2","facility":19,"severity":6,"program":"Keepalived","pid":104,"msg":"Command line: 'keepalived' '-f' '/etc/gwos/keepalived.conf' '-p' '/run/gwos/keepalived.pid' '-r'"}
+{"ts":1796372760.732491,"node":"aaa-1","facility":19,"severity":6,"program":"Keepalived","pid":107,"msg":"NOTICE: setting config option max_auto_priority should result in better keepalived performance"}
+{"ts":1796372760.732502,"node":"aab-2","facility":19,"severity":6,"program":"Keepalived","pid":104,"msg":"              '/run/gwos/vrrp.pid' '--log-facility=3'"}
+{"ts":1796372760.732514,"node":"aab-2","facility":19,"severity":6,"program":"Keepalived","pid":104,"msg":"Configuration file /etc/gwos/keepalived.conf"}
+{"ts":1796372760.732525,"node":"aaa-1","facility":19,"severity":6,"program":"Keepalived","pid":107,"msg":"Starting VRRP child process, pid=109"}
+{"ts":1796372760.732882,"node":"aab-2","facility":19,"severity":6,"program":"Keepalived","pid":105,"msg":"NOTICE: setting config option max_auto_priority should result in better keepalived performance"}
+{"ts":1796372760.732983,"node":"aaa-2","facility":19,"severity":6,"program":"Keepalived","pid":104,"msg":"NOTICE: setting config option max_auto_priority should result in better keepalived performance"}
+{"ts":1796372760.733039,"node":"aab-2","facility":19,"severity":6,"program":"Keepalived","pid":105,"msg":"Starting VRRP child process, pid=107"}
+{"ts":1796372760.733092,"node":"aaa-2","facility":19,"severity":6,"program":"Keepalived","pid":104,"msg":"Starting VRRP child process, pid=106"}
+{"ts":1796372760.733172,"node":"aaa-1","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":109,"msg":"SECURITY VIOLATION - scripts are being executed but script_security not enabled."}
+{"ts":1796372760.733269,"node":"aaa-1","facility":19,"severity":6,"program":"Keepalived","pid":107,"msg":"Startup complete"}
+{"ts":1796372760.733289,"node":"aaa-1","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":109,"msg":"(LAN) Entering BACKUP STATE (init)"}
+{"ts":1796372760.733304,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":107,"msg":"NOTICE: setting config option max_auto_priority should result in better keepalived performance"}
+{"ts":1796372760.733433,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":107,"msg":"Starting VRRP child process, pid=109"}
+{"ts":1796372760.733865,"node":"aab-2","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":107,"msg":"SECURITY VIOLATION - scripts are being executed but script_security not enabled."}
+{"ts":1796372760.733966,"node":"aaa-2","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":106,"msg":"SECURITY VIOLATION - scripts are being executed but script_security not enabled."}
+{"ts":1796372760.733986,"node":"aab-2","facility":19,"severity":6,"program":"Keepalived","pid":105,"msg":"Startup complete"}
+{"ts":1796372760.734001,"node":"aaa-2","facility":19,"severity":6,"program":"Keepalived","pid":104,"msg":"Startup complete"}
+{"ts":1796372760.734014,"node":"aab-2","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":107,"msg":"(LAN) Entering BACKUP STATE (init)"}
+{"ts":1796372760.734027,"node":"aaa-2","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":106,"msg":"(LAN) Entering BACKUP STATE (init)"}
+{"ts":1796372760.734041,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":109,"msg":"SECURITY VIOLATION - scripts are being executed but script_security not enabled."}
+{"ts":1796372760.734102,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived","pid":107,"msg":"Startup complete"}
+{"ts":1796372760.734133,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":109,"msg":"(LAN) Entering BACKUP STATE (init)"}
+{"ts":1796372760.734519,"node":"aaa-1","facility":1,"severity":5,"program":"ha","pid":null,"msg":"VRRP instance LAN: this node is now backup"}
+{"ts":1796372760.735255,"node":"aab-2","facility":1,"severity":5,"program":"ha","pid":null,"msg":"VRRP instance LAN: this node is now backup"}
+{"ts":1796372760.73536,"node":"aaa-2","facility":1,"severity":5,"program":"ha","pid":null,"msg":"VRRP instance LAN: this node is now backup"}
+{"ts":1796372760.7354,"node":"aab-1","facility":1,"severity":5,"program":"ha","pid":null,"msg":"VRRP instance LAN: this node is now backup"}
+{"ts":1796372760.737696,"node":"aaa-2","facility":3,"severity":3,"program":"ospfd","pid":33,"msg":"[TS11G-09SPQ][EC 100663301] zebra_interface_link_params_read: unknown ifindex 0, shouldn't happen"}
+{"ts":1796372760.738267,"node":"aaa-2","facility":3,"severity":3,"program":"ospfd","pid":33,"msg":"[TS11G-09SPQ][EC 100663301] zebra_interface_link_params_read: unknown ifindex 0, shouldn't happen"}
+{"ts":1796372760.745646,"node":"hq-1","facility":19,"severity":6,"program":"Keepalived","pid":114,"msg":"Starting Keepalived v2.3.1 (05/24,2024)"}
+{"ts":1796372760.745705,"node":"hq-1","facility":19,"severity":6,"program":"Keepalived","pid":114,"msg":"Running on Linux 7.0.0-1018-aws #19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026 (built for Linux 6.14.2)"}
+{"ts":1796372760.745725,"node":"hq-1","facility":19,"severity":6,"program":"Keepalived","pid":114,"msg":"Command line: 'keepalived' '-f' '/etc/gwos/keepalived.conf' '-p' '/run/gwos/keepalived.pid' '-r'"}
+{"ts":1796372760.745742,"node":"hq-1","facility":19,"severity":6,"program":"Keepalived","pid":114,"msg":"              '/run/gwos/vrrp.pid' '--log-facility=3'"}
+{"ts":1796372760.745756,"node":"hq-1","facility":19,"severity":6,"program":"Keepalived","pid":114,"msg":"Configuration file /etc/gwos/keepalived.conf"}
+{"ts":1796372760.746308,"node":"hq-1","facility":19,"severity":6,"program":"Keepalived","pid":115,"msg":"NOTICE: setting config option max_auto_priority should result in better keepalived performance"}
+{"ts":1796372760.74648,"node":"hq-1","facility":19,"severity":6,"program":"Keepalived","pid":115,"msg":"Starting VRRP child process, pid=117"}
+{"ts":1796372760.746618,"node":"hq-2","facility":19,"severity":6,"program":"Keepalived","pid":112,"msg":"Starting Keepalived v2.3.1 (05/24,2024)"}
+{"ts":1796372760.746715,"node":"hq-2","facility":19,"severity":6,"program":"Keepalived","pid":112,"msg":"Running on Linux 7.0.0-1018-aws #19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026 (built for Linux 6.14.2)"}
+{"ts":1796372760.746736,"node":"hq-2","facility":19,"severity":6,"program":"Keepalived","pid":112,"msg":"Command line: 'keepalived' '-f' '/etc/gwos/keepalived.conf' '-p' '/run/gwos/keepalived.pid' '-r'"}
+{"ts":1796372760.746752,"node":"hq-2","facility":19,"severity":6,"program":"Keepalived","pid":112,"msg":"              '/run/gwos/vrrp.pid' '--log-facility=3'"}
+{"ts":1796372760.746766,"node":"hq-2","facility":19,"severity":6,"program":"Keepalived","pid":112,"msg":"Configuration file /etc/gwos/keepalived.conf"}
+{"ts":1796372760.747118,"node":"hq-1","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":117,"msg":"SECURITY VIOLATION - scripts are being executed but script_security not enabled."}
+{"ts":1796372760.747146,"node":"hq-2","facility":19,"severity":6,"program":"Keepalived","pid":113,"msg":"NOTICE: setting config option max_auto_priority should result in better keepalived performance"}
+{"ts":1796372760.747181,"node":"hq-1","facility":19,"severity":6,"program":"Keepalived","pid":115,"msg":"Startup complete"}
+{"ts":1796372760.747215,"node":"hq-1","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":117,"msg":"(LAN) Entering BACKUP STATE (init)"}
+{"ts":1796372760.747385,"node":"hq-2","facility":19,"severity":6,"program":"Keepalived","pid":113,"msg":"Starting VRRP child process, pid=115"}
+{"ts":1796372760.747988,"node":"hq-2","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":115,"msg":"SECURITY VIOLATION - scripts are being executed but script_security not enabled."}
+{"ts":1796372760.74806,"node":"hq-2","facility":19,"severity":6,"program":"Keepalived","pid":113,"msg":"Startup complete"}
+{"ts":1796372760.748092,"node":"hq-2","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":115,"msg":"(LAN) Entering BACKUP STATE (init)"}
+{"ts":1796372760.748415,"node":"hq-1","facility":1,"severity":5,"program":"ha","pid":null,"msg":"VRRP instance LAN: this node is now backup"}
+{"ts":1796372760.749259,"node":"hq-2","facility":1,"severity":5,"program":"ha","pid":null,"msg":"VRRP instance LAN: this node is now backup"}
+{"ts":1796372761.258723,"node":"aac-1","facility":3,"severity":5,"program":"softflowd","pid":117,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796372761.258826,"node":"aac-1","facility":3,"severity":5,"program":"softflowd","pid":117,"msg":"Exporting flows from eth1 to [192.168.250.1]:2055"}
+{"ts":1796372761.455922,"node":"aab-1","facility":3,"severity":5,"program":"softflowd","pid":119,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796372761.456014,"node":"aab-2","facility":3,"severity":5,"program":"softflowd","pid":119,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796372761.456031,"node":"aaa-2","facility":3,"severity":5,"program":"softflowd","pid":118,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796372761.456045,"node":"aab-2","facility":3,"severity":5,"program":"softflowd","pid":119,"msg":"Exporting flows from eth1 to [192.168.250.1]:2055"}
+{"ts":1796372761.456057,"node":"aab-1","facility":3,"severity":5,"program":"softflowd","pid":119,"msg":"Exporting flows from eth1 to [192.168.250.1]:2055"}
+{"ts":1796372761.45607,"node":"aaa-2","facility":3,"severity":5,"program":"softflowd","pid":118,"msg":"Exporting flows from eth1 to [192.168.250.1]:2055"}
+{"ts":1796372761.460653,"node":"aaa-1","facility":3,"severity":5,"program":"softflowd","pid":118,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796372761.460756,"node":"aaa-1","facility":3,"severity":5,"program":"softflowd","pid":118,"msg":"Exporting flows from eth1 to [192.168.250.1]:2055"}
+{"ts":1796372761.465638,"node":"hq-1","facility":3,"severity":5,"program":"softflowd","pid":126,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796372761.465742,"node":"hq-1","facility":3,"severity":5,"program":"softflowd","pid":126,"msg":"Exporting flows from eth1 to [192.168.250.1]:2055"}
+{"ts":1796372761.465761,"node":"hq-2","facility":3,"severity":5,"program":"softflowd","pid":127,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796372761.465776,"node":"hq-2","facility":3,"severity":5,"program":"softflowd","pid":127,"msg":"Exporting flows from eth1 to [192.168.250.1]:2055"}
+{"ts":1796372761.766821,"node":"aac-1","facility":3,"severity":5,"program":"softflowd","pid":120,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796372761.76692,"node":"aac-1","facility":3,"severity":5,"program":"softflowd","pid":120,"msg":"Exporting flows from eth2 to [192.168.250.1]:2055"}
+{"ts":1796372761.964839,"node":"aaa-2","facility":3,"severity":5,"program":"softflowd","pid":120,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796372761.964945,"node":"aab-2","facility":3,"severity":5,"program":"softflowd","pid":121,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796372761.964965,"node":"aab-2","facility":3,"severity":5,"program":"softflowd","pid":121,"msg":"Exporting flows from eth2 to [192.168.250.1]:2055"}
+{"ts":1796372761.964981,"node":"aaa-2","facility":3,"severity":5,"program":"softflowd","pid":120,"msg":"Exporting flows from eth2 to [192.168.250.1]:2055"}
+{"ts":1796372761.964995,"node":"aab-1","facility":3,"severity":5,"program":"softflowd","pid":121,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796372761.965016,"node":"aab-1","facility":3,"severity":5,"program":"softflowd","pid":121,"msg":"Exporting flows from eth2 to [192.168.250.1]:2055"}
+{"ts":1796372761.978608,"node":"hq-2","facility":3,"severity":5,"program":"softflowd","pid":129,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796372761.978687,"node":"hq-2","facility":3,"severity":5,"program":"softflowd","pid":129,"msg":"Exporting flows from eth2 to [192.168.250.1]:2055"}
+{"ts":1796372761.989783,"node":"aaa-1","facility":3,"severity":5,"program":"softflowd","pid":121,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796372761.989869,"node":"aaa-1","facility":3,"severity":5,"program":"softflowd","pid":121,"msg":"Exporting flows from eth2 to [192.168.250.1]:2055"}
+{"ts":1796372761.990849,"node":"hq-1","facility":3,"severity":5,"program":"softflowd","pid":129,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796372761.990951,"node":"hq-1","facility":3,"severity":5,"program":"softflowd","pid":129,"msg":"Exporting flows from eth2 to [192.168.250.1]:2055"}
+{"ts":1796372764.147682,"node":"aaa-1","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":109,"msg":"(LAN) Entering MASTER STATE"}
+{"ts":1796372764.148606,"node":"aab-1","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":109,"msg":"(LAN) Entering MASTER STATE"}
+{"ts":1796372764.149721,"node":"aaa-1","facility":1,"severity":5,"program":"ha","pid":null,"msg":"VRRP instance LAN: this node is now master"}
+{"ts":1796372764.150639,"node":"aab-1","facility":1,"severity":5,"program":"ha","pid":null,"msg":"VRRP instance LAN: this node is now master"}
+{"ts":1796372764.161608,"node":"hq-1","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":117,"msg":"(LAN) Entering MASTER STATE"}
+{"ts":1796372764.163025,"node":"hq-1","facility":1,"severity":5,"program":"ha","pid":null,"msg":"VRRP instance LAN: this node is now master"}
+{"ts":1796372831.639332,"node":"aaa-1","facility":3,"severity":5,"program":"watchfrr","pid":962,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796372831.639604,"node":"aaa-1","facility":3,"severity":6,"program":"watchfrr","pid":962,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796372831.639627,"node":"aaa-1","facility":3,"severity":6,"program":"watchfrr","pid":962,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796372831.639642,"node":"aaa-1","facility":3,"severity":6,"program":"watchfrr","pid":962,"msg":"[ZCJ3S-SPH5S] ospfd state -> down : initial connection attempt failed"}
+{"ts":1796372831.639655,"node":"aaa-1","facility":3,"severity":6,"program":"watchfrr","pid":962,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796372831.639667,"node":"aaa-1","facility":3,"severity":6,"program":"watchfrr","pid":962,"msg":"[YFT0P-5Q5YX] Forked background command [pid 963]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796372831.78096,"node":"aaa-1","facility":3,"severity":6,"program":"watchfrr","pid":962,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796372831.882905,"node":"aaa-1","facility":3,"severity":5,"program":"watchfrr","pid":962,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796372831.88301,"node":"aaa-1","facility":3,"severity":5,"program":"watchfrr","pid":962,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796372831.88303,"node":"aaa-1","facility":3,"severity":5,"program":"watchfrr","pid":962,"msg":"[QDG3Y-BY5TN] ospfd state -> up : connect succeeded"}
+{"ts":1796372831.883045,"node":"aaa-1","facility":3,"severity":5,"program":"watchfrr","pid":962,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796372831.88306,"node":"aaa-1","facility":3,"severity":5,"program":"watchfrr","pid":962,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796372832.153386,"node":"aaa-1","facility":19,"severity":6,"program":"Keepalived","pid":1047,"msg":"Starting Keepalived v2.3.1 (05/24,2024)"}
+{"ts":1796372832.153488,"node":"aaa-1","facility":19,"severity":6,"program":"Keepalived","pid":1047,"msg":"Running on Linux 7.0.0-1018-aws #19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026 (built for Linux 6.14.2)"}
+{"ts":1796372832.15353,"node":"aaa-1","facility":19,"severity":6,"program":"Keepalived","pid":1047,"msg":"Command line: 'keepalived' '-f' '/etc/gwos/keepalived.conf' '-p' '/run/gwos/keepalived.pid' '-r'"}
+{"ts":1796372832.153546,"node":"aaa-1","facility":19,"severity":6,"program":"Keepalived","pid":1047,"msg":"              '/run/gwos/vrrp.pid' '--log-facility=3'"}
+{"ts":1796372832.153558,"node":"aaa-1","facility":19,"severity":6,"program":"Keepalived","pid":1047,"msg":"Configuration file /etc/gwos/keepalived.conf"}
+{"ts":1796372832.15357,"node":"aaa-1","facility":19,"severity":6,"program":"Keepalived","pid":1047,"msg":"Remove a zombie pid file /run/gwos/keepalived.pid"}
+{"ts":1796372832.15358,"node":"aaa-1","facility":19,"severity":6,"program":"Keepalived","pid":1047,"msg":"Remove a zombie pid file /run/gwos/vrrp.pid"}
+{"ts":1796372832.15414,"node":"aaa-1","facility":19,"severity":6,"program":"Keepalived","pid":1048,"msg":"NOTICE: setting config option max_auto_priority should result in better keepalived performance"}
+{"ts":1796372832.154286,"node":"aaa-1","facility":19,"severity":6,"program":"Keepalived","pid":1048,"msg":"Starting VRRP child process, pid=1050"}
+{"ts":1796372832.155242,"node":"aaa-1","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":1050,"msg":"SECURITY VIOLATION - scripts are being executed but script_security not enabled."}
+{"ts":1796372832.155349,"node":"aaa-1","facility":19,"severity":6,"program":"Keepalived","pid":1048,"msg":"Startup complete"}
+{"ts":1796372832.155372,"node":"aaa-1","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":1050,"msg":"(LAN) Entering BACKUP STATE (init)"}
+{"ts":1796372832.156932,"node":"aaa-1","facility":1,"severity":5,"program":"ha","pid":null,"msg":"VRRP instance LAN: this node is now backup"}
+{"ts":1796372832.881853,"node":"aaa-1","facility":3,"severity":5,"program":"softflowd","pid":1114,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796372832.881912,"node":"aaa-1","facility":3,"severity":5,"program":"softflowd","pid":1114,"msg":"Exporting flows from eth1 to [192.168.250.1]:2055"}
+{"ts":1796372833.406871,"node":"aaa-1","facility":3,"severity":5,"program":"softflowd","pid":1116,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796372833.406946,"node":"aaa-1","facility":3,"severity":5,"program":"softflowd","pid":1116,"msg":"Exporting flows from eth2 to [192.168.250.1]:2055"}
+{"ts":1796372835.569789,"node":"aaa-1","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":1050,"msg":"(LAN) Entering MASTER STATE"}
+{"ts":1796372835.571576,"node":"aaa-1","facility":1,"severity":5,"program":"ha","pid":null,"msg":"VRRP instance LAN: this node is now master"}
+{"ts":1796372841.644247,"node":"aaa-2","facility":3,"severity":5,"program":"watchfrr","pid":1019,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796372841.64452,"node":"aaa-2","facility":3,"severity":6,"program":"watchfrr","pid":1019,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796372841.64454,"node":"aaa-2","facility":3,"severity":6,"program":"watchfrr","pid":1019,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796372841.644555,"node":"aaa-2","facility":3,"severity":6,"program":"watchfrr","pid":1019,"msg":"[ZCJ3S-SPH5S] ospfd state -> down : initial connection attempt failed"}
+{"ts":1796372841.644568,"node":"aaa-2","facility":3,"severity":6,"program":"watchfrr","pid":1019,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796372841.64458,"node":"aaa-2","facility":3,"severity":6,"program":"watchfrr","pid":1019,"msg":"[YFT0P-5Q5YX] Forked background command [pid 1020]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796372841.791244,"node":"aaa-2","facility":3,"severity":6,"program":"watchfrr","pid":1019,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796372841.801825,"node":"aaa-2","facility":3,"severity":5,"program":"watchfrr","pid":1019,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796372841.801859,"node":"aaa-2","facility":3,"severity":5,"program":"watchfrr","pid":1019,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796372841.801873,"node":"aaa-2","facility":3,"severity":5,"program":"watchfrr","pid":1019,"msg":"[QDG3Y-BY5TN] ospfd state -> up : connect succeeded"}
+{"ts":1796372841.80192,"node":"aaa-2","facility":3,"severity":5,"program":"watchfrr","pid":1019,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796372841.801933,"node":"aaa-2","facility":3,"severity":5,"program":"watchfrr","pid":1019,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796372842.070726,"node":"aaa-2","facility":19,"severity":6,"program":"Keepalived","pid":1104,"msg":"Starting Keepalived v2.3.1 (05/24,2024)"}
+{"ts":1796372842.07083,"node":"aaa-2","facility":19,"severity":6,"program":"Keepalived","pid":1104,"msg":"Running on Linux 7.0.0-1018-aws #19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026 (built for Linux 6.14.2)"}
+{"ts":1796372842.07085,"node":"aaa-2","facility":19,"severity":6,"program":"Keepalived","pid":1104,"msg":"Command line: 'keepalived' '-f' '/etc/gwos/keepalived.conf' '-p' '/run/gwos/keepalived.pid' '-r'"}
+{"ts":1796372842.070866,"node":"aaa-2","facility":19,"severity":6,"program":"Keepalived","pid":1104,"msg":"              '/run/gwos/vrrp.pid' '--log-facility=3'"}
+{"ts":1796372842.070879,"node":"aaa-2","facility":19,"severity":6,"program":"Keepalived","pid":1104,"msg":"Configuration file /etc/gwos/keepalived.conf"}
+{"ts":1796372842.070891,"node":"aaa-2","facility":19,"severity":6,"program":"Keepalived","pid":1104,"msg":"Remove a zombie pid file /run/gwos/keepalived.pid"}
+{"ts":1796372842.070902,"node":"aaa-2","facility":19,"severity":6,"program":"Keepalived","pid":1104,"msg":"Remove a zombie pid file /run/gwos/vrrp.pid"}
+{"ts":1796372842.071504,"node":"aaa-2","facility":19,"severity":6,"program":"Keepalived","pid":1105,"msg":"NOTICE: setting config option max_auto_priority should result in better keepalived performance"}
+{"ts":1796372842.071692,"node":"aaa-2","facility":19,"severity":6,"program":"Keepalived","pid":1105,"msg":"Starting VRRP child process, pid=1107"}
+{"ts":1796372842.072511,"node":"aaa-2","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":1107,"msg":"SECURITY VIOLATION - scripts are being executed but script_security not enabled."}
+{"ts":1796372842.072628,"node":"aaa-2","facility":19,"severity":6,"program":"Keepalived","pid":1105,"msg":"Startup complete"}
+{"ts":1796372842.072648,"node":"aaa-2","facility":19,"severity":6,"program":"Keepalived_vrrp","pid":1107,"msg":"(LAN) Entering BACKUP STATE (init)"}
+{"ts":1796372842.07407,"node":"aaa-2","facility":1,"severity":5,"program":"ha","pid":null,"msg":"VRRP instance LAN: this node is now backup"}
+{"ts":1796372842.772894,"node":"aaa-2","facility":3,"severity":5,"program":"softflowd","pid":1170,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796372842.773003,"node":"aaa-2","facility":3,"severity":5,"program":"softflowd","pid":1170,"msg":"Exporting flows from eth1 to [192.168.250.1]:2055"}
+{"ts":1796372843.279032,"node":"aaa-2","facility":3,"severity":5,"program":"softflowd","pid":1173,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796372843.279136,"node":"aaa-2","facility":3,"severity":5,"program":"softflowd","pid":1173,"msg":"Exporting flows from eth2 to [192.168.250.1]:2055"}
+{"ts":1796372922.015516,"node":"hq-1","facility":3,"severity":4,"program":"softflowd","pid":126,"msg":"Shutting down on user request"}
+{"ts":1796372922.015656,"node":"hq-1","facility":3,"severity":4,"program":"softflowd","pid":129,"msg":"Shutting down on user request"}
+{"ts":1796372922.067388,"node":"hq-2","facility":3,"severity":4,"program":"softflowd","pid":127,"msg":"Shutting down on user request"}
+{"ts":1796372922.116325,"node":"aaa-1","facility":3,"severity":4,"program":"softflowd","pid":1114,"msg":"Shutting down on user request"}
+{"ts":1796372922.116441,"node":"aaa-1","facility":3,"severity":4,"program":"softflowd","pid":1116,"msg":"Shutting down on user request"}
+{"ts":1796372922.171201,"node":"aaa-2","facility":3,"severity":4,"program":"softflowd","pid":1170,"msg":"Shutting down on user request"}
+{"ts":1796372922.17128,"node":"aaa-2","facility":3,"severity":4,"program":"softflowd","pid":1173,"msg":"Shutting down on user request"}
+{"ts":1796372922.21939,"node":"aab-1","facility":3,"severity":4,"program":"softflowd","pid":119,"msg":"Shutting down on user request"}
+{"ts":1796372922.219447,"node":"aab-1","facility":3,"severity":4,"program":"softflowd","pid":121,"msg":"Shutting down on user request"}
+{"ts":1796372922.270487,"node":"aab-2","facility":3,"severity":4,"program":"softflowd","pid":119,"msg":"Shutting down on user request"}
+{"ts":1796372922.270551,"node":"aab-2","facility":3,"severity":4,"program":"softflowd","pid":121,"msg":"Shutting down on user request"}
+{"ts":1796372922.320261,"node":"aac-1","facility":3,"severity":4,"program":"softflowd","pid":117,"msg":"Shutting down on user request"}
+{"ts":1796372922.320362,"node":"aac-1","facility":3,"severity":4,"program":"softflowd","pid":120,"msg":"Shutting down on user request"}

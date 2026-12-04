@@ -109,42 +109,42 @@
   },
   "faults": [
     {
-      "type": "if_mtu",
+      "type": "proto_drop",
       "target": "aaa-1:gre1",
       "at_s": 20,
       "duration_s": null,
       "params": {
-        "mtu": 1400,
+        "what": "ospf_dbd",
         "staged": true
       }
     },
     {
-      "type": "if_mtu",
+      "type": "proto_drop",
       "target": "aaa-1:gre3",
       "at_s": 20,
       "duration_s": null,
       "params": {
-        "mtu": 1400,
+        "what": "ospf_dbd",
         "staged": true
       }
     },
     {
-      "type": "if_mtu",
+      "type": "proto_drop",
       "target": "aaa-1:gre11",
       "at_s": 20,
       "duration_s": null,
       "params": {
-        "mtu": 1400,
+        "what": "ospf_dbd",
         "staged": true
       }
     },
     {
-      "type": "if_mtu",
+      "type": "proto_drop",
       "target": "aaa-1:gre12",
       "at_s": 20,
       "duration_s": null,
       "params": {
-        "mtu": 1400,
+        "what": "ospf_dbd",
         "staged": true
       }
     },
@@ -163,7 +163,7 @@
   ],
   "replicates": {
     "source": "Otto case 01 (Four Peers, Two Pairs)",
-    "what": "after a power outage the active spoke gateway cannot bring OSPF to Full (tunnel MTU changed earlier, bites on re-adjacency); its HA standby and the standbys of its peer pairs legitimately have no adjacency"
+    "what": "after a power outage the active spoke gateway cannot bring OSPF past ExStart: database-description packets are dropped on its tunnels (a change that only bites when adjacencies are rebuilt), hellos pass, and no log states a reason; its HA standby and the standbys of its peer pairs legitimately have no adjacency"
   },
   "ticket": {
     "at_s": 110,
@@ -177,8 +177,8 @@
       {
         "device": "aaa-1",
         "categories": {
-          "mtu_mismatch": 1.0,
-          "routing_adjacency": 0.5,
+          "routing_adjacency": 1.0,
+          "other": 0.5,
           "misconfiguration": 0.5
         }
       }
@@ -201,6 +201,11 @@
           "device_reboot_or_power"
         ]
       }
+    ],
+    "facts": [
+      "OSPF on aaa-1 is stuck in ExStart/Exchange towards the active peers (hq-1, aab-1) since the power outage; it never reaches Full",
+      "The tunnels and ISP line of aaa-1 are up with no loss: this is a routing control-plane failure, not an underlay or tunnel failure",
+      "The site is still unreachable (ongoing)"
     ]
   },
   "ticket_variants": {

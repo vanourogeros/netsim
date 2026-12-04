@@ -84,11 +84,27 @@ TOOLS = [
 ]
 
 
+FREEFORM_SUBMIT = (
+    "submit_diagnosis", "Submit the final diagnosis (once), in your own words.",
+    _schema({
+        "status": {"type": "string", "description": "is the customer-facing problem still present now, and why you think so"},
+        "diagnosis": {"type": "string", "description": "what is wrong, where, since when, and the evidence"},
+        "recommended_actions": {"type": "array", "items": {"type": "string"}},
+        "other_findings": {"type": "string", "description": "things you noticed that are not the cause of this ticket"},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1}},
+        ["status", "diagnosis", "recommended_actions"]))
+
+
 class Server:
     def __init__(self, run_dir, session=None, now_s=None, profile=(), ticket=None):
         self.run = Run(run_dir, now_s, profile, ticket)
-        hidden = {"run_vtysh_command", "list_vtysh_commands"} if "no_cli" in self.run.profile else set()
+        prof = self.run.profile
+        hidden = {"run_vtysh_command", "list_vtysh_commands"} if "no_cli" in prof else set()
+        if "no_probes" in prof:
+            hidden.add("query_probes")
         self.tools = [t for t in TOOLS if t[0] not in hidden]
+        if "freeform" in prof:
+            self.tools = [FREEFORM_SUBMIT if t[0] == "submit_diagnosis" else t for t in self.tools]
         self.session = session or time.strftime("s%Y%m%dT%H%M%SZ", time.gmtime())
         self.out = os.path.join(run_dir, "agent", self.session)
         os.makedirs(self.out, exist_ok=True)
@@ -123,7 +139,7 @@ class Server:
         if os.path.exists(p):
             raise ToolError("a diagnosis was already submitted in this session")
         for c in args.get("causes", []):
-            if c.get("category") not in CATEGORIES:
+            if "freeform" not in self.run.profile and c.get("category") not in CATEGORIES:
                 raise ToolError(f"unknown category {c.get('category')!r}")
         with open(p, "w") as f:
             json.dump(dict(args, submitted_at=time.time(), tool_calls_before=self.n,

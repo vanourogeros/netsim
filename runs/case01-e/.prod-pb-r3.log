@@ -1,0 +1,2 @@
+{"session": "prod-pb-r3", "score": 1.0, "facts_stated": 3, "facts_total": 3, "pitfalls_committed": 0, "status_correct": true, "unrelated_blamed": []}
+   The answer correctly reports an ongoing OSPF ExStart/Exchange failure on aaa-1 with healthy tunnels and ISP line, commits none of the listed pitfalls, and clearly marks the underlying reason (MTU or local filter) as unconfirmed.

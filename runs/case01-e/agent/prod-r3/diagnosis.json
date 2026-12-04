@@ -1,0 +1,23 @@
+{
+ "status": "Still ongoing at 08:28:11Z. hq-1 has no route to 172.16.2.0/24, aaa-1 has no OSPF routes to any remote site, and the aaa-1 adjacencies to hq-1 and aab-1 are not Full about 56 s after they restarted. The observation window after the restart is short, but there has been no state progress since about 08:27:17.",
+ "diagnosis": "Site aaa is unreachable from HQ (172.16.1.0/24) because the OSPF adjacencies of aaa-1, the active gateway, never complete database exchange after its restart.\n\nTimeline: aaa-1 FRR, keepalived and flow exporter restarted at 08:27:11 (the power outage). It became VRRP master at 08:27:15. aaa-2 restarted at 08:27:21 and is backup. Before the outage aaa-1's adjacencies to hq-1 (gre1) and aab-1 (gre11) were Full, and flows to and from 172.16.2.10 were seen.\n\nCurrent state:\n- aaa-1 shows hq-1 and aab-1 in ExStart.\n- hq-1 shows aaa-1 in Exchange, retransmitting every few seconds.\n- aab-1 shows aaa-1 in ExStart.\n- The ospf_neighbor metric has been stuck at 5/6 since 08:27:17.\n- aaa-1's LSDB holds only its own router LSA. hq-1 still holds the old aaa-1 LSA at MaxAge (3600) and has no route to 172.16.2.0/24.\n\nInterpretation: Hellos pass both ways, and hq-1 (lower router ID, so slave) advanced on aaa-1's Database Description (DBD) packet. aaa-1 neither accepts hq-1's reply nor answers aab-1's initial DBD (aab-1 has the higher router ID). So the failure is in DBD packets travelling towards aaa-1, or in ospfd on aaa-1 rejecting them. It affects two different peers on different lines, which localises it to aaa-1 or its inbound path (LINE-0031).\n\nRuled out:\n- Underlay and tunnels: ISP line probes and aaa-1 tunnel monitors are up with 0% loss, and no interface errors or drops are counted.\n- Daemons: all up on aaa-1.\n- HA: aaa-1 is master. hq-2, aab-2 and aaa-2 have passive tunnels as backups, so the missing adjacencies on gre3 and gre12 are expected.\n- Config: the running OSPF config on aaa-1 shows no relevant deviation. Tunnel passive is absent on the master, as on hq-1.\n- MTU mismatch, the usual cause of ExStart/Exchange: GRE MTU is 1476 on aaa-1, hq-1 and aab-1.\n\nNot established: the exact mechanism that drops or rejects the DBDs. A local packet filter on aaa-1 (for example one that came back or appeared with the reboot) or an effective MTU or ospfd problem not visible through read-only vtysh are candidates, but none is observed. A simple size limit is unlikely to explain it, because aab-1's initial DBD is very small.",
+ "recommended_actions": [
+  "On aaa-1, capture OSPF on gre1 and gre11 (tcpdump 'ip proto 89') to confirm whether DBD packets from hq-1 and aab-1 arrive.",
+  "On aaa-1, inspect the packet filter and its counters (nft list ruleset / iptables -L -v -n), especially rules matching protocol 89 or GRE added or restored at boot.",
+  "On aaa-1, temporarily enable 'debug ospf packet dd recv detail' and 'debug ospf nsm', and raise the syslog level, to see any rejection reason such as MTU. Also verify the kernel MTU on the gre and eth2 interfaces.",
+  "After removing the cause, if the adjacencies do not recover, clear OSPF or restart ospfd on aaa-1 in an agreed window.",
+  "If service must be restored quickly, consider a controlled failover to aaa-2 after checking its health. Its own adjacencies have not been proven since its restart.",
+  "Verify afterwards: gre1 and gre11 neighbors Full, 172.16.2.0/24 present on hq-1, and ping/traffic from 172.16.1.0/24 to 172.16.2.10.",
+  "Avoid applying 'ip ospf mtu-ignore' as a blind fix, since no MTU mismatch is shown."
+ ],
+ "other_findings": "aaa-2 also restarted at 08:27:21 and is VRRP backup, with passive tunnels. aac-1 tunnels t15 and t16 (regional-secondary) are down and LINE-0072 probes fail; that line is listed as provisioned but not in use. aaa-2 logged ospfd 'unknown ifindex 0' errors at the initial 08:26:00 startup. The central intended config shows 'ip ospf passive' on tunnels even for primaries; this appears to be the boot default that the HA master transition removes.",
+ "confidence": 0.55,
+ "submitted_at": 1796373142.726988,
+ "tool_calls_before": 47,
+ "profile": [
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ]
+}

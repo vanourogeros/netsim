@@ -75,7 +75,7 @@ def boot_script(name, n, topo, sc, extra):
     if link.get("delay_ms"):
         netem = f"delay {link['delay_ms']}ms " + netem
     ifs = link_ifs(n)
-    lines = ["#!/bin/sh", f"# boot script for {name} (generated)", "mkdir -p /run/netsim",
+    lines = ["#!/bin/sh", f"# boot script for {name} (generated)", "mkdir -p /run/gwos",
              f"for i in {' '.join(ifs)}; do",
              "  n=0; while [ ! -e /sys/class/net/$i ] && [ $n -lt 300 ]; do sleep 0.2; n=$((n+1)); done",
              # no segmentation offload: counters and flow samples see real packets
@@ -114,7 +114,7 @@ def write_lab(topo, sc, lab_dir):
             nf["netsim/routes.sh"] = "#!/bin/sh\n" + "\n".join(boot[i] for i in rl) + "\ntrue\n"
             boot = [l for i, l in enumerate(boot) if i not in rl[:-1]]
             boot[boot.index(next(l for l in boot if l.startswith(("ip route ", "ip rule "))))] = \
-                "sh /etc/netsim/routes.sh"
+                "sh /etc/gwos/routes.sh"
         nf["netsim/boot.sh"] = boot_script(name, n, topo, sc, boot)
         d = os.path.abspath(os.path.join(lab_dir, "config", name))
         for rel, text in nf.items():
@@ -123,7 +123,7 @@ def write_lab(topo, sc, lab_dir):
             with open(p, "w") as fh:
                 fh.write(text)
         c = {"mgmt-ipv4": n["mgmt_ip"], "env": {"NODE_ROLE": n["role"], "SYSLOG_TARGET": target},
-             "binds": [f"{d}/netsim:/etc/netsim"]}
+             "binds": [f"{d}/netsim:/etc/gwos"]}
         if any(k.startswith("frr/") for k in nf):
             c["binds"].append(f"{d}/frr:/etc/frr")
         cnodes[name] = c

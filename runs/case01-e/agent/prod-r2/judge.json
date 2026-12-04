@@ -1,0 +1,50 @@
+{
+ "session": "prod-r2",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "its OSPF adjacencies to hq-1 (gre1) and aab-1 (gre11) have been stuck for about 55 s without reaching Full ... OSPF database exchange does not complete on the active gateway aaa-1 after the power outage."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "Ruled out: ISP line LINE-0031: all three probes up. Tunnels t1, t3, t11, t12: tunnel monitor up with 0% loss since 08:27:12."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Still ongoing at 2026-12-04T08:28:11Z ... Site aaa is cut off from HQ (and from the other sites over the SD-WAN)"
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": ""
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer states all three required facts and commits no pitfall; it leaves the root cause open, mentioning a filter on the underlay path or a size-dependent drop only as unproven candidates."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.02345
+}

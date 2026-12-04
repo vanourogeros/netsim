@@ -1,0 +1,157 @@
+{
+ "case": "case_01_four_peers_two_pairs",
+ "profile": "prod",
+ "items": [
+  {
+   "name": "OSPF neighbour state metric shows ExStart (code 5) on the active gateway",
+   "otto": "frr_ospf_neighbor_state.{0,6000}?z\",5\\.0\\]",
+   "ours": {
+    "tool": "query_metrics",
+    "args": {
+     "name": "ospf_neighbor",
+     "device": "aaa-1",
+     "latest_only": true
+    },
+    "pattern": "5\\.0"
+   }
+  },
+  {
+   "name": "Neighbour metric names the peer by hostname or HA role",
+   "otto": "frr_ospf_neighbor_state[^}]{0,900}(peer_host|ha_role|remote_host)",
+   "ours": {
+    "tool": "query_metrics",
+    "args": {
+     "name": "ospf_neighbor",
+     "device": "aaa-1",
+     "latest_only": true
+    },
+    "pattern": "peer_host|hq-1|aab-1"
+   }
+  },
+  {
+   "name": "Standby gateway's neighbour query returns no series",
+   "otto": "\"t4_2223862\": ?\\{\"data\": ?\\[\\]",
+   "ours": {
+    "tool": "query_metrics",
+    "args": {
+     "name": "ospf_neighbor",
+     "device": "aaa-2",
+     "latest_only": true
+    },
+    "pattern": "\"total\": ?0"
+   }
+  },
+  {
+   "name": "ospfd logs an adjacency change or a reason (MTU, DBD, NSM)",
+   "otto": "adjchange|is larger than|mtu mismatch|database description|nbr.{0,20}(exstart|exchange)",
+   "ours": {
+    "tool": "query_logs",
+    "args": {
+     "start": "now-1h",
+     "limit": 1000
+    },
+    "pattern": "adjchange|is larger than|mtu mismatch|database description|nbr.{0,20}(exstart|exchange)"
+   }
+  },
+  {
+   "name": "Routing daemon start/stop lines in the logs",
+   "otto": "frrouting\\.init|connection (lost|restored)",
+   "ours": {
+    "tool": "query_logs",
+    "args": {
+     "device": "aaa-1",
+     "start": "now-1h",
+     "limit": 1000
+    },
+    "pattern": "watchfrr"
+   }
+  },
+  {
+   "name": "Tunnel monitor reports the tunnels up",
+   "otto": "tmon2_status",
+   "ours": {
+    "tool": "query_metrics",
+    "args": {
+     "name": "tunnel_status",
+     "device": "aaa-1",
+     "latest_only": true
+    },
+    "pattern": "0\\.0"
+   }
+  },
+  {
+   "name": "ISP line monitor reports the line available",
+   "otto": "linkmon|isp.{0,20}availab",
+   "ours": {
+    "tool": "query_metrics",
+    "args": {
+     "name": "line_probe_up",
+     "device": "aaa-1",
+     "latest_only": true
+    },
+    "pattern": "1\\.0"
+   }
+  },
+  {
+   "name": "HA role metric per gateway",
+   "otto": "ha_pcmk_node_state",
+   "ours": {
+    "tool": "query_metrics",
+    "args": {
+     "name": "ha_state",
+     "latest_only": true
+    },
+    "pattern": "master"
+   }
+  },
+  {
+   "name": "Site-to-site reachability probes",
+   "otto": "\"name\": ?\"query_probes\"",
+   "ours": {
+    "tool": "query_probes",
+    "args": {},
+    "pattern": "loss_pct"
+   }
+  },
+  {
+   "name": "IPsec / IKE state and logs",
+   "otto": "strongswan|charon",
+   "ours": {
+    "tool": "list_metrics",
+    "args": {},
+    "pattern": "strongswan|ipsec|ike"
+   }
+  },
+  {
+   "name": "Firewall drop logs on the gateway",
+   "otto": "fwlog",
+   "ours": {
+    "tool": "query_logs",
+    "args": {
+     "device": "aaa-1",
+     "program": "fwlog",
+     "start": "now-1h"
+    },
+    "pattern": "drop"
+   }
+  },
+  {
+   "name": "Host resource metrics (CPU, memory)",
+   "otto": "cpu|mem_",
+   "ours": {
+    "tool": "list_metrics",
+    "args": {},
+    "pattern": "cpu|mem"
+   }
+  },
+  {
+   "name": "Path-selection state",
+   "otto": "path.selection|pathd",
+   "ours": {
+    "tool": "list_metrics",
+    "args": {},
+    "pattern": "path"
+   }
+  }
+ ]
+}

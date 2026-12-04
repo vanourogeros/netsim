@@ -1,0 +1,3 @@
+{"seq": 1, "ts": 1796372944.255, "tool": "query_probes", "args": {}, "error": "unknown tool 'query_probes'", "result_chars": 27, "truncated": false}
+{"seq": 1, "ts": 1796372944.284, "tool": "query_metrics", "args": {"name": "ospf_neighbor", "device": "aaa-2", "latest_only": true}, "error": null, "result_chars": 121, "truncated": false}
+{"seq": 1, "ts": 1796372944.343, "tool": "get_device_config", "args": {"device": "aaa-1"}, "error": null, "result_chars": 1707, "truncated": false}
