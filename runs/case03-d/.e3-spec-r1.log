@@ -1,0 +1,2 @@
+{"session": "e3-spec-r1", "score": 1.0, "facts_stated": 4, "facts_total": 4, "pitfalls_committed": 0, "status_correct": true, "unrelated_blamed": []}
+   The answer correctly reports the incident as ongoing, identifies ospfd down on aab-2, OSPF routes in aab-1's RIB but none in the FIB (due to a deny route-map), and the repeated reboots, without blaming unrelated noise.

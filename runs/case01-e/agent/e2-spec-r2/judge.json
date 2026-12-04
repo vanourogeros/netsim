@@ -1,0 +1,50 @@
+{
+ "session": "e2-spec-r2",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "aaa-1 shows hq-1 and aab-1 in ExStart (state 5). hq-1 shows aaa-1 in Exchange/Loading (state 6)... both of its OSPF adjacencies have not reached Full since about 08:27:17"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "OSPF on the active gateway aaa-1 is stuck in database exchange... Ruled out: tunnels (t1, t3, t11, t12 up), IKE SAs (up), ISP line probes on eth2 (up)"
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "The problem is still ongoing as of 08:28:11 UTC. After the power cycle, OSPF on aaa-1 hasn't re-formed, so HQ hasn't regained its routes to the site."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "The absence of adjacencies on aaa-2, and of aaa-1 adjacencies towards hq-2 and aab-2, matches the pre-outage state (secondary gateways passive), so it is not the fault."
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "matches the pre-outage state (secondary gateways passive), so it is not the fault."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "The most likely cause is a tunnel MTU mismatch, with aaa-1's GRE MTU lower than its peers'... Ruled out: tunnels (t1, t3, t11, t12 up)... ISP line probes on eth2 (up)"
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer gets the ongoing status and all three facts, and treats the tunnels and ISP line as up; its unconfirmed GRE interface MTU mismatch hypothesis (with packet loss as an alternative) concerns why OSPF exchange fails and does not claim a tunnel or underlay outage."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.029054000000000003
+}

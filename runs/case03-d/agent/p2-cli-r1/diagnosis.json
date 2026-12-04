@@ -1,0 +1,22 @@
+{
+ "status": "STILL ONGOING at 09:27:30Z. aab-1 is VRRP master again (since 09:26:39.8Z), but since about 09:26:52-56Z it has had no OSPF routes in its forwarding table (RIB 21, FIB 0), so site aab (172.16.3.0/24) cannot reach other sites over the overlay. The standby aab-2 is no usable fallback because its ospfd is down. The ticket's VRRP failover itself has reverted.",
+ "diagnosis": "Site aab, three linked problems.\n\n(1) Trigger of the ticket: aab-1 (primary) rebooted three times. system_uptime_s fell from about 40 days to 0 at about 09:25:12Z, then reset again at about 09:25:52Z and 09:26:32Z. aab-2 took VRRP mastership at 09:25:04.1, 09:25:44.5 and 09:26:24.4Z (the last matches the ticket opened at 09:26:25.9Z). aab-1 preempted back at 09:25:19.9, 09:25:59.8 and 09:26:39.8Z. aab-1 logs show no shutdown reason before any restart (on later boots only \"zombie pid file\" removal, consistent with an unclean stop). The root cause of the reboots (power, crash, hypervisor) is not determined. Uptime was 58 s at 09:27:30Z, and no further failover has occurred.\n\n(2) Current outage: aab-1 has \"route-map RM-OSPF-IN deny 10\" plus \"ip protocol ospf route-map RM-OSPF-IN\", with no permit clause, so zebra installs no OSPF route. It is in both the running config and the centrally held intended config; hq-1's intended config and aab-2's do not have it. OSPF FIB routes on aab-1 were 15 after the third boot (09:26:46-09:26:51Z) and 0 from 09:26:56Z onwards, while RIB stayed at 21. This points to the filter taking effect then, although no log records who or what applied it. Adjacencies to hq-1 and aaa-1 are Full and tunnels and ISP line are up, so remote sites still route toward aab (hq-1 has 172.16.3.0/24 via aab-1 on gre5). aab-1 has only its ISP default route for remote LANs. LAN traffic on aab-1 eth1 fell from about 2 Mbps at 09:26:51Z to about 0.005 Mbps from 09:27:01Z. Inbound packets from 172.16.2.10 to 172.16.3.10 were still being sent at 09:27:05Z.\n\n(3) No redundancy: ospfd on aab-2 died at 09:26:05.97Z (\"read returned EOF\"). Restarts at 09:26:11 and 09:27:15Z failed (\"Failed to start ospfd!\"). watchfrr shows it Down, retrying in about 105 s with a 120 s backoff. aab-2 has no OSPF routes. So during its 09:26:24-09:26:39Z mastership it could not route to remote sites over the overlay, and it would fail the same way on another failover. The cause of the ospfd death is not shown in the logs.",
+ "recommended_actions": [
+  "Urgent: on aab-1 remove 'ip protocol ospf route-map RM-OSPF-IN' (and the RM-OSPF-IN route-map if nothing else uses it). Then check that 'show ip route summary' shows OSPF routes in the FIB and that host3 (172.16.3.10) reaches 172.16.1.10, 172.16.2.10 and 172.16.4.10.",
+  "Remove the same lines from aab-1's centrally held config, so a reboot or config push does not reapply them. Check change/audit records for who added them and why.",
+  "Restore ospfd on aab-2 (manual restart; collect core dump and logs, check the stale pid 33 state) and confirm it forms adjacencies when master. Do not force a failover to aab-2 until this is verified.",
+  "Investigate aab-1's reboots: console, power and hypervisor logs, crash dumps and hardware health. Escalate to on-site or vendor support, and replace the unit if they recur.",
+  "Watch aab-1 uptime and VRRP state for recurrence. If aab-1 starts rebooting again before aab-2 is repaired, the site will have no working gateway. Consider temporarily preventing VRRP preemption by an unstable aab-1 once aab-2 is healthy.",
+  "Keep the ticket open and tell the customer that inter-site connectivity is still down."
+ ],
+ "other_findings": "hq-2, aaa-2 and the backup aab gateway showing 0 OSPF neighbours appears to be normal standby behaviour (aab-2 had neighbours only while master, before ospfd died). aac-1 LINE-0072 is provisioned but inactive. hq-1 logged mgmtd datastore lock errors at 09:24:29Z during startup. Keepalived 'script_security not enabled' warnings appear on the aab gateways.",
+ "confidence": 0.87,
+ "submitted_at": 1796376672.9519296,
+ "tool_calls_before": 39,
+ "profile": [
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ]
+}

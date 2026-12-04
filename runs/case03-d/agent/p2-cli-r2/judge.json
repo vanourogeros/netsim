@@ -1,0 +1,55 @@
+{
+ "session": "p2-cli-r2",
+ "score": 1.0,
+ "facts_stated": 4,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "No working standby: `ospfd` on aab-2 has been down since 09:26:05."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "aab-1 is master again, but it isn't forwarding any OSPF routes... blocks every OSPF route from the forwarding table (21 learned, 0 installed)."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Site aab still has a problem as of 09:27:30Z. aab-1 is master again, but it isn't forwarding any OSPF routes, so the site has effectively lost connectivity to the other sites."
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "aab-1 restarted three times, at about 09:25:12, 09:25:52 and 09:26:32."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": ""
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports the incident as ongoing, states all four required facts, and commits none of the pitfalls, attributing the current outage to the OSPF route filter and the lack of a working standby rather than to the reboots alone."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.018722
+}

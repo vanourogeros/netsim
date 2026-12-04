@@ -1,0 +1,23 @@
+{
+ "status": "STILL PRESENT at 09:27:30Z, although the VRRP alarm has cleared. aab-1 has been VRRP master again since 09:26:39.8 and has been up 58 s. Since about 09:26:56, however, it has had no OSPF routes in its FIB (RIB 21, FIB 0), so LAN 172.16.3.0/24 has no overlay path to remote sites and follows the ISP default route. The standby aab-2 has ospfd down and no OSPF routes, so failover would not restore connectivity. aab-1 has not rebooted again, but the observation window is too short to call it stable.",
+ "diagnosis": "Site aab has three separate problems.\n\n1) Cause of the ticket: the primary gateway aab-1 reset abruptly three times, about 40 s apart. system_uptime_s fell from about 3.46M s (about 40 days) to 0 at about 09:25:12, then reset again at about 09:25:52 and 09:26:32. Counter polls have gaps and the host3 link to aab-1 was down around 09:25:01-09:25:11, 09:25:41-09:25:51 and 09:26:21-09:26:31. There is no shutdown message, and keepalived found zombie pid files, which points to an unclean crash, power cycle or hard reset. The root cause of the resets is not visible in telemetry. VRRP behaved as designed: aab-2 became master at 09:25:04, 09:25:44 and 09:26:24 (the ticket), and aab-1 preempted back at 09:25:19.9, 09:25:59.8 and 09:26:39.8.\n\n2) The standby is broken: ospfd on aab-2 died at 09:26:05.97 (\"read returned EOF\"). Restarts failed at 09:26:11 and 09:27:15 (\"Failed to start ospfd!\"). watchfrr is in 120 s backoff, with about 105 s left at 09:27:30. aab-2 has 0 OSPF neighbours and only kernel, connected and local routes. During its third master period (09:26:24-09:26:39) it carried no host3 traffic, unlike the earlier master periods, so that failover did not protect the site. Why ospfd died or fails to start is unknown.\n\n3) Ongoing outage on aab-1: running config has \"route-map RM-OSPF-IN deny 10\" and \"ip protocol ospf route-map RM-OSPF-IN\", which rejects every OSPF route from the FIB. OSPF is Full to hq-1 (gre5) and aaa-1 (gre11), and the RIB holds 21 OSPF routes, but FIB is 0. After each earlier reboot FIB OSPF reached 15-18, including 15 at 09:26:46-09:26:51. It dropped to 0 at the 09:26:56 poll and has stayed there, with no reboot, and the kernel OSPF routes disappeared too. The filter therefore appears to have taken effect between about 09:26:52 and 09:26:56. host3 traffic to aab-1 fell to background level at the same time. The same lines are in the centrally held intended config for aab-1, but not in those for aab-2 or aaa-1, so a resync or reboot is likely to keep them. I found no log showing who or what added them.",
+ "recommended_actions": [
+  "Escalate now as a site connectivity outage at aab, not just an HA notification.",
+  "On aab-1, after confirming with the change owner, remove 'ip protocol ospf route-map RM-OSPF-IN' and the RM-OSPF-IN deny route-map from both the running config and the central intended config. Verify that FIB OSPF routes return (about 15) and that 172.16.3.0/24 reaches hq (172.16.1.0/24) and aaa (172.16.2.0/24).",
+  "Review the central config change history for aab-1 to find who or what introduced RM-OSPF-IN.",
+  "Repair ospfd on aab-2: collect core dumps and ospfd stderr, check for a stale pid or socket, then restart it. Confirm that its running config again contains the intended OSPF statements. Verify adjacencies the next time it is master, or in a controlled failover test, since the standby appears to form them only while master.",
+  "Investigate the three aab-1 resets (hypervisor or console logs, power, kernel crash dumps, watchdog, hardware). Consider replacing the unit or lowering its VRRP priority or disabling preemption until it is proven stable, but only after aab-2 OSPF works.",
+  "Do not force a failover to aab-2 while its ospfd is down.",
+  "Keep monitoring aab-1 uptime and VRRP transitions before closing the ticket."
+ ],
+ "other_findings": "Unrelated or background items: aab-2 /var/log is at 84%; NTP offset health checks fail on aab-1, aab-2 and hq-2; there are sporadic IKE retransmits, linkmon probe losses and DHCP 'no free leases' messages for 172.16.0.0/24; frrmon reported OSPF over-advertised routes earlier. The many VRRP 'now backup' messages from other sites were not investigated. The simultaneous service starts at about 09:24:30 on aab, aaa and hq devices came before the aab-1 resets, and device uptime shows aab-1 and aab-2 did not reboot then.",
+ "confidence": 0.85,
+ "submitted_at": 1796376693.5238163,
+ "tool_calls_before": 52,
+ "profile": [
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ]
+}

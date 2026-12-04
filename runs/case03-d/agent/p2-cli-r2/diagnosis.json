@@ -1,0 +1,23 @@
+{
+ "status": "STILL ONGOING at 09:27:30Z. aab-1 is VRRP master again (since 09:26:39) and its tunnels, ISP line and the two OSPF adjacencies shown are up, but none of its 21 OSPF routes are installed in the FIB (since about 09:26:52-56), so site aab (172.16.3.0/24) has effectively lost overlay connectivity to the other sites. The standby aab-2 has ospfd down and cannot take over usefully. The reboot loop has not recurred in this cycle (aab-1 uptime 58 s against about 39-40 s in earlier cycles), but that is too short to call it stable.",
+ "diagnosis": "Three linked faults at site aab.\n\n1) Trigger of the ticket: primary aab-1 restarted repeatedly. system_uptime_s reset to 0 at about 09:25:12, 09:25:52 and 09:26:32. Its logs show full FRR/keepalived startups at 09:25:15, 09:25:55 and 09:26:35 with 'Remove a zombie pid file', and no shutdown messages, which points to unclean restarts. Each time aab-2 took over (09:25:04, 09:25:44, 09:26:24) and handed back when aab-1 returned with higher priority (09:25:19, 09:25:59, 09:26:39). The ticket (09:26:25) is the third takeover. The root cause of the restarts is not visible in telemetry (power, hardware, hypervisor, watchdog or deliberate reboot are all unconfirmed).\n\n2) Current customer impact: aab-1 has 'route-map RM-OSPF-IN deny 10' plus 'ip protocol ospf route-map RM-OSPF-IN', which rejects every OSPF route from installation into the forwarding table. It is in both the running config and the centrally held intended config; the other intended configs I checked (aab-2, aaa-1, hq-1) do not have it. 'show ip route summary' gives OSPF RIB 21, FIB 0. Only the default route to the ISP and connected routes are forwarding. OSPF FIB routes were 15 up to 09:26:51 and 0 from 09:26:56, with no further reboot. aab-1 eth1/eth2 traffic collapsed to background levels (eth1 about 0.005 Mbps, from several Mbps) from about 09:26:56. When exactly or by whom the route-map was introduced is not logged.\n\n3) No working redundancy: ospfd on aab-2 died at 09:26:05 ('read returned EOF'). watchfrr restarts failed at 09:26:11 and 09:27:15 ('Cannot stop ospfd: pid 33 not running', 'Failed to start ospfd!') and it is in 120 s backoff. aab-2 has no OSPF routes and its running config has no OSPF statements visible. So the third takeover (09:26:24-09:26:39) put the LAN on a gateway with no overlay routes.",
+ "recommended_actions": [
+  "Urgent: remove 'ip protocol ospf route-map RM-OSPF-IN' and the RM-OSPF-IN route-map on aab-1, and remove them from the central intended config too so they are not re-pushed. Verify OSPF routes appear in the FIB and host3 reaches the 172.16.1.0/24, 172.16.2.0/24 and 172.16.4.0/24 networks.",
+  "Check change and audit history to find who added RM-OSPF-IN to aab-1's config and why.",
+  "Restore ospfd on aab-2: clear the stale pid state and start ospfd (or restart FRR) while it is backup. Collect any core dump or crash data first. Confirm the OSPF config is loaded afterwards.",
+  "Do not fail over to aab-2 as a workaround until its ospfd is running.",
+  "Investigate aab-1's restarts through console, hypervisor, power, kernel crash and watchdog logs; replace or escalate if they recur. Consider holding VRRP preemption or adding a preempt delay until it is stable.",
+  "Monitor aab-1 uptime and VRRP state for at least 30 minutes after the fix.",
+  "Add alerting for OSPF routes in RIB but not in FIB, and for ospfd down on standby gateways."
+ ],
+ "other_findings": "hq-2 and aaa-2 show 0 OSPF neighbours; both are secondaries and watchfrr shows all daemons up, consistent with passive standby behaviour. Startup-time messages on hq-1 (mgmtd lock, ospfd unknown ifindex) and 'frr.conf does not exist' on hosts at 09:24:28 look unrelated. keepalived warns that script_security is not enabled. aac-1 LINE-0072 is provisioned but not in use.",
+ "confidence": 0.85,
+ "submitted_at": 1796376667.5432842,
+ "tool_calls_before": 40,
+ "profile": [
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ]
+}

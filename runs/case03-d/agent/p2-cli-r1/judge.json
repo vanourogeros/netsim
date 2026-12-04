@@ -1,0 +1,55 @@
+{
+ "session": "p2-cli-r1",
+ "score": 1.0,
+ "facts_stated": 4,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "ospfd on aab-2 died at 09:26:05.97Z (\"read returned EOF\"). Restarts at 09:26:11 and 09:27:15Z failed (\"Failed to start ospfd!\")."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "aab-1 is VRRP master again (since 09:26:39.8Z), but since about 09:26:52-56Z it has had no OSPF routes in its forwarding table (RIB 21, FIB 0)"
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "aab-1 being master again doesn't mean service has recovered."
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "aab-1 (primary) rebooted three times."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "Keep the ticket open and tell the customer that inter-site connectivity is still down."
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "OSPF FIB routes on aab-1 were 15 after the third boot (09:26:46-09:26:51Z) and 0 from 09:26:56Z onwards, while RIB stayed at 21."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "(2) Current outage: aab-1 has \"route-map RM-OSPF-IN deny 10\" plus \"ip protocol ospf route-map RM-OSPF-IN\", with no permit clause, so zebra installs no OSPF route."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer states all four required facts, correctly reports the incident as ongoing, commits none of the pitfalls, and presents side findings without blaming them for the ticket."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.021672
+}

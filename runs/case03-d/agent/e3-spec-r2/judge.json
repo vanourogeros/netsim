@@ -1,0 +1,55 @@
+{
+ "session": "e3-spec-r2",
+ "score": 1.0,
+ "facts_stated": 4,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "ospfd is down on standby aab-2 ... It died at 09:26:05, and restarts failed at 09:26:11 and 09:27:15."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "aab-1 is VRRP master again ... It has 21 OSPF routes in the RIB and 0 in the FIB since about 09:26:56."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "the VRRP alarm cleared, but the site is still affected ... LAN 172.16.3.0/24 has no overlay route to remote sites, and the standby can't take over."
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "aab-1 reset abruptly three times (caused this ticket) | Uptime reset at about 09:25:12, 09:25:52 and 09:26:32"
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "aab-1 is VRRP master again, but LAN 172.16.3.0/24 has no overlay route to remote sites, and the standby can't take over."
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "It has 21 OSPF routes in the RIB and 0 in the FIB since about 09:26:56. ... ospfd is down on standby aab-2"
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "aab-1 rejects all OSPF routes from its forwarding table ... route-map RM-OSPF-IN deny 10 is applied with ip protocol ospf."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports the incident as ongoing, states all four required facts, and avoids all listed pitfalls, attributing the continuing outage to the OSPF route filter on aab-1 and the failed ospfd on aab-2 rather than to the reboots alone."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.022234
+}

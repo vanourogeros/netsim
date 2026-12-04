@@ -1,0 +1,50 @@
+{
+ "session": "e2-vague-r2",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "08:27:17 to 08:28:07: aaa-1 neighbours on gre1 and gre11 are in ExStart. hq-1 shows aaa-1 in Exchange/Loading, and aab-1 shows it in ExStart. OSPF FIB on aaa-1 stays at 0."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "aaa-1 tunnels show up with 0% loss, IKE SAs are up, and ISP line probes on LINE-0031 succeed... So this is not a line or tunnel-down fault now. It is an OSPF database exchange failure involving aaa-1."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "STILL ONGOING at the last samples (08:28:07 UTC)... Site aaa is cut off from the routed overlay."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "gre3 (hq-2) and gre12 (aab-2) have no neighbour, both before and after the restart. This is consistent with those peers being standby gateways and is not part of the fault."
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "This is consistent with those peers being standby gateways and is not part of the fault."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "Probable root cause (inferred, not directly observed): the tunnel MTU on aaa-1 is smaller than on its peers after the restart... The alternative is size-dependent packet loss towards aaa-1 on the underlay or tunnel."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer covers all three required facts and correctly treats the standbys as normal; its hedged, unverified tunnel MTU hypothesis (with size-dependent underlay or tunnel loss as an alternative) is speculative but framed as a cause of the OSPF exchange failure rather than a firm blame on the line or tunnels."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.032594
+}

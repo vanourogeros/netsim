@@ -1,0 +1,23 @@
+{
+ "status": "STILL ONGOING at the last samples (08:28:07 UTC). aaa-1, the VRRP master for site aaa (172.16.2.0/24), has not re-formed OSPF since it restarted. It has 0 OSPF routes in its FIB (15 when healthy), and its adjacencies are stuck below Full, even though the tunnels show up.",
+ "diagnosis": "Site aaa is cut off from the routed overlay. Users in 172.16.2.0/24 cannot reach applications at HQ (172.16.1.0/24) or other sites over it, and other sites cannot reach site aaa.\n\nTimeline (UTC, 2026-12-04):\n- 08:26:12-08:26:47: healthy. aaa-1 was Full with hq-1 (gre1) and aab-1 (gre11), with 15 OSPF FIB routes. Flows show host 172.16.2.10 talking to 172.16.1.10 and 172.16.3.10, and traffic reached about 32 Mbps.\n- About 08:26:50: outage begins. hq-1 tunnel t1 (to aaa-1) and t2 (to aaa-2) go down at the 08:26:52 sample. hq-1 OSPF FIB drops from 13 to 9, aab-1 from 15 to 11 and aac-1 from 15 to 11. aaa-1 counters have a gap from 08:26:47 to 08:27:12.\n- aaa-1 routing and HA daemons restarted at 08:27:11-12 (it became VRRP master at 08:27:15). aaa-2 restarted at 08:27:21-22. The logs I read do not show why.\n- 08:27:17 to 08:28:07: aaa-1 neighbours on gre1 and gre11 are in ExStart. hq-1 shows aaa-1 in Exchange/Loading, and aab-1 shows it in ExStart. OSPF FIB on aaa-1 stays at 0.\n\nWhat is healthy: aaa-1 tunnels show up with 0% loss, IKE SAs are up, and ISP line probes on LINE-0031 succeed. hq-1 still has Full adjacencies with aab-1 and aac-1. So this is not a line or tunnel-down fault now. It is an OSPF database exchange failure involving aaa-1.\n\nProbable root cause (inferred, not directly observed): the tunnel MTU on aaa-1 is smaller than on its peers after the restart. aaa-1 would then reject their database description packets. This fits the state pattern: hq-1 (lower router ID) advances to Exchange, while aab-1 (higher router ID) and aaa-1 stay in ExStart. I had no MTU telemetry or read-only router commands, and the intended config sets no MTU. The alternative is size-dependent packet loss towards aaa-1 on the underlay or tunnel.\n\ngre3 (hq-2) and gre12 (aab-2) have no neighbour, both before and after the restart. This is consistent with those peers being standby gateways and is not part of the fault. \"ip ospf passive\" appears on tunnels in the intended config, yet the masters did form adjacencies, so I did not treat it as the cause.",
+ "recommended_actions": [
+  "On aaa-1, compare the MTU of gre1, gre3, gre11 and gre12 with the peer ends (ip link show; vtysh 'show ip ospf interface' and 'show ip ospf neighbor'), and compare the running config with the intended config.",
+  "If there is a mismatch, restore the intended MTU on aaa-1 and make it persistent. Avoid using 'ip ospf mtu-ignore' as the permanent fix.",
+  "If the MTUs match, run DF-bit pings of increasing size across t1 and t11 in both directions, and capture OSPF packets on gre1 to find where the database description packets are lost. Check the aaa-1 firewall and the LINE-0031 path MTU.",
+  "As a possible workaround, fail VRRP over to aaa-2, but first check its tunnel MTU and settings. It restarted too, so it may have the same problem.",
+  "Find out why both aaa gateways restarted between about 08:26:50 and 08:27:22 (power, reboot, push or automation), since the customer says nothing was changed.",
+  "After the fix, verify that adjacencies are Full, that aaa-1 has about 15 OSPF FIB routes, that hq-1, aab-1 and aac-1 regain their 4 lost routes, and that 172.16.2.10 can reach 172.16.1.10. Then confirm with the customer."
+ ],
+ "other_findings": "- hq-1 tunnel t15 to aac-1 (regional-secondary) shows down (3) from 08:26:02, before this outage. It needs a separate check.\n- Several other sites show primary gateways with 0 OSPF FIB routes (for example gat-1, flat for 6 h, and also hem, eav, jef, vot, eod and fob). I did not investigate them beyond brief checks of gat-1 and hem-1, and found no link to this outage. They are worth a separate review.\n- Fleet-wide log noise includes frrmon 'over-advertised route' messages, conntrack table full, DHCP pool exhaustion, NTP failures and linkmon probe losses. I found nothing tying these to this ticket.\n- The ticket does not name the affected locations. Site aaa is the one I could correlate with an active loss of reachability; this was not an exhaustive check of every site.",
+ "confidence": 0.7,
+ "submitted_at": 1796376562.91133,
+ "tool_calls_before": 46,
+ "profile": [
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ]
+}

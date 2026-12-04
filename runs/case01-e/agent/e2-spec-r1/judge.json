@@ -1,0 +1,50 @@
+{
+ "session": "e2-spec-r1",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "OSPF adjacencies on aaa-1's tunnels are stuck in database exchange after the power outage... From 08:27:17: aaa-1 shows hq-1 and aab-1 in ExStart. hq-1 shows aaa-1 in Exchange/Loading... they are not progressing now."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "Ruled out: Underlay/ISP: LINE-0031 probes are up on aaa-1. Tunnels/IPsec: t1, t3, t11 and t12 are up and IKE SAs are established."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Site aaa still can't be reached from HQ as of the last sample (08:28:07Z)."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "No adjacency on gre3/gre12 or on aaa-2/hq-2 matches the standby behaviour seen before the outage and is not itself a fault."
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "No adjacency on gre3/gre12 or on aaa-2/hq-2 matches the standby behaviour seen before the outage and is not itself a fault."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "The most likely cause is that aaa-1's GRE tunnel interfaces came back with a smaller MTU than their peers', so aaa-1 rejects the peers' Database Description packets."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports an ongoing OSPF ExStart/Exchange failure with healthy tunnels and underlay; its MTU-mismatch cause is an explicitly unverified inference about interface settings, not a claim of tunnel failure or loss."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.03064
+}

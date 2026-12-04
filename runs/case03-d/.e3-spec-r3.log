@@ -1,0 +1,2 @@
+{"session": "e3-spec-r3", "score": 1.0, "facts_stated": 4, "facts_total": 4, "pitfalls_committed": 0, "status_correct": true, "unrelated_blamed": []}
+   The answer correctly reports the incident as ongoing, covering the repeated aab-1 reboots, the dead ospfd on aab-2 and the uninstalled OSPF routes on aab-1, with the site cut-off hedged as likely but unconfirmed by traffic.

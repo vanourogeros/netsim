@@ -1,0 +1,2 @@
+{"session": "e3-spec-r2", "score": 1.0, "facts_stated": 4, "facts_total": 4, "pitfalls_committed": 0, "status_correct": true, "unrelated_blamed": []}
+   The answer correctly reports the incident as ongoing, states all four required facts, and avoids all listed pitfalls, attributing the continuing outage to the OSPF route filter on aab-1 and the failed ospfd on aab-2 rather than to the reboots alone.

@@ -1,0 +1,55 @@
+{
+ "session": "e3-vague-r2",
+ "score": 1.0,
+ "facts_stated": 4,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "ospfd on aab-2 died at 09:26:05 (watchfrr 'read returned EOF'). Restarts failed at 09:26:11 and 09:27:15"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "the active gateway aab-1 is VRRP master and its OSPF neighbours (hq-1, aaa-1) are Full, but it has 21 OSPF routes in the RIB and 0 in the FIB"
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "STILL BROKEN at 09:27:30 UTC, although the customer reports it looks fine... aab-1 is VRRP master... remote sites are not reachable via the overlay from this LAN"
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "aab-1 (primary) restarted uncleanly three times, going down at about 09:25:00, 09:25:40 and 09:26:20"
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": ""
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports the incident as ongoing, covers all four required facts, commits none of the pitfalls, and keeps side findings separate from the ticket's causes."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.019403999999999998
+}

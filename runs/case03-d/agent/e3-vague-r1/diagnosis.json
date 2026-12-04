@@ -1,0 +1,23 @@
+{
+ "status": "NOT resolved, despite the ticket saying it seems fine. The ticket names no site; I attribute it to site aab (172.16.3.0/24) from the evidence. As of 09:27:30Z: (1) aab-1 is VRRP master and has OSPF neighbours, but none of its 21 OSPF routes are in the forwarding table, so aab LAN traffic to other sites follows the default route to the ISP. Inter-site traffic involving aab stopped at about 09:26:52. (2) ospfd on standby aab-2 is down and failing to restart, so there is no working failover. (3) The aab-1 reboot cycle has paused: up since about 09:26:32, past the roughly 40 s interval seen before. Its cause is unknown, so it may recur.",
+ "diagnosis": "Site aab, gateway pair aab-1 (primary) and aab-2 (secondary).\n\nA) Short interruptions: aab-1 rebooted three times. system_uptime_s reset from about 40 days to 0 at about 09:25:12, then again at about 09:25:52 and 09:26:32. Interface samples are missing for about 10 s before each boot. No shutdown message appears in the logs I read, and keepalived found zombie pid files at the later boots (and possibly the first), which suggests an abrupt crash, power loss or forced reset. The root cause is not established. aab-2 took VRRP mastership at 09:25:04, 09:25:44 and 09:26:24, and aab-1 preempted back at 09:25:19, 09:25:59 and 09:26:39, so each cycle caused two gateway switchovers plus OSPF reconvergence.\n\nB) Standby broken: aab-2 ospfd died at 09:26:05 ('ospfd state -> down: read returned EOF'). Restarts failed at 09:26:11 and 09:27:15 ('Failed to start ospfd!'), and watchfrr is backing off (next try in about 105 s). aab-2 has no OSPF routes or neighbours, and its running config shows no OSPF settings. So during the third failover (09:26:24-09:26:39) the site had no overlay routing; aab-2 LAN transmit was near zero.\n\nC) Ongoing fault: aab-1 has 'route-map RM-OSPF-IN deny 10' with 'ip protocol ospf route-map RM-OSPF-IN', which blocks every OSPF route from being installed. 'show ip route summary' shows ospf 21 routes, FIB 0; aaa-1 and hq-1 install theirs normally. It is present in both the running config and the central intended config of aab-1, and not in aab-2 or aaa-1. Timing is inferred from traffic, as I found no change log: aab-1 forwarded LAN traffic into gre5 before the first reboot (09:24:51) and again after the third (09:26:46-09:26:51, about 1-2 Mbps). From about 09:26:52-09:26:56, LAN-to-HQ traffic on gre5 collapsed while some inbound traffic was still arriving, and then everything stalled. Sampled flows toward 172.16.3.10 from hq-1 end at 09:26:52; only aaa pings are seen after that (09:27:05).",
+ "recommended_actions": [
+  "Urgent: on aab-1 remove 'ip protocol ospf route-map RM-OSPF-IN' (and the RM-OSPF-IN route-map), and remove it from the central intended config too so it is not pushed again. Then confirm that 'show ip route' shows O>* routes and that traffic from 172.16.3.0/24 to HQ, aaa and aac works.",
+  "Find out who added RM-OSPF-IN to aab-1, when and why, via change and audit records.",
+  "Repair ospfd on aab-2: run it or check it in the foreground to find why it fails to start, check its config, disk space (/var/log at 84%) and any core dumps. Then verify with a controlled failover once aab-1 is fixed.",
+  "Do not fail over to or reboot aab-1 until aab-2 ospfd is healthy.",
+  "Investigate the aab-1 reboots: power supply and cabling, hypervisor or console logs, crash dumps, and any scheduled or manual resets. Replace hardware if needed.",
+  "Alert on aab-1 uptime resets, VRRP transitions, ospfd down, and OSPF routes in RIB but not in FIB.",
+  "Tell the customer the issue is not over, confirm that the affected site is aab, and monitor for at least an hour after the fixes."
+ ],
+ "other_findings": "Not tied to this ticket as far as I checked: widespread syslog noise across many gateways (NTP offset health checks, charon 'Network is unreachable' and IKE retransmits, watchfrr 'Cannot stop ospfd', frrmon over-advertised routes); disk usage warnings on /var/log; occasional conntrack-table-full messages on hq-1 and aab-1 earlier today; an aac-1 line probe loss at 09:27:24. The simultaneous service starts on the hq, aaa and aab gateways at 09:24:30 came with no uptime reset. OSPF having no neighbours on a backup gateway (seen on hq-2) appears consistent with standby behaviour, though I did not verify that mechanism.",
+ "confidence": 0.82,
+ "submitted_at": 1796376824.3795118,
+ "tool_calls_before": 70,
+ "profile": [
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ]
+}

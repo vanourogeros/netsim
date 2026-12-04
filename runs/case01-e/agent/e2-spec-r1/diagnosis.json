@@ -1,0 +1,23 @@
+{
+ "status": "STILL ONGOING at the last sample (08:28:07Z; ticket picked up 08:28:11Z). aaa-1, the VRRP master for site aaa, has no Full OSPF adjacency and 0 OSPF routes in its FIB, so it has no SD-WAN route to HQ (172.16.1.0/24). This has lasted about 50 s since the adjacencies restarted at 08:27:17. Before the power cycle they reached Full within seconds, and they are not progressing now. The observation window after the reboot is short, so re-check before closing.",
+ "diagnosis": "OSPF adjacencies on aaa-1's tunnels are stuck in database exchange after the power outage. The most likely cause is that aaa-1's GRE tunnel interfaces came back with a smaller MTU than their peers', so aaa-1 rejects the peers' Database Description packets. This is inferred from the neighbour states; MTU values were not directly visible in the available tools.\n\nTimeline:\n- About 08:26:00: aaa-1 started and became master at 08:26:04. Neighbours hq-1 (gre1) and aab-1 (gre11) were Full by 08:26:12, aaa-1 had 15 OSPF routes in the FIB, and gre1/eth traffic of about 32 Mbps flowed at 08:26:42-47.\n- 08:26:47 to 08:27:11: gap in aaa-1 interface counters (power outage/restart). FRR and keepalived restarted at 08:27:11-12 and aaa-1 became master again at 08:27:15. aaa-2 restarted at 08:27:21 and is backup.\n- From 08:27:17: aaa-1 shows hq-1 and aab-1 in ExStart. hq-1 shows aaa-1 in Exchange/Loading. aab-1 shows aaa-1 in ExStart. OSPF FIB routes on aaa-1 are 0 (RIB 6).\n\nWhy MTU: aaa-1 (10.255.0.3) is master of the exchange towards hq-1 (.1). hq-1 accepted aaa-1's DD and advanced to Exchange, but aaa-1 never accepted the reply. Towards aab-1 (.5, which is master), aaa-1 never accepted even aab-1's DD, so both sides stay in ExStart. So aaa-1 is not accepting DDs from either peer, while hellos work. This is the pattern of aaa-1's interface MTU being lower than the peers'. Peers' other adjacencies (hq-1 to aab-1 and aac-1, aab-1 to hq-1) stay Full, which puts the fault on aaa-1.\n\nRuled out:\n- Underlay/ISP: LINE-0031 probes are up on aaa-1.\n- Tunnels/IPsec: t1, t3, t11 and t12 are up and IKE SAs are established.\n- Daemons: all up.\n- HA: aaa-1 is the single master at site aaa and hq-1 is master at HQ.\n- No adjacency on gre3/gre12 or on aaa-2/hq-2 matches the standby behaviour seen before the outage and is not itself a fault.\n\nImpact: with no adjacency to hq-1 (or aab-1), site aaa and HQ do not exchange routes, so 172.16.1.0/24 cannot reach 172.16.2.0/24, even though the gateway, tunnels and lines all look healthy.",
+ "recommended_actions": [
+  "On aaa-1, compare the MTU of gre1, gre3, gre11 and gre12 (`ip -d link show`, `show ip ospf interface`) with hq-1 gre1/gre3 and aab-1 gre11. `debug ospf packet dd` or the ospfd log should confirm an MTU mismatch.",
+  "Set aaa-1's tunnel MTU back to the value used by the peers and make it persistent so it survives a reboot. Then verify neighbours reach Full, that 172.16.1.0/24 is in aaa-1's FIB and 172.16.2.0/24 is in hq-1's, and test from 172.16.1.0/24 to 172.16.2.10.",
+  "Check aaa-2's tunnel MTUs (gre2, gre4, gre13, gre14) too, since it also rebooted and would hit the same problem on failover. Do not fail over to aaa-2 as a workaround before checking.",
+  "Use `ip ospf mtu-ignore` only as a temporary workaround if the MTU cannot be corrected immediately, because large packets could still be dropped.",
+  "If the MTUs match, capture OSPF on gre1/gre11 to see whether DD packets from the peers are being filtered or lost on aaa-1, and compare running config and firewall rules with the intended config.",
+  "Review the boot/provisioning process on aaa-1 to find why the tunnel settings did not survive the power outage."
+ ],
+ "other_findings": "Seen in aaa-1/aaa-2 logs over 24h and not tied to this fault: intermittent 'nf_conntrack table full', /var/log disk usage 80-88%, NTP offset and unreachable-server warnings, DHCP 'no free leases' for 172.16.0.0/24, charon 'Network is unreachable' and retransmits, repeated ospfd restarts by watchfrr earlier in the night, frrmon 'over-advertised route' messages, and isolated linkmon probe-loss messages (aaa-1 line probes read up now). HQ gateways also show a daemon start around 08:26:00. Flow export on aaa now targets 192.168.250.1, while older log lines show 10.250.0.1.",
+ "confidence": 0.82,
+ "submitted_at": 1796376548.0793774,
+ "tool_calls_before": 42,
+ "profile": [
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ]
+}

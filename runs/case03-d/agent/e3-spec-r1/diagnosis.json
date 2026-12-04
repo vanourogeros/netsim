@@ -1,0 +1,23 @@
+{
+ "status": "STILL ONGOING as of 09:27:30Z. Site aab has no working overlay path on either gateway. aab-1 is VRRP master but has 0 of its OSPF routes in the FIB (21 in the RIB), so traffic to other sites follows the ISP default route. aab-2 (standby) has ospfd down. The aab-1 reboot loop that raised this ticket appears paused: aab-1 has been up 58 s, longer than the previous ~39 s uptimes, and no new takeover was logged around the expected ~09:27:04. That is too short a time to call it fixed.",
+ "diagnosis": "Site aab, three problems.\n\n1) Trigger of the ticket: primary gateway aab-1 restarted abruptly three times. system_uptime_s reset at about 09:25:12, 09:25:52 and 09:26:32. host3's link to aab-1 went down about 10 s before each reset (about 09:25:00, 09:25:40, 09:26:20). aab-2 became VRRP master at 09:25:04, 09:25:44 and 09:26:24 (the last matches the ticket, opened 09:26:25). aab-1 preempted back at 09:25:19, 09:25:59 and 09:26:39. aab-1 logged no shutdown before any restart and found stale keepalived pid files on boot, which points to an unclean stop (power, hypervisor or crash). The root cause of the restarts is not visible in telemetry. VRRP on aab-2 behaved as designed.\n\n2) Standby broken: ospfd on aab-2 died at 09:26:05 (\"read returned EOF\"). Restarts failed at 09:26:11 and 09:27:15 (\"Failed to start ospfd\"). watchfrr shows it Down, next retry in about 105 s (120 s backoff). aab-2's running config shows no OSPF configuration and its routing table has no OSPF routes. So the third failover (09:26:24-09:26:39) put the LAN on a gateway with no route to other sites. During the first two failovers aab-2 was carrying LAN traffic. Cause of the ospfd death is unknown.\n\n3) Current outage: aab-1 has \"route-map RM-OSPF-IN deny 10\" with \"ip protocol ospf route-map RM-OSPF-IN\", which blocks every OSPF route from being installed. route_total{proto=ospf,table=fib} on aab-1 went from 15 at 09:26:51 to 0 at 09:26:56 and stayed there, while the RIB held at 21 and the device did not restart. OSPF adjacencies to hq-1 (gre5) and aaa-1 (gre11) are Full, so peers still send traffic towards 172.16.3.0/24 via aab-1 (hq-1 has that route via gre5), but aab-1 has no overlay route for the return. The statement is also in the centrally held intended config for aab-1. It is not in the aab-2, aaa-1 or aac-1 configs I checked, so it looks like a pushed or committed change rather than local drift. I found no log of who or what applied it. VRRP does not track routing state, so aab-1 stays master.\n\nNot a fault: no adjacency from aab-1 to hq-2 or aaa-2 (gre7, gre13). aaa-2 runs its tunnels OSPF-passive as the standby, and the hq-2 neighbour table is empty. aab-1's IKE SAs and line probes are up.",
+ "recommended_actions": [
+  "Urgent: on aab-1 remove 'ip protocol ospf route-map RM-OSPF-IN' (and the RM-OSPF-IN deny route-map), then confirm OSPF FIB routes return (about 15) and that host3 can reach 172.16.1.10, 172.16.2.10 and 172.16.4.10.",
+  "Remove the same statement from the central intended config for aab-1 so it is not re-pushed, and find the change that introduced it. Check the tunnel 'ip ospf passive' lines in the intended config against HA behaviour before pushing the whole file.",
+  "Restore ospfd on aab-2: check why it fails to start (core dump, FRR logs, disk and /var/log usage), restart it, and verify its OSPF config reloads and adjacencies to hq-1 and aaa-1 return.",
+  "Investigate aab-1's three restarts: console, hypervisor or PDU logs, power supply, kernel crash dumps. Replace or escalate to hardware support if unexplained.",
+  "Do not fail over to aab-2 until its ospfd is healthy. Once it is, consider keeping aab-2 master (lower aab-1 priority or disable preemption) until aab-1 is proven stable.",
+  "Longer term: add a VRRP preempt_delay so aab-1 does not take mastership back before OSPF converges, and add VRRP tracking of routing health (ospfd and FIB routes).",
+  "Monitor aab-1 uptime for further resets."
+ ],
+ "other_findings": "After each aab-1 preemption there was a few seconds where LAN traffic went straight out eth2 before OSPF converged (about 09:25:21). aab-2 /var/log is at 84% and it has logged NTP offset warnings. aab-1 logged 'nf_conntrack table full' at 07:28-08:27 and NTP offset warnings. Similar conntrack, NTP, DHCP and tunnel RTT messages appear across the fleet, and I saw no link between them and this incident.",
+ "confidence": 0.85,
+ "submitted_at": 1796376705.8762422,
+ "tool_calls_before": 61,
+ "profile": [
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ]
+}

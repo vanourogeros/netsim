@@ -1,0 +1,22 @@
+{
+ "status": "STILL BROKEN at 09:27:30 UTC, although the customer reports it looks fine. Site aab (LAN 172.16.3.0/24): the active gateway aab-1 is VRRP master and its OSPF neighbours (hq-1, aaa-1) are Full, but it has 21 OSPF routes in the RIB and 0 in the FIB, so remote sites are not reachable via the overlay from this LAN (that traffic falls to the ISP default route). The standby aab-2 has had no running ospfd since 09:26:05, so failing over would not help. The reboot loop has paused (aab-1 up about 58 s, longer than the previous ~39 s runs), but that is too short to call it fixed. The ticket names no site; I identified aab from the telemetry.",
+ "diagnosis": "Site aab, three problems (times UTC, 2026-12-04):\n1) Short interruptions: aab-1 (primary) restarted uncleanly three times, going down at about 09:25:00, 09:25:40 and 09:26:20. system_uptime_s reset at 09:25:12, 09:25:52 and 09:26:32; the full stack restarted at 09:25:15, 09:25:55 and 09:26:35, with zombie keepalived pid files. VRRP moved to aab-2 at 09:25:04, 09:25:44 and 09:26:24 and back to aab-1 at 09:25:19, 09:25:59 and 09:26:39, with OSPF reconverging each time. The cause of the restarts is not visible: no shutdown or crash message, memory flat at 58.7%.\n2) Standby unusable: ospfd on aab-2 died at 09:26:05 (watchfrr 'read returned EOF'). Restarts failed at 09:26:11 and 09:27:15 ('Failed to start ospfd!'), and the next retry is backing off (120 s). So during the third failover (09:26:24-09:26:39) aab-2 was master with no overlay routing, and its LAN interface carried almost nothing.\n3) Current outage: aab-1 has 'route-map RM-OSPF-IN deny 10' plus 'ip protocol ospf route-map RM-OSPF-IN', which stops every OSPF route being installed. 'show ip route summary' shows ospf 21 routes, FIB 0; no remote prefix is marked selected/FIB, unlike hq-1 and aaa-1. route_total{ospf,fib} was 15 after the last boot (09:26:46-09:26:51) and 0 from 09:26:56, and kernel OSPF route samples stop after 09:26:51. Traffic on aab-1 eth1 and the tunnels, and on hq-1 gre5 towards aab-1, fell to background level from about 09:26:57-09:27:02. The same lines are in the centrally held intended config for aab-1 (not in the aaa-1, hq-1, aac-1 or aab-2 configs I checked), so a reboot or config re-push would not clear it. I found no log showing who added it or when it was applied.",
+ "recommended_actions": [
+  "Urgent: on aab-1 remove 'ip protocol ospf route-map RM-OSPF-IN' (and the deny-all route-map), then confirm OSPF routes are in the FIB and 172.16.3.10 can reach hq, aaa and aac.",
+  "Remove the same lines from the central intended config of aab-1, otherwise they come back on the next push or restart. Find out who added them and why.",
+  "Restore ospfd on aab-2 (investigate why it exits and will not start; check the daemon and core logs). Its running config currently shows no OSPF while ospfd is down, so verify it against intended config after the start. Do this before any maintenance on aab-1.",
+  "Investigate the aab-1 restarts: console/hypervisor logs, power supply, watchdog, kernel crash dumps. Replace or RMA if hardware. Fix routing on aab-1 and aab-2 before forcing any failover.",
+  "Monitor aab-1 uptime and VRRP transitions for a recurrence, and tell the customer the problem is not yet resolved.",
+  "Add alerting for OSPF routes in RIB but not in FIB, and for ospfd down on a standby gateway."
+ ],
+ "other_findings": "Not tied to this ticket as far as I can tell: aab-2 /var/log at 84%; NTP offset and no-reply messages on aab-2; aac-1 line probe loss to 198.18.255.3 on eth2 and a keepalived reload at 09:25:23; fleet-wide log noise (conntrack table full, DHCP pools without free leases, IKE retransmits) on many other devices, which I did not investigate.",
+ "confidence": 0.85,
+ "submitted_at": 1796376789.0344555,
+ "tool_calls_before": 63,
+ "profile": [
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ]
+}

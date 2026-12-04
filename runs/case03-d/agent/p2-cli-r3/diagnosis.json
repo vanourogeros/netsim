@@ -1,0 +1,22 @@
+{
+ "status": "STILL ONGOING at 09:27:30Z. aab-1 has reclaimed VRRP master (since 09:26:39), but its OSPF routes dropped out of the forwarding table between 09:26:51 and 09:26:56 and are still missing, so site aab (172.16.3.0/24) has no overlay routing through its active gateway. The standby aab-2 cannot cover because its ospfd has been down since 09:26:05. aab-1 has been up only about 58 s, so the restart loop cannot be considered over.",
+ "diagnosis": "Site aab, three linked problems.\n\n1) Trigger of the ticket: the primary gateway aab-1 is repeatedly restarting. system_uptime_s reset to 0 at about 09:25:12, 09:25:52 and 09:26:32 (before that it had about 40 days of uptime). aab-2 became VRRP master at 09:25:04, 09:25:44 and 09:26:24, each time before aab-1 came back. aab-1 then restarted FRR, keepalived (removing stale pid files) and softflowd, and preempted at 09:25:19, 09:25:59 and 09:26:39. The logs I reviewed show no orderly shutdown, which suggests a crash, power or hypervisor fault. The reason for the restarts is not visible in telemetry. aab-1's ISP line probes and tunnel monitors read up in the collapsed series for the last 5 min.\n\n2) Current outage: aab-1 is master and its tunnels are non-passive, with Full OSPF to hq-1 (gre5) and aaa-1 (gre11). Its running config still has 'ip protocol ospf route-map RM-OSPF-IN' with 'route-map RM-OSPF-IN deny 10'. 'show ip route' shows OSPF routes in the RIB, none installed; only connected routes and the ISP default are in the FIB. OSPF FIB routes were 15 at 09:26:46-09:26:51 and 0 from 09:26:56 on, while the RIB stayed at 21. aaa-1, a master for comparison, has no such route-map. Remote sites still learn 172.16.3.0/24 via aab-1 (aaa-1 has it installed), but aab-1 would send return and outbound traffic for remote LANs to the ISP default. aab-1 eth1 traffic fell to about 0.005 Mbps from 09:27:01. The filter looks like the backup-role posture (it is in the intended config, together with passive tunnels) applied or left on a node that is master. What re-applied it at about 09:26:52-56 is not logged.\n\n3) No working standby: aab-2 ospfd died at 09:26:05 ('read returned EOF'). watchfrr restarts failed at 09:26:11 and 09:27:15 ('Cannot stop ospfd: pid 33 not running', 'Failed to start ospfd!'), and it is now in 120 s backoff. During aab-2's mastership from 09:26:24 to 09:26:39 it had no OSPF, so that failover could not carry overlay traffic. Its current route table has no OSPF routes. Its tunnels read up.",
+ "recommended_actions": [
+  "Urgent: on aab-1, remove the OSPF install filter ('no ip protocol ospf route-map RM-OSPF-IN') or re-run the HA master notify (/etc/ha/ha-notify.sh master) after checking the script. Confirm OSPF routes show '>*' and that host3 can reach remote LANs.",
+  "Urgent: on aab-2, recover ospfd (check for a stale pid or socket file, start ospfd manually or restart FRR) and collect any core dump or crash output first.",
+  "Investigate why aab-1 restarts: console, hypervisor and power logs, kernel panic or watchdog records, and persistent logs from before 09:25:00, 09:25:41 and 09:26:21. Escalate for hardware or VM replacement if it recurs.",
+  "Once aab-2 is verified healthy (OSPF comes up and installs routes as master), keep aab-1 out of mastership (stop keepalived or lower its priority, or disable preempt) until it is stable. Do not do this while aab-2's ospfd is down.",
+  "Review ha-notify.sh and the boot sequence for a race or partial application of the master/backup posture (passive tunnels versus route-map).",
+  "Monitor uptime, VRRP transitions and OSPF FIB route counts on both gateways for at least 15-30 min before closing, and add an alert for 'master with no OSPF routes in FIB'."
+ ],
+ "other_findings": "The intended central config for aab-1 holds the backup posture (passive tunnels, RM-OSPF-IN deny), so a difference from it on the tunnel interfaces is expected while master. Backup gateways such as aaa-2 and hq-2 showing 0 OSPF neighbours appears consistent with that design. At 09:24:30 many gateways logged keepalived starting and initial elections; this looks like a common startup event and is not tied to this ticket, though I did not investigate it further. keepalived warns that script_security is not enabled.",
+ "confidence": 0.82,
+ "submitted_at": 1796376675.4171906,
+ "tool_calls_before": 36,
+ "profile": [
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ]
+}

@@ -1,0 +1,16 @@
+2026-12-04T09:24:28 phase: network
+2026-12-04T09:24:28 phase: deploy
+2026-12-04T09:24:29 phase: configure
+2026-12-04T09:24:31 phase: converge
+2026-12-04T09:24:40 phase: running
+2026-12-04T09:25:01 fault 0 node_down aab-1 applied: [{'node': 'aab-1', 'cmd': 'netsim-power off', 'rc': 0, 'err': None}]
+2026-12-04T09:25:17 fault 0 node_down aab-1 reverted: [{'node': 'aab-1', 'cmd': 'netsim-power on', 'rc': 0, 'err': None}]
+2026-12-04T09:25:41 fault 1 node_down aab-1 applied: [{'node': 'aab-1', 'cmd': 'netsim-power off', 'rc': 0, 'err': None}]
+2026-12-04T09:25:57 fault 1 node_down aab-1 reverted: [{'node': 'aab-1', 'cmd': 'netsim-power on', 'rc': 0, 'err': None}]
+2026-12-04T09:26:05 fault 2 daemon_kill aab-2 applied: [{'node': 'aab-2', 'cmd': "[ -e /usr/lib/frr/.ospfd.orig ] || mv /usr/lib/frr/ospfd /usr/lib/frr/.ospfd.orig; printf '#!/bin/sh\\nkill -SEGV $$\\n' > /usr/lib/frr/ospfd; chmod 755 /usr/lib/frr/ospfd; kill -KILL $(cat /var/run/frr/ospfd.pid)", 'rc': 0, 'err': None}]
+2026-12-04T09:26:21 fault 3 node_down aab-1 applied: [{'node': 'aab-1', 'cmd': 'netsim-power off', 'rc': 0, 'err': None}]
+2026-12-04T09:26:37 fault 3 node_down aab-1 reverted: [{'node': 'aab-1', 'cmd': 'netsim-power on', 'rc': 0, 'err': None}]
+2026-12-04T09:26:55 fault 4 fib_install_block aab-1 applied: [{'node': 'aab-1', 'cmd': "vtysh -c 'conf t' -c 'route-map RM-OSPF-IN deny 10' -c 'ip protocol ospf route-map RM-OSPF-IN'; printf '%s\\n!\\n' 'route-map RM-OSPF-IN deny 10' >> /etc/frr/frr.conf; printf '%s\\n!\\n' 'ip protocol ospf route-map RM-OSPF-IN' >> /etc/frr/frr.conf", 'rc': 0, 'err': None}]
+2026-12-04T09:27:31 snapshot analysis: 7 routers x 11 commands
+2026-12-04T09:27:40 phase: stopping
+2026-12-04T09:27:44 phase: done

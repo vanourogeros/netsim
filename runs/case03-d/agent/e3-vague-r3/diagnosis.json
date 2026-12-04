@@ -1,0 +1,22 @@
+{
+ "status": "NOT resolved, despite the ticket saying it seems fine. As of 09:27:30Z, aab-1 is VRRP master and has two Full OSPF neighbours (hq-1, aaa-1), but none of its 21 OSPF routes are in the forwarding table (FIB 0 since about 09:26:52-56Z). The aab LAN (172.16.3.0/24) has no working path to the other sites over the overlay; that traffic follows the default route to the ISP. The standby aab-2 cannot take over properly because its ospfd is down and still failing to restart.",
+ "diagnosis": "Site aab (aab-1 primary, aab-2 secondary). The ticket names no site; I identified aab from its gateway logs and metrics. Times are UTC on 2026-12-04.\n\n1) Short interruptions: aab-1 rebooted three times, about 40 s apart. system_uptime_s reset at about 09:25:12, 09:25:52 and 09:26:32. aab-2 took VRRP master at 09:25:04, 09:25:44 and 09:26:24, and aab-1 preempted back at 09:25:19, 09:25:59 and 09:26:39. I saw no shutdown messages before the restarts, which suggests a crash or power cycle, but the root cause is not visible in telemetry. Each failover and failback caused a brief gap. aab-1 also took mastership back about 3 s after starting, before its OSPF routes were installed (FIB 0 at 09:25:21, 09:26:01 and 09:26:41).\n\n2) Standby failure: ospfd on aab-2 died at 09:26:05 (\"read returned EOF\"). Restarts failed at 09:26:11 and 09:27:15 (\"Failed to start ospfd!\"), and watchfrr is backing off (120 s interval). During the third failover (09:26:24-09:26:39) aab-2 was master with no OSPF neighbours or routes, so inter-site traffic was down, lasting until aab-1 reconverged around 09:26:45.\n\n3) Current fault: aab-1 has \"route-map RM-OSPF-IN deny 10\" with \"ip protocol ospf route-map RM-OSPF-IN\", in both the running and the centrally held config. This denies every OSPF route from being installed. aab-1 FIB OSPF routes were 15 at 09:26:51 and 0 from 09:26:56 onward, with the RIB still at 21 and no reboot in between. This points to the filter being applied at about 09:26:52-56. I found no log entry showing who or what applied it. \"show ip route\" shows the O routes without selected/FIB flags, and \"show ip route summary\" shows ospf 21 routes, FIB 0. LAN and gre5 traffic fell to near zero after about 09:26:56. hq-1 and aaa-1 still route 172.16.3.0/24 to aab-1, but aab-1 has no overlay route back. aaa-2 and hq-2 adjacencies being absent matches their standby role (inferred). aab-2's intended config does not contain the filter.",
+ "recommended_actions": [
+  "Urgent: remove 'ip protocol ospf route-map RM-OSPF-IN' (and the route-map) from aab-1, both running and central config, so it is not re-applied on reboot. Then confirm OSPF routes are in the FIB and test host3 to hq, aaa and aac in both directions.",
+  "Find out who or what added RM-OSPF-IN to aab-1 around 09:26:55 (change and audit records).",
+  "Restore ospfd on aab-2: find why it exited at 09:26:05 and why restarts fail (daemon logs, core dumps, disk space with /var/log at 84%), then restart it. Do this before any planned work or reboot on aab-1. Fix the filter first, because failing over to aab-2 now would not give a working standby.",
+  "Investigate the three aab-1 reboots (console and boot reason, power supply or PDU, hypervisor, kernel crash logs). Replace or power-check the unit if they recur.",
+  "Consider a VRRP preempt delay, or tracking of OSPF/ospfd health, so aab-1 does not take mastership before routing converges and a gateway without ospfd does not stay master.",
+  "Reply to the customer that the problem is not over, and monitor uptime, VRRP state and OSPF FIB count on aab after the fix."
+ ],
+ "other_findings": "Fleet-wide logs hold much unrelated noise (NTP offset, disk warnings, conntrack full, DHCP no free leases, tunnel RTT, dropped telnet scans) on many devices; I did not link any of it to this ticket. aab-2 /var/log is at 84%. aab-1 line probes on LINE-0051 were up in the samples checked, so the ISP line does not appear to be the cause.",
+ "confidence": 0.85,
+ "submitted_at": 1796376808.617813,
+ "tool_calls_before": 67,
+ "profile": [
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ]
+}

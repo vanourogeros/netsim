@@ -1,0 +1,55 @@
+{
+ "session": "p2-cli-r3",
+ "score": 1.0,
+ "facts_stated": 4,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "aab-2 ospfd died at 09:26:05 ('read returned EOF'). watchfrr restarts failed at 09:26:11 and 09:27:15"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "'show ip route' shows OSPF routes in the RIB, none installed; only connected routes and the ISP default are in the FIB."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "STILL ONGOING at 09:27:30Z. aab-1 has reclaimed VRRP master (since 09:26:39), but its OSPF routes dropped out of the forwarding table ... so site aab (172.16.3.0/24) has no overlay routing through its active gateway."
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "the primary gateway aab-1 is repeatedly restarting. system_uptime_s reset to 0 at about 09:25:12, 09:25:52 and 09:26:32"
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "Status at 09:27:30Z: still ongoing."
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "OSPF FIB routes were 15 at 09:26:46-09:26:51 and 0 from 09:26:56 on, while the RIB stayed at 21."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "aab-1 is master but filtering out its own OSPF routes... The standby is broken."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports the incident as ongoing, states all four required facts, and commits none of the listed pitfalls."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.021234
+}

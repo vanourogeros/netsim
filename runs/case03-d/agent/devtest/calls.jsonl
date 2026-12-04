@@ -1,0 +1,5 @@
+{"seq": 1, "ts": 1796376528.335, "tool": "get_device_config", "args": {"device": "aab-1"}, "error": null, "result_chars": 1782, "truncated": false}
+{"seq": 1, "ts": 1796376570.857, "tool": "list_metrics", "args": {}, "error": null, "result_chars": 5201, "truncated": true}
+{"seq": 1, "ts": 1796376570.942, "tool": "list_metrics", "args": {"contains": "route"}, "error": null, "result_chars": 309, "truncated": false}
+{"seq": 1, "ts": 1796376571.022, "tool": "list_metrics", "args": {"contains": "daemon"}, "error": null, "result_chars": 55, "truncated": false}
+{"seq": 1, "ts": 1796376571.103, "tool": "query_metrics", "args": {"name": "system_uptime_s", "device": "aab-1", "start": "now-5m"}, "error": null, "result_chars": 441, "truncated": false}
