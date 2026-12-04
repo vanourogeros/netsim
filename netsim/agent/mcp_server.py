@@ -48,7 +48,8 @@ TOOLS = [
      _schema({"device": DEV})),
     ("get_device_config", "Intended configuration of a device as held centrally (FRR, VRRP). "
      "May differ from what is running on the device.", _schema({"device": DEV}, ["device"])),
-    ("list_metrics", "Metric names available in the time-series store, their labels and meaning.", _schema()),
+    ("list_metrics", "Metric names available in the time-series store, their labels and meaning.",
+     _schema({"contains": {"type": "string", "description": "substring of the metric name"}, "limit": LIMIT})),
     ("query_metrics", "Time series for one metric. Equal consecutive values are collapsed to first/last point.",
      _schema({"name": {"type": "string"}, "device": DEV,
               "labels": {"type": "object", "description": "exact-match label filters"},

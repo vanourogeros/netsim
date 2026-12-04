@@ -9,7 +9,7 @@ import ipaddress
 import json
 
 from ..agent.tools import MAX_LIMIT, Run, ToolError, iso
-from .estate import DERIVED, HOUR, Estate
+from .estate import CATALOGUE, DERIVED, HOUR, Estate, _u
 
 HISTORY_S = 7 * 24 * HOUR
 
@@ -32,6 +32,7 @@ class HybridRun(Run):
         self.estate = Estate(gt["seed"], n, {x.get("site") for x in self.topo["nodes"].values()})
         self.t_lab = gt["timestamps"]["created"]
         self.emulated = {k for k, x in self.topo["nodes"].items() if x["role"] != "isp"}
+        self.run_has_noise = any(f["type"] == "log_noise" for f in gt["faults"])
 
     def _virtual(self, device):
         return device in self.estate.devices
@@ -102,13 +103,18 @@ class HybridRun(Run):
         return super().run_vtysh_command(device, command)
 
     # ---------------------------------------------------------------- metrics
-    def list_metrics(self):
-        res = super().list_metrics()
-        have = {m["name"] for m in res["metrics"]}
+    def list_metrics(self, contains=None, limit=None):
+        ms = super().list_metrics()["metrics"]
+        have = {m["name"] for m in ms}
         for name, help_ in DERIVED.items():
             if name not in have:
-                res["metrics"].append({"name": name, "labels": self.estate.metric_names()[name], "help": help_})
-        res["metrics"].sort(key=lambda m: m["name"])
+                ms.append({"name": name, "labels": self.estate.metric_names()[name], "help": help_})
+        ms += [{"name": n, "labels": [], "help": ""} for n in CATALOGUE]
+        if contains:
+            ms = [m for m in ms if contains.lower() in m["name"].lower()]
+        ms.sort(key=lambda m: m["name"])
+        res = self._cap(ms, limit, 100)
+        res["metrics"] = res.pop("items")
         return res
 
     def _derived_real(self, name, device, a, b):
@@ -138,6 +144,26 @@ class HybridRun(Run):
 
     def query_metrics(self, name, device=None, labels=None, start=None, end=None,
                       latest_only=False, limit=None):
+        if self._hidden(name):
+            raise ToolError(f"unknown metric {name!r}; use list_metrics")
+        if name in CATALOGUE or name == "system_uptime_s":
+            a, b = self._time(start, self.now - 900), self._time(end, self.now)
+            if name == "system_uptime_s":
+                rows = self._uptime_series(device, max(a, self.t_lab), b, latest_only)
+                for dev in sorted(self.estate.devices):
+                    if not device or dev == device:
+                        up0 = 86400 * (2 + 300 * _u(self.estate.seed, "up", dev))
+                        rows.append({"device": dev, "labels": {}, "points": [[iso(t), round(up0 - (self.now - t), 1)]
+                                                                             for t in ([b] if latest_only else [a, b])]})
+            else:
+                devs = sorted(list(self.estate.devices) + [d for d in self.emulated
+                                                           if self.topo["nodes"][d]["role"] == "gateway"])
+                rows = [{"device": d, "labels": {}, "points": [[iso(b), round(1000 * _u(self.estate.seed, name, d), 1)]]}
+                        for d in devs if not device or d == device]
+            rows.sort(key=lambda r: r["device"])
+            res = self._cap(rows, limit)
+            res.update(start=iso(a), end=iso(b))
+            return res
         if name not in self.estate.metric_names() and name not in DERIVED:
             return super().query_metrics(name, device, labels, start, end, latest_only, limit)
         a, b = self._time(start, self.now - 900), self._time(end, self.now)
@@ -210,7 +236,8 @@ class HybridRun(Run):
         while m >= m_lo and len(sim) < cap and scanned < budget:
             for d in gws:
                 sim += [r for r in self.estate.log_lines(d, m, self.estate.devices[d]) if a <= r["ts"] <= b and keep(r)]
-            if m * 60 < self.t_lab:                       # emulated gateways before the lab existed
+            if m * 60 < self.t_lab or not self.run_has_noise:   # emulated gateways: before the lab existed,
+                                                                # and during it unless the run emitted its own noise
                 for d in emu_gw:
                     lan = self.topo["sites"][self.topo["nodes"][d]["site"]]["lan"] if "sites" in self.topo else "10.0.0.0/24"
                     sim += [r for r in self.estate.log_lines(d, m, {"lan": lan}) if a <= r["ts"] <= b and keep(r)]
@@ -224,7 +251,52 @@ class HybridRun(Run):
                 "order": "newest first", "items": items, "start": iso(a), "end": iso(b)}
 
     def query_interface_counters(self, device, interface=None, start=None, end=None, limit=None):
-        if self._virtual(device):
-            return {"total": 0, "returned": 0, "truncated": False, "items": [],
-                    "note": "no interface counters retained for this device"}
-        return super().query_interface_counters(device, interface, start, end, limit)
+        if not self._virtual(device):
+            return super().query_interface_counters(device, interface, start, end, limit)
+        a, b = self._time(start, self.now - 900), self._time(end, self.now)
+        ifs = [x["interface"] for x in self.get_device_interfaces(device)["interfaces"]]
+        ifs = [i for i in ifs if not interface or i == interface]
+        d = self.estate.devices[device]
+        out, t = [], (a // 5 + 1) * 5
+        cap = max(1, min(int(limit or 200), MAX_LIMIT))
+        total = int((b - t) // 5 + 1) * len(ifs)
+        while t <= b and len(out) < cap:
+            for ifn in ifs:
+                up = True
+                if ifn.startswith("eth") and ifn != "eth1":
+                    up = self.estate.line_up(device, int(ifn[3:]) - 1, t)
+                rx, tx = self.estate.counter_rates(device, ifn, t) if up else (0.0, 0.0)
+                out.append({"time": iso(t + 0.3), "interface": ifn, "oper": "up" if up else "down",
+                            "rx_mbps": rx, "tx_mbps": tx, "rx_pps": round(rx * 180, 1), "tx_pps": round(tx * 180, 1),
+                            "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0,
+                            "tx_queue_drops": 0, "tx_backlog_bytes": 0})
+            t += 5
+        return {"total": max(total, len(out)), "returned": len(out[:cap]), "truncated": total > cap,
+                "items": out[:cap], "start": iso(a), "end": iso(b)}
+
+    def query_flows(self, src=None, dst=None, port=None, device=None, start=None, end=None, limit=None):
+        """Sampled flow records, newest first; real exporters merged with simulated ones."""
+        from ..agent.tools import _ip_in
+        a, b = self._time(start, self.now - 900), self._time(end, self.now)
+        cap = max(1, min(int(limit or 100), MAX_LIMIT))
+        real = []
+        if not device or device in self.emulated:
+            real = super().query_flows(src, dst, port, device, max(a, self.t_lab), b, MAX_LIMIT)["items"]
+
+        def keep(r):
+            return not ((src and not _ip_in(r["src"], src)) or (dst and not _ip_in(r["dst"], dst))
+                        or (port and int(port) not in (r["sport"], r["dport"])))
+        gws = [d for d in sorted(self.estate.devices) if not device or d == device]
+        sim, m, m_lo, scanned = [], int(b // 60), int(a // 60), 0
+        while m >= m_lo and len(sim) < cap and scanned < 400000:
+            for d in gws:
+                sim += [r for r in self.estate.flow_records(d, m) if a <= r["ts"] <= b and keep(r)]
+            scanned += len(gws)
+            m -= 1
+        items = [{"time": iso(r["ts"]), "exporter": r["node"], "in_interface": r["in_if"], "src": r["src"],
+                  "dst": r["dst"], "sport": r["sport"], "dport": r["dport"], "proto": r["proto"],
+                  "packets": r["packets"], "bytes": r["bytes"], "first": iso(r["t_first"]),
+                  "last": iso(r["t_last"]), "sampling": r["sampling"]} for r in sim]
+        allr = sorted(real + items, key=lambda r: r["time"], reverse=True)
+        return {"returned": len(allr[:cap]), "truncated": len(allr) > cap or m >= m_lo, "order": "newest first",
+                "items": allr[:cap], "start": iso(a), "end": iso(b)}

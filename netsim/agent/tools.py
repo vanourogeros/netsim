@@ -12,6 +12,7 @@ Times in arguments: ISO 8601 (UTC), epoch seconds, or relative to now
 import bisect
 import collections
 import datetime as dt
+import hashlib
 import ipaddress
 import json
 import os
@@ -96,6 +97,8 @@ class Run:
         self.snap = {}
         if os.path.isdir(snap):
             for fn in os.listdir(snap):
+                if not fn.endswith(".json"):
+                    continue          # config/ holds the intended config as of the snapshot
                 with open(f"{snap}/{fn}") as f:
                     s = json.load(f)
                 self.snap[s["node"]] = s
@@ -262,7 +265,43 @@ class Run:
             out["ha"] = {"cluster_prio": n["cluster_prio"], "vip": n["vip"]}
         return out
 
-    def list_metrics(self):
+    def _boots(self):
+        """Boot times per device, inferred from gaps in its telemetry (a powered-off
+        node exports nothing); before the first, a device-specific earlier boot."""
+        if "boots" not in self._cache:
+            recs, _ = self._stream("metrics")
+            last, boots = {}, {}
+            for r in recs:
+                n = r["node"]
+                if n not in last:
+                    days = 3 + int(hashlib.blake2b(n.encode(), digest_size=2).hexdigest(), 16) % 200
+                    boots[n] = [r["ts"] - days * 86400 - 4000]
+                elif r["ts"] - last[n] > 12:
+                    boots[n].append(r["ts"] - 4)
+                last[n] = r["ts"]
+            self._cache["boots"] = boots
+        return self._cache["boots"]
+
+    def _uptime_series(self, device, a, b, latest_only):
+        out = []
+        for node, boots in sorted(self._boots().items()):
+            if device and node != device:
+                continue
+            times = [b] if latest_only else sorted({a, b} | {t for t in boots if a < t < b}
+                                                   | {t - 1 for t in boots if a < t - 1 < b})
+            pts = []
+            for t in times:
+                prev = [x for x in boots if x <= t]
+                if prev:
+                    pts.append([iso(t), round(t - prev[-1], 1)])
+            out.append({"device": node, "labels": {}, "points": pts})
+        return out
+
+    def _hidden(self, name):
+        # production has no per-daemon liveness metric: daemon state is seen on the device
+        return "otto" in self.profile and name == "daemon_up"
+
+    def list_metrics(self, contains=None, limit=None):
         recs, _ = self._stream("metrics")
         keys = collections.defaultdict(set)
         for r in recs:
@@ -271,12 +310,21 @@ class Run:
         if "otto" in self.profile:
             help_["ospf_neighbor"] = ("OSPF neighbour state code: 1 Down, 2 Attempt, 3 Init, 4 2-Way, "
                                       "5 ExStart, 6 Exchange/Loading, 7 Full. labels: neighbor_id (router id), iface")
+        keys["system_uptime_s"] = set()
+        help_["system_uptime_s"] = "seconds since the device booted"
         return {"metrics": [{"name": k, "labels": sorted(v), "help": help_.get(k, "")}
-                            for k, v in sorted(keys.items())]}
+                            for k, v in sorted(keys.items())
+                            if not self._hidden(k) and (not contains or contains.lower() in k.lower())]}
 
     def query_metrics(self, name, device=None, labels=None, start=None, end=None,
                       latest_only=False, limit=None):
         recs, a, b = self._window("metrics", start, end)
+        if self._hidden(name):
+            raise ToolError(f"unknown metric {name!r}; use list_metrics")
+        if name == "system_uptime_s":
+            res = self._cap(self._uptime_series(device, a, b, latest_only), limit)
+            res.update(start=iso(a), end=iso(b))
+            return res
         labels = labels or {}
         series = collections.OrderedDict()
         for r in recs:

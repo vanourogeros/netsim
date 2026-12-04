@@ -30,6 +30,16 @@ DERIVED = {
     "host_mem_used_pct": "memory in use, percent",
     "pathsel_link_state": "path selection view of an ISP line: 0 ok, 1 brownout, 2 outage. labels: line_id, iface",
 }
+# platform-internal metric names: the store holds thousands; the useful ones must be searched for
+_CAT_A = ["nstat", "node", "proxy", "icap", "ids", "dns", "dhcp", "bwc", "conntrack", "disk", "diskio", "net",
+          "kernel", "mem", "swap", "processes", "strongswan", "charon", "pathsel", "linkmon2", "tmon2", "frrmon",
+          "wan", "ha_corosync", "ha_pcmk", "mail", "ztna", "cvpn", "nurse", "telegraf", "logship", "patch"]
+_CAT_B = ["bytes", "packets", "errors", "drops", "sessions", "requests", "latency_ms", "queue_len", "retries",
+          "timeouts", "cache_hits", "cache_misses", "open_fds", "threads", "restarts", "rx", "tx", "state",
+          "last_change", "config_generation", "rekeys", "failures", "inflight", "utilisation_pct", "limit"]
+_CAT_C = ["total", "rate", "current", "max", "p50", "p99", "in", "out"]
+CATALOGUE = sorted({f"{a}_{b}_{c}" for a in _CAT_A for b in _CAT_B for c in _CAT_C})     # 6,400 names
+
 LOG_RATE_PER_MIN = 0.5      # background log lines per gateway per minute
 
 
@@ -142,7 +152,9 @@ class Estate:
         return {"ha_state": ["state"], "daemon_up": ["daemon"], "ospf_neighbor": ["iface", "neighbor_id"],
                 "ospf_neighbors_total": [], "tunnel_status": ["iface", "partition", "remote_host", "tunnel"],
                 "tunnel_loss_pct": ["iface", "partition", "remote_host", "tunnel"],
-                "line_probe_up": ["iface", "line_id"], "route_total": ["proto", "table"],
+                "line_probe_up": ["iface", "line_id", "target"], "line_probe_rtt_ms": ["iface", "line_id", "target"],
+                "tunnel_rtt_ms": ["iface", "partition", "remote_host", "tunnel"],
+                "kernel_route_total": ["proto"], "route_total": ["proto", "table"],
                 "ipsec_ike_sa_up": ["iface", "remote_host", "tunnel"], "host_cpu_idle_pct": [],
                 "host_mem_used_pct": [], "pathsel_link_state": ["iface", "line_id"]}
 
@@ -155,6 +167,20 @@ class Estate:
             return [({"state": st}, 1.0)]
         if name == "daemon_up":
             return [({"daemon": x}, 1.0) for x in ("zebra", "ospfd", "staticd", "keepalived")[:4 if d["is_ha"] else 3]]
+        if name == "tunnel_rtt_ms":
+            out = []
+            for x in tl:
+                if self.tunnel_status(dev, x, t) != 3:
+                    i, _, _ = self._episode(("rtt", x["tunnel"]), t, 0.25)
+                    base = 4 + 90 * _u(self.seed, "rtt", x["tunnel"]) ** 2
+                    out.append(({"tunnel": x["tunnel"], "iface": x["iface"], "remote_host": x["remote_host"],
+                                 "partition": x["partition"]},
+                                round(base * (0.95 + 0.1 * _u(self.seed, "rtt", x["tunnel"], i)), 3)))
+            return out
+        if name == "kernel_route_total":
+            nb = sum(1 for x in tl if self.neighbor_state(dev, x, t))
+            n = 0 if not nb else 40 + _h(self.seed, d["region"]) % 60
+            return [({"proto": "kernel"}, float(7 + len(tl)))] + ([({"proto": "ospf"}, float(n))] if n else [])
         if name in ("tunnel_status", "tunnel_loss_pct", "ipsec_ike_sa_up"):
             out = []
             for x in tl:
@@ -177,12 +203,21 @@ class Estate:
                     else:
                         out.append((dict(lab, state=st, peer_host=x["remote_host"]), 1.0))
             return [({}, float(len(out)))] if name == "ospf_neighbors_total" else out
-        if name in ("line_probe_up", "pathsel_link_state"):
+        if name in ("line_probe_up", "line_probe_rtt_ms", "pathsel_link_state"):
             out = []
             for ln in range(1, d["lines"] + 1):
                 up = self.line_up(dev, ln, t)
-                lab = {"line_id": f"LINE-{_h(dev, ln) % 900000 + 100000}", "iface": f"eth{ln + 1}"}
-                out.append((lab, float(up) if name == "line_probe_up" else (0.0 if up else 2.0)))
+                lab = {"line_id": f"LINE-{_h(dev, ln) % 9000 + 1000}", "iface": f"eth{ln + 1}"}
+                if name == "pathsel_link_state":
+                    out.append((lab, 0.0 if up else 2.0))
+                    continue
+                for k in (1, 2, 3):
+                    tl_ = dict(lab, target=f"198.18.255.{k}")
+                    if name == "line_probe_up":
+                        out.append((tl_, float(up)))
+                    elif up:
+                        i, _, _ = self._episode(("lrtt", dev, ln), t, 0.25)
+                        out.append((tl_, round(2 + 30 * _u(self.seed, "lrtt", dev, ln) + _u(self.seed, "lrtt", dev, ln, i, k), 3)))
             return out
         if name == "route_total":
             nb = sum(1 for x in tl if self.neighbor_state(dev, x, t))
@@ -210,6 +245,35 @@ class Estate:
                 if not pts or pts[-1][1] != v or t == times[-1]:
                     pts.append([t, v])
         return out
+
+    # ---------------------------------------------------------- flows, counters
+    def flow_records(self, dev, minute, sampling=100):
+        """Sampled flow records exported by one virtual gateway in one minute."""
+        rng = random.Random(_h(self.seed, "flow", dev, minute))
+        d = self.devices[dev]
+        peers = [s for s in self.sites.values() if s["region"] == d["region"] and s["name"] != d["site"]]
+        out = []
+        for _ in range(rng.choice((0, 0, 1, 1, 2, 3))):
+            other = rng.choice(peers)["lan"].replace(".0/24", f".{rng.randrange(10, 240)}")
+            mine = d["lan"].replace(".0/24", f".{rng.randrange(10, 240)}")
+            inbound = rng.random() < 0.5
+            pk = max(1, int(rng.expovariate(1 / 12)))
+            t1 = minute * 60 + rng.random() * 45
+            out.append({"ts": t1 + 15, "node": dev, "in_if": "eth2" if inbound else "eth1",
+                        "src": other if inbound else mine, "dst": mine if inbound else other,
+                        "sport": rng.randrange(20000, 60000), "dport": rng.choice((443, 443, 5201, 445, 53, 22)),
+                        "proto": rng.choice((6, 6, 6, 17)), "tos": 0, "tcp_flags": 24, "packets": pk,
+                        "bytes": pk * rng.choice((64, 400, 1400, 1500)),
+                        "t_first": round(t1, 3), "t_last": round(t1 + rng.random() * 14, 3), "sampling": sampling})
+        return out
+
+    def counter_rates(self, dev, ifn, t):
+        """Rates on one interface around time t (per 5 s poll): mbps, pps."""
+        i, _, _ = self._episode(("cnt", dev, ifn), t, 0.05)
+        base = 0.2 + 12 * _u(self.seed, "cnt", dev, ifn) ** 2
+        rx = base * (0.5 + _u(self.seed, "cnt", dev, ifn, i, "rx"))
+        tx = base * (0.5 + _u(self.seed, "cnt", dev, ifn, i, "tx"))
+        return round(rx, 3), round(tx, 3)
 
     # ------------------------------------------------------------------ logs
     def log_lines(self, dev, minute, facts):
@@ -254,4 +318,9 @@ _TEMPLATES = [
     (6, "watchfrr", "[QDG3Y-BY5TN] ospfd state -> up : connect succeeded"),
     (6, "Keepalived_vrrp", "(LAN) received lower priority ({a}) advert from {net}.{a}.{c} - discarding"),
     (5, "ha", "VRRP instance LAN: this node is now backup"),
+    (5, "softflowd", "Exporting flows from eth{c} to [10.250.0.1]:2055"),
+    (4, "softflowd", "Shutting down on user request"),
+    (3, "watchfrr.sh", "Cannot stop ospfd: pid {p} not running"),
+    (6, "Keepalived", "Reloading ..."),
+    (4, "mgmtd", "[SHV5W-0VNGC] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds"),
 ]

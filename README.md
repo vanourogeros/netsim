@@ -157,8 +157,17 @@ time) computed when a tool asks, so the same query always returns the same data.
 Simulated sites sit in other regions with their own hubs, so emulated device state stays true.
 Background rates are set from the production overview (now: 7.1% of tunnel ends down, 0.5% slow,
 0.25% of adjacencies not Full; targets 9.5%, 0.75%, 0.2%). For emulated gateways the extra layers
-are derived from real telemetry so they cannot contradict it. Known tells: simulated devices have
-no CLI, flows or interface counters.
+are derived from real telemetry so they cannot contradict it. With the estate on, `list_metrics`
+holds a 6,400-name catalogue (searchable with `contains`), and logs and flows are newest first.
+
+`scripts/find_tells.py runs/<id>` checks that no estate-wide query separates emulated from simulated
+devices (every metric, every log program, flows): currently 0 tells in 144 queries. With
+`--session NAME` it replays an agent session and marks the call that first isolated the incident site.
+Known tell left: simulated devices refuse live commands. Not checked: value distributions and
+sampling cadence.
+
+Production-like profile details from calibrating case 03: no per-daemon liveness metric (daemon state
+is seen on the device), `system_uptime_s` shows reboots.
 
 Injection giveaways removed: a killed daemon's restarts crash (watchfrr logs "Failed to start"), and
 the FIB block is a plausibly named route-map that is also in the intended config.

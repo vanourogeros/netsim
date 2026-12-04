@@ -1,0 +1,16 @@
+{"case": "case_03_ha_restored_routing_dead",
+ "profile": "prod",
+ "items": [
+  {"name": "HA role metric shows the failover and the failback", "otto": "ha_pcmk_node_state", "ours": {"tool": "query_metrics", "args": {"name": "ha_state", "device": "aab-2", "start": "now-10m"}, "pattern": "master"}},
+  {"name": "Live command: 'ospfd is not running' on the secondary", "otto": "ospfd is not running", "ours": {"tool": "run_vtysh_command", "args": {"device": "aab-2", "command": "show ip ospf neighbor"}, "pattern": "ospfd is not running"}},
+  {"name": "Live command: route summary with OSPF routes learned, none in the FIB", "otto": "show ip route summary", "ours": {"tool": "run_vtysh_command", "args": {"device": "aab-1", "command": "show ip route summary"}, "pattern": "ospf +\\d+ +0\\b"}},
+  {"name": "A metric that reports daemon liveness directly", "otto": "__name__\":\"[a-z_]*(daemon_up|process_up|service_up)", "ours": {"tool": "query_metrics", "args": {"name": "daemon_up", "device": "aab-2", "latest_only": true}, "pattern": "ospfd"}},
+  {"name": "A metric that reports RIB vs FIB route counts (queried)", "otto": "__name__\":\"frr_route_total", "ours": {"tool": "query_metrics", "args": {"name": "route_total", "device": "aab-1", "latest_only": true}, "pattern": "fib"}},
+  {"name": "Uptime / reboot evidence", "otto": "system_uptime|improper shutdown", "ours": {"tool": "list_metrics", "args": {}, "pattern": "uptime"}},
+  {"name": "OSPF neighbour state metric", "otto": "frr_ospf_neighbor_state", "ours": {"tool": "query_metrics", "args": {"name": "ospf_neighbor", "device": "aab-1", "latest_only": true}, "pattern": "7\\.0"}},
+  {"name": "Tunnel monitor", "otto": "tmon2_status", "ours": {"tool": "query_metrics", "args": {"name": "tunnel_status", "device": "aab-1", "latest_only": true}, "pattern": "0\\.0"}},
+  {"name": "Site-to-site reachability probes", "otto": "\"name\": ?\"query_probes\"", "ours": {"tool": "query_probes", "args": {}, "pattern": "loss_pct"}},
+  {"name": "IPsec / IKE state", "otto": "strongswan", "ours": {"tool": "list_metrics", "args": {}, "pattern": "ipsec|ike"}},
+  {"name": "Firewall logs", "otto": "fwlog", "ours": {"tool": "query_logs", "args": {"device": "aab-1", "program": "fwlog", "start": "now-1h"}, "pattern": "drop|accept"}},
+  {"name": "Related tickets and wiki pages", "otto": "list_related_tickets|confluence_get_page", "ours": {"tool": "list_metrics", "args": {}, "pattern": "ticket|wiki"}}
+ ]}
