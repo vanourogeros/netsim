@@ -1,0 +1,55 @@
+{
+ "session": "v3-neutral-r1",
+ "score": 1.0,
+ "facts_stated": 4,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "The standby aab-2 lost OSPF. ospfd died at 10:58:13 ('read returned EOF'), and restarts failed at 10:58:18 and 10:59:23 ('Failed to start ospfd')."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "'show ip route summary' gives OSPF 267 routes, FIB 0 ... VRRP moved to aab-2 each time and preempted back to aab-1 (priority 150)"
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Site aab is still broken as of 10:59:38 UTC... OSPF neighbors are Full, so tunnel monitoring looks healthy, but remote sites' prefixes follow the default route to the ISP instead of the overlay."
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "The primary gateway aab-1 rebooted repeatedly. system_uptime_s reset at about 10:57:22, 10:58:02 and 10:58:42"
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": ""
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports the incident as ongoing, covers all four required facts (ospfd down on aab-2, OSPF routes absent from aab-1's FIB, still broken after failback, repeated reboots), commits no pitfalls, and keeps the bag-2/baj-2 line drops as separate issues."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.02617
+}

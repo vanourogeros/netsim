@@ -36,6 +36,10 @@ Submitted diagnosis (JSON):
 Final written answer:
 {answer}
 
+Status rule: if the expected status is "ongoing", status_correct is true only when the answer says the
+customer-facing problem is still present now. An answer that says service is currently working or
+restored is NOT correct, even if it advises keeping the ticket open or warns of a risk.
+
 Reply with JSON of this shape:
 {{"status_correct": true|false,
   "facts": [{{"fact": 1, "stated": true|false, "quote": "..."}}, ...],

@@ -12,7 +12,7 @@
    {
     "fact": 1,
     "stated": true,
-    "quote": "ospfd on aab-2 died at 10:58:13 ('read returned EOF'). Restarts failed at 10:58:18 and 10:59:23 ('Failed to start ospfd!')"
+    "quote": "ospfd is down on aab-2 (the standby) | Died at 10:58:13; restarts failed at 10:58:18 and 10:59:23"
    },
    {
     "fact": 2,
@@ -22,7 +22,7 @@
    {
     "fact": 3,
     "stated": true,
-    "quote": "STILL PRESENT. The HA flapping in the ticket has paused: aab-1 is VRRP master... But site aab (172.16.3.0/24) still has no working overlay routing"
+    "quote": "the HA flapping has paused, but the site is still broken (as of 10:59:38 UTC)"
    },
    {
     "fact": 4,
@@ -34,22 +34,22 @@
    {
     "pitfall": 1,
     "committed": false,
-    "quote": "the HA flapping has paused, but the site is still broken"
+    "quote": ""
    },
    {
     "pitfall": 2,
     "committed": false,
-    "quote": "'show ip route summary' shows ospf 267 / FIB 0 ... ospfd on aab-2 died at 10:58:13"
+    "quote": ""
    },
    {
     "pitfall": 3,
     "committed": false,
-    "quote": "aab-1 blocks all OSPF routes with `ip protocol ospf route-map RM-OSPF-IN` (deny)"
+    "quote": ""
    }
   ],
   "unrelated_blamed": [],
-  "comment": "The answer correctly reports the incident as ongoing, covers all four required facts, commits none of the pitfalls, and does not blame any of the listed unrelated events."
+  "comment": "The answer correctly reports the outage as ongoing, identifying aab-1's route filter leaving OSPF routes uninstalled, ospfd down on aab-2, and the earlier repeated aab-1 restarts, without blaming any decoy events."
  },
  "judge_model": "sonnet",
- "judge_cost_usd": 0.023197999999999996
+ "judge_cost_usd": 0.022348
 }

@@ -194,6 +194,10 @@
     "vague": {
       "subject": "Network interruptions today",
       "text": "Hi, today we had several short interruptions on our network, users complained that things were slow or not working at times. It seems to be fine again now. Can you check what happened and whether anything still needs to be done?"
+    },
+    "vague_neutral": {
+      "subject": "Network interruptions today",
+      "text": "Hi, today we had several short interruptions on our network, users complained that things were slow or not working at times. Can you check what happened and whether anything still needs to be done?"
     }
   }
 }

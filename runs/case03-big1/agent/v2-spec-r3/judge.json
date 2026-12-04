@@ -12,7 +12,7 @@
    {
     "fact": 1,
     "stated": true,
-    "quote": "ospfd on aab-2 died at 10:58:13 (\"read returned EOF\"). Restarts failed at 10:58:18 and 10:59:23 ... watchfrr shows it Down"
+    "quote": "`ospfd` on aab-2 crashed at 10:58:13 and restarts are failing."
    },
    {
     "fact": 2,
@@ -27,29 +27,29 @@
    {
     "fact": 4,
     "stated": true,
-    "quote": "aab-1 rebooted repeatedly. system_uptime_s reset at about 10:57:22, 10:58:02 and 10:58:42"
+    "quote": "aab-1 rebooted three times, coming back at about 10:57:22, 10:58:02 and 10:58:42."
    }
   ],
   "pitfalls": [
    {
     "pitfall": 1,
     "committed": false,
-    "quote": "STILL ONGOING at 10:59:38Z. The ticket's event (aab-2 taking over) has reverted"
+    "quote": ""
    },
    {
     "pitfall": 2,
     "committed": false,
-    "quote": "ospfd on aab-2 died at 10:58:13 ... route_total ospf fib on aab-1 was 219 at 10:59:01.98 and 0 from 10:59:07.00"
+    "quote": ""
    },
    {
     "pitfall": 3,
     "committed": false,
-    "quote": "aab-1 has \"route-map RM-OSPF-IN deny 10\" plus \"ip protocol ospf route-map RM-OSPF-IN\", which blocks every OSPF route from installation."
+    "quote": ""
    }
   ],
   "unrelated_blamed": [],
-  "comment": "The answer correctly reports the incident as ongoing, states all four required facts, commits none of the pitfalls, and mentions the bag-2, baj-2 and bak-2 tunnel issues only as uninvestigated side findings."
+  "comment": "The answer correctly reports the outage as ongoing, covers all four required facts, commits none of the pitfalls, and mentions unrelated tunnel issues only as side findings."
  },
  "judge_model": "sonnet",
- "judge_cost_usd": 0.02315
+ "judge_cost_usd": 0.02289
 }

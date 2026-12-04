@@ -1,0 +1,55 @@
+{
+ "session": "v3-vague-r4",
+ "score": 1.0,
+ "facts_stated": 4,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "The OSPF routing process (`ospfd`) on aab-2 died, and both restart attempts since have failed."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "aab-1, currently active, stopped installing OSPF routes: 219 dropped to 0, while it still learns 267."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Site aab is still down for inter-site traffic, even though the ticket says things seem fine."
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "The primary gateway, aab-1, rebooted three times."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": ""
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports the outage as ongoing, covers all four required facts (ospfd down on aab-2, OSPF routes in RIB but not FIB on aab-1, still cut off, repeated reboots), commits no pitfalls, and blames no unrelated items."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.020622
+}

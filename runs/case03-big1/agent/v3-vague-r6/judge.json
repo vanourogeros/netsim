@@ -1,0 +1,55 @@
+{
+ "session": "v3-vague-r6",
+ "score": 0.25,
+ "facts_stated": 2,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": false,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": false,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "OSPF on aab-2 (standby) crashed at 10:58:13, and restarts failed at 10:58:18 and 10:59:23. ... aab-2's OSPF daemon is down"
+   },
+   {
+    "fact": 2,
+    "stated": false,
+    "quote": ""
+   },
+   {
+    "fact": 3,
+    "stated": false,
+    "quote": "Users: it looks OK for now. aab-1 is master with 26 OSPF neighbours fully up"
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "aab-1 (primary) rebooted three times, coming back at about 10:57:22, 10:58:02 and 10:58:42."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "it had only been up for 55 s when I checked. Earlier runs lasted about 40 s, so I wouldn't call it fixed yet."
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "aab-1 is master with 26 OSPF neighbours fully up ... aab-2's OSPF daemon is down"
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "During the third failover (about 10:58:31\u201347), aab-2 held the gateway address with no overlay routing."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer identifies the aab-1 reboots and the dead ospfd on aab-2, but says users look OK for now and misses that aab-1 has OSPF routes in its RIB that are not installed in the FIB, leaving the site still cut off."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.02744
+}

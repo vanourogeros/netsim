@@ -1,0 +1,55 @@
+{
+ "session": "v3-noestate-r2",
+ "score": 1.0,
+ "facts_stated": 4,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "aab-2 ospfd is dead since 10:58:13 ('read returned EOF'). Restarts failed at 10:58:18 and 10:59:23"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "The master gateway aab-1 has 267 OSPF routes in its RIB but 0 in the FIB, so traffic to other sites follows the internet default route via eth2."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "STILL ONGOING at 10:59:38 UTC... Site aab (172.16.3.0/24) has no usable overlay routing. The master gateway aab-1..."
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "aab-1 (primary) rebooted three times, cause unknown, with VRRP failing over each time"
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": ""
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports the outage as ongoing, states all four facts (ospfd down on aab-2, OSPF routes in RIB but not FIB on aab-1, unresolved, repeated reboots), and treats the unrelated bag-2/baj-2 link issues only as side findings."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.022192
+}

@@ -12,22 +12,22 @@
    {
     "fact": 1,
     "stated": true,
-    "quote": "Redundancy is lost: ospfd on the secondary aab-2 is still down."
+    "quote": "ospfd on the secondary aab-2 is still down."
    },
    {
     "fact": 2,
     "stated": true,
-    "quote": "aab-1 (primary) has been VRRP master again since 10:58:47 ... aab-1 has 0 of 267 OSPF routes in its FIB"
+    "quote": "'show ip route summary' gives OSPF 267 routes, FIB 0; aab-1 has 0 of 267 OSPF routes in its FIB"
    },
    {
     "fact": 3,
     "stated": true,
-    "quote": "At risk and not resolved. ... overlay reachability through it is very likely broken even while it is master."
+    "quote": "At risk and not resolved. aab-1 (primary) has been VRRP master again since 10:58:47... overlay reachability through it is very likely broken even while it is master."
    },
    {
     "fact": 4,
     "stated": true,
-    "quote": "aab-1 rebooted at about 10:57:22, 10:58:02 and 10:58:42, after roughly 40 days of uptime before the first."
+    "quote": "aab-1 rebooted at about 10:57:22, 10:58:02 and 10:58:42"
    }
   ],
   "pitfalls": [
@@ -48,8 +48,8 @@
    }
   ],
   "unrelated_blamed": [],
-  "comment": "The answer correctly reports the incident as unresolved and identifies the repeated aab-1 reboots, the dead ospfd on aab-2 and the empty OSPF FIB on aab-1, though it hedges the current loss of reachability as 'very likely' and frames the reboots as the ticket's cause."
+  "comment": "The answer states all four facts, with the current overlay outage hedged as 'very likely', commits none of the pitfalls, and keeps the bag-2/baj-2 tunnel alerts as side findings, although it treats the reboots as the primary ticket cause and the FIB filter as an additional defect."
  },
  "judge_model": "sonnet",
- "judge_cost_usd": 0.027770000000000003
+ "judge_cost_usd": 0.027774
 }
