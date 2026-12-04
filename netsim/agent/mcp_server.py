@@ -85,8 +85,8 @@ TOOLS = [
 
 
 class Server:
-    def __init__(self, run_dir, session=None, now_s=None, profile=()):
-        self.run = Run(run_dir, now_s, profile)
+    def __init__(self, run_dir, session=None, now_s=None, profile=(), ticket=None):
+        self.run = Run(run_dir, now_s, profile, ticket)
         hidden = {"run_vtysh_command", "list_vtysh_commands"} if "no_cli" in self.run.profile else set()
         self.tools = [t for t in TOOLS if t[0] not in hidden]
         self.session = session or time.strftime("s%Y%m%dT%H%M%SZ", time.gmtime())
@@ -176,10 +176,11 @@ def main():
     ap.add_argument("--now-s", type=float, help="override the analysis time (s after traffic start)")
     ap.add_argument("--call", help="call one tool and print the result")
     ap.add_argument("--profile", default="", help="comma list of tool profiles: otto, no_cli")
+    ap.add_argument("--ticket", default="", help="ticket variant from the scenario (e.g. vague)")
     ap.add_argument("args", nargs="?", default="{}")
     a = ap.parse_intermixed_args()
     srv = Server(a.run_dir, a.session or ("cli" if a.call else None), a.now_s,
-                 [p for p in a.profile.split(",") if p])
+                 [p for p in a.profile.split(",") if p], a.ticket or None)
     if a.call:
         text, err = srv.call(a.call, json.loads(a.args))
         try:

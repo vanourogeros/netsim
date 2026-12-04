@@ -1,0 +1,33 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aab-1",
+   "category": "device_reboot_or_power",
+   "description": "The primary gateway of site aab restarted three times (down about 14:27:07-14:27:22, 14:27:47-14:28:02 and 14:28:27-14:28:42 UTC; all services started afresh, stale pid files, gaps in metrics, no clean shutdown logged). Each time VRRP failed over to aab-2 and back, causing short interruptions. Reboot versus power loss, and the root cause, cannot be determined from telemetry."
+  },
+  {
+   "device": "aab-2",
+   "category": "routing_daemon_failure",
+   "description": "ospfd on the secondary gateway died at 14:28:12 and watchfrr restarts failed at 14:28:17 and 14:29:22 ('Failed to start ospfd'). All 123 OSPF routes were removed and it is still down. When aab-2 became VRRP master at 14:28:30 it had no overlay routes, so the site was fully cut off. Site aab has no working standby."
+  },
+  {
+   "device": "aab-1",
+   "category": "misconfiguration",
+   "description": "Since about 14:29:05, 'ip protocol ospf route-map RM-OSPF-IN' with 'route-map RM-OSPF-IN deny 10' blocks all OSPF routes from the kernel FIB (RIB 123, FIB 0). Neighbours stay Full and aab-1 stays VRRP master, so no failover occurs. LAN traffic to other sites follows the default route to the ISP and is lost. The statements are in both the running config and the centrally held intended config."
+  }
+ ],
+ "summary": "The problem is confined to site aab and is NOT over. Short interruptions came from aab-1 restarting three times, the third made a full outage by ospfd having died on standby aab-2. Since about 14:29:05, aab-1 (current master) has a route-map that keeps every OSPF route out of its forwarding table: probes from host3 (aab) to host1 and host2 show 100% loss up to now. aab-2 ospfd is still down. No separate ongoing fault was found at other sites among the data checked; their low average loss to non-aab destinations appears to be from the start of the telemetry window (checked for host2->host1 and host12->host1).",
+ "recommended_actions": [
+  "Urgently remove 'ip protocol ospf route-map RM-OSPF-IN' (and the RM-OSPF-IN route-map) on aab-1, and also from the central intended config so it is not pushed again; confirm OSPF routes return to the FIB and host3 probes recover.",
+  "Find out who or what introduced the RM-OSPF-IN change and why (change records).",
+  "Restore ospfd on aab-2 (investigate the crash, stale pid and failed start; restart FRR in a controlled way). Do not rely on failover to aab-2, and do not force one, until it has OSPF neighbours and routes.",
+  "Investigate why aab-1 restarted repeatedly (power supply or feed, hardware, console and crash logs); replace it if needed. Once aab-2 is healthy, consider keeping aab-1 out of the master role until it is proven stable.",
+  "Housekeeping on the aab gateways: /var/log is 86-89% full; also review the DHCP 'no free leases' message on aab-1.",
+  "Tell the customer the issue is still present, and verify with them after the fix."
+ ],
+ "confidence": 0.92,
+ "submitted_at": 1796341062.729605,
+ "tool_calls_before": 37,
+ "profile": []
+}

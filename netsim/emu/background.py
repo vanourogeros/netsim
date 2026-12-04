@@ -12,8 +12,17 @@ ends and never the sites named in the scenario's grading rubric ("protected").
     "flap_period_s": 60, "flap_down_s": 12,
     "lossy_lines": 1, "lossy_loss_pct": 30,   # standby lines with loss (tunnels show "slow")
     "log_noise": true,           # unrelated daemon chatter on every gateway
-    "until_s": 300               # how long periodic noise is scheduled for
+    "until_s": 300,              # how long periodic noise is scheduled for
+    "decoys": true,              # look-alikes of incident faults on other sites (below)
+    "decoy_window_s": [60, 1400] # when decoys happen (seconds after traffic start)
   }
+
+Decoys resemble the incident faults but are not the cause: an OSPF adjacency
+stuck on an MTU mismatch over a redundant mesh tunnel (persistent, routing
+unaffected); a site whose OSPF routes were not installed for a few minutes,
+then recovered; a routing daemon that crashed and came back on a standby;
+a standby gateway that lost power and came back; a short loss episode on a
+master's line. They carry {"decoy": true} as well as {"background": true}.
 """
 import random
 
@@ -74,11 +83,51 @@ def generate(sc, topo, seed):
     for n, ifn in lines[nflap:nflap + nloss]:
         add(type="link_loss", target=f"{n}:{ifn}", at_s=0, duration_s=None,
             params={"loss_pct": bg.get("lossy_loss_pct", 30)})
+    if bg.get("decoys"):
+        out += _decoys(topo, prot, rng, bg)
     if bg.get("log_noise"):
         for n, x in nodes.items():
             if x["role"] == "gateway":
                 add(type="log_noise", target=n, at_s=0, duration_s=None,
                     params={"seed": rng.getrandbits(16), "mean_interval_s": bg.get("log_interval_s", 8)})
+    return out
+
+
+def _decoys(topo, prot, rng, bg):
+    nodes = topo["nodes"]
+    lo, hi = bg.get("decoy_window_s", [60, 1400])
+    when = lambda: round(rng.uniform(lo, hi), 1)
+    masters = sorted(n for n, x in nodes.items() if x["role"] == "gateway" and n not in prot
+                     and x.get("cluster_prio") in (1, None))
+    standby = sorted(n for n, x in nodes.items() if x.get("cluster_prio") == 2 and n not in prot)
+    out = []
+
+    def add(**f):
+        out.append(dict(f, background=True, decoy=True))
+    # 1. persistent ExStart on a redundant tunnel: a mesh tunnel between two masters
+    mesh = [t for t in topo["tunnels"] if t["partition"] != "regional-primary"
+            and not t["partition"].startswith("regional") and t["a"] in masters and t["b"] in masters]
+    if mesh:
+        t = rng.choice(mesh)
+        add(type="if_mtu", target=f"{t['a']}:{t['a_if']}", at_s=when(), duration_s=None,
+            params={"mtu": 1400})
+    # 2. routes learned but not installed on another site's master, recovered after a few minutes
+    if masters:
+        add(type="fib_install_block", target=rng.choice(masters), at_s=when(),
+            duration_s=rng.choice([120, 180, 240]), params={"proto": "ospf"})
+    # 3. ospfd crash with failed restarts on a standby, recovered
+    if standby:
+        add(type="daemon_kill", target=rng.choice(standby), at_s=when(),
+            duration_s=rng.choice([90, 150]), params={"daemon": "ospfd"})
+    # 4. a standby loses power and comes back
+    if len(standby) > 1:
+        add(type="node_down", target=rng.choice(standby), at_s=when(), duration_s=rng.choice([30, 60]))
+    # 5. a loss episode on a master's ISP line
+    if masters:
+        m = rng.choice(masters)
+        ln = next(l for l in nodes[m]["lines"] if not l["inactive"])
+        add(type="link_loss", target=f"{m}:{ln['if']}", at_s=when(), duration_s=rng.choice([60, 120]),
+            params={"loss_pct": rng.choice([5, 10, 20])})
     return out
 
 

@@ -5,6 +5,8 @@
                 standby lines, log chatter); see netsim/emu/background.py
   -scale-noise  plus EXTRA more sites (2/3 HA pairs, some with an inactive second
                 line), hub-and-spoke to the hubs and regional meshes of 4 sites
+  -long-decoy   scale + noise + decoys, with LEAD seconds of history before the
+                incident (incident faults, ticket and analysis time shifted)
 
   scripts/make_variants.py scenarios/sdwan-case01-ha-exstart.json [--extra 12]
 """
@@ -53,15 +55,31 @@ def scale(sc, extra):
     return sc
 
 
+def long_decoy(base, extra, lead):
+    sc = scale(base, extra)
+    for f in sc["faults"]:
+        f["at_s"] += lead
+    t = sc["ticket"]
+    t["at_s"] += lead
+    if "analysis_at_s" in t:
+        t["analysis_at_s"] += lead
+    end = max(t.get("analysis_at_s", t["at_s"]), max(f["at_s"] + (f.get("duration_s") or 0) for f in sc["faults"]))
+    sc["background"] = dict(NOISE, decoys=True, decoy_window_s=[60, lead - 60], until_s=end + 120)
+    sc["recommended_duration_s"] = end + 30
+    return sc
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("scenario")
     ap.add_argument("--extra", type=int, default=12)
+    ap.add_argument("--lead", type=int, default=1500)
     a = ap.parse_args()
     base = json.load(open(a.scenario))
     stem = os.path.splitext(a.scenario)[0]
     for suffix, sc in (("noise", dict(copy.deepcopy(base), background=NOISE)),
-                       ("scale-noise", dict(scale(base, a.extra), background=NOISE))):
+                       ("scale-noise", dict(scale(base, a.extra), background=NOISE)),
+                       ("long-decoy", long_decoy(base, a.extra, a.lead))):
         sc["name"] = f"{base['name']}-{suffix}"
         sc["variant_of"] = base["name"]
         path = f"{stem}-{suffix}.json"

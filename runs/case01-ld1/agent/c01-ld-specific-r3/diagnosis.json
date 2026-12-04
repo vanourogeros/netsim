@@ -1,0 +1,28 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aaa-1",
+   "category": "mtu_mismatch",
+   "description": "After the restart at 00:01:36Z, all aaa-1 GRE tunnels (gre1, gre3, gre11, gre12) came up with MTU 1400, while peers use 1476. OSPF on the active adjacencies, gre1 to hq-1 and gre11 to aab-1, is stuck (aaa-1 and aab-1 show ExStart, hq-1 shows Exchange). aaa-1 logs 'Neighbor MTU 1476 is larger than ... MTU 1400'. aaa-1 learns no remote routes and other sites lose the route to 172.16.2.0/24."
+  },
+  {
+   "device": "aaa-1",
+   "category": "device_reboot_or_power",
+   "description": "Triggering event: site power outage. aaa-1 stopped responding around 00:01:11Z (hq-1 dropped the adjacency at 00:01:22Z) and restarted at 00:01:36Z. aaa-2 restarted at 00:01:46Z. aaa-1 resumed VRRP master at 00:01:39Z."
+  }
+ ],
+ "summary": "Site aaa (172.16.2.0/24) is still unreachable from HQ and the other sites. Probes from all sites to host2 are 100% lost in the latest bucket, and host2 to host1 is also 100% lost. Power is back, aaa-1 is VRRP master, ISP line probes are up and the tunnel monitor reads up, so the gateway looks healthy. The aaa-1 tunnel interfaces, however, returned with MTU 1400 against 1476 on the peers, so OSPF database exchange never completes. The same adjacencies reached Full after the 23:35Z start. Passive OSPF on aaa-2, hq-2 and aab-2 matches the pattern for standby gateways and is not treated as a fault. Separate observations, not causing this ticket: the aaa-1 to hq-2 tunnel (t3) has shown short 100% loss bursts about once a minute since at least 23:36Z, and bai-1 gre93 has its own MTU 1400/1476 mismatch towards baj-1.",
+ "recommended_actions": [
+  "On aaa-1 set the MTU of gre1, gre3, gre11 and gre12 to 1476 to match the peers (e.g. 'ip link set dev gre1 mtu 1476' for each). Avoid using 'ip ospf mtu-ignore' as the fix.",
+  "Persist the tunnel MTU in aaa-1's boot or provisioning configuration so it survives another power cycle. Find where the 1400 value comes from.",
+  "Verify that OSPF reaches Full on gre1 and gre11, that hq-1 has a route to 172.16.2.0/24, and that host1 to host2 probes recover.",
+  "Check aaa-2 tunnel readiness and test HA failover once aaa-1 is fixed.",
+  "Open a follow-up for the periodic loss on tunnel t3 (aaa-1 to hq-2; check LINE-0031/LINE-0021 and the underlay path), since it would affect traffic if hq-2 became active.",
+  "Open a separate ticket for the MTU mismatch on bai-1 gre93 towards baj-1."
+ ],
+ "confidence": 0.95,
+ "submitted_at": 1796344735.7467003,
+ "tool_calls_before": 46,
+ "profile": []
+}

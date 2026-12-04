@@ -1,0 +1,65 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aab-1",
+   "category": "device_reboot_or_power",
+   "description": "Primary gateway of site aab restarted 3 times about 40 s apart (outages starting about 00:30:20, 00:31:00 and 00:31:40; all daemons restarted around 00:30:37, 00:31:17 and 00:31:57), each followed by VRRP failover to aab-2 and preemption back. Probes to and from host3 show heavy loss from 00:30. The trigger (power, hardware or software) is not visible in telemetry."
+  },
+  {
+   "device": "aab-1",
+   "category": "fib_programming",
+   "description": "ONGOING: since about 00:32:20, after reconverging from the third restart, aab-1 (still VRRP master) has 123 OSPF routes in the RIB and 0 in the FIB. Probes host1->host3 show 100% loss from 00:32:20 to now."
+  },
+  {
+   "device": "aab-2",
+   "category": "routing_daemon_failure",
+   "description": "ONGOING: ospfd on the aab backup gateway died at 00:31:27 and restart attempts fail ('Failed to start ospfd'); watchfrr is in backoff. aab has no working failover: aab-2 took mastership at 00:31:45 without OSPF."
+  },
+  {
+   "device": "aac-1",
+   "category": "fib_programming",
+   "description": "Resolved: from about 00:23:15 to 00:26:15 all OSPF routes vanished from the FIB (117 to 0) while the RIB kept 123. Site aac (single gateway) was unreachable for about 3 minutes."
+  },
+  {
+   "device": "hq-2",
+   "category": "link_or_line_failure",
+   "description": "ONGOING: ISP line LINE-0021 (eth2) on the HQ backup gateway drops all probe targets for 10-15 s roughly every 60-70 s, since at least 00:06. No user impact seen while hq-1 is master, but HQ redundancy is unreliable."
+  },
+  {
+   "device": "baj-1",
+   "category": "mtu_mismatch",
+   "description": "ONGOING: gre102 to bal-1 has MTU 1400 against 1476 on the peer, and the OSPF adjacency has been stuck in ExStart since about 00:25:53. Other paths remain."
+  },
+  {
+   "device": "bag-1",
+   "category": "packet_loss_or_latency",
+   "description": "Resolved: intermittent loss on several bag-1 tunnels from about 00:15:40 to 00:18, with a few percent probe loss to host11. The exact origin (probably the bag-1 line) is inferred."
+  },
+  {
+   "device": "bab-2",
+   "category": "routing_daemon_failure",
+   "description": "Resolved: ospfd on the bab backup gateway crashed at 00:14:02 and recovered about 00:15:35. No user impact expected."
+  },
+  {
+   "device": "aaa-2",
+   "category": "device_reboot_or_power",
+   "description": "Resolved: the aaa backup gateway was down from about 00:13:40 to 00:14:12 and restarted. No user impact expected."
+  }
+ ],
+ "summary": "The problem is not over. Site aab (172.16.3.0/24) is down now: after three restarts of aab-1 between 00:30 and 00:32, aab-1 is VRRP master but has no OSPF routes in its forwarding table, and backup aab-2 has a dead ospfd that fails to restart. Earlier, site aac had an outage of about 3 minutes (00:23-00:26) from loss of OSPF routes in the aac-1 FIB, now recovered. Other findings: the hq-2 ISP line is flapping (ongoing, standby), an MTU mismatch on baj-1 gre102 (ongoing), brief loss at bag, and short faults on backup gateways bab-2 and aaa-2. The ticket names no site, so all events found in the available telemetry (from about 00:04) are listed.",
+ "recommended_actions": [
+  "Urgent, aab-1: restore OSPF route installation (restart FRR/zebra in a controlled way, or fail over to aab-2 only after its ospfd is healthy), then verify FIB count (about 117) and probes to host3",
+  "Urgent, aab-2: repair and start ospfd (check the stale pid and startup error) so the backup is usable",
+  "aab-1: investigate the repeated restarts (power supply, hardware, crash and console logs); consider lowering its VRRP priority or disabling preemption until it is stable; replace it if the restarts recur",
+  "aac-1: investigate why zebra/kernel lost all OSPF routes for 3 minutes; collect logs and check software version, and compare with aab-1",
+  "hq-2: open an ISP ticket for LINE-0021 flapping",
+  "baj-1: set gre102 MTU to match bal-1 (1476) per intended configuration, then confirm the adjacency reaches Full",
+  "bag-1, bab-2, aaa-2: monitor; review the ospfd crash on bab-2 and the cause of the aaa-2 restart",
+  "Tell the customer the issue is not fully cleared and confirm which sites their users reported"
+ ],
+ "confidence": 0.65,
+ "submitted_at": 1796344646.4327023,
+ "tool_calls_before": 45,
+ "profile": []
+}

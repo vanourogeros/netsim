@@ -1,0 +1,34 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aab-1",
+   "category": "device_reboot_or_power",
+   "description": "The primary gateway of site aab restarted unexpectedly three times. It was silent from about 14:27:05-14:27:22, 14:27:45-14:28:02 and 14:28:25-14:28:42. Each restart brought all daemons up from scratch, with zombie keepalived pid files, no shutdown messages and gaps in metrics. VRRP moved to aab-2 and back each time (preemption), causing the short interruptions. The underlying trigger (power, hardware or crash) is not visible in telemetry."
+  },
+  {
+   "device": "aab-1",
+   "category": "misconfiguration",
+   "description": "'route-map RM-OSPF-IN deny 10' with 'ip protocol ospf route-map RM-OSPF-IN' blocks all OSPF routes from installation. OSPF FIB routes went from 117 to 0 between 14:29:00 and 14:29:05 while adjacencies stayed Full and aab-1 stayed VRRP master. Site aab has had 100% loss to other sites since about 14:29:10. The statements are also in the centrally held intended config for aab-1."
+  },
+  {
+   "device": "aab-2",
+   "category": "routing_daemon_failure",
+   "description": "ospfd on the backup gateway died at 14:28:12 and watchfrr restart attempts failed at 14:28:17 and 14:29:22 ('Failed to start ospfd'). It has no OSPF routes, so it cannot carry site traffic: during the aab-1 outage from about 14:28:25, when aab-2 became master at 14:28:30, site aab was completely cut off."
+  }
+ ],
+ "summary": "The problem is NOT over: site aab (172.16.3.0/24) is currently cut off from the other sites. The earlier short interruptions match repeated unexpected restarts of aab-1 with VRRP failover to aab-2 and back. aab-2's ospfd has been dead since 14:28:12, so the backup is unusable. Since about 14:29:03 an OSPF-deny route-map on aab-1, the current VRRP master, keeps all OSPF routes out of the forwarding table. Probes from host1 to other sites are clean in the latest window; only the path to aab is down there. Telemetry available starts at about 14:26:30, so earlier events today cannot be checked. Loss seen on many pairs in the first seconds of that window coincides with telemetry/daemon start-up and was not treated as a fault.",
+ "recommended_actions": [
+  "Urgent: on aab-1 remove 'ip protocol ospf route-map RM-OSPF-IN' and the route-map RM-OSPF-IN, then verify OSPF routes are in the FIB and probes to and from 172.16.3.0/24 recover.",
+  "Remove the same lines from the central intended config of aab-1 so they are not re-applied, and find out who or what introduced the change.",
+  "Restore ospfd on aab-2 (investigate why it exited and why restart fails; check for a stale pid or state, restart FRR or the device in a controlled way) and verify its adjacencies and routes.",
+  "Investigate the aab-1 restarts: power supply and feed, hardware, console or crash logs; replace the unit if needed. Until it is stable, consider making aab-2 master (lower aab-1 priority or disable preemption) only after aab-2 OSPF is healthy.",
+  "Review the intended config for 'ip ospf passive' on GRE tunnel interfaces (seen on aab-1 and aaa-1, not in aab-1 running config); applying it literally would prevent adjacencies, so confirm whether it is a rendering artefact before any config push.",
+  "Housekeeping: /var/log disk usage is 89% on aab-1 and about 87% on aab-2.",
+  "Tell the customer the issue is still active and confirm which site their users are on."
+ ],
+ "confidence": 0.9,
+ "submitted_at": 1796340977.576504,
+ "tool_calls_before": 33,
+ "profile": []
+}

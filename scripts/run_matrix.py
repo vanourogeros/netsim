@@ -60,7 +60,7 @@ def run_one(m, cell, k):
         return "skipped"
     if not run_ready(cell):
         return "run not ready"
-    env = dict(os.environ, PROFILE=cell.get("profile") or "")
+    env = dict(os.environ, PROFILE=cell.get("profile") or "", TICKET=cell.get("ticket") or "")
     if cell.get("playbook"):
         env["PLAYBOOK"] = cell["playbook"]
     else:
@@ -84,6 +84,7 @@ def summarise(m, path):
             res = json.load(open(g))
             rows.append({"cell": cell["name"], "case": cell.get("case"), "repeat": k, "run": cell["run"],
                          "profile": cell.get("profile") or "rich", "playbook": bool(cell.get("playbook")),
+                         "ticket": cell.get("ticket") or "original",
                          **res["grade"], "tool_calls": res["effort"]["tool_calls"],
                          "result_chars": res["effort"]["result_chars"],
                          "truncated": res["effort"]["truncated_results"],

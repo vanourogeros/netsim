@@ -1,0 +1,34 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aab-1",
+   "category": "device_reboot_or_power",
+   "description": "The primary gateway at site aab restarted 3 times, about 40 s apart (all services back at 14:27:22, 14:28:02 and 14:28:42 UTC, each after a silent gap with no logs or metrics from about 14:27:07, 14:27:47 and 14:28:27). Each time VRRP moved to aab-2 and then preempted back, interrupting traffic. No restart seen since 14:28:42. The trigger (power, hardware or crash) is not visible in telemetry."
+  },
+  {
+   "device": "aab-1",
+   "category": "misconfiguration",
+   "description": "ACTIVE OUTAGE: 'route-map RM-OSPF-IN deny 10' applied by 'ip protocol ospf route-map RM-OSPF-IN' keeps every OSPF route out of the forwarding table. OSPF is Full with hq-1 and aaa-1 and the RIB holds 123 OSPF routes, but the FIB holds 0 since between 14:29:00 and 14:29:05. Site-to-site probes to and from aab fail 100% from about 14:29:10 (host1 and host2 to host3). The lines are in both the running config and the centrally held config; aaa-1's config has no such filter."
+  },
+  {
+   "device": "aab-2",
+   "category": "routing_daemon_failure",
+   "description": "ospfd on the secondary gateway died at 14:28:12 and is still down; watchfrr restart attempts at 14:28:17 and 14:29:22 failed ('Failed to start ospfd'). aab-2 therefore cannot route for the site if it takes over, as during the third aab-1 restart (total loss from 14:28:30 to about 14:28:50)."
+  }
+ ],
+ "summary": "The problem is NOT over: site aab (172.16.3.0/24) has lost site-to-site connectivity as of 14:29:37 UTC. The earlier short interruptions match three restarts of the primary gateway aab-1, with VRRP failing over to aab-2 and back. aab-2's ospfd crashed at 14:28:12 and has not recovered, so there is no working redundancy. Since about 14:29:05, aab-1 (VRRP master) has had an OSPF route-map that denies all OSPF routes from the FIB, so probes to aab are 100% lost although adjacencies look healthy. Telemetry only starts around 14:26:30, so any earlier interruptions today cannot be assessed. No comparable fault was seen at other sites in the checks made.",
+ "recommended_actions": [
+  "Immediately remove 'ip protocol ospf route-map RM-OSPF-IN' and 'route-map RM-OSPF-IN' on aab-1, then confirm OSPF routes are back in the FIB (about 117 before) and probes to 172.16.3.10 succeed.",
+  "Remove the same lines from the centrally held config of aab-1 so a restart or config push does not reapply them; find out who or what added them.",
+  "Do not fail over to or reboot into aab-2 until its ospfd is running.",
+  "Repair ospfd on aab-2: investigate the crash and why restart fails (check binary, stale pid/socket files, core dumps, disk space); verify OSPF adjacencies afterwards.",
+  "Investigate aab-1 restarts: power supply/feed, UPS, hardware, console and crash logs; replace or dispatch if needed. Consider VRRP preempt delay or temporarily lowering aab-1 priority once aab-2 is healthy.",
+  "Housekeeping: /var/log on aab-1 (89%) and aab-2 (87%) is above the warning threshold; aab-1 also logged a DHCP 'no free leases' message at 14:28:53.",
+  "Tell the customer the issue is still present and monitor aab for at least 30 minutes after the fixes."
+ ],
+ "confidence": 0.9,
+ "submitted_at": 1796341043.7857504,
+ "tool_calls_before": 36,
+ "profile": []
+}

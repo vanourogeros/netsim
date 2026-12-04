@@ -1,0 +1,32 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aaa-1",
+   "category": "mtu_mismatch",
+   "description": "Since coming back at about 14:23:27, aaa-1 has MTU 1400 on gre1, gre3, gre11 and gre12, while peers hq-1 and aab-1 use 1476. OSPF to hq-1 is stuck (ExStart on aaa-1, Exchange on hq-1) and to aab-1 is stuck in ExStart. aaa-1 logs 'Neighbor MTU 1476 is larger than ... MTU 1400' every few seconds. It has no OSPF routes to other sites but is VRRP master for 172.16.2.0/24, so site aaa is cut off (100% probe loss both directions)."
+  },
+  {
+   "device": "aaa-1",
+   "category": "device_reboot_or_power",
+   "description": "Trigger: aaa-1 went dark from about 14:23:05 to 14:23:27. Telemetry gap, then all daemons down and eth1/eth2 down, then a full restart of FRR, keepalived and flow export. Adjacencies were Full before this and have not recovered since. It preempted back to VRRP master at 14:23:30."
+  },
+  {
+   "device": "aaa-2",
+   "category": "device_reboot_or_power",
+   "description": "The standby gateway also went dark from about 14:23:05 to 14:23:37 and fully restarted, so there was no failover during the outage. This suggests a site-wide power or host event at aaa (inferred, not confirmed). It is now up as VRRP backup, with tunnel MTU 1476."
+  }
+ ],
+ "summary": "Site aaa (172.16.2.0/24) is unreachable to and from other sites, and the problem is ongoing. Both aaa gateways restarted around 14:23. aaa-1 came back with tunnel MTU 1400 against 1476 on its peers, so OSPF cannot complete. It still took VRRP master and has no routes to other sites. Probes between other sites to and from host1 are clean after 14:23:30; the earlier low loss on all pairs falls in the first telemetry window, around startup. Separate observation: LINE-0021 on backup gateway hq-2 lost all probes twice for about 10-15 s (about 14:22:57 and 14:24:07). hq-2 tunnels to baf-1 and bah-2 have also shown down since about 14:22:30. Neither explains this ticket.",
+ "recommended_actions": [
+  "Set the MTU on aaa-1 gre1, gre3, gre11 and gre12 back to 1476 to match peers, then confirm OSPF reaches Full and host2 probes recover.",
+  "Fix the persistent or boot-time tunnel MTU setting on aaa-1 so the 1400 value does not return after the next reboot.",
+  "If the MTU cannot be fixed immediately, move VRRP mastership to aaa-2 (lower aaa-1 priority or stop keepalived on aaa-1), then verify aaa-2 forms OSPF adjacencies and traffic recovers.",
+  "Investigate why both aaa gateways restarted at about 14:23 (site power, UPS, hypervisor or planned work).",
+  "Open a follow-up for the intermittent loss on hq-2 LINE-0021 and check the persistently down hq-2 tunnels to baf-1 and bah-2."
+ ],
+ "confidence": 0.92,
+ "submitted_at": 1796340983.6974223,
+ "tool_calls_before": 44,
+ "profile": []
+}

@@ -1,0 +1,34 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aaa-1",
+   "category": "device_reboot_or_power",
+   "description": "Primary gateway of site aaa went dark at about 00:01:15Z and restarted: interfaces down at 00:01:36Z, then FRR, keepalived and softflowd cold-started and all tunnels were re-created. aaa-1 became VRRP master again at 00:01:39Z. The trigger (power, crash or manual restart) is not visible in telemetry."
+  },
+  {
+   "device": "aaa-2",
+   "category": "device_reboot_or_power",
+   "description": "Secondary gateway of site aaa went silent after 00:01:15Z and cold-started at 00:01:46Z. Both gateways restarting together suggests a site-wide event such as power."
+  },
+  {
+   "device": "aaa-1",
+   "category": "mtu_mismatch",
+   "description": "Since the restart, aaa-1 tunnels gre1, gre3, gre11 and gre12 have MTU 1400 while peers use 1476 (aaa-2 tunnels are 1476). OSPF with hq-1 and aab-1 is stuck in ExStart/Exchange, aaa-1 has no OSPF-learned routes, and as VRRP master it blackholes site aaa's traffic to other sites. When the MTU value was introduced is not visible; adjacencies were established before the restart."
+  }
+ ],
+ "summary": "Site aaa (172.16.2.0/24) is cut off from all other sites. Probes from host2 to all 15 other sites, and host1 to host2, were clean until about 00:01:10Z and have been at 100% loss since about 00:01:20Z. Both aaa gateways restarted. aaa-1 returned as VRRP master with tunnel MTU 1400 against 1476 at its peers, so OSPF cannot complete and the outage continues. The aaa-1 ISP line probes are up.\n\nSeparate findings that are not the main cause of this ticket:\n(1) The same kind of MTU mismatch exists on bai-1 gre93 (1400) towards baj-1 (1476). The adjacency has been stuck in ExStart since 23:48:07Z after a neighbour kill. Probes showed no loss when it started, but it still needs fixing.\n(2) ospfd on bah-2 (backup gateway) died at 23:57:06Z, two restarts failed, and it came back at about 23:58:41Z. Some bah-2 tunnels still show down in the tunnel monitor; this was not investigated further.\n(3) bai-1 had brief low-level loss around 23:59-00:00Z, and its t46 tunnel to hq-2 flaps intermittently.\n(4) Some other tunnels show down or slow; their history was not checked.\n\nThe ticket says \"since a while\", but the measured aaa outage began only about 70 s before it was opened. No earlier loss was seen on the aaa-hq probes.",
+ "recommended_actions": [
+  "Set MTU 1476 on aaa-1 gre1, gre3, gre11 and gre12 to match the peers, then confirm OSPF reaches Full with hq-1 and aab-1, routes are installed and host2 probes recover.",
+  "Find where MTU 1400 comes from in aaa-1's boot or provisioning scripts and make the fix persistent.",
+  "If the MTU fix is delayed, consider a controlled VRRP failover to aaa-2 (tunnel MTU 1476) and verify its adjacencies come up once it is master.",
+  "Check power, UPS and console or hypervisor logs at site aaa to explain why both gateways restarted; ask the customer about local power work.",
+  "Restore MTU 1476 on bai-1 gre93 and verify the adjacency with baj-1.",
+  "Follow up on the bah-2 ospfd crash (logs or core dump) and check its down tunnels and the flapping bai-1 t46.",
+  "Ask the customer which users and applications are affected and since when, to confirm they are at or depend on site aaa."
+ ],
+ "confidence": 0.85,
+ "submitted_at": 1796344577.9561286,
+ "tool_calls_before": 44,
+ "profile": []
+}

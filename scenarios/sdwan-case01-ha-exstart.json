@@ -202,5 +202,11 @@
         ]
       }
     ]
+  },
+  "ticket_variants": {
+    "vague": {
+      "subject": "Applications not reachable",
+      "text": "Hello, since a while several of our internal applications are not reachable for some of our users. We are not sure which locations are affected, it does not seem to be everyone. Nothing was changed on our side. Please check urgently, people cannot work."
+    }
   }
 }

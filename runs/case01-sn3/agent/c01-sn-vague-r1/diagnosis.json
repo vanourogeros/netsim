@@ -1,0 +1,34 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aaa-1",
+   "category": "mtu_mismatch",
+   "description": "Since aaa-1 came back from its restart (about 14:23:28), gre1, gre3, gre11 and gre12 run with MTU 1400, while the peers use 1476. OSPF to hq-1 (gre1) and aab-1 (gre11) is stuck in ExStart with 'Neighbor MTU 1476 is larger than ... 1400' logged continuously. aaa-1 learns no remote routes, so site aaa (172.16.2.0/24) has 100% loss to and from other sites. This is the fault that persists."
+  },
+  {
+   "device": "aaa-1",
+   "category": "device_reboot_or_power",
+   "description": "aaa-1, the active gateway of site aaa, dropped out about 14:23:06 (host2 probes start failing, telemetry gap) and restarted about 14:23:26 with all daemons and interfaces re-initialised. This started the outage. It returned as VRRP master with the wrong tunnel MTU. The reason for the restart is not visible in the logs."
+  },
+  {
+   "device": "aaa-2",
+   "category": "device_reboot_or_power",
+   "description": "The standby gateway aaa-2 went silent in the same window and restarted about 14:23:36, so no gateway could take over. A common power or site event is likely but not proven. It is now a healthy-looking backup (tunnel MTU 1476, OSPF passive as in intended config)."
+  }
+ ],
+ "summary": "Site aaa (LAN 172.16.2.0/24) is cut off from all other sites and still was at 14:24:26. Both aaa gateways restarted around 14:23:06-14:23:36. aaa-1 resumed as master with MTU 1400 on its GRE tunnels (peers 1476), so OSPF is stuck in ExStart and no remote routes are installed. aaa-1's ISP line and tunnel monitors show up, which hides the fault, and VRRP does not fail over to aaa-2. Probes between the other sites checked from hq (host1) and aab (host3) are clean apart from a single lost packet. Separate issue, not seen to affect users: hq-2 (standby HQ gateway) WAN eth2 / LINE-0021 dropped twice (about 14:22:55-14:23:10 and 14:24:05-14:24:15). Also, the hq-2 tunnels gre36 (baf-1) and gre44 (bah-2) have been down since about 14:22:30; the cause was not investigated.",
+ "recommended_actions": [
+  "Set MTU on aaa-1 gre1, gre3, gre11 and gre12 back to 1476 to match peers, then confirm OSPF reaches Full to hq-1 and aab-1 and that host2 probes recover.",
+  "Find where MTU 1400 comes from in aaa-1's boot or interface provisioning and fix it persistently so another reboot does not bring it back.",
+  "If aaa-1 cannot be corrected quickly, fail over to aaa-2 (stop VRRP or lower priority on aaa-1) after checking that aaa-2 enables OSPF on its tunnels when it becomes master.",
+  "Investigate why aaa-1 and aaa-2 both restarted: power, UPS, site events or any scheduled or manual action.",
+  "Open a case for the flapping hq-2 ISP line LINE-0021 (eth2); HQ redundancy is at risk.",
+  "Check the down tunnels gre36 (hq-2 to baf-1) and gre44 (hq-2 to bah-2).",
+  "Make HA or monitoring detect loss of OSPF adjacencies on the master, and alert on tunnel MTU differences."
+ ],
+ "confidence": 0.9,
+ "submitted_at": 1796341003.3081841,
+ "tool_calls_before": 57,
+ "profile": []
+}

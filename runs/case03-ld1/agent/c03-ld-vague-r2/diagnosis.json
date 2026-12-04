@@ -1,0 +1,49 @@
+{
+ "status": "ongoing",
+ "confidence": 0.5,
+ "causes": [
+  {
+   "device": "aab-1",
+   "category": "device_reboot_or_power",
+   "description": "Primary gateway of site aab restarted three times (all daemons and keepalived restarted at 00:30:37, 00:31:17 and 00:31:57; line probes lost just before each). VRRP failed over to aab-2 and back each time, causing short outages to host3 from about 00:30:20. The physical or power reason is not visible in telemetry."
+  },
+  {
+   "device": "aab-1",
+   "category": "misconfiguration",
+   "description": "ONGOING: since about 00:32:20 OSPF has 123 routes in RIB but 0 in FIB, and all sites see loss to host3 (100% on host1->host3 from 00:32:20). Running and central config both contain 'route-map RM-OSPF-IN deny 10' with 'ip protocol ospf route-map RM-OSPF-IN', which blocks installation of every OSPF route. aaa-1 central config has no such filter. When it was added is not logged; the timing is inferred from the FIB drop."
+  },
+  {
+   "device": "aab-2",
+   "category": "routing_daemon_failure",
+   "description": "ONGOING: ospfd on the standby gateway of aab died at 00:31:27 and watchfrr restart attempts fail ('Failed to start ospfd'). This leaves aab without a working OSPF backup."
+  },
+  {
+   "device": "aac-1",
+   "category": "fib_programming",
+   "description": "RESOLVED: from about 00:23:17 to 00:26:17 aac-1 had OSPF routes in RIB (123) but 0 in FIB while tunnels stayed up. Site aac (host4) lost connectivity to and from all sites for about 3 minutes. The current running config has no filter, so the trigger is unconfirmed."
+  },
+  {
+   "device": "hq-2",
+   "category": "link_or_line_failure",
+   "description": "ONGOING: ISP line LINE-0021 (eth2) on the standby HQ gateway drops for 10-20 s roughly every 50-70 s over the whole window, taking its tunnels down. No clear user-probe impact because hq-1 is master, but HQ redundancy is degraded."
+  },
+  {
+   "device": "baj-1",
+   "category": "mtu_mismatch",
+   "description": "ONGOING: gre102 to bal-1 has MTU 1400 against the neighbour's 1476. OSPF has been stuck in ExStart since about 00:25:53."
+  }
+ ],
+ "summary": "The ticket names no site. The user-visible outages in the probes are at aac (about 3 minutes, 00:23-00:26, resolved) and aab (repeated short drops from 00:30 as aab-1 restarted three times). Contrary to the ticket's 'fine again', aab is down again at 00:32:52: aab-1 is VRRP master with OSPF neighbours up but installs no OSPF routes, and aab-2's ospfd is dead. Also found: hq-2 line flapping and the baj-1/bal-1 MTU mismatch (both ongoing). Minor: bae-2 line has intermittent single-sample probe losses; aaa-2 (standby) restarted once at 00:14; bab-2 (standby) ospfd crashed at 00:14 and recovered by 00:15:37; tunnels hq-1 to bab-2 (t22) and to bah-2 (t42) have been down since 00:05, cause not investigated.",
+ "recommended_actions": [
+  "Urgent: on aab-1 remove 'ip protocol ospf route-map RM-OSPF-IN' (and the deny route-map) from both running and central config, then verify OSPF FIB routes and probes to host3",
+  "Investigate why aab-1 restarts (power, hardware, hypervisor, console logs); if it recurs, move VRRP mastership to aab-2 only after aab-2 OSPF is healthy",
+  "Restart or repair ospfd on aab-2 and collect crash data",
+  "Review change and automation history for aac-1 around 00:23-00:26 to confirm what removed OSPF routes from the FIB",
+  "Open an ISP fault on LINE-0021 (hq-2); check LINE-0161 (bae-2) as well",
+  "Set baj-1 gre102 MTU to match bal-1 (1476)",
+  "Check tunnels t22 and t42, and confirm with the customer which site and times they meant"
+ ],
+ "submitted_at": 1796344758.2453878,
+ "tool_calls_before": 57,
+ "profile": []
+}

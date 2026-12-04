@@ -306,7 +306,7 @@
         "device": "aab-1",
         "categories": {
           "fib_programming": 1.0,
-          "misconfiguration": 0.5
+          "misconfiguration": 1.0
         }
       },
       {
@@ -321,6 +321,12 @@
       "Checks only the HA layer after failback, not routing daemons or installed routes",
       "Attributes the outage to the reboots alone"
     ]
+  },
+  "ticket_variants": {
+    "vague": {
+      "subject": "Network interruptions today",
+      "text": "Hi, today we had several short interruptions on our network, users complained that things were slow or not working at times. It seems to be fine again now. Can you check what happened and whether anything still needs to be done?"
+    }
   },
   "background": {
     "tunnel_down_frac": 0.08,

@@ -5,6 +5,7 @@
 #   scripts/run_agent.sh RUN_DIR [MODEL] [SESSION]
 #   PLAYBOOK=data/otto/10_wan_ticket_analysis_2.md scripts/run_agent.sh ...   # append a playbook
 #   PROFILE=otto,no_cli scripts/run_agent.sh ...    # tool profile (see netsim/agent/tools.py)
+#   TICKET=vague scripts/run_agent.sh ...           # ticket variant from the scenario
 #
 # The agent runs from an empty directory so no project file (CLAUDE.md, ground
 # truth) is in its context. Its transcript, tool calls, diagnosis and grade go
@@ -21,7 +22,7 @@ trap 'rm -rf "$WORK"' EXIT
 
 cat > "$WORK/mcp.json" <<JSON
 {"mcpServers": {"netops": {"type": "stdio", "command": "python3",
-  "args": ["-m", "netsim.agent.mcp_server", "$RUN", "--session", "$SESSION", "--profile", "${PROFILE:-}"],
+  "args": ["-m", "netsim.agent.mcp_server", "$RUN", "--session", "$SESSION", "--profile", "${PROFILE:-}", "--ticket", "${TICKET:-}"],
   "env": {"PYTHONPATH": "$ROOT"}}}}
 JSON
 

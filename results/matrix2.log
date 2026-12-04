@@ -1,0 +1,53 @@
+c01-ld-vague r3: run not ready
+c01-ld-vague r1: run not ready
+c01-ld-specific r3: run not ready
+c01-ld-specific r1: run not ready
+c03-sn-vague r2: ran
+c03-ld-vague r2: run not ready
+c01-sn-vague r2: ran
+c03-ld-specific r1: run not ready
+c03-ld-vague r3: run not ready
+c03-ld-specific r3: run not ready
+c01-ld-vague r2: run not ready
+c03-sn-vague r1: ran
+c01-sn-vague r1: ran
+c01-ld-specific r2: run not ready
+c03-ld-vague r1: run not ready
+c03-ld-specific r2: run not ready
+c01-sn-vague r3: ran
+c03-sn-vague r3: ran
+| cell | n | score (mean) | full solves | status right | cause recall | calls | cost |
+|---|---|---|---|---|---|---|---|
+| c01-sn-vague | 3 | 0.97 | 2/3 | 1.00 | 1.00 | 51 | $2.31 |
+| c03-sn-vague | 3 | 1.00 | 3/3 | 1.00 | 1.00 | 36 | $1.68 |
+
+6 sessions, total cost $3.99
+c03-sn-vague r2: skipped
+c01-sn-vague r2: skipped
+c01-ld-specific r1: ran
+c03-ld-specific r1: ran
+c01-ld-vague r3: ran
+c01-ld-specific r3: ran
+c01-ld-vague r2: ran
+c01-sn-vague r1: skipped
+c03-sn-vague r3: skipped
+c03-ld-vague r2: ran
+c01-ld-specific r2: ran
+c01-ld-vague r1: ran
+c03-ld-vague r1: ran
+c03-ld-specific r2: ran
+c01-sn-vague r3: skipped
+c03-sn-vague r1: skipped
+c03-ld-specific r3: ran
+c03-ld-vague r3: ran
+| cell | n | score (mean) | full solves | status right | cause recall | calls | cost |
+|---|---|---|---|---|---|---|---|
+| c01-sn-vague | 3 | 0.97 | 2/3 | 1.00 | 1.00 | 51 | $2.31 |
+| c01-ld-specific | 3 | 1.00 | 3/3 | 1.00 | 1.00 | 42 | $2.44 |
+| c01-ld-vague | 3 | 0.91 | 1/3 | 1.00 | 1.00 | 56 | $2.90 |
+| c03-sn-vague | 3 | 1.00 | 3/3 | 1.00 | 1.00 | 36 | $1.68 |
+| c03-ld-specific | 3 | 1.00 | 3/3 | 1.00 | 1.00 | 41 | $2.15 |
+| c03-ld-vague | 3 | 0.81 | 0/3 | 1.00 | 1.00 | 53 | $3.17 |
+
+18 sessions, total cost $14.64
+CHAIN-DONE

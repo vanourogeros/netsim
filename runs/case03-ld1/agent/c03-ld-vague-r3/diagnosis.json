@@ -1,0 +1,50 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aab-1",
+   "category": "misconfiguration",
+   "description": "ONGOING total outage of site aab (172.16.3.0/24) since about 00:32:20Z. The running config has 'route-map RM-OSPF-IN deny 10' with 'ip protocol ospf route-map RM-OSPF-IN', so 123 OSPF routes are in the RIB but 0 in the FIB. Adjacencies are Full and aab-1 stays VRRP master, so there is no failover. Probes between host3 and other sites are at 100% loss. The same lines are in the centrally held intended config."
+  },
+  {
+   "device": "aab-1",
+   "category": "device_reboot_or_power",
+   "description": "Three short outages starting about 00:30:22, 00:31:02 and 00:31:42Z, each followed by a fresh start of FRR, keepalived and softflowd (00:30:37, 00:31:17, 00:31:57) with stale pid files, kernel routes lost and ISP line probes down. This is consistent with repeated reboots or power cycling; the trigger is not logged. VRRP flapped between aab-1 and aab-2 each time."
+  },
+  {
+   "device": "aab-2",
+   "category": "routing_daemon_failure",
+   "description": "ospfd on the standby gateway died at 00:31:27Z and watchfrr restarts keep failing ('Failed to start ospfd'). It is still down. When aab-2 became master at 00:31:46 it had no working OSPF, so site aab currently has no usable backup."
+  },
+  {
+   "device": "aac-1",
+   "category": "fib_programming",
+   "description": "Resolved. Site aac lost inter-site reachability from about 00:23:15 to 00:26:15Z (100% probe loss at peak). All OSPF routes left the FIB (117 to 0) while 123 stayed in the RIB and tunnels stayed up. No log records the trigger. The current running config shows no route filter."
+  },
+  {
+   "device": "baj-1",
+   "category": "mtu_mismatch",
+   "description": "Ongoing since 00:25:52Z. gre102 to bal-1 has MTU 1400 while the neighbor advertises 1476 (other baj-1 tunnels are 1476). The OSPF adjacency baj-1 to bal-1 is stuck in ExStart."
+  },
+  {
+   "device": "hq-2",
+   "category": "link_or_line_failure",
+   "description": "Ongoing. ISP line LINE-0021 on the secondary HQ gateway drops for about 10-15 s roughly every minute since at least 00:05Z, taking tunnels to hq-2 down each time. It degrades HQ redundancy; no end-to-end loss to HQ was attributed to it in the probes checked."
+  }
+ ],
+ "summary": "The problem is not over. Site aab is completely cut off from other sites as of 00:32:52Z, because an OSPF deny route-map on aab-1 keeps all OSPF routes out of the FIB. Before that, aab-1 restarted three times (00:30-00:32), and its standby aab-2 has had a dead ospfd since 00:31:27. Earlier, site aac had a 3-minute outage (00:23-00:26) from OSPF routes missing in the FIB, now recovered. Still open: the baj-1/bal-1 tunnel MTU mismatch and the flapping hq-2 ISP line. The ticket names no site, so all of these are reported. Lesser events: aaa-2 (standby) services restarted around 00:14 and recovered; bab-2 (standby) ospfd was down 00:14:02-00:15:33 and recovered; bag site had light probe loss around 00:16-00:17; bae-2 (standby) ISP line shows intermittent single-probe losses.",
+ "recommended_actions": [
+  "Urgent: on aab-1 remove 'ip protocol ospf route-map RM-OSPF-IN' and the route-map, remove them from the central intended config too so they are not pushed again, then verify OSPF routes are in the FIB and host3 probes recover. Find out who made the change.",
+  "Do not fail over to aab-2 until its ospfd is fixed, as it would blackhole the site. Find why ospfd fails to start and restore it.",
+  "Investigate aab-1's repeated restarts (power, hardware, console and crash logs); consider replacing it once aab-2 is healthy.",
+  "On baj-1 set gre102 MTU back to 1476 to match bal-1 and confirm the adjacency reaches Full.",
+  "Open an ISP fault for LINE-0021 (hq-2); also monitor LINE-0161 (bae-2).",
+  "Review change and automation records for aac-1 around 00:23-00:26 to explain the FIB loss, and watch for recurrence.",
+  "Check aaa-2 restart and bab-2 ospfd crash causes.",
+  "Confirm with the customer which sites reported problems, and tell them that site aab is still down."
+ ],
+ "confidence": 0.75,
+ "submitted_at": 1796344866.5984046,
+ "tool_calls_before": 55,
+ "profile": []
+}

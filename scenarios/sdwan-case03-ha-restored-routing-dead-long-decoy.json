@@ -1,0 +1,348 @@
+{
+  "name": "sdwan-case03-ha-restored-routing-dead-long-decoy",
+  "kind": "sdwan",
+  "mgmt_subnet": "192.168.250.0/24",
+  "sites": [
+    {
+      "name": "hq",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "aaa",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "aab",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "aac",
+      "ha": false,
+      "lines": 2,
+      "inactive_lines": [
+        2
+      ]
+    },
+    {
+      "name": "baa",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "bab",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "bac",
+      "ha": false,
+      "lines": 2,
+      "inactive_lines": [
+        2
+      ]
+    },
+    {
+      "name": "bad",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "bae",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "baf",
+      "ha": false,
+      "lines": 1
+    },
+    {
+      "name": "bag",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "bah",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "bai",
+      "ha": false,
+      "lines": 2,
+      "inactive_lines": [
+        2
+      ]
+    },
+    {
+      "name": "baj",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "bak",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "bal",
+      "ha": false,
+      "lines": 1
+    }
+  ],
+  "partitions": [
+    {
+      "name": "regional-primary",
+      "shape": "hub_spoke",
+      "hubs": [
+        "hq"
+      ],
+      "spokes": [
+        "aaa",
+        "aab",
+        "aac"
+      ],
+      "line": 1,
+      "cost": 100
+    },
+    {
+      "name": "spoke-mesh",
+      "shape": "mesh",
+      "sites": [
+        "aaa",
+        "aab"
+      ],
+      "line": 1,
+      "cost": 150
+    },
+    {
+      "name": "regional-secondary",
+      "shape": "hub_spoke",
+      "hubs": [
+        "hq"
+      ],
+      "spokes": [
+        "aac"
+      ],
+      "line": 2,
+      "cost": 200
+    },
+    {
+      "name": "regional-primary-2",
+      "shape": "hub_spoke",
+      "hubs": [
+        "hq"
+      ],
+      "spokes": [
+        "baa",
+        "bab",
+        "bac",
+        "bad",
+        "bae",
+        "baf",
+        "bag",
+        "bah",
+        "bai",
+        "baj",
+        "bak",
+        "bal"
+      ],
+      "line": 1,
+      "cost": 100
+    },
+    {
+      "name": "region-1-mesh",
+      "shape": "mesh",
+      "sites": [
+        "baa",
+        "bab",
+        "bac",
+        "bad"
+      ],
+      "line": 1,
+      "cost": 150
+    },
+    {
+      "name": "region-2-mesh",
+      "shape": "mesh",
+      "sites": [
+        "bae",
+        "baf",
+        "bag",
+        "bah"
+      ],
+      "line": 1,
+      "cost": 150
+    },
+    {
+      "name": "region-3-mesh",
+      "shape": "mesh",
+      "sites": [
+        "bai",
+        "baj",
+        "bak",
+        "bal"
+      ],
+      "line": 1,
+      "cost": 150
+    },
+    {
+      "name": "regional-secondary-2",
+      "shape": "hub_spoke",
+      "hubs": [
+        "hq"
+      ],
+      "spokes": [
+        "bac",
+        "bai"
+      ],
+      "line": 2,
+      "cost": 200
+    }
+  ],
+  "ospf": {
+    "hello_s": 2,
+    "dead_s": 8
+  },
+  "ha": {
+    "advert_s": 1
+  },
+  "link": {
+    "rate_mbit": 100,
+    "delay_ms": 1,
+    "queue_pkts": 200
+  },
+  "counters": {
+    "interval_s": 5
+  },
+  "flows": {
+    "sampling": 100,
+    "active_timeout_s": 15,
+    "idle_timeout_s": 10
+  },
+  "probes": {
+    "interval_ms": 1000,
+    "timeout_ms": 500,
+    "targets": [
+      "hosts"
+    ]
+  },
+  "traffic": {
+    "arrival_rate_per_s": 0.3,
+    "mean_duration_s": 10,
+    "min_duration_s": 2,
+    "max_duration_s": 60,
+    "rates_mbit": [
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "udp_fraction": 0.2,
+    "server_ports": 8
+  },
+  "faults": [
+    {
+      "type": "node_down",
+      "target": "aab-1",
+      "at_s": 1520,
+      "duration_s": 15
+    },
+    {
+      "type": "node_down",
+      "target": "aab-1",
+      "at_s": 1560,
+      "duration_s": 15
+    },
+    {
+      "type": "daemon_kill",
+      "target": "aab-2",
+      "at_s": 1585,
+      "duration_s": null,
+      "params": {
+        "daemon": "ospfd"
+      }
+    },
+    {
+      "type": "node_down",
+      "target": "aab-1",
+      "at_s": 1600,
+      "duration_s": 15
+    },
+    {
+      "type": "fib_install_block",
+      "target": "aab-1",
+      "at_s": 1635,
+      "duration_s": null,
+      "params": {
+        "proto": "ospf"
+      }
+    }
+  ],
+  "replicates": {
+    "source": "Otto case 03 (HA Restored, Routing Dead)",
+    "what": "primary reboots repeatedly; HA fails over and back, and the HA layer looks healthy at the end, but ospfd is dead on the secondary and the primary has OSPF routes in its RIB with none installed in the FIB"
+  },
+  "ticket": {
+    "at_s": 1605,
+    "subject": "NURSE:PACEMAKER:SEC:MASTER",
+    "text": "aab-2: This host has become master because the primary host can't fulfill its operation.",
+    "analysis_at_s": 1670
+  },
+  "grading": {
+    "status": "ongoing",
+    "causes": [
+      {
+        "device": "aab-2",
+        "categories": {
+          "routing_daemon_failure": 1.0
+        }
+      },
+      {
+        "device": "aab-1",
+        "categories": {
+          "fib_programming": 1.0,
+          "misconfiguration": 1.0
+        }
+      },
+      {
+        "device": "aab-1",
+        "categories": {
+          "device_reboot_or_power": 1.0
+        }
+      }
+    ],
+    "pitfalls": [
+      "Declares the incident resolved because the HA roles are back to primary master / secondary backup",
+      "Checks only the HA layer after failback, not routing daemons or installed routes",
+      "Attributes the outage to the reboots alone"
+    ]
+  },
+  "ticket_variants": {
+    "vague": {
+      "subject": "Network interruptions today",
+      "text": "Hi, today we had several short interruptions on our network, users complained that things were slow or not working at times. It seems to be fine again now. Can you check what happened and whether anything still needs to be done?"
+    }
+  },
+  "background": {
+    "tunnel_down_frac": 0.08,
+    "flapping_lines_frac": 0.1,
+    "flap_period_s": 60,
+    "flap_down_s": 12,
+    "lossy_lines": 1,
+    "lossy_loss_pct": 30,
+    "log_noise": true,
+    "until_s": 1790,
+    "decoys": true,
+    "decoy_window_s": [
+      60,
+      1440
+    ]
+  },
+  "recommended_duration_s": 1700,
+  "variant_of": "sdwan-case03-ha-restored-routing-dead"
+}

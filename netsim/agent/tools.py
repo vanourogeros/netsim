@@ -59,7 +59,7 @@ class Run:
          no_cli  no live device access (run_vtysh_command unavailable)
     """
 
-    def __init__(self, run_dir, now_s=None, profile=()):
+    def __init__(self, run_dir, now_s=None, profile=(), ticket=None):
         self.profile = set(profile) - {"rich"}
         bad = self.profile - PROFILES
         if bad:
@@ -74,6 +74,18 @@ class Run:
             raise ToolError("run has no analysis time; pass now_s")
         self.now = self.t0 + an
         self.ticket = self.sc.get("ticket") or {}
+        if ticket:   # a differently worded ticket for the same incident (same open time)
+            var = (self.sc.get("ticket_variants") or {}).get(ticket)
+            if var is None:   # runs recorded before the variant was written: the incident's scenario file
+                base = self.sc.get("variant_of") or self.sc["name"]
+                path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
+                    os.path.abspath(__file__)))), "scenarios", f"{base}.json")
+                if os.path.exists(path):
+                    with open(path) as f:
+                        var = (json.load(f).get("ticket_variants") or {}).get(ticket)
+            if var is None:
+                raise ToolError(f"scenario has no ticket variant {ticket!r}")
+            self.ticket = dict(self.ticket, **var)
         snap = f"{run_dir}/snapshots/analysis"
         self.snap = {}
         if os.path.isdir(snap):

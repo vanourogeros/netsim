@@ -1,0 +1,54 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aaa-1",
+   "category": "mtu_mismatch",
+   "description": "ONGOING, main customer impact. After aaa-1 restarted (back 00:01:36Z, VRRP master 00:01:39Z), its GRE tunnels have MTU 1400 while peers use 1476. OSPF to hq-1 (gre1) and aab-1 (gre11) is stuck in ExStart/Exchange with 'MTU 1476 is larger than 1400' logs, so site aaa (172.16.2.0/24) has no OSPF routes to or from the other sites. Probes to and from host2 are at 100% loss. The pre-restart MTU was not observed; adjacencies were up before and no MTU warnings were logged."
+  },
+  {
+   "device": "aaa-1",
+   "category": "device_reboot_or_power",
+   "description": "aaa-1 went down about 00:01:14Z and came back at 00:01:36Z (all daemons and keepalived restarted, interfaces came up anew, telemetry gap). This started the site aaa outage. The reason for the restart is not shown in the logs."
+  },
+  {
+   "device": "aaa-2",
+   "category": "device_reboot_or_power",
+   "description": "The standby aaa-2 also restarted (silent from about 00:01:16Z, back 00:01:46Z) and did not take over VRRP while aaa-1 was down, so both gateways of site aaa were out together. Suggests a shared site event such as power, which is not proven. aaa-2 is back as backup."
+  },
+  {
+   "device": "bal-1",
+   "category": "fib_programming",
+   "description": "RESOLVED. OSPF routes in the FIB fell from 114 to 0 between about 23:44:40Z and 23:48:40Z while the RIB kept them. Site bal (host16) had 100% loss to other sites for about 4 minutes. It may account for part of the 'since a while' complaint."
+  },
+  {
+   "device": "bai-1",
+   "category": "mtu_mismatch",
+   "description": "ONGOING, separate fault. gre93 to baj-1 has MTU 1400 against 1476 on the peer. The adjacency was killed at 23:48:07Z and has been stuck in ExStart since. Traffic between bai and baj takes a longer path (higher RTT), with no sustained outage."
+  },
+  {
+   "device": "hq-2",
+   "category": "link_or_line_failure",
+   "description": "ONGOING, intermittent. ISP line LINE-0021 flaps about once a minute for 10-15 s (line probes and tunnels to hq-2 go down). hq-2 is the HQ standby, so no probe impact was seen, but HQ redundancy is degraded."
+  },
+  {
+   "device": "bah-2",
+   "category": "routing_daemon_failure",
+   "description": "RESOLVED. ospfd on standby bah-2 died at 23:57:06Z, restart attempts failed, and it recovered about 23:58:40Z. No customer impact identified."
+  }
+ ],
+ "summary": "Site aaa (172.16.2.0/24) is cut off now. Both aaa gateways restarted around 00:01:14-00:01:46Z, and aaa-1 returned with tunnel MTU 1400 against 1476 on its peers, so OSPF cannot complete adjacency. Other findings: bal-1 FIB loss 23:44-23:48 (resolved), bai-1/baj-1 MTU mismatch (ongoing, rerouted), hq-2 line flapping (ongoing, standby), bah-2 ospfd crash (resolved, standby). The aaa outage was only about 70 s old when the ticket opened, so earlier complaints of 'since a while' may refer to the bal outage.",
+ "recommended_actions": [
+  "Set MTU on aaa-1 gre1, gre3, gre11 and gre12 to 1476 to match peers (or deliberately align both ends), make it persistent, then verify OSPF reaches Full with hq-1 and aab-1 and probes to host2 recover",
+  "Investigate why aaa-1 and aaa-2 restarted within seconds of each other (power, UPS, hypervisor, console logs, change records)",
+  "Check aaa-2 tunnel and HA readiness; confirm it can take over",
+  "Restore MTU 1476 on bai-1 gre93 and find who or what changed it at about 23:48Z",
+  "Open a case with the ISP for hq-2 LINE-0021 flapping",
+  "Investigate the bal-1 zebra/FIB programming loss at 23:44-23:48Z and the bah-2 ospfd crash",
+  "Ask the customer which locations and applications were affected and since when, to confirm whether bal (host16 site) was part of the complaint"
+ ],
+ "confidence": 0.78,
+ "submitted_at": 1796344685.9106514,
+ "tool_calls_before": 65,
+ "profile": []
+}

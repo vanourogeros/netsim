@@ -5,3 +5,5 @@ data/otto/
 data/related/
 runs/*-sn*/telemetry/
 runs/*-sn*/lab/
+runs/*-ld*/telemetry/
+runs/*-ld*/lab/

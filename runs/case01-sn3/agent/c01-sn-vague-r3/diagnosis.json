@@ -1,0 +1,39 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aaa-1",
+   "category": "mtu_mismatch",
+   "description": "This is the active fault. Since its restart (~14:23:27Z), all GRE tunnels on aaa-1 (gre1, gre3, gre11, gre12) have MTU 1400, while peers use 1476. OSPF to hq-1 (gre1) and aab-1 (gre11) is stuck in ExStart/Exchange, with repeated 'MTU 1476 is larger than ... 1400' logs. aaa-1 has no OSPF-learned remote routes. It is still VRRP master, so site aaa (172.16.2.0/24) is cut off: 100% probe loss to and from host2. No neighbour on gre3/gre12 is consistent with the standby peers' tunnels being passive."
+  },
+  {
+   "device": "aaa-1",
+   "category": "device_reboot_or_power",
+   "description": "Trigger: aaa-1 went down uncleanly around 14:23:05Z (telemetry gap after 14:23:01, hq-1 and aab-1 dead timers expired at 14:23:13) and restarted at 14:23:26Z, with stale keepalived pid files. Adjacencies had been Full before this."
+  },
+  {
+   "device": "aaa-2",
+   "category": "device_reboot_or_power",
+   "description": "The standby gateway went down in the same window and restarted at 14:23:36Z, so a common site-level power or platform event is likely (inferred). It is now backup with MTU 1476 and passive tunnels. It does not take over because aaa-1 still holds VRRP master despite having no working overlay."
+  },
+  {
+   "device": "hq-2",
+   "category": "link_or_line_failure",
+   "description": "Separate, secondary issue: ISP line LINE-0021 (eth2) is flapping, down about 14:22:55-14:23:07Z and 14:24:05-14:24:15Z. All line probes failed and hq-2 tunnels dropped each time. It is up now but may recur. This reduces HQ redundancy and is not the cause of the current aaa outage."
+  }
+ ],
+ "summary": "Site aaa is currently unreachable from all other sites, and its users cannot reach anything remote. Both aaa gateways restarted around 14:23Z. aaa-1 came back as VRRP master with GRE tunnel MTU 1400 against 1476 on its peers, so OSPF adjacencies cannot complete. The other probed sites reach each other normally, apart from an isolated lost probe. Still ongoing. Separately, the hq-2 ISP line LINE-0021 has flapped twice. Some standby or secondary tunnels (bah-2 to hq-1, hq-2 and bae-2; baf-1 to hq-2) have been down since about 14:22:30Z; their cause was not investigated. Telemetry only reaches back to about 14:22Z.",
+ "recommended_actions": [
+  "Set MTU on aaa-1 gre1, gre3, gre11 and gre12 back to 1476, persist it in the boot-time interface provisioning, then confirm OSPF reaches Full and probes to 172.16.2.10 recover.",
+  "If the MTU cannot be fixed immediately, fail VRRP over to aaa-2 (stop keepalived or lower priority on aaa-1) after checking that aaa-2 activates its tunnels and forms adjacencies.",
+  "Investigate why both aaa gateways restarted together: site power, UPS, hypervisor, or an unannounced change.",
+  "Find out where the 1400 MTU came from. It is not visible in the FRR configuration, so check OS or tunnel provisioning scripts.",
+  "Open a case with the ISP for LINE-0021 on hq-2 (repeated flaps).",
+  "Follow up on the down tunnels on bah-2 (gre42, gre44, gre84) and baf-1 (gre36).",
+  "Consider VRRP tracking of overlay or OSPF health so that a master without a working overlay gives up the role."
+ ],
+ "confidence": 0.9,
+ "submitted_at": 1796341057.508026,
+ "tool_calls_before": 50,
+ "profile": []
+}

@@ -1,0 +1,33 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aab-1",
+   "category": "device_reboot_or_power",
+   "description": "The primary gateway restarted three times: it came back at 00:30:37, 00:31:17 and 00:31:57. Before each, logs and telemetry went silent for about 15-20 s. All daemons (FRR and keepalived) then started from scratch with stale pid files, eth1/eth2 showed down and counters reset. This made aab-2 take VRRP master (00:30:25, 00:31:05, 00:31:45), and aab-1 preempted back each time. No further restart is seen from 00:31:57 to 00:32:52. The trigger (power, hardware or software crash) is not visible in the telemetry."
+  },
+  {
+   "device": "aab-1",
+   "category": "misconfiguration",
+   "description": "'route-map RM-OSPF-IN deny 10' with 'ip protocol ospf route-map RM-OSPF-IN' is in both the running and the central intended config. The peer configs checked (aab-2, aaa-1) do not have it. It blocks every OSPF route from the FIB: the RIB has 123 OSPF routes and the FIB 0, although adjacencies to hq-1 and aaa-1 are Full. The FIB went from 117 to 0 at about 00:32:22. aab-1 is the current VRRP master, so site aab is cut off from the other sites."
+  },
+  {
+   "device": "aab-2",
+   "category": "routing_daemon_failure",
+   "description": "ospfd on the secondary died at 00:31:27 and 123 OSPF routes were removed. Restarts failed at 00:31:32 and 00:32:37 ('Failed to start ospfd'). watchfrr shows it Down with a 120 s backoff. aab-2 has no OSPF routes, so it cannot carry inter-site traffic if it becomes master again."
+  }
+ ],
+ "summary": "Site aab is currently cut off from the other sites: probes between host1 and host3 show 100% loss since about 00:32:20, and probes from the other sites to host3 are also 100% lost in the latest bucket. The 'aab-2 became master' alert comes from repeated restarts of primary aab-1, a roughly 40 s cycle with VRRP flapping. aab-1 is master again, but an OSPF-deny route-map keeps all OSPF routes out of its FIB. The standby aab-2 has a dead ospfd that fails to restart, so there is no working gateway. Separately, aac (host4) had heavy loss to all sites at about 00:23-00:26 and had recovered by 00:26:30; its cause was not established and it is not part of this ticket.",
+ "recommended_actions": [
+  "Remove 'ip protocol ospf route-map RM-OSPF-IN' and the route-map from aab-1, both running and central intended config so it is not re-applied; then verify OSPF routes are in the FIB and probes recover",
+  "Restore ospfd on aab-2: find out why it fails to start (binary, config, pid/socket files, resources) and restart it. Its running config currently shows no OSPF configuration, so verify that it matches intent afterwards",
+  "Check aab-1 power, hardware, console and crash logs for the cause of the restarts; escalate to on-site hands or replace if it recurs",
+  "Once aab-2 is healthy, consider keeping aab-2 as master (lower aab-1 priority or disable preemption) until aab-1 is proven stable",
+  "Find who or what changed the aab-1 config",
+  "Follow up separately on the earlier aac-1 loss window (00:23-00:26)"
+ ],
+ "confidence": 0.85,
+ "submitted_at": 1796344675.182881,
+ "tool_calls_before": 39,
+ "profile": []
+}

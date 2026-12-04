@@ -1,0 +1,29 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aaa-1",
+   "category": "mtu_mismatch",
+   "description": "After the restart, all GRE tunnels on aaa-1 (gre1, gre3, gre11, gre12) have MTU 1400, while hq-1, aab-1 and aaa-2 tunnels use 1476. OSPF to hq-1 and aab-1 is stuck in database exchange (aaa-1 shows ExStart, hq-1 shows Exchange), with 'Neighbor MTU 1476 is larger than 1400' logged every 5 s. aaa-1 learns no remote routes and HQ gets no route to 172.16.2.0/24, although tunnel monitors show the tunnels up."
+  },
+  {
+   "device": "aaa-1",
+   "category": "device_reboot_or_power",
+   "description": "Trigger: the site power outage. aaa-1 stopped being reachable about 00:01:15 and restarted at 00:01:36. It reclaimed VRRP master at 00:01:39, so site traffic depends on the gateway with the wrong tunnel MTU. OSPF to hq-1 and aab-1 had reached Full at 23:35 before the restart."
+  }
+ ],
+ "summary": "Site aaa (172.16.2.0/24) is still unreachable from HQ and the other sites; probes to host2 show 100% loss in the latest bucket. aaa-1 came back from the power outage with tunnel MTU 1400 against 1476 on its peers, so OSPF adjacencies cannot complete and aaa-1's LAN is not in HQ's routing table. Underlay, default route and tunnel liveness on aaa-1 look healthy, which is why the gateway appears fine. aaa-2 also restarted (00:01:46), is VRRP backup, and has MTU 1476. Missing neighbours towards standby peers (hq-2, aab-2) and on aaa-2 appear consistent with passive standby behaviour. The 'ip ospf passive' lines in the central intended config are not on aaa-1's running tunnels, which is expected for the active node as far as this pattern shows.\\n\\nSeparate issues, not the cause of this ticket: (1) hq-2's ISP line LINE-0021 drops for about 10-15 s roughly every minute, since at least 23:36, taking its line probes and most of its tunnels down. (2) bai-1 gre93 (MTU 1400) to baj-1 (1476) has the same MTU mismatch, with OSPF stuck in ExStart since about 23:48. (3) Probes from host16 (bal) to host2 had loss between about 23:44 and 23:50, since recovered; not investigated.",
+ "recommended_actions": [
+  "On aaa-1, set MTU 1476 on gre1, gre3, gre11 and gre12 (e.g. 'ip link set dev gre1 mtu 1476') to match the peers",
+  "Find where tunnel MTU 1400 comes from in aaa-1's boot or tunnel provisioning scripts and fix it persistently, so the next reboot does not bring it back",
+  "Verify OSPF reaches Full to hq-1 and aab-1, that hq-1 has a route to 172.16.2.0/24, and that host1 to host2 pings succeed",
+  "Interim workaround if the MTU cannot be fixed at once: fail over VRRP to aaa-2 (tunnel MTU 1476) and confirm its adjacencies form",
+  "Avoid relying on 'ip ospf mtu-ignore' as a permanent fix",
+  "Open a separate ticket with the ISP for the flapping hq-2 line LINE-0021",
+  "Open a separate ticket for the MTU mismatch on bai-1 gre93 towards baj-1"
+ ],
+ "confidence": 0.95,
+ "submitted_at": 1796344548.2730937,
+ "tool_calls_before": 41,
+ "profile": []
+}

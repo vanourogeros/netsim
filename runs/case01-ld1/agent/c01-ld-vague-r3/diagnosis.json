@@ -1,0 +1,38 @@
+{
+ "status": "ongoing",
+ "causes": [
+  {
+   "device": "aaa-1",
+   "category": "mtu_mismatch",
+   "description": "Since aaa-1 came back (about 00:01:36), its GRE tunnels gre1, gre3, gre11 and gre12 have MTU 1400, while peers use 1476. OSPF to hq-1 (gre1) and aab-1 (gre11) is stuck in ExStart with explicit MTU mismatch logs; hq-1 sits in Exchange. aaa-1 is VRRP master with no OSPF routes to other sites, so site aaa (172.16.2.0/24) is cut off."
+  },
+  {
+   "device": "aaa-1",
+   "category": "device_reboot_or_power",
+   "description": "aaa-1 stopped reporting after 00:01:11 and returned about 00:01:36 with all FRR and keepalived daemons freshly started and interfaces brought up again. This started the outage, and hq-1 expired the adjacency at 00:01:22. The trigger of the restart is not visible in logs."
+  },
+  {
+   "device": "aaa-2",
+   "category": "device_reboot_or_power",
+   "description": "The standby aaa-2 restarted in the same window (no samples after 00:01:16, daemons started 00:01:46), so it could not cover for aaa-1. It is back as VRRP backup; having no OSPF neighbours is the same as before the restart."
+  },
+  {
+   "device": "bai-1",
+   "category": "mtu_mismatch",
+   "description": "Separate, older fault: gre93 to baj-1 has MTU 1400 against 1476, and OSPF has been stuck in ExStart since 23:48:07 (adjacency was cleared, KillNbr, then failed to re-form). Probes host13 to host14 still get through over a longer path (RTT about 9 ms before, about 13 ms now), so this is mainly lost redundancy and added latency."
+  }
+ ],
+ "summary": "Site aaa has been unreachable to and from all other sites since about 00:01:15 UTC and still is at 00:02:36. Probes host2 to all 15 other hosts show 100% loss in the latest buckets, and other sites to host2 fail too. Both aaa gateways restarted at about the same time. aaa-1 returned as VRRP master with tunnel MTU 1400, so OSPF cannot get past ExStart/Exchange. The observation window after the restart is only about 1 minute, but the MTU mismatch is explicit and will not clear on its own. Adjacencies were Full before the restart; when or how the MTU 1400 setting was introduced is not shown by telemetry.\n\nAlso found: (1) bai-1 gre93 to baj-1 has the same kind of MTU mismatch since 23:48, currently routed around. (2) hq-2 line LINE-0021 has been flapping repeatedly (about every 1 minute, 5-15 s drops) throughout the window checked; hq-2 is the secondary hub and I saw no customer impact from it. (3) host16 (site bal) lost connectivity from about 23:44 to 23:48:40 and recovered; I did not determine the cause. (4) The ticket's 'since a while' could partly refer to that earlier event, but the only major outage present now is site aaa.",
+ "recommended_actions": [
+  "On aaa-1, restore MTU 1476 on gre1, gre3, gre11 and gre12 to match peers, then confirm OSPF reaches Full with hq-1 and aab-1 and that host2 probes recover.",
+  "Find where MTU 1400 comes from on aaa-1 (boot or provisioning scripts, recent change) and fix it persistently. Check aaa-2 stays at 1476.",
+  "Investigate why aaa-1 and aaa-2 restarted together (site power, hypervisor, maintenance or automation).",
+  "On bai-1, restore gre93 MTU to 1476 and confirm the adjacency with baj-1 returns to Full; check change history, since the customer says nothing was changed.",
+  "Raise a fault with the ISP for hq-2 LINE-0021 flapping.",
+  "Review the 23:44-23:49 loss of connectivity at site bal and confirm with the customer which locations and applications are affected."
+ ],
+ "confidence": 0.82,
+ "submitted_at": 1796344777.836537,
+ "tool_calls_before": 55,
+ "profile": []
+}

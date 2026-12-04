@@ -1,0 +1,42 @@
+{
+ "model": "sonnet",
+ "repeats": 3,
+ "budget_usd": 28,
+ "note": "haystack: vague ticket (no device named) on the short scaled run; long history (25 min) with decoys, specific vs vague ticket",
+ "cells": [
+  {
+   "name": "c01-sn-vague",
+   "case": "case01",
+   "run": "runs/case01-sn3",
+   "ticket": "vague"
+  },
+  {
+   "name": "c01-ld-specific",
+   "case": "case01",
+   "run": "runs/case01-ld1"
+  },
+  {
+   "name": "c01-ld-vague",
+   "case": "case01",
+   "run": "runs/case01-ld1",
+   "ticket": "vague"
+  },
+  {
+   "name": "c03-sn-vague",
+   "case": "case03",
+   "run": "runs/case03-sn2",
+   "ticket": "vague"
+  },
+  {
+   "name": "c03-ld-specific",
+   "case": "case03",
+   "run": "runs/case03-ld1"
+  },
+  {
+   "name": "c03-ld-vague",
+   "case": "case03",
+   "run": "runs/case03-ld1",
+   "ticket": "vague"
+  }
+ ]
+}
