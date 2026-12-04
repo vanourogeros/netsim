@@ -1,0 +1,2 @@
+{"session": "n1-vague-r3", "score": 1.0, "facts_stated": 4, "facts_total": 4, "pitfalls_committed": 0, "status_correct": true, "unrelated_blamed": []}
+   The answer correctly identifies the ongoing MTU 1400 fault on aaa-1 eth2 with large-packet loss into site aaa, notes healthy tunnels, OSPF and VRRP mastership, and keeps unrelated alerts as side findings.

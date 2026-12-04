@@ -1,0 +1,24 @@
+{
+ "status": "Still ongoing at 14:40:29 UTC. aaa-1 eth2 is still at MTU 1400 (live 'show interface') and eth2 was still counting rx drops in the last poll (14 at 14:40:27). Drops are small when no large transfer is running.",
+ "diagnosis": "MTU mismatch on the WAN interface of aaa-1, the active (VRRP master) gateway of site aaa (LAN 172.16.2.0/24). eth2 (LINE-0031, 198.18.3.2/30) runs with MTU 1400, while the inventory says 1500. The GRE tunnels over it are still at MTU 1476, so full-size tunnel packets (up to 1500 bytes on the wire) arriving from remote sites exceed what eth2 accepts and are lost. Small packets (pings, OSPF hellos, tunnel monitors, ACKs) still pass, so aaa-1's tunnels and monitoring look healthy. Large transfers toward site aaa hang or crawl, while other users see no problem.\n\nSince about 14:38:29 UTC: eth2 shows its last link-up at 14:38:29.44, and the age of the connected route 198.18.3.0/30 matches. The link flap itself is inferred to be when the MTU changed. I found no log naming who or what changed it.\n\nEvidence:\n- aaa-1 eth2 rx_dropped is 0 before about 14:38:52 and non-zero in most polls afterwards, with 1779 and 1246 at 14:39:47 and 14:39:52. These coincide with a large UDP transfer from 172.16.28.10 (bax) to 172.16.2.10 at 14:39:42-49 (about 30 sampled 1476-byte packets at 1:100).\n- TCP transfers into aaa stall after the first full-size packet: 172.16.8.10 -> 172.16.2.10 (port 20012, one 1500-byte sample, 14:38:51) and 172.16.25.10 -> 172.16.2.10 (port 20018, one 1476-byte sample, 14:39:21).\n- Transfers sent from aaa carried 1476-byte packets before the change (14:38:26-28) and 1376-byte packets (1400 minus 24 bytes of GRE) afterwards (14:39:03 onward), and they keep flowing.\n- hq-1 eth2 is at 1500 for comparison. aaa-1's OSPF routes to the other LANs are present and its tunnels are up.",
+ "recommended_actions": [
+  "Restore MTU 1500 on aaa-1 eth2 (LINE-0031) to match the inventory, and check the persistent interface configuration so it does not revert to 1400 after a reload or link event.",
+  "Find out what changed the interface around 14:38:29 UTC (change records, automation, shell history). If the ISP really requires 1400 on this line, instead lower the MTU of all tunnels over it to 1376 or less on both ends, clamp TCP MSS, and update the inventory.",
+  "Before or instead of the fix, consider failing site aaa over to aaa-2, but only after verifying that its WAN MTU is 1500 and its tunnels are healthy (not checked here).",
+  "Verify with a large DF-bit ping and a bulk TCP transfer from a remote site into 172.16.2.0/24, and confirm that eth2 rx_dropped stops rising.",
+  "Add monitoring for interface MTU drift against inventory and a full-size-packet tunnel probe.",
+  "Open a separate follow-up for the tunnels showing 100% loss (see other findings)."
+ ],
+ "other_findings": "Not shown to cause this ticket:\n(1) Several tunnels are at 100% or high loss, with alerts open from about 14:39:31 (hq-2 gre7 shows 100% loss from 14:38:02). Examples: hq-2 to aab-1, aac-1 (t16), bac-1, bae-2, bah-1, bam-1, bau-2, and bak-2 (66.7%); hq-1 to aac-1 (t15), bab-2, bai-2, baq-2; aab-1 to bak-2, bam-2, ban-2, bas-2. Many involve standby gateways. No aaa-1 tunnel is down. Cause not investigated; worth its own ticket because it reduces redundancy.\n(2) bag-2 line LINE-0201 has repeated short probe losses, with its tunnels flapping briefly (bag-2 is a standby). Tunnel-down alerts also opened for baj-2 at 14:40:07.\n(3) FRR and keepalived restarted on the hq/aa*/ba* gateways around 14:37:30-14:37:45, followed by the VRRP master alerts at 14:38. These precede the MTU change.\n(4) hq-2 and the other standby gateways show no OSPF neighbours. hq-2's tunnel interfaces are configured passive, which appears to be the standby design.\n(5) Unrelated estate alerts, e.g. eue-1 ISP outage on eth2.",
+ "confidence": 0.93,
+ "submitted_at": 1796395916.501119,
+ "tool_calls_before": 49,
+ "profile": [
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

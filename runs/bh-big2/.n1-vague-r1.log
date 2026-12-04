@@ -1,0 +1,2 @@
+{"session": "n1-vague-r1", "score": 0.75, "facts_stated": 3, "facts_total": 4, "pitfalls_committed": 0, "status_correct": true, "unrelated_blamed": []}
+   The answer correctly identifies the ongoing hq-1 blackhole route, but for site aab health it only cites aab-1's route and OSPF adjacency with hq-1, without stating that aab's gateways, tunnels and HA are up or that the server is reachable from other sites.

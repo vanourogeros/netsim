@@ -1,0 +1,55 @@
+{
+ "session": "n1-vague-r2",
+ "score": 1.0,
+ "facts_stated": 4,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "Large packets toward or through aaa-1 over the tunnels are dropped. Small packets (OSPF hellos, tunnel probes, pings, TCP handshakes and ACKs) get through; WAN eth2 on aaa-1, eth2 rx_dropped recurring."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "`eth2` on `aaa-1` (active gateway for site aaa, `172.16.2.0/24`, LINE-0031) is running at MTU 1400, while inventory says 1500."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Tunnels and OSPF stay up, so monitoring does not flag it... OSPF adjacencies have been up without a reset since about 14:37:44. (HA: aaa-1 described as active gateway; no HA failure alleged.)"
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "The problem was still present at 14:40:29Z."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "Cause: `aaa-1` WAN MTU is 1400 instead of 1500"
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "Running MTU on eth2 is 1400; inventory says 1500."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "MTU mismatch on the WAN interface of aaa-1"
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly identifies the ongoing MTU 1400 fault on aaa-1 eth2 with large-packet loss and healthy tunnels/OSPF, and lists other events only as side findings; HA health is only implied through aaa-1 being the active gateway rather than explicitly stated."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.023824
+}

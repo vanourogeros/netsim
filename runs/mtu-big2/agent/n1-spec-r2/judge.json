@@ -1,0 +1,55 @@
+{
+ "session": "n1-spec-r2",
+ "score": 1.0,
+ "facts_stated": 4,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "full-size packets from HQ and other sites arrive as 1500 bytes and are dropped at aaa-1. Small packets still get through"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "aaa-1 `eth2` (LINE-0031) is running at MTU 1400, but inventory says 1500."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Ping and OSPF adjacencies are fine because their packets are small... aaa-1 (VRRP master since 14:37:43)... tunnel-down alerts ... do not explain this symptom"
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "the MTU was still 1400 at 14:40:29Z, so I consider the problem still present."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": ""
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly identifies the ongoing MTU 1400 black hole on aaa-1 eth2, notes that OSPF is healthy and aaa-1 is VRRP master (HA health is conveyed only briefly, with a side caveat about aaa-2 lacking OSPF neighbours), and blames no unrelated items."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.02657
+}

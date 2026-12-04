@@ -81,9 +81,9 @@ class HybridRun(Run):
         if not self._virtual(device):
             return super().get_device_interfaces(device)
         d = self.estate.devices[device]
-        out = [{"interface": "eth1", "kind": "lan", "ip": d["lan"].replace(".0/24", f".{d['inst'] + 1}/24")}]
-        out += [{"interface": f"eth{l + 1}", "kind": "wan", "peer_device": "ISP"} for l in range(1, d["lines"] + 1)]
-        out += [{"interface": t["iface"], "kind": "tunnel", "peer_device": t["remote_host"],
+        out = [{"interface": "eth1", "kind": "lan", "mtu": 1500, "ip": d["lan"].replace(".0/24", f".{d['inst'] + 1}/24")}]
+        out += [{"interface": f"eth{l + 1}", "kind": "wan", "mtu": 1500, "peer_device": "ISP"} for l in range(1, d["lines"] + 1)]
+        out += [{"interface": t["iface"], "kind": "tunnel", "mtu": 1476, "peer_device": t["remote_host"],
                  "tunnel_id": t["tunnel"], "partition": t["partition"],
                  "ospf_cost": 100 if "primary" in t["partition"] else 200} for t in self.estate.tunnels[device]]
         return {"device": device, "interfaces": out}

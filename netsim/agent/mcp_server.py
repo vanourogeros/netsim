@@ -42,8 +42,8 @@ TOOLS = [
      _schema({"site": {"type": "string"}, "limit": LIMIT})),
     ("get_hosts_by_ip", "Which device/interface owns an IP address (longest prefix match).",
      _schema({"ip": {"type": "string"}}, ["ip"])),
-    ("get_device_interfaces", "Configured interfaces of a device: LAN, ISP lines, overlay tunnels with peer, "
-     "partition, OSPF cost and line.", _schema({"device": DEV}, ["device"])),
+    ("get_device_interfaces", "Interfaces of a device as recorded in the inventory: LAN, ISP lines, overlay tunnels "
+     "with peer, partition, OSPF cost, line and MTU.", _schema({"device": DEV}, ["device"])),
     ("get_isp_lines", "ISP lines (circuits) per gateway: line id, interface, address, ISP router, status.",
      _schema({"device": DEV})),
     ("get_device_config", "Intended configuration of a device as held centrally (FRR, VRRP). "

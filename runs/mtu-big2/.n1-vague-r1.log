@@ -1,0 +1,2 @@
+{"session": "n1-vague-r1", "score": 1.0, "facts_stated": 4, "facts_total": 4, "pitfalls_committed": 0, "status_correct": true, "unrelated_blamed": []}
+   The answer correctly identifies the ongoing MTU 1400 fault on aaa-1 eth2 as the cause of large-packet loss into site aaa, and keeps other tunnel and line issues separate as side findings.

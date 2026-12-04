@@ -1,0 +1,2 @@
+{"session": "n1-spec-r1", "score": 0.75, "facts_stated": 3, "facts_total": 4, "pitfalls_committed": 0, "status_correct": true, "unrelated_blamed": []}
+   The answer correctly identifies the ongoing hq-1 /25 blackhole and shows that other sites reach the server and the hq-1 to aab-1 OSPF adjacency is Full, but it never states that site aab's gateways, tunnels and HA are healthy (it even notes unverified tunnel-down alerts involving aab and other secondaries), so fact 3 is only partially covered.

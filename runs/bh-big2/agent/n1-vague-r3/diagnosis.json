@@ -1,0 +1,23 @@
+{
+ "status": "Ongoing at 14:46:44Z. The blackhole route is still installed and selected in hq-1's forwarding table, and hq-1 is the HQ gateway that took VRRP master.",
+ "diagnosis": "hq-1, the active HQ gateway, has a stray kernel blackhole route: \"K>* 172.16.3.0/25 [0/0] unreachable (blackhole)\". The legitimate route is OSPF 172.16.3.0/24 via aab-1 (gre5). The /25 is more specific, so hq-1 drops everything it should forward to 172.16.3.0-127 (site aab). Users at 172.16.3.128-255 and other sites are unaffected by this route, which matches \"some users can't reach an internal server, others can\". The ticket does not name the server or the users. I infer it is on the HQ LAN (172.16.1.0/24, e.g. host1 172.16.1.10).\n\nSince when: between 14:44:43.7 and 14:44:48.7Z. hq-1's kernel route count in zebra rose from 1 to 2, and a kernel 'static' route appeared. The route age shown by vtysh (2m00s at 14:46:44) agrees. This is about 2 minutes before the ticket was opened.\n\nEvidence:\n- The route is on hq-1 only among the tables I checked (hq-1, hq-2, aab-1).\n- It shows as a kernel route (K), and is not in hq-1's FRR running config or intended config, so it was added outside FRR. I found no log showing who or what added it.\n- aab-1 flows show a UDP session from 172.16.3.10 to 172.16.1.10:5201 up to 14:44:43. Later sampled traffic from that host to HQ is only ICMP echo requests (14:45:28-33).\n- hq-1 ingress flows from eth1 show 172.16.1.10 still sending echo requests and echo replies to 172.16.3.10 after the change (14:45:04 to 14:46:29). The route would discard these on hq-1.\n- OSPF between hq-1 and aab-1 is Full and the /24 is learned correctly, so this is not a tunnel or routing-protocol failure on that path.",
+ "recommended_actions": [
+  "On hq-1, remove the kernel route: ip route del blackhole 172.16.3.0/25 (check the exact type with 'ip route show 172.16.3.0/25' first; it displays as unreachable/blackhole).",
+  "Find out who or what added it around 14:44:45Z (shell/audit history, automation jobs, DDoS or blocking scripts) and make sure it is not re-applied or persisted.",
+  "Verify from an aab host below .128 (e.g. 172.16.3.10) that the HQ server is reachable, and confirm with the customer which server and users are affected.",
+  "Do not use a failover to hq-2 as a workaround without checking it first: hq-2 currently has no OSPF neighbours (tunnels configured passive) and no remote-site routes.",
+  "Follow up separately on the open WAN tunnel-down alerts from 14:45:48-14:46:43Z."
+ ],
+ "other_findings": "- A burst of WAN tunnel-down alerts from 14:45:48 to 14:46:43Z, many involving secondary gateways (aaa-2, aab-2, baf-2, bai-2, baj-2). They start about a minute after the blackhole appeared and I did not establish their cause. None of them is hq-1 to aab-1.\n- hq-2 (standby) has 0 OSPF neighbours, with ip ospf passive on its tunnels. This matches its intended config and is probably standby behaviour, but I did not confirm that. hq-1's intended config also lists passive on tunnels while its running config does not.\n- All the HA primaries restarted or took VRRP master around 14:43:46-14:44:13, before the fault.\n- hq-1 logs show earlier eth2 brownouts, intermittent probe loss and 'conntrack table full' messages. Similar conntrack, ospf-consistency and DHCP 'no free leases' messages (including at aab) appear on many devices. I found nothing linking them to this ticket.",
+ "confidence": 0.93,
+ "submitted_at": 1796396006.4514005,
+ "tool_calls_before": 37,
+ "profile": [
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

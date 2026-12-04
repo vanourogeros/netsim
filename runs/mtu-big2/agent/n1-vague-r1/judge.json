@@ -1,0 +1,55 @@
+{
+ "session": "n1-vague-r1",
+ "score": 1.0,
+ "facts_stated": 4,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "full-size packets coming into site aaa get dropped. Pings, OSPF and tunnel monitoring use small packets, so everything looks healthy while large transfers hang."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "the WAN interface on `aaa-1` (eth2, LINE-0031) is running at **MTU 1400**, but the inventory says 1500."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "aaa-1's OSPF routes to the other LANs are present and its tunnels are up. / `aaa-1` is the active gateway for site aaa ... no `aaa-1` tunnel is down."
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "The problem is **still ongoing** as of 14:40:29 UTC"
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": ""
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly identifies the ongoing MTU 1400 fault on aaa-1 eth2 as the cause of large-packet loss into site aaa, and keeps other tunnel and line issues separate as side findings."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.024908000000000003
+}

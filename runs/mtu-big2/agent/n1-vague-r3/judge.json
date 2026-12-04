@@ -1,0 +1,55 @@
+{
+ "session": "n1-vague-r3",
+ "score": 1.0,
+ "facts_stated": 4,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "full-size encapsulated packets (up to 1500 bytes) arriving at aaa-1 are dropped. Small packets (pings, OSPF, tunnel probes, TCP handshakes, ACKs) still pass"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "`aaa-1` WAN interface `eth2` is running at MTU 1400, but it should be 1500 ... Running 'show interface' shows eth2 at MTU 1400, but the inventory says 1500"
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "tunnels and OSPF look healthy (aaa-1 has 26 neighbors, and its tunnels to primary peers show 0% loss) ... aaa-1 (VRRP master for site aaa)"
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "The fault is still present as of 14:40:29 UTC"
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": ""
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly identifies the ongoing MTU 1400 fault on aaa-1 eth2 with large-packet loss into site aaa, notes healthy tunnels, OSPF and VRRP mastership, and keeps unrelated alerts as side findings."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.024782000000000002
+}

@@ -1,0 +1,2 @@
+{"session": "n1-vague-r2", "score": 1.0, "facts_stated": 4, "facts_total": 4, "pitfalls_committed": 0, "status_correct": true, "unrelated_blamed": []}
+   The answer correctly identifies the ongoing MTU 1400 fault on aaa-1 eth2 with large-packet loss and healthy tunnels/OSPF, and lists other events only as side findings; HA health is only implied through aaa-1 being the active gateway rather than explicitly stated.

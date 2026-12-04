@@ -256,6 +256,7 @@ class Run:
         out = []
         for ifn, i in n["interfaces"].items():
             d = {"interface": ifn, "kind": i["kind"], "ip": i.get("ip"),
+                 "mtu": 1476 if i["kind"] == "tunnel" else self.topo.get("mtu", 1500),   # as recorded, not as running
                  "peer_device": i["peer"] if self.topo["nodes"][i["peer"]]["role"] != "isp" else "ISP",
                  "peer_interface": i["peer_if"] if self.topo["nodes"][i["peer"]]["role"] != "isp" else None}
             for k in ("tunnel_id", "partition", "cost", "line_id"):

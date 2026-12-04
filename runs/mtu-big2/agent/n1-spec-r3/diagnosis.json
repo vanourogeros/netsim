@@ -1,0 +1,23 @@
+{
+ "status": "ONGOING at 14:40:29Z. aaa-1, the gateway that is VRRP master for site aaa (since 14:37:43), still has WAN eth2 at MTU 1400 (read live), and eth2 rx_dropped was still incrementing in the latest polls (4-29 per 5 s interval up to 14:40:27).",
+ "diagnosis": "Root cause: MTU mismatch on the WAN interface of aaa-1. eth2 (LINE-0031, 198.18.3.2/30) is running at MTU 1400, while the inventory says 1500. aaa-2 eth2 and hq-1 eth2 are 1500, and the GRE tunnels on aaa-1 are still 1476, which needs about 1500 on the underlay.\n\nEffect: full-size encapsulated packets from HQ and other sites toward aaa (outer size above 1400, roughly inner size above 1376) are dropped on arrival at aaa-1 eth2. This is an MTU black hole: the sender side is not told to reduce packet size, so TCP bulk transfers stall. Ping and small packets pass. Uploads from aaa work, consistent with aaa-1 knowing its own smaller egress MTU.\n\nEvidence:\n(1) Live 'show interface' on aaa-1: eth2 mtu 1400.\n(2) aaa-1 eth2 rx_dropped is zero up to the 14:38:52 poll, then non-zero from 14:38:57, with bursts of 1779 (14:39:47) and 1246 (14:39:52) and no rx_errors.\n(3) Those bursts match a UDP stream from 172.16.28.10 (bax) to 172.16.2.10:5201 at 14:39:42-49: 30 sampled packets of 1476 bytes at 1:100, about 3000 packets. eth1 transmit toward the LAN stayed at baseline in the 14:39:52 poll.\n(4) TCP flows into aaa from bad (14:38:51, 1500 bytes) and bau (14:39:21, 1476 bytes) show only a single sampled large packet, which is compatible with a stall but weak on its own given sampling.\n(5) Uploads from aaa ran at up to about 21 Mbps (14:39:12 and 14:39:42).\n(6) OSPF adjacencies on aaa-1 are full and the three line probes are up, so this is not a routing or line-down fault.\n\nSince when: about 14:38:30-14:38:57Z, based on the first drops and the first suspect inbound flow. No log entry records the MTU change, so the exact time, and who or what made it, is unknown.",
+ "recommended_actions": [
+  "Set aaa-1 eth2 MTU back to 1500 (e.g. 'ip link set dev eth2 mtu 1500') and correct it in whatever persistent or provisioning config sets it so it survives a restart.",
+  "Verify afterwards: large don't-fragment pings from HQ to 172.16.2.10 (1476-byte IP packet) succeed, a download or file copy from HQ into aaa completes, and aaa-1 eth2 rx_dropped stops rising.",
+  "If the fix is delayed, consider a controlled VRRP failover to aaa-2, whose eth2 is at 1500. First confirm aaa-2 brings up its OSPF adjacencies as master, and check its line: it has logged brownouts on eth2.",
+  "If LINE-0031 genuinely only supports 1400 (provider change), lower the tunnel MTU to 1376 and clamp TCP MSS on both ends instead; confirm with the ISP.",
+  "Find out who or what changed the MTU (change records, shell/audit history on aaa-1) and add monitoring that compares interface MTU with the inventory."
+ ],
+ "other_findings": "These are not judged to be the cause of this ticket:\n- Many 'WAN tunnel down' alerts opened between 14:39:32 and 14:40:07 across hq, aab, aaa and other sites, including aaa tunnels t124/t126 to bag-2 and t134/t136 to baj-2. They are open and need separate follow-up.\n- aaa-2 logs eth2 brownouts (loss 5-8%, rtt up to 604 ms) around 14:35-14:37, and aaa-1 logged a 4% loss brownout at 14:22:57.\n- aaa-1 logs show occasional 'nf_conntrack table full' (also on aaa-2), /var/log at 81-88%, NTP and clock-skew warnings, and DHCP 'no free leases' messages.\n- Both aaa gateways restarted their routing and VRRP services around 14:37:15-14:37:45, with aaa-1 becoming master. The drops start after that.\n- aaa-2 has no OSPF neighbours and all its interfaces show as passive, presumably normal for the backup node, but worth confirming before relying on failover.\n- ISP outage on eue-1 eth2 is open.",
+ "confidence": 0.95,
+ "submitted_at": 1796395867.2324395,
+ "tool_calls_before": 39,
+ "profile": [
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

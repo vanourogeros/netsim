@@ -23,6 +23,10 @@ def schedule(sc, hosts, seed):
     while True:
         t += rng.expovariate(cfg["arrival_rate_per_s"])
         src, dst = rng.sample(hosts, 2)
+        focus = cfg.get("focus")          # {"host": "host2", "share": 0.3}: users of one site are busy
+        if focus and focus["host"] in hosts and rng.random() < focus["share"]:
+            other = rng.choice([h for h in hosts if h != focus["host"]])
+            src, dst = (other, focus["host"]) if rng.random() < 0.6 else (focus["host"], other)
         proto = "udp" if rng.random() < cfg["udp_fraction"] else "tcp"
         dur = rng.expovariate(1 / cfg["mean_duration_s"])
         dur = round(min(max(dur, cfg["min_duration_s"]), cfg["max_duration_s"]))

@@ -1,0 +1,55 @@
+{
+ "session": "n1-spec-r3",
+ "score": 0.75,
+ "facts_stated": 3,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "full-size encapsulated packets from HQ and other sites toward aaa (outer size above 1400...) are dropped on arrival at aaa-1 eth2... Ping and small packets pass."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "eth2 on aaa-1 (LINE-0031)... is running at MTU 1400, but the inventory says 1500."
+   },
+   {
+    "fact": 3,
+    "stated": false,
+    "quote": "OSPF neighbours on aaa-1 are up and its line probes answer, so this isn't a routing or line-down fault."
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "The problem is still ongoing as of 14:40:29Z."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": ""
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly identifies the ongoing MTU fault on aaa-1 eth2 and rules out routing and line-down faults via OSPF and probes, but never states that site aaa's tunnels and HA are up or healthy, and instead lists open aaa tunnel-down alerts as a separate follow-up."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.025424000000000002
+}

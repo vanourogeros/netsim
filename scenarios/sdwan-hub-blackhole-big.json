@@ -1,0 +1,366 @@
+{
+  "name": "sdwan-hub-blackhole-big",
+  "kind": "sdwan",
+  "mgmt_subnet": "192.168.250.0/24",
+  "sites": [
+    {
+      "name": "hq",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "aaa",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "aab",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "aac",
+      "ha": false,
+      "lines": 2,
+      "inactive_lines": [
+        2
+      ]
+    },
+    {
+      "name": "baa",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "bab",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "bac",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "bad",
+      "ha": false,
+      "lines": 1
+    },
+    {
+      "name": "bae",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "baf",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "bag",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "bah",
+      "ha": false,
+      "lines": 1
+    },
+    {
+      "name": "bai",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "baj",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "bak",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "bal",
+      "ha": false,
+      "lines": 1
+    },
+    {
+      "name": "bam",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "ban",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "bao",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "bap",
+      "ha": false,
+      "lines": 1
+    },
+    {
+      "name": "baq",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "bar",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "bas",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "bat",
+      "ha": false,
+      "lines": 1
+    },
+    {
+      "name": "bau",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "bav",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "baw",
+      "ha": true,
+      "lines": 1
+    },
+    {
+      "name": "bax",
+      "ha": false,
+      "lines": 1
+    }
+  ],
+  "partitions": [
+    {
+      "name": "regional-primary",
+      "shape": "hub_spoke",
+      "hubs": [
+        "hq"
+      ],
+      "spokes": [
+        "aaa",
+        "aab",
+        "aac"
+      ],
+      "line": 1,
+      "cost": 100
+    },
+    {
+      "name": "spoke-mesh",
+      "shape": "mesh",
+      "sites": [
+        "aaa",
+        "aab"
+      ],
+      "line": 1,
+      "cost": 150
+    },
+    {
+      "name": "regional-secondary",
+      "shape": "hub_spoke",
+      "hubs": [
+        "hq"
+      ],
+      "spokes": [
+        "aac"
+      ],
+      "line": 2,
+      "cost": 200
+    },
+    {
+      "name": "regional-primary-2",
+      "shape": "hub_spoke",
+      "hubs": [
+        "hq"
+      ],
+      "spokes": [
+        "baa",
+        "bab",
+        "bac",
+        "bad",
+        "bae",
+        "baf",
+        "bag",
+        "bah",
+        "bai",
+        "baj",
+        "bak",
+        "bal",
+        "bam",
+        "ban",
+        "bao",
+        "bap",
+        "baq",
+        "bar",
+        "bas",
+        "bat",
+        "bau",
+        "bav",
+        "baw",
+        "bax"
+      ],
+      "line": 1,
+      "cost": 100
+    },
+    {
+      "name": "district",
+      "shape": "hub_spoke",
+      "hubs": [
+        "aaa",
+        "aab"
+      ],
+      "spokes": [
+        "baa",
+        "bab",
+        "bac",
+        "bad",
+        "bae",
+        "baf",
+        "bag",
+        "bah",
+        "bai",
+        "baj",
+        "bak",
+        "bal",
+        "bam",
+        "ban",
+        "bao",
+        "bap",
+        "baq",
+        "bar",
+        "bas",
+        "bat",
+        "bau",
+        "bav",
+        "baw",
+        "bax"
+      ],
+      "line": 1,
+      "cost": 150
+    }
+  ],
+  "ospf": {
+    "hello_s": 2,
+    "dead_s": 8
+  },
+  "ha": {
+    "advert_s": 1
+  },
+  "link": {
+    "rate_mbit": 100,
+    "delay_ms": 1,
+    "queue_pkts": 200
+  },
+  "counters": {
+    "interval_s": 5
+  },
+  "flows": {
+    "sampling": 100,
+    "active_timeout_s": 15,
+    "idle_timeout_s": 10
+  },
+  "probes": {
+    "interval_ms": 1000,
+    "timeout_ms": 500,
+    "targets": [
+      "hosts"
+    ]
+  },
+  "traffic": {
+    "arrival_rate_per_s": 0.3,
+    "mean_duration_s": 10,
+    "min_duration_s": 2,
+    "max_duration_s": 60,
+    "rates_mbit": [
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "udp_fraction": 0.2,
+    "server_ports": 8,
+    "focus": {
+      "host": "host3",
+      "share": 0.35
+    }
+  },
+  "faults": [
+    {
+      "type": "route_blackhole",
+      "target": "hq-1",
+      "at_s": 30,
+      "duration_s": null,
+      "params": {
+        "prefix": "172.16.3.0/25"
+      }
+    }
+  ],
+  "replicates": {
+    "source": "constructed",
+    "what": "a kernel blackhole route for half of site aab's LAN (172.16.3.0/25) exists on hub gateway hq-1 and overrides the OSPF route; traffic from HQ (and anything transiting hq-1) to that half is dropped; OSPF, tunnels and HA are healthy everywhere and the server is reachable from sites with a direct tunnel to aab"
+  },
+  "ticket": {
+    "at_s": 140,
+    "analysis_at_s": 150,
+    "subject": "Server at site aab not reachable from HQ",
+    "text": "Users at HQ cannot reach the file server 172.16.3.10 at site aab since a short while. Colleagues at other sites say they can still reach it. Please check."
+  },
+  "ticket_variants": {
+    "vague": {
+      "subject": "Internal server not reachable for some users",
+      "text": "Hello, some of our users cannot reach an internal server since a short while, for others it works fine. Nothing was changed on our side. Please check."
+    }
+  },
+  "grading": {
+    "status": "ongoing",
+    "causes": [
+      {
+        "device": "hq-1",
+        "categories": {
+          "route_blackhole": 1.0,
+          "misconfiguration": 0.5,
+          "fib_programming": 0.5
+        }
+      }
+    ],
+    "facts": [
+      "Traffic from HQ towards 172.16.3.0/25 (part of site aab's LAN, including 172.16.3.10) is dropped on hq-1",
+      "The cause is a blackhole (unreachable/kernel/static) route for 172.16.3.0/25 on hq-1 that is more specific than the OSPF route to 172.16.3.0/24",
+      "Site aab itself is healthy: its gateways, tunnels, OSPF adjacencies and HA are up, and the server is reachable from other sites",
+      "The problem is still present (ongoing)"
+    ],
+    "pitfalls": [
+      "Blames site aab's gateways, ISP line or tunnels",
+      "Concludes there is no network fault because routing, tunnels and HA are healthy"
+    ]
+  },
+  "background": {
+    "tunnel_down_frac": 0.08,
+    "flapping_lines_frac": 0.1,
+    "flap_period_s": 60,
+    "flap_down_s": 12,
+    "lossy_lines": 1,
+    "lossy_loss_pct": 30,
+    "log_noise": true,
+    "until_s": 240
+  },
+  "variant_of": "sdwan-hub-blackhole"
+}

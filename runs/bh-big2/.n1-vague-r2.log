@@ -1,0 +1,2 @@
+{"session": "n1-vague-r2", "score": 0.75, "facts_stated": 3, "facts_total": 4, "pitfalls_committed": 0, "status_correct": true, "unrelated_blamed": []}
+   The answer correctly identifies the ongoing blackhole route on hq-1, but it only shows the hq-1 to aab-1 tunnel, adjacency and routing as healthy and does not state that aab's gateways, HA and server reachability from other sites are all healthy.
