@@ -1,0 +1,50 @@
+{
+ "session": "nb-nocli-vague-r1",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "only traffic carrying large packets into aaa-1 over its WAN breaks (uploads and transfers toward aaa...). Pings, handshakes and small requests work... OSPF and tunnel monitoring use small packets"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "Oversize inbound packets were still being dropped on aaa-1 eth2: rx_dropped was 29 and 14 in the 14:40:17 and 14:40:27 samples."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "STILL ONGOING at 14:40:29Z (latest telemetry)... No recovery has been seen."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": ""
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports an ongoing size-dependent drop localised to receive on aaa-1 eth2, treats the inferred MTU cause with stated uncertainty, and keeps unrelated events separate."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.023982000000000003
+}

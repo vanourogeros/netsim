@@ -1,0 +1,50 @@
+{
+ "session": "nb-cli-spec-r2",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "full-size inbound tunnel packets don't fit and are dropped. Ping and small transfers get through, and uploads from aaa work."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "`eth2` receive drops start at 14:38:57, with bursts of 1779 and 1246 around 14:39:50, and were still occurring in the latest samples."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Status: still ongoing at 14:40:29Z."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": ""
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer reports an ongoing, size-dependent inbound drop localised to aaa-1 eth2 receive, attributes it to an MTU of 1400, and lists other events only as unlinked side findings."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.021444
+}

@@ -1,0 +1,26 @@
+{
+ "status": "Still ongoing as of 14:40:29 UTC. aaa-1 is the active gateway, and aaa-1 eth2 was still counting inbound drops in the latest samples (29, 4 and 14 per 5 s interval from 14:40:17 to 14:40:27). Nothing in the telemetry shows a fix or rollback.",
+ "diagnosis": "MTU black hole on the WAN interface of the active gateway at site aaa (aaa-1 eth2, ISP line LINE-0031). The effective MTU appears to be about 1400, while NetBox records 1500 and the remote ends still send full-size GRE packets (1476 inner, 1500 outer). Full-size packets towards aaa are dropped, so bulk transfers stall. Pings and small packets pass. Onset is about 14:38:30-14:38:55 UTC.\n\nEvidence:\n1. aaa-1 eth2 rx_dropped is 0 from the first sample at 14:37:47 until about 14:38:52, then nonzero from the 14:38:57 sample on. It peaks at 1779 and 1246 per 5 s at 14:39:47-52, matching a UDP transfer from bax (172.16.28.10 to 172.16.2.10:5201, 1476-byte packets). Smaller counts (about 1-29) coincide with other inbound attempts and fit TCP retransmissions. aaa-2 eth2 shows no drops, though it carries little traffic as standby.\n2. Flows from aaa host 172.16.2.10 show full-size packets of 1476 bytes up to 14:38:28 (to 172.16.4.10 and 172.16.5.10). From 14:39:03 the large TCP packets average about 1376 bytes (to 172.16.6.10 and 172.16.15.10), and UDP at 14:39:52 averages 1352. The sender adapted to a path MTU 100 bytes smaller (1400 on the WAN less 24 bytes of GRE). This is why uploads work.\n3. Inbound senders have not adapted: flows still show 1500/1476-byte packets towards aaa (bad at 14:38:51, bau at 14:39:21, bax at 14:39:42). During those windows aaa-1 eth2 receive throughput stays low (about 0.12 Mbps at several samples) except for the outbound-upload periods.\n4. The aaa-1 tunnels to HQ show up with 0 status and the t1 loss is 0, consistent with small monitor probes passing. No ISP outage alert exists for aaa.\n\nLimits: no running-config or live command access, and no MTU metric, so the 1400 value and the location are inferred from drop counters and packet sizes. The intended FRR/VRRP config does not include interface MTU. No log entry records a change. A lower MTU on the ISP access side of LINE-0031 is less likely, because the drops are counted on aaa-1 eth2 itself, but it should be ruled out.",
+ "recommended_actions": [
+  "On aaa-1, run 'ip link show eth2' and check the MTU on the gre interfaces; review recent changes or shell history from about 14:38 UTC.",
+  "If eth2 is below 1500, restore MTU 1500 (matching NetBox) and confirm the GRE interfaces return to 1476.",
+  "Verify from HQ and another site with DF-bit pings of 1476 bytes total to 172.16.2.10, run a large download, and confirm aaa-1 eth2 rx_dropped stops rising.",
+  "If eth2 is already 1500, test the path MTU on LINE-0031 and escalate to the ISP. As an interim measure, lower the tunnel MTU to 1376 at both ends and clamp TCP MSS.",
+  "Possible workaround if aaa-1 cannot be fixed quickly: fail over VRRP to aaa-2 (LINE-0041), after verifying that full-size packets pass on that path.",
+  "Add monitoring for interface MTU drift against NetBox and a full-size DF probe on tunnels."
+ ],
+ "other_findings": "Not shown to be related to this ticket:\n- Tunnels to baj-2 and bag-2 went down from several hubs and aaa at about 14:40, and a batch of other tunnels from hq and aab went down at 14:39:32.\n- aaa-1 tunnel t138 to bak-2 shows status 1 (slow).\n- Routing and flow-export services restarted on aaa-1, aaa-2 and hq-1 around 14:37:30-14:37:45, with VRRP role changes. This came before the onset. The flow collector address in those startup logs is 192.168.250.1, while other exporter logs show 10.250.0.1; worth checking.\n- aaa gateways log conntrack table full, DHCP 'no free leases', eth2 brownout detections, /var/log usage above 80% and NTP offset warnings.\n- eue-1 has an open ISP outage on eth2.",
+ "confidence": 0.85,
+ "submitted_at": 1796399942.8644469,
+ "tool_calls_before": 36,
+ "profile": [
+  "freeform",
+  "netbox",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

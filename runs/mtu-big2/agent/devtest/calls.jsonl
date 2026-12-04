@@ -1,1 +1,5 @@
 {"seq": 1, "ts": 1796397893.885, "tool": "query_interface_counters", "args": {"device": "aaa-1", "interface": "eth2", "start": "now-30s"}, "error": null, "result_chars": 1263, "truncated": false}
+{"seq": 1, "ts": 1796399227.796, "tool": "netbox_get", "args": {"path": "/api/dcim/devices/", "params": {"site": "aaa"}}, "error": null, "result_chars": 1116, "truncated": false}
+{"seq": 1, "ts": 1796399859.869, "tool": "netbox_get", "args": {"path": "/api/dcim/interfaces/", "params": {"device": "aaa-1", "name": "eth2"}}, "error": null, "result_chars": 164, "truncated": false}
+{"seq": 1, "ts": 1796399860.08, "tool": "netbox_get", "args": {"path": "/api/ipam/ip-addresses/", "params": {"address": "172.16.2.10"}}, "error": null, "result_chars": 179, "truncated": false}
+{"seq": 1, "ts": 1796399874.286, "tool": "netbox_get", "args": {"path": "/api/ipam/ip-addresses/", "params": {"address": "172.16.2.10"}}, "error": null, "result_chars": 210, "truncated": false}

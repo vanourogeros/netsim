@@ -1,0 +1,50 @@
+{
+ "session": "nb-cli-vague-r1",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "Small packets, OSPF hellos, pings and tunnel probes get through, so tunnels and neighbours look healthy, while large transfers towards site aaa hang."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "eth2 runs with MTU 1400... encapsulated packets larger than 1400 bytes... arriving from the WAN are dropped. aaa-1 eth2 rx_dropped was 0 in the samples up to 14:38:52... It is non-zero from 14:38:57 in most intervals"
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Still present as of 14:40:29Z. aaa-1 eth2 is running with MTU 1400 right now, and its inbound drops continued through the latest samples."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "aaa tunnel monitors show no comparable loss, so monitoring does not catch this."
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "'show interface' on aaa-1: eth2 mtu 1400. NetBox: mtu 1500."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "MTU mismatch on the WAN interface of hub gateway aaa-1"
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports an ongoing, size-dependent drop localised to receive on aaa-1 eth2, and keeps the unrelated tunnel and link issues as separate side findings."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.023586
+}

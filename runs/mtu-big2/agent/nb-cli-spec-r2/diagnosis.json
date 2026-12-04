@@ -1,0 +1,24 @@
+{
+ "status": "ONGOING as of 2026-12-04 14:40:29Z. aaa-1, the gateway carrying site aaa traffic (HQ routes 172.16.2.0/24 via gre1 to aaa-1), still runs its WAN interface eth2 at MTU 1400 (live 'show interface'). eth2 rx_dropped was still incrementing in the latest samples (14:40:12-14:40:27).",
+ "diagnosis": "MTU mismatch on aaa-1's WAN interface. aaa-1 eth2 (to ISP, LINE-0031) runs with MTU 1400. NetBox records 1500, and the peer gateway aaa-2 eth2 runs 1500. The GRE tunnels on aaa-1 and aaa-2 are MTU 1476, so a full-size tunnelled packet is about 1500 bytes on the WAN. Remote ends keep sending that size, and it does not fit aaa-1's 1400-byte WAN interface, so large inbound packets are dropped. This explains the symptoms: ping and other small packets pass, large downloads and copies towards aaa stall, and uploads from aaa work.\n\nEvidence:\n(1) Live interface state: aaa-1 eth2 mtu 1400, while its gre interfaces are 1476; aaa-2 eth2 is 1500; NetBox has 1500 for both eth2 interfaces.\n(2) aaa-1 eth2 counters: rx_dropped is 0 until 14:38:52, then nonzero in most samples from 14:38:57, with bursts of 1779 (14:39:47) and 1246 (14:39:52). No rx errors.\n(3) Flows: transfers from aaa to remote sites on port 5201 move many full-size packets, and eth2 tx reached about 21 Mbps. In the direction towards 172.16.2.10, only isolated full-size data packets were sampled (bad-1, 1500 B at 14:38:51; bau-1, 1476 B at 14:39:21), alongside small ICMP. This fits stalled transfers, although sampling is 1:100.\n(4) eth1 (LAN) is at 1500 with no drops.\n\nOnset: approximately 14:38:30-14:38:55Z. This is inferred: eth2 shows a last link-up event at 14:38:29.44 with no matching new link-down, and rx drops start by 14:38:57. No log entry or metric records the MTU change, so the exact time and who or what made it are unknown.\n\nLimits: no end-to-end DF ping or packet capture was possible. hq-side WAN interface MTUs were not checked. The intended FRR/VRRP config does not carry interface MTU, so NetBox is the reference.",
+ "recommended_actions": [
+  "Restore MTU 1500 on aaa-1 eth2 (e.g. 'ip link set dev eth2 mtu 1500') and make it persistent in the OS/interface provisioning.",
+  "Verify afterwards: DF-bit ping at full tunnel size (1476-byte IP packet) from HQ to a host at aaa, run a download from HQ to aaa, and confirm eth2 rx_dropped stops climbing.",
+  "Find out who or what changed the MTU around 14:38:30Z (change records, automation, shell history). If the ISP really requires 1400 on LINE-0031, lower the tunnel MTU on both ends of every aaa-1 tunnel (to 1376 or less), add TCP MSS clamping, and update NetBox instead.",
+  "If the fix is delayed, consider a controlled failover of site aaa to aaa-2 (eth2 MTU 1500). First confirm that aaa-2 would take over routing for 172.16.2.0/24, as it did not appear in hq-1's routing table.",
+  "Add monitoring that compares running interface MTU with NetBox and alerts on rising rx_dropped on WAN interfaces."
+ ],
+ "other_findings": "Not established as causes of this ticket:\n- Open tunnel-down alerts from aaa-1 and aaa-2 to bag-2 (about 14:40:02) and baj-2 (about 14:40:07). Many other sites, including HQ and aab, report the same peers down, so check bag-2 and baj-2 separately. Further tunnel-down alerts at 14:39:32 involve other peers.\n- FRR restarted on aaa-1 around 14:37:35, with VRRP role changes around 14:37:40. There are also earlier repeated VRRP state messages in the logs of both aaa gateways.\n- aaa-1 logs occasional 'nf_conntrack table full', /var/log at 81-88% usage, DHCP 'no free leases' on 172.16.0.0/24, intermittent linkmon probe loss and eth2 brownouts (14:17-14:23), and IKE retransmits.\n- eth2 had 222 tx queue drops in one sample at 14:37:52.\n- softflowd on aaa-1 logged different collector addresses (192.168.250.1 and 10.250.0.1) and a shutdown at 14:37:47.\n- Other open or ticketed ISP alerts elsewhere (e.g. eue-1).",
+ "confidence": 0.95,
+ "submitted_at": 1796400008.9345744,
+ "tool_calls_before": 30,
+ "profile": [
+  "freeform",
+  "netbox",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

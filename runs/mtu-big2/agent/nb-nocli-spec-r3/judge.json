@@ -1,0 +1,50 @@
+{
+ "session": "nb-nocli-spec-r3",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "Small packets and pings fit, so they pass. Large downloads and copies towards aaa stall as a PMTU black hole."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "Over the same two polls, aaa-1 eth2 rx_dropped rose by 1779 and 1246 (about 3025)... The loss is therefore at aaa-1 eth2 ingress."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "The problem is still ongoing at 14:40:29Z."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "NetBox (eth2 1500, gre 1476) is only the record."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "An ISP-side MTU reduction is less likely, because the drops are counted on aaa-1's own interface and its outbound packet size also shrank."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer states all three required facts, localises the size-dependent inbound drops to aaa-1 eth2, treats the MTU value as inferred, and keeps unrelated tunnel-down events as separate findings."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.023313999999999998
+}

@@ -27,6 +27,7 @@ class HybridRun(Run):
     def __init__(self, run_dir, now_s=None, profile=(), ticket=None, lie=None):
         est = next((p for p in profile if p.startswith("estate")), "estate")
         super().__init__(run_dir, now_s, [p for p in profile if not p.startswith("estate")], ticket, lie)
+        self.estate_sites = int(est.split(":")[1]) if ":" in est else 250
         n = int(est.split(":")[1]) if ":" in est else 250
         gt = json.load(open(f"{run_dir}/ground_truth.json"))
         self.estate = Estate(gt["seed"], n, {x.get("site") for x in self.topo["nodes"].values()},

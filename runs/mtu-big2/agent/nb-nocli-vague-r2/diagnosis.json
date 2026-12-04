@@ -1,0 +1,25 @@
+{
+ "status": "STILL ONGOING at 14:40:29Z. aaa-1 eth2 is still counting rx_dropped in the latest samples (29 at 14:40:17, 4 at 14:40:22, 14 at 14:40:27). Nothing in the telemetry shows a fix. Alerts and tunnel monitors do not flag it.",
+ "diagnosis": "MTU black hole on the WAN side of aaa-1 (active gateway of hub site aaa, LAN 172.16.2.0/24; interface eth2, ISP line LINE-0031), starting about 14:38:52-14:38:57Z. The effective MTU on that WAN interface or its access link appears to be about 1400, while NetBox records 1500 and the GRE tunnels 1476. Full-size encapsulated packets arriving at aaa-1 are silently dropped, so large transfers towards or through aaa-1 stall, while pings, small packets, OSPF and tunnel monitors keep working. That explains why only some applications and users are affected.\n\nEvidence:\n1) aaa-1 eth2 rx_dropped was 0 until 14:38:52, then appears from the 14:38:57 sample and recurs (about 1-29 per 5 s).\n2) bax -> aaa transfer at about 14:39:42-49: bax-1 gre183 (t183) transmitted 4.2 and 3.0 Mbps (about 357 and 258 pps), but aaa-1 gre183 received only about 0.003 Mbps. In the matching intervals aaa-1 eth2 rx_dropped jumped to 1779 and 1246, which matches the packet count.\n3) Flows into aaa from bad (14:38:51, 1500 B) and bau (14:39:21, 1476 B) show only a single sampled full-size data packet each. For bau, aaa-1 gre171 received essentially none of the traffic bau-1 sent, so these sessions appear to have stalled.\n4) In the outbound direction, hosts at aaa adapted. TCP from 172.16.2.10 to bab and bak used exactly 1376 B packets after 14:39:00 (1400 minus 24 B GRE), compared with 1476 B to baa and aac before the onset. aaa-1 gre105 and gre137 each logged 7 tx_errors as the first large transfer started (14:39:07 and 14:39:17), consistent with oversize packets followed by path MTU discovery. Those transfers then completed.\n\nLimits: I could not read the running MTU (no router command access, no MTU metric), so the 1400 value is inferred. I also cannot tell from telemetry whether it was set on aaa-1 eth2 itself or on the provider's side of that link. The ticket does not name the affected users or applications; the link to this fault rests on symptom and timing.",
+ "recommended_actions": [
+  "On aaa-1 run `ip link show eth2` and compare with the recorded MTU of 1500. If it is lower (about 1400 expected), restore 1500 and find out who or what changed it.",
+  "If aaa-1 eth2 already shows 1500, test with DF-bit pings of increasing size from remote gateways to the aaa-1 WAN address, and raise an MTU fault with the ISP for LINE-0031.",
+  "Interim workaround if it cannot be fixed at once: fail the aaa LAN over to aaa-2 after checking its WAN MTU and tunnel health (t136 to baj-2 is flapping), or lower the tunnel MTU to 1376 / clamp TCP MSS on tunnels towards aaa-1 in both directions.",
+  "Verify the fix: aaa-1 eth2 rx_dropped stops increasing, a large transfer from bax, bau or bad to 172.16.2.10 completes, and a DF ping with a 1476 B inner packet passes. Ask users to retry hung sessions.",
+  "Add monitoring for running-versus-recorded interface MTU and a full-size DF probe per tunnel, because the current small-packet tunnel monitor does not detect this."
+ ],
+ "other_findings": "Not judged to be the cause of this ticket:\n- The core and hub gateways restarted FRR and keepalived at about 14:37:30-40. The 14:38:07 VRRP MASTER alerts are from that start-up.\n- Several tunnels have been down since monitoring began after that restart, before this fault: hq-1 t15, t22, t46, t74; aab-1 t7, t222, t228, t232, t250; aab-2 t195, t234, t238, t248, t251, t257, t258, t265; aac-1 t15 and t16 (secondary line). They need a separate follow-up.\n- Tunnels to bag-2 and baj-2 flap about every 45 s, and tunnels to bak-2 show intermittent loss. These are the -2 (standby) units and explain the newest tunnel-down alerts.\n- hq-1 logs eth2 brownouts (intermittent loss and high RTT) from before the onset.\n- Fleet-wide log noise includes conntrack table full, DHCP no free leases, NTP and disk warnings, OSPF 'over-advertised route' messages, and unrelated ISP outages elsewhere.",
+ "confidence": 0.9,
+ "submitted_at": 1796399999.803533,
+ "tool_calls_before": 58,
+ "profile": [
+  "freeform",
+  "netbox",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

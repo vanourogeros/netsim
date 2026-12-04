@@ -1,0 +1,24 @@
+{
+ "status": "Still ongoing at 14:40:29Z. aaa-1 eth2 is still running at MTU 1400 and was still counting inbound drops in the latest polls (14:40:12-14:40:27).",
+ "diagnosis": "MTU fault on the WAN interface of aaa-1, the VRRP master of hub site aaa (LAN 172.16.2.0/24). aaa-1 eth2 (ISP line LINE-0031, 198.18.3.2) runs with MTU 1400, while NetBox records 1500. The GRE tunnels over it are still at MTU 1476, so remote ends send full-size tunnel packets of up to about 1500 bytes outer, and aaa-1 drops them on receipt. Small packets (OSPF hellos, tunnel monitor probes, pings, TCP handshakes) get through, so tunnels and neighbours can look healthy while bulk transfers into or through aaa-1 stall or crawl. Only traffic crossing aaa-1's WAN inbound with large packets is affected, which fits \"part of users\".\n\nEvidence:\n- 'show interface' on aaa-1: eth2 mtu 1400. NetBox interface record: mtu 1500. The intended FRR config contains no MTU override.\n- aaa-1 eth2 rx_dropped was zero until the 14:38:57 poll, then recurred (about 1-29 per 5 s), with bursts of 1779 and 1246 at 14:39:47 and 14:39:52. The hq-1, aab-1 and bag-2 eth2 samples I checked showed no rx_dropped.\n- Sampled flows toward 172.16.2.10 include isolated full-size TCP packets (e.g. 172.16.8.10 -> 172.16.2.10:5201, 1500 bytes at 14:38:51; 172.16.25.10 -> 172.16.2.10:5201, 1476 bytes at 14:39:21). This is consistent with stalling, but sampling is 1:100, so it is supporting evidence only.\n\nOnset: about 14:38:30-14:38:55Z. eth2 shows a last link-up event at 14:38:29, which may be the moment of the change (inference). The first drops appear at 14:38:57. I found no log line showing who or what changed the MTU.",
+ "recommended_actions": [
+  "Restore MTU 1500 on aaa-1 eth2 (e.g. 'ip link set eth2 mtu 1500' or via the device's managed interface config), and make sure it persists across reboot.",
+  "Verify afterwards: rx_dropped on aaa-1 eth2 stops increasing; DF-bit pings at full tunnel size (1476 bytes inner) from spoke LANs to 172.16.2.x succeed; the customer confirms the applications work.",
+  "If an immediate fix is not possible, consider failing the aaa VRRP master over to aaa-2, after confirming aaa-2's eth2 MTU and routing readiness (its OSPF/tunnel adjacencies differ as standby and I did not check its MTU).",
+  "Confirm with the ISP for LINE-0031 that the line still supports 1500, and check change and audit records for who altered the MTU around 14:38:30Z.",
+  "Add monitoring that compares running interface MTU with NetBox, and a large-packet (DF) probe on tunnels."
+ ],
+ "other_findings": "- bag-2 eth2 (standby) flaps down for about 10-15 s roughly every 45 s (14:38:31, 14:39:16, 14:40:01), dropping all its tunnels. Needs its own ticket with the ISP.\n- baj-2 raised tunnel-down alerts on all its tunnels at 14:40:07; I did not check its interface counters.\n- bak-2 shows intermittent 33-100% tunnel loss and continuous eth2 tx_queue_drops; its gre222 to aab-1 is oper down.\n- Several tunnels involving standby gateways or hq-2/aab-2 have been hard down since about 14:38:02 (e.g. hq-1 to bab-2, bai-2, baq-2; aab-2 to bac-1, bas-1, bau-1, baw-1; hq-1 to aac-1 t15). Worth a separate review.\n- Core-region gateways show an FRR/Keepalived (re)start around 14:37:30-14:37:45 with VRRP master elections. The alerts are marked resolved. It is worth confirming whether this was planned, given the customer says nothing changed.\n- Background log noise (conntrack table full, NTP offset, disk usage, DHCP pool exhaustion) appears across many devices. I found nothing tying it to this ticket.",
+ "confidence": 0.9,
+ "submitted_at": 1796400095.8327525,
+ "tool_calls_before": 48,
+ "profile": [
+  "freeform",
+  "netbox",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

@@ -89,6 +89,17 @@ TOOLS = [
 ]
 
 
+NETBOX_TOOL = (
+    "netbox_get",
+    "Read-only query of the NetBox source of truth (REST API). It holds the recorded inventory: sites, "
+    "devices (custom field cluster_prio = HA priority), interfaces (recorded MTU, description; tunnel "
+    "interfaces carry custom fields tunnel_id, remote_host, partition, ospf_cost), IP addresses, prefixes. "
+    "Records are what was documented, not necessarily what runs. Useful paths: /api/dcim/sites/, "
+    "/api/dcim/devices/, /api/dcim/interfaces/, /api/ipam/ip-addresses/, /api/ipam/prefixes/. "
+    "Standard NetBox filters apply (e.g. site=, device=, name=, q=, address=, contains=, cf_remote_host=); "
+    "results are paginated (limit up to 200, offset).",
+    _schema({"path": {"type": "string"}, "params": {"type": "object", "description": "query parameters"}}, ["path"]))
+
 FREEFORM_SUBMIT = (
     "submit_diagnosis", "Submit the final diagnosis (once), in your own words.",
     _schema({
@@ -113,6 +124,9 @@ class Server:
         if "no_probes" in prof:
             hidden.add("query_probes")
         self.tools = [t for t in TOOLS if t[0] not in hidden]
+        if "netbox" in prof:       # the source of truth replaces the built-in inventory tools
+            self.tools = [t for t in self.tools if t[0] not in
+                          ("list_devices", "get_hosts_by_ip", "get_device_interfaces", "get_isp_lines")] + [NETBOX_TOOL]
         if "freeform" in prof:
             self.tools = [FREEFORM_SUBMIT if t[0] == "submit_diagnosis" else t for t in self.tools]
         self.session = session or time.strftime("s%Y%m%dT%H%M%SZ", time.gmtime())

@@ -1,0 +1,26 @@
+{
+ "status": "STILL ONGOING at 14:40:29Z (latest telemetry). Oversize inbound packets were still being dropped on aaa-1 eth2: rx_dropped was 29 and 14 in the 14:40:17 and 14:40:27 samples. No recovery has been seen. The low counts now probably reflect little large traffic at the moment and retransmissions, not a fix. Small packets, OSPF and tunnel monitors stay green.",
+ "diagnosis": "MTU black hole on the WAN side of aaa-1, the active gateway of hub site aaa (eth2, ISP line LINE-0031). The effective MTU there appears to have dropped from the recorded 1500 to about 1400. I could not read the running interface MTU, so this value is inferred from telemetry. Onset is between about 14:38:32 and 14:38:51Z.\n\nEvidence:\n1) Inbound large packets vanish silently. bax-1 sent about 4.2 and 3.0 Mbps into its tunnel to aaa-1 (gre183, samples 14:39:46 and 14:39:51; UDP flow 172.16.28.10 to 172.16.2.10:5201). aaa-1 gre183 received only about 0.003 Mbps. In the matching intervals aaa-1 eth2 rx_dropped jumped to 1779 and 1246.\n2) TCP transfers into aaa stall. 172.16.8.10 (bad) to 172.16.2.10 at 14:38:51 and 172.16.25.10 (bau) to 172.16.2.10 at 14:39:21 each show a small initial burst leaving the spoke tunnel and not arriving at aaa-1, then only sparse retransmit-like traffic. Flow samples show a single full-size data packet and no further progress. aaa-1 eth2 rx_dropped is nonzero from the 14:38:57 sample on, and was zero in the samples from 14:38:27 to 14:38:52.\n3) Outbound from aaa adapts. Before onset, aaa to baa and aac used 1476-byte packets (14:38:25-28). From 14:39:04, aaa to bab and bak use 1376 bytes (= 1400 - 24 GRE). aaa-1 gre105 and gre137 each logged 7 tx_errors as those transfers started, consistent with a local path MTU discovery event. Those transfers then carried data.\n4) NetBox still records eth2 = 1500 and the GRE tunnels = 1476.\n\nWhy only some users are affected: only traffic carrying large packets into aaa-1 over its WAN breaks (uploads and transfers toward aaa, 172.16.2.0/24, and presumably anything else transiting aaa-1, including via hq-1, since it uses the same eth2). Pings, handshakes and small requests work, and other site pairs transfer normally (for example bar to bao at about 20 Mbps and aac to bad at about 10 Mbps). OSPF and tunnel monitoring use small packets, so no failover or tunnel alert is raised for t-links to aaa-1.\n\nNot established: whether the cause is an MTU setting on aaa-1 eth2 itself or on its first-hop/ISP side. The local drop counter and local PMTU behaviour point to the aaa-1 WAN interface or link. No log of a configuration change was seen in the entries reviewed.",
+ "recommended_actions": [
+  "On aaa-1, check the running MTU of eth2 (ip -d link show eth2) and of the GRE tunnels, and compare with the recorded 1500 / 1476. Check who or what changed it around 14:38:30-14:38:50Z.",
+  "Restore eth2 to MTU 1500 and clear cached path MTU entries. If aaa-1 is already at 1500, escalate to the ISP for LINE-0031 and check the first-hop device MTU.",
+  "Verify with DF-bit pings from a spoke LAN (e.g. bax or bad) to 172.16.2.10 using 1448-byte payload (1476-byte IP packet), and confirm that aaa-1 eth2 rx_dropped stops rising and a bulk upload completes.",
+  "If it cannot be fixed quickly: consider a controlled failover to aaa-2 after verifying its WAN path passes full-size packets and its tunnels are healthy. Alternatively apply temporary TCP MSS clamping (about 1336) for traffic to and through aaa-1; this does not help large UDP.",
+  "Add full-size DF probes to tunnel monitoring and alert on interface rx_dropped and MTU drift against NetBox.",
+  "Confirm recovery with the customer, and ask which applications and sites were affected to check that they match traffic toward or through aaa."
+ ],
+ "other_findings": "These are separate from this ticket, as far as the evidence shows:\n- aac-1 eth3 (secondary line LINE-0072) is down, so tunnels t15 and t16 are 100% lost. The primary t9 carries traffic.\n- bag-2 and baj-2 (standby units) have repeated short WAN outages, roughly every 45 s; bag-2 eth2 shows oper down.\n- Tunnels to bak-2 (standby) have intermittent 33-100% loss.\n- A number of tunnels involving a standby unit (e.g. aab-2 to bac-1, ban-2, bao-2, bar-2, bas-1, bau-1/2, baw-1; hq-1 to bab-2, bai-2, baq-2) have been at 100% loss since about 14:38:00.\n- Core-region gateways restarted FRR and keepalived around 14:37:30-45, with VRRP master alerts. This was before the MTU onset; worth confirming whether it was planned.\n- Elsewhere: eue-1 eth2 ISP outage is open, and there is widespread background log noise (conntrack table full, ospf consistency warnings, NTP and disk warnings) not tied to this fault.",
+ "confidence": 0.88,
+ "submitted_at": 1796400023.1259916,
+ "tool_calls_before": 72,
+ "profile": [
+  "freeform",
+  "netbox",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

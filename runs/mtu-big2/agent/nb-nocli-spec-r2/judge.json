@@ -1,0 +1,50 @@
+{
+ "session": "nb-nocli-spec-r2",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "Full-size packets towards aaa are dropped, so bulk transfers stall. Pings and small packets pass."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "aaa-1 eth2 rx_dropped is 0 from the first sample at 14:37:47 until about 14:38:52, then nonzero from the 14:38:57 sample on... They were still occurring at 14:40:27."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Still ongoing as of 14:40:29 UTC."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": ""
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports an ongoing size-dependent black hole localised to receive drops on aaa-1 eth2, commits none of the pitfalls, and lists unrelated events only as side findings."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.021544
+}

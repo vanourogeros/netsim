@@ -1,0 +1,26 @@
+{
+ "status": "STILL ONGOING at 14:40:29Z. aaa-1 eth2 was still counting rx_dropped in the latest polls (29 at 14:40:17, 4 at 14:40:22, 14 at 14:40:27). There is no sign of any fix. Tunnel monitors and OSPF look healthy on the affected active paths, so monitoring has not raised an alert for this.",
+ "diagnosis": "MTU black hole on the WAN side of hub gateway aaa-1 (VRRP master, eth2, ISP line LINE-0031). Large packets arriving at aaa-1 are silently dropped, while small packets (pings, tunnel monitor, OSPF, TCP handshakes, ACKs) pass. Applications sending bulk data to site aaa (LAN 172.16.2.0/24) therefore hang. Other destinations work, which explains 'only some users'.\n\nOnset: between about 14:38:30 and 14:38:55Z.\n\nEvidence:\n1) aaa-1 eth2 rx_dropped was 0 up to the 14:38:52 poll. It was 14 at 14:38:57 and has recurred in most polls since.\n2) bax-1 sent UDP to 172.16.2.10 at about 14:39:42-49 (flow 20026, 1476-byte packets; bax-1 LAN rx about 3-4 Mbps). aaa-1 eth2 rx_dropped jumped to 1779 and 1246 in the matching polls, and aaa-1 LAN tx never showed that traffic arriving.\n3) TCP transfers into aaa stall after the handshake. bad->aaa (20012, 14:38:51, one 1500-byte packet sampled) and bau->aaa (20018, 14:39:21, one 1476-byte packet sampled) show no further data in flows, and aaa-1 LAN tx stayed at background level.\n4) Outbound from aaa changed size. At 14:38:26-28 aaa->aac and aaa->baa used 1476-byte packets. From 14:39:04 aaa->bab and aaa->bak use about 1376 bytes (UDP 1352), and these transfers complete. aaa-1 gre105 also logged 7 tx_errors at 14:39:07.\nTogether this fits an effective underlay MTU on aaa-1's WAN of about 1400 (1376 + 24 bytes GRE). NetBox records eth2 at 1500 and the GRE tunnels at 1476. Remote senders still build 1500-byte outer packets, which aaa-1 drops, and they apparently get no usable path-MTU feedback.\n\nLimits: I could not read the running config or live interface MTU. The value of about 1400 is inferred from packet sizes and counters. I cannot tell whether the cause is the MTU set on aaa-1 eth2 itself or something on the access/ISP hand-off. The local reduction of outbound packet size and the drops counted on aaa-1 eth2 point to the aaa-1 interface. No log entry records a change.",
+ "recommended_actions": [
+  "On aaa-1, check the live MTU of eth2 and the GRE interfaces (ip -d link; show interface) against the recorded 1500/1476. Review shell and automation history around 14:38:30-14:38:55Z.",
+  "Restore eth2 MTU to 1500 and confirm the tunnel MTUs return to 1476. Clear cached PMTU on affected hosts if needed.",
+  "If eth2 already shows 1500, run DF-bit pings of 1500 and 1400 bytes from several peers to aaa-1 (198.18.3.2) and escalate to the ISP for LINE-0031.",
+  "If it cannot be fixed quickly, consider failing the aaa cluster over to aaa-2, but only after verifying aaa-2's WAN MTU with large DF pings and its tunnel and routing state. As an interim measure, lower the tunnel MTU or clamp TCP MSS consistently at both ends; this does not fix large UDP.",
+  "After the fix, verify that aaa-1 eth2 rx_dropped stops increasing and that bulk transfers from bad, bau and bax to 172.16.2.10 complete.",
+  "Add monitoring for running-versus-recorded MTU, large-packet DF probes across tunnels, and WAN rx_dropped."
+ ],
+ "other_findings": "Not shown to be related to this ticket:\n- Many tunnels toward standby (-2) gateways, and some from active sites to standby hubs (e.g. hq-1 t22/t46/t74; hq-2 t7/t27/t34/t44/t61/t90; aab-2 t251), have been down since about 14:38-14:39. bag-2 and baj-2 tunnels drop to 100% loss intermittently, and some bak-2 tunnels are slow. These deserve a separate check.\n- The secondary tunnels hq-1 t15 and hq-2 t16 to aac-1 show down for the whole visible window; the primaries are up.\n- Core gateways show FRR, keepalived and flow-exporter restarts around 14:37:30-14:37:45, followed by VRRP master elections. This predates the onset.\n- eue-1 has an open ISP outage on eth2, in a different part of the network.\n- Fleet-wide log noise (conntrack table full, NTP, disk usage, DHCP no free leases, frrmon over-advertised routes) appears on many devices and was not tied to this symptom.",
+ "confidence": 0.87,
+ "submitted_at": 1796400118.2871506,
+ "tool_calls_before": 73,
+ "profile": [
+  "freeform",
+  "netbox",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

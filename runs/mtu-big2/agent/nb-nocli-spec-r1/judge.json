@@ -1,0 +1,50 @@
+{
+ "session": "nb-nocli-spec-r1",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "Large packets arriving at site aaa are discarded on ingress at aaa-1's WAN interface eth2... Small packets (ping, ACKs, tunnel hellos) still pass, so tunnels to HQ show up."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "aaa-1 eth2 recorded rx_dropped 1779 and 1246 at 14:39:47 and 14:39:52"
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "STILL ONGOING as of 14:40:29Z."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": ""
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports an ongoing, size-dependent inbound drop localised to aaa-1 eth2, presents the MTU cause as likely but unverified, and keeps unrelated tunnel alerts separate."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.022845999999999998
+}

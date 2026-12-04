@@ -1,0 +1,25 @@
+{
+ "status": "STILL ONGOING as of 14:40:29Z. aaa-1 (VRRP master since 14:37:43) was still logging inbound drops on eth2 in the latest samples (14, 29, 4 and 14 packets per 5 s interval from 14:40:12 to 14:40:27), consistent with retransmissions of stalled transfers. I saw no fix or change. Small packets (ping, ACKs, tunnel hellos) still pass, so tunnels to HQ show up.",
+ "diagnosis": "Large packets arriving at site aaa are discarded on ingress at aaa-1's WAN interface eth2 (198.18.3.2, LINE-0031). The most likely cause is that the running MTU/MRU on aaa-1 eth2, or on the ISP handoff facing it, no longer matches the 1500 bytes recorded in NetBox. Full-size GRE packets (inner 1476, outer 1500) are then dropped. Everything from HQ and other sites to aaa arrives over GRE on this one line, which explains why all sources are affected while uploads, ping and small transactions work.\n\nEvidence:\n1) A UDP test from bax-1 (172.16.28.10 -> 172.16.2.10:5201, 1476-byte packets, 14:39:42-14:39:49) left bax-1 eth2 at about 4.3 and 3.1 Mbps. aaa-1 eth2 recorded rx_dropped 1779 and 1246 at 14:39:47 and 14:39:52 (about 3025, which matches my estimate of the packets bax-1 sent above baseline). aaa-1 eth2 rx throughput stayed at baseline in the 14:39:52 sample (0.12 Mbps), and the sampled aaa-1 eth2 flows show no large packets from that transfer.\n2) TCP transfers towards aaa from bad-1 (14:38:51) and bau-1 (14:39:21) show a single sampled full-size packet (1500 / 1476 bytes) and no sustained bulk delivery. Small recurring rx drops (about 13-16 per interval) accompany them, consistent with retransmissions.\n3) Uploads from aaa run at up to about 21 Mbps out of eth2, with only ACKs coming back.\n4) aaa-1 eth2 shows no rx_errors. The standby aaa-2 eth2 shows no rx_dropped. Tunnel t1 to hq-1 shows 0% loss, so the small-packet monitor does not detect the fault.\n\nOnset: the first rx drops appear in the 14:38:57 sample (none from 14:37:47, the first counter sample, to 14:38:52). No inbound bulk transfer was seen before then, so the fault could have started earlier.\n\nLimits: I could not read the running interface MTU or filters, as there is no on-device command or MTU metric, and no log records an MTU change. The intended FRR config and NetBox (eth2 1500, gre 1476) look normal. The exact size threshold is unknown. An ingress size filter or driver-level drop on aaa-1 eth2 would look the same. Drops are counted at aaa-1's own interface, which points to that interface or link rather than a remote sender or transit hop.",
+ "recommended_actions": [
+  "On aaa-1, check the running config of eth2 (`ip -d -s link show eth2`) and compare the MTU with the recorded 1500; also check ingress tc/nftables rules and NIC drop counters. Review recent changes on aaa-1 around or before 14:38:50Z.",
+  "If eth2 MTU is below 1500, restore it to 1500. If it is already 1500, check the MTU/MRU on the ISP side of LINE-0031 and open a case with the provider, quoting the aaa-1 eth2 rx_dropped counts.",
+  "Verify from a remote site with DF-set pings of increasing size to 172.16.2.10 (up to the 1476-byte tunnel MTU), then run a large download and confirm rx_dropped stops rising.",
+  "Possible workaround if the fix is delayed: controlled VRRP failover to aaa-2. First confirm with DF pings that aaa-2's WAN path passes full-size packets and that inbound routing follows; it has not been tested under bulk load. A temporary TCP MSS clamp or lower tunnel MTU would only help once the size threshold is measured, and would not fix UDP.",
+  "Add monitoring for interface rx_dropped and a full-size DF probe across tunnels, and alert on running MTU differing from NetBox."
+ ],
+ "other_findings": "- Many WAN tunnel-down alerts opened from 14:39:32 to 14:40:07 involving hq-1/2, aab-1/2 and various district gateways, including aaa-1/2 to bag-2 and baj-2. aaa-1 t138 to bak-2 is flagged slow. These look separate from this ticket and should be checked on their own.\n- aaa-1 eth2 had a one-off tx_queue_drops of 222 at 14:37:52.\n- aaa-1 logs show softflowd exporting to 192.168.250.1 at 14:37:40-44, while other entries use 10.250.0.1. Worth checking.\n- Assorted aaa-1 log noise (conntrack table full at 14:37:03 and earlier, /var/log at 84-88%, NTP health-check messages). I found nothing tying these to the drops.\n- A VRRP 'now master' alert at 14:38:07 on aaa-1 is marked resolved before ticketing.",
+ "confidence": 0.8,
+ "submitted_at": 1796399950.398577,
+ "tool_calls_before": 42,
+ "profile": [
+  "freeform",
+  "netbox",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

@@ -42,7 +42,7 @@ METRIC_HELP = {
 # OSPF neighbour states as numeric codes, the way Otto's neighbour tool returns them
 OSPF_CODE = {"Down": 1, "Attempt": 2, "Init": 3, "2-Way": 4, "TwoWay": 4, "ExStart": 5,
              "Exchange": 6, "Loading": 6, "Full": 7}
-PROFILES = {"rich", "otto", "no_cli", "no_probes", "freeform", "prod"}
+PROFILES = {"rich", "otto", "no_cli", "no_probes", "freeform", "prod", "netbox"}
 PROD = {"otto", "no_probes", "freeform"}    # closest to what Otto has
 
 
@@ -62,6 +62,8 @@ class Run:
          no_probes  no site-to-site reachability probes (production has none)
          freeform   the diagnosis is free text (no category list to pick from)
          prod    = otto + no_probes + freeform
+         netbox  inventory comes from a real NetBox (netbox_get) instead of the built-in
+                 inventory tools; it holds the recorded state, which faults never update
     """
 
     def __init__(self, run_dir, now_s=None, profile=(), ticket=None, lie=None):
@@ -520,6 +522,23 @@ class Run:
         return [x for x in self._real_alerts(a, b) if (not device or x["device"] == device)
                 and (not site or self.topo["nodes"][x["device"]].get("site") == site)]
 
+    def netbox_get(self, path, params=None):
+        """Read-only GET on the NetBox REST API, e.g. path="/api/dcim/devices/",
+        params={"site": "aaa"}. Results are paginated by NetBox (limit/offset)."""
+        from ..netbox.client import NetBox
+        if not str(path).startswith("/api/") or ".." in str(path):
+            raise ToolError("path must start with /api/")
+        if "netbox" not in self._cache:
+            self._cache["netbox"] = NetBox()
+        params = dict(params or {})
+        params.setdefault("limit", 50)
+        params["limit"] = min(int(params["limit"]), 200)
+        try:
+            res = self._cache["netbox"].get(path, **params)
+        except RuntimeError as e:
+            raise ToolError(str(e)[:400])
+        return _slim(res)
+
     def list_vtysh_commands(self):
         return {"commands": V.commands(self.topo),
                 "note": "read-only; run on one device at a time; no arguments beyond these"}
@@ -541,6 +560,37 @@ class Run:
         if r["stderr"].strip() or r["rc"]:
             out["error"] = (r["stderr"].strip() or r["stdout"].strip())[:2000]
         return out
+
+
+_DROP = {"url", "display", "display_url", "created", "last_updated", "tags", "_occupied", "connected_endpoints",
+         "connected_endpoints_type", "connected_endpoints_reachable", "link_peers", "link_peers_type", "cable",
+         "cable_end", "wireless_link", "wireless_lans", "l2vpn_termination", "mark_connected", "vdcs", "module",
+         "lag", "bridge", "parent", "rf_role", "rf_channel", "rf_channel_frequency", "rf_channel_width",
+         "tx_power", "poe_mode", "poe_type", "wwn", "untagged_vlan", "tagged_vlans", "qinq_svlan",
+         "vlan_translation_policy", "mode", "duplex", "speed", "mgmt_only", "primary_mac_address", "mac_address",
+         "mac_addresses", "count_ipaddresses", "count_fhrp_groups", "vrf", "label", "enabled", "comments_html"}
+
+
+def _slim(x):
+    """Drop empty and bookkeeping fields from NetBox JSON so results stay readable."""
+    if isinstance(x, list):
+        return [_slim(i) for i in x]
+    if isinstance(x, dict):
+        out = {}
+        for k, v in x.items():
+            if k in _DROP or v in (None, "", [], {}) or (k.endswith("_count") and k != "interface_count"):
+                continue
+            if k == "assigned_object" and isinstance(v, dict):
+                dev = v.get("device") or {}
+                out[k] = {"device": dev.get("name") if isinstance(dev, dict) else dev, "interface": v.get("name")}
+            elif isinstance(v, dict) and "id" in v and ("name" in v or "display" in v) and k not in ("results",):
+                out[k] = v.get("name") or v.get("display")          # nested object -> its name
+            elif isinstance(v, dict) and set(v) == {"value", "label"}:
+                out[k] = v["value"]
+            else:
+                out[k] = _slim(v)
+        return out
+    return x
 
 
 def _compress(pts):

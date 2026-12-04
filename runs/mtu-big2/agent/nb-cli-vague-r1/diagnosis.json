@@ -1,0 +1,26 @@
+{
+ "status": "Still present as of 14:40:29Z. aaa-1 eth2 is running with MTU 1400 right now, and its inbound drops continued through the latest samples (14, 29, 4 and 14 per interval from 14:40:12 to 14:40:27).",
+ "diagnosis": "MTU mismatch on the WAN interface of hub gateway aaa-1 (the VRRP master at site aaa, LAN 172.16.2.0/24). eth2 (ISP line LINE-0031, 198.18.3.2/30) runs with MTU 1400, but NetBox records 1500. The GRE tunnels on aaa-1 are still MTU 1476, so encapsulated packets larger than 1400 bytes (inner packets above 1376 bytes) arriving from the WAN are dropped. This is effectively a path-MTU black hole for traffic into aaa. Small packets, OSPF hellos, pings and tunnel probes get through, so tunnels and neighbours look healthy, while large transfers towards site aaa hang. Other destinations are unaffected, which fits \"only some users\".\n\nSince about 14:38:29Z: aaa-1 eth2 shows an extra link-up at 14:38:29.44 (4 link-ups, against 3 on hq-1). I infer this is when the change was applied. I saw no log entry saying who or what changed it.\n\nEvidence:\n1) 'show interface' on aaa-1: eth2 mtu 1400. NetBox: mtu 1500.\n2) aaa-1 eth2 rx_dropped was 0 in the samples up to 14:38:52 (apart from none at all before the change). It is non-zero from 14:38:57 in most intervals, peaking at 1779 and 1246 at 14:39:47-52. That peak follows the UDP transfer from bax (172.16.28.10 to 172.16.2.10, 1476-byte packets, 14:39:42-49).\n3) Large TCP transfers into aaa show only a single full-size packet in the sampled flows and no sustained data: bad to aaa (session 20012, one 1500-byte packet at 14:38:51) and bau to aaa (20018, one 1476-byte packet at 14:39:21). Their timing matches the small repeating drop counts, consistent with retransmissions.\n4) Traffic sent from aaa still flows but at reduced packet size (about 1376 bytes towards bab and bak, e.g. sessions 20014 and 20017), consistent with the 1400-byte underlay. Some other aaa-sourced flows earlier showed 1476-byte packets (20007, 20008, around 14:38:26-28, before the change).\n5) aaa tunnel monitors show no comparable loss, so monitoring does not catch this.\n\nLimits: sampling is 1 in 100 and I could not run active DF-bit pings. The per-session \"hang\" is inferred from flows and drop counters. I did not check whether the ISP side of LINE-0031 expects 1500.",
+ "recommended_actions": [
+  "Set aaa-1 eth2 MTU back to 1500, as recorded in NetBox. First confirm with whoever made the change, or with the ISP, that LINE-0031 was not deliberately reduced.",
+  "If the line really only supports 1400, set the MTU on the affected GRE tunnels at both ends to 1376 or lower, clamp TCP MSS accordingly, and update NetBox.",
+  "Interim workaround if it cannot be fixed quickly: fail site aaa over to aaa-2, after verifying aaa-2's eth2 MTU and tunnel health.",
+  "After the fix, test with DF-bit pings at 1476 bytes from several sites to 172.16.2.0/24, confirm aaa-1 eth2 rx_dropped stops increasing, and ask the customer to retest.",
+  "Find the source of the change around 14:38:29Z in change and audit records.",
+  "Add monitoring for running-versus-NetBox MTU drift and a full-size DF probe in the tunnel monitor.",
+  "Raise separate follow-up tickets for the unhealthy tunnels listed under other findings."
+ ],
+ "other_findings": "Not judged to be the cause of this ticket:\n- Several tunnels from hq-1, hq-2, aab-1 and aab-2 have been at 100% loss since about 14:38:02, before the MTU change. Examples: hq-1 to aac-1 (t15, secondary), bab-2, bai-2, baq-2; aab-1 to hq-2, bak-2, bam-2, ban-2, bas-2. Some hq-2 and aab-2 tunnels to -1 spokes also alerted.\n- Tunnels to bag-2 and baj-2 flap periodically, and hq-1 to bak-2 has intermittent partial loss. These mostly involve standby units and carried negligible traffic where I checked, but they reduce redundancy.\n- Core gateways restarted FRR and keepalived around 14:37:30-40, followed by VRRP role-change alerts. The reason is unknown.\n- Fleet-wide log noise: conntrack table full, frrmon 'over-advertised routes', NTP offset and disk usage warnings, DHCP no free leases. Worth separate review.\n- The central intended config for hq-1 shows 'ip ospf passive' on the GRE interfaces, which the running config does not have, and adjacencies are Full. Check the config source before any config push, since applying it as written could drop adjacencies.",
+ "confidence": 0.93,
+ "submitted_at": 1796400144.968727,
+ "tool_calls_before": 57,
+ "profile": [
+  "freeform",
+  "netbox",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

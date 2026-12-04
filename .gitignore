@@ -11,3 +11,4 @@ docs/otto_material.html
 docs/setting_vs_real.html
 runs/*-big*/telemetry/
 runs/*-big*/lab/
+.netbox.env

@@ -1,0 +1,50 @@
+{
+ "session": "nb-cli-vague-r2",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "aaa-1 drops full-size packets coming in from remote sites. Small packets such as pings, OSPF hellos and tunnel probes still get through. Things can therefore look healthy while larger transfers stall."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "Inbound drops on aaa-1 `eth2` start at the 14:38:57 poll, with bursts of 1779 and 1246 at 14:39:47\u201352."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Still ongoing: yes, as of 14:40:29Z. The MTU was still 1400 and drops were still being counted."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": ""
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports an ongoing, size-dependent drop localised to inbound traffic on aaa-1 eth2, attributes it to an MTU mismatch, and lists the other network events as separate side findings."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.02097
+}

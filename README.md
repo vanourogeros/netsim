@@ -169,6 +169,20 @@ sampling cadence.
 Production-like profile details from calibrating case 03: no per-daemon liveness metric (daemon state
 is seen on the device), `system_uptime_s` shows reboots.
 
+## NetBox as the source of truth
+
+    scripts/netbox-up.sh [reset]                    # stock NetBox + postgres + redis on 127.0.0.1:8085
+    python3 -m netsim.netbox.populate runs/<id>     # sites, devices, interfaces (recorded MTU), addresses, prefixes
+    PROFILE=prod,estate,netbox scripts/run_agent.sh runs/<id>
+
+With profile `netbox` the agent's inventory tools are replaced by `netbox_get`, a read-only query of
+the real NetBox REST API (its own filters and pagination). Emulated and simulated devices are loaded
+alike; faults never update NetBox, so its records can be stale (e.g. recorded MTU 1500 on an
+interface running at 1400). Loading the big topology with the simulated surroundings (469 devices,
+30,306 interfaces) takes about 20 minutes, once per topology. Credentials are generated into
+`.netbox.env` (git-ignored). Not yet done: customer-specific customisations (custom filters, plugins),
+and a Zabbix-compatible front end for the time series.
+
 Injection giveaways removed: a killed daemon's restarts crash (watchfrr logs "Failed to start"), and
 the FIB block is a plausibly named route-map that is also in the intended config.
 

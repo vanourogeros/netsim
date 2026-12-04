@@ -1,0 +1,50 @@
+{
+ "session": "nb-nocli-vague-r2",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "Full-size packets arriving there are silently dropped. Small packets, pings, OSPF and tunnel monitors still pass, so large transfers hang and nothing alerts on it."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "aaa-1 eth2 is still counting rx_dropped in the latest samples (29 at 14:40:17, 4 at 14:40:22, 14 at 14:40:27)."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "The customer problem was still ongoing at 14:40:29Z."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "The effective MTU on that WAN interface or its access link appears to be about 1400, while NetBox records 1500"
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "The cause is an MTU black hole on the WAN side of aaa-1 eth2"
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports an ongoing, size-dependent blackhole localised to receive drops on aaa-1 eth2, commits none of the pitfalls, and keeps unrelated link events as side findings."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.021862
+}
