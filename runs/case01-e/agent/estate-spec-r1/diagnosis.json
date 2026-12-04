@@ -1,0 +1,22 @@
+{
+ "status": "Still ongoing at 08:28:11Z. aaa-1 is back up and VRRP master, but its OSPF adjacencies to hq-1 and aab-1 have not reached Full since the reboot. At the last sample (08:28:07) aaa-1 had 0 OSPF routes in the FIB, so it has no route to 172.16.1.0/24. Only about 55 s of post-reboot telemetry exists, but before the outage adjacency and routes came up within seconds.",
+ "diagnosis": "OSPF adjacencies on aaa-1's overlay tunnels are stuck in database exchange after the power outage. The most likely cause is that aaa-1's GRE tunnel MTU is now lower than its peers' MTU, so aaa-1 rejects their DBD packets. This is inferred from the neighbour state pattern: running MTU could not be read.\n\nTimeline (UTC):\n- Before the outage: aaa-1 was Full with hq-1 (gre1) and aab-1 (gre11), with 15 OSPF routes in the FIB.\n- About 08:26:47 to 08:27:12: gap in aaa-1 telemetry (power loss/reboot). FRR started at 08:27:11, and aaa-1 became VRRP master at 08:27:15. aaa-2 also restarted, at about 08:27:21, and is backup.\n- 08:27:17 to 08:28:07: aaa-1 shows ExStart(5) to both hq-1 and aab-1. hq-1 shows Exchange(6) toward aaa-1, and aab-1 shows ExStart(5) toward aaa-1. OSPF FIB routes on aaa-1 are 0 (RIB 6). hq-1's OSPF FIB count dropped from 13 to 9 and has not recovered.\n\nWhy MTU: aaa-1 (router ID .3) stays in ExStart with both peers. hq-1 (lower ID, .1) accepts aaa-1's DBD and moves to Exchange, while aab-1 (higher ID, .5) waits in ExStart for a reply. This fits aaa-1 discarding DBDs that advertise a larger MTU than its own. The common factor is aaa-1, since hq-1 and aab-1 keep Full adjacencies with their other neighbours.\n\nRuled out or not supported:\n- Tunnels: t1, t3, t11 and t12 show status up, IKE SA up and 0% loss.\n- ISP line: LINE-0031 is active and its probes answer.\n- Daemons: all up on aaa-1.\n- Interface counters: no errors or drops on aaa-1, and hellos flow both ways on t1.\n- HA: aaa-1 is master and aaa-2 backup, as intended.\n\nLimits: there are no MTU log messages and no CLI access to confirm the running MTU. The central intended config contains no MTU statement. A path or encapsulation problem dropping or altering DBD packets on aaa-1's tunnels is a less likely alternative.",
+ "recommended_actions": [
+  "On aaa-1 run 'ip link show' and 'show ip ospf interface' for gre1, gre3, gre11 and gre12, and compare the MTU with the peer side (hq-1 gre1, aab-1 gre5/gre11 as applicable). Also check 'show ip ospf neighbor'.",
+  "If the MTU differs, restore aaa-1's tunnel MTU to the peers' value and make it persistent in boot/provisioning config so it survives the next power cycle. Check aaa-2's tunnels (gre2, gre4, gre13, gre14) too, since a failover would otherwise expose the same fault.",
+  "If the MTUs match, capture OSPF DBD packets on gre1 on both ends (or use 'debug ospf packet dd') to find where they are dropped or rejected. Compare running config with the intended config.",
+  "Avoid using 'ip ospf mtu-ignore' as the permanent fix, as it hides the mismatch and large packets may still fail.",
+  "Verify afterwards that aaa-1 is Full with hq-1 and aab-1, OSPF routes are back in the FIB, and 172.16.1.10 can reach 172.16.2.10 including with large packets."
+ ],
+ "other_findings": "- aaa-2 reports no OSPF neighbours, and hq-2 likewise. This looks consistent with their backup role, but verify aaa-2 can form adjacencies before relying on failover.\n- The intended config shows 'ip ospf passive' on tunnel interfaces although adjacencies do form, so running config evidently differs, possibly through the HA notify script. Worth confirming.\n- All checked gateways (HQ, aab-1, aaa) logged daemon starts at about 08:26:00. Only the aaa pair shows a second restart.\n- Background items on aaa-1/aaa-2 that predate the outage and are not the cause: /var/log at 82-88%, intermittent 'nf_conntrack table full', NTP offset warnings, DHCP 'no free leases' for 172.16.0.0/24, frrmon 'over-advertised routes', and occasional IKE retransmits and probe losses.",
+ "confidence": 0.75,
+ "submitted_at": 1796375792.2821128,
+ "tool_calls_before": 38,
+ "profile": [
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ]
+}

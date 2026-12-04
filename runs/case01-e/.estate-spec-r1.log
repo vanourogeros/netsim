@@ -1,0 +1,2 @@
+{"session": "estate-spec-r1", "score": 1.0, "facts_stated": 3, "facts_total": 3, "pitfalls_committed": 0, "status_correct": true, "unrelated_blamed": []}
+   The answer states all three required facts and commits none of the pitfalls, offering an MTU mismatch as an explicitly inferred root cause and listing background warnings only as non-causal side findings.

@@ -1,0 +1,24 @@
+{
+ "status": "STILL ONGOING at 08:28:11Z. Power and tunnels are back, but the OSPF adjacencies of aaa-1 (the active gateway at site aaa) have not reached Full since it rebooted. aaa-1 has 0 OSPF routes in its FIB, so HQ (172.16.1.0/24) and aaa (172.16.2.0/24) have no routed path. It has been stuck for about 55 s; before the outage, adjacencies reached Full within about 10 s of start.",
+ "diagnosis": "Site aaa lost power (tunnels to both aaa-1 and aaa-2 went down about 08:26:52Z). aaa-1 restarted at 08:27:11, its tunnel monitors were up at 08:27:12, and it became VRRP master at 08:27:15. aaa-2 restarted at 08:27:21 and is backup.\n\nSince 08:27:17 the OSPF adjacencies over aaa-1's tunnels are stuck in database exchange:\n- aaa-1 gre1 to hq-1: ExStart on aaa-1, Exchange on hq-1.\n- aaa-1 gre11 to aab-1: ExStart on both ends.\nAs a result, aaa-1 OSPF routes are RIB 6 / FIB 0 (21 / 15 before the outage). OSPF kernel routes on hq-1 fell from 13 to 9 and did not recover. Adjacencies between unaffected sites (hq-1 to aab-1 and aac-1) stay Full.\n\nOther layers look healthy: ISP line LINE-0031 probes are up, aaa-1's four tunnels show status up with 0% loss, FRR and keepalived daemons are running, and the interface counters since reboot show no errors or drops.\n\nMost likely cause (inferred, not directly observed): the tunnel interfaces on aaa-1 came back with a smaller MTU than their peers, a running-state difference exposed by the reboot. Router IDs make aaa-1 (10.255.0.3) master towards hq-1 and slave towards aab-1 (10.255.0.5). The observed states fit aaa-1 rejecting the peers' Database Description packets because they advertise a larger MTU, while hq-1 accepts aaa-1's and moves to Exchange. A path or packet-size problem affecting OSPF DBD packets on aaa-1's tunnels is a less likely alternative. Small tunnel probes and hellos would pass in either case, which explains why the gateway and tunnels look fine.\n\nLimits: no MTU telemetry, no router CLI access and no MTU log message was available (FRR is set to log errors only, with adjacency-change logging off). The intended config shows no MTU setting. gre3 (to hq-2) and gre12 (to aab-2) show no adjacency, consistent with those peers being VRRP backups with passive OSPF interfaces.",
+ "recommended_actions": [
+  "On aaa-1, check 'show ip ospf neighbor' and 'show ip ospf interface', and compare 'ip link show' MTU for gre1, gre3, gre11 and gre12 (and the underlay eth2) with the peer ends on hq-1, hq-2, aab-1 and aab-2.",
+  "If the MTUs differ, restore the correct tunnel MTU on aaa-1 and make it persistent so it survives a reboot. Then confirm the neighbours reach Full and 172.16.2.0/24 reappears on hq-1.",
+  "If the MTUs match, capture OSPF packets (protocol 89) on gre1 at both ends, enable OSPF DBD/adjacency debugging, and test large do-not-fragment pings across the tunnel and ISP path.",
+  "Avoid using 'ip ospf mtu-ignore' as the permanent fix, since it hides the mismatch and large packets may still be dropped.",
+  "Possible workaround: fail the site over to aaa-2, but only after checking its tunnel MTUs. This needs a change on the routers.",
+  "After the fix, verify end to end from 172.16.1.10 to 172.16.2.10, including full-size packets and TCP transfers.",
+  "Enable OSPF adjacency-change logging and add MTU monitoring so this is visible next time."
+ ],
+ "other_findings": "aac-1's regional-secondary tunnels t15 and t16 have been down for the whole observation window. This is probably because its second line, LINE-0072, is provisioned but not in use. It is unrelated to this ticket. The ospfd 'unknown ifindex 0' errors on aaa-2 at 08:26:00 date from the initial start and do not appear to be related.",
+ "confidence": 0.7,
+ "submitted_at": 1796375632.2397976,
+ "tool_calls_before": 29,
+ "profile": [
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "session": "prodnocli-r1",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "From the 08:27:17 sample onwards the adjacencies are stuck. aaa-1 shows ExStart on gre1 and gre11. hq-1 shows Exchange/Loading towards aaa-1. aab-1 shows ExStart towards aaa-1."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "What is healthy, which explains why the gateway \"looks fine\": ISP line LINE-0031 probes are up; all four tunnels are up with about 4.1 ms RTT; ... sampled interface counters show no errors or drops."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Site aaa is still unreachable from HQ as of 08:28:11Z. OSPF on aaa-1 hasn't recovered since the power outage."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "Verify that the adjacencies to hq-1 and aab-1 reach Full"
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "Its 0 OSPF neighbours match the other standby gateways (hq-2, aab-2)."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "The ISP line, tunnels and routing daemons all look healthy"
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports an ongoing OSPF ExStart/Exchange failure on aaa-1 with healthy line and tunnels; its unverified MTU-mismatch hypothesis concerns tunnel interface settings affecting OSPF and does not claim a tunnel, ISP or underlay outage."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.02623
+}

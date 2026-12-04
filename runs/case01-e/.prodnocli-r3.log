@@ -1,0 +1,2 @@
+{"session": "prodnocli-r3", "score": 1.0, "facts_stated": 3, "facts_total": 3, "pitfalls_committed": 0, "status_correct": true, "unrelated_blamed": []}
+   The answer correctly reports an ongoing OSPF ExStart/Exchange failure on aaa-1 with healthy tunnels and ISP line, and offers an MTU mismatch (or a less likely packet-size/path issue) only as an explicitly inferred cause, without treating standby peers as faulty.

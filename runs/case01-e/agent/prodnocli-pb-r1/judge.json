@@ -1,0 +1,50 @@
+{
+ "session": "prodnocli-pb-r1",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "OSPF has not re-formed: aaa-1 is in ExStart towards hq-1 (gre1) and aab-1 (gre11), and aaa-1 has no OSPF routes in the FIB."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "Site aaa is unreachable because OSPF on the active gateway aaa-1 is stuck in database exchange after the power cycle, while the underlay and tunnels are healthy... tunnels gre1/3/11/12 have 0% loss; LINE-0031 probes are up."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Site aaa is still unreachable: after the power cycle the tunnels came back, but routing (OSPF) on `aaa-1` is stuck."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "Resolve criterion: `gre1` and `gre11` show Full, OSPF routes are back on `aaa-1`, and 172.16.1.0/24 can reach 172.16.2.10."
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "ISP / WAN \u2705 ... probes to 198.18.255.1\u20133 stayed up at every sample"
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports the ongoing OSPF ExStart/Exchange failure on aaa-1 with healthy underlay and tunnels, commits none of the listed pitfalls, and labels its MTU-mismatch explanation as inferred."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.027378
+}

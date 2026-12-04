@@ -1,0 +1,2 @@
+{"session": "prodnocli-r1", "score": 1.0, "facts_stated": 3, "facts_total": 3, "pitfalls_committed": 0, "status_correct": true, "unrelated_blamed": []}
+   The answer correctly reports an ongoing OSPF ExStart/Exchange failure on aaa-1 with healthy line and tunnels; its unverified MTU-mismatch hypothesis concerns tunnel interface settings affecting OSPF and does not claim a tunnel, ISP or underlay outage.

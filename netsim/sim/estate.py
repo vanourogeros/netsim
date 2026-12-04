@@ -247,4 +247,11 @@ _TEMPLATES = [
     (4, "tmon", "tunnel t{t} rtt {ms} ms above threshold"),
     (4, "linkmon", "probe 198.18.255.{c} via eth2 lost ({c} of 3)"),
     (5, "pathd", "decision: profile default member internet: no change (applications: [])"),
+    # routing/HA daemon chatter, so a program filter does not single out emulated devices
+    (3, "ospfd", "[TS11G-09SPQ][EC 100663301] zebra_interface_link_params_read: unknown ifindex 0, shouldn't happen"),
+    (4, "zebra", "[HSYZM-HV7HF] Extended Error: Nexthop id does not exist"),
+    (6, "watchfrr", "[YFT0P-5Q5YX] Forked background command [pid {p}]: /usr/lib/frr/watchfrr.sh restart ospfd"),
+    (6, "watchfrr", "[QDG3Y-BY5TN] ospfd state -> up : connect succeeded"),
+    (6, "Keepalived_vrrp", "(LAN) received lower priority ({a}) advert from {net}.{a}.{c} - discarding"),
+    (5, "ha", "VRRP instance LAN: this node is now backup"),
 ]

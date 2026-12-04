@@ -1,0 +1,50 @@
+{
+ "session": "prodnocli-pb-r3",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "08:27:17 to 08:28:07: aaa-1 shows neighbour state ExStart (5) on both gre1 and gre11. hq-1 shows Exchange/Loading (6) towards aaa-1. aab-1 shows ExStart (5) towards aaa-1."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "OSPF on aaa-1, the active gateway, did not re-converge after the power outage. The overlay transport itself recovered. ... Ruled out: ISP line LINE-0031 (all three probes up), tunnels t1/t3/t11/t12 (up, 0% loss, RTT about 4.1 ms after recovery)"
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "It was still broken at the last sample ... HQ (172.16.1.0/24) can't reach site aaa (172.16.2.0/24)."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "Resolve criterion: `aaa-1` neighbours are Full on `gre1` and `gre11`"
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "the standby nodes have no neighbours both before and after the outage."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "Ruled out: ISP line LINE-0031 (all three probes up), tunnels t1/t3/t11/t12 (up, 0% loss, RTT about 4.1 ms after recovery)"
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer states all three required facts and the ongoing status and commits no listed pitfall; its MTU-mismatch cause on aaa-1's GRE interfaces is clearly labelled as inferred and unverified, and it does not claim tunnel or underlay failure or loss after recovery."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.033299999999999996
+}

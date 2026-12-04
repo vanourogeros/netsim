@@ -1,0 +1,24 @@
+{
+ "status": "STILL ONGOING at the last sample (08:28:07Z, about 4 s before analysis). aaa-1, the active gateway of site aaa, has 0 OSPF routes installed. Its adjacencies to hq-1 and aab-1 are not Full. Tunnel monitors show up, so up/down tunnel alarms will not reveal this.",
+ "diagnosis": "Where: site aaa (LAN 172.16.2.0/24), active gateway aaa-1. Users there cannot reach applications behind the overlay (e.g. HQ 172.16.1.0/24, aab 172.16.3.0/24), and other sites cannot reach aaa. The ticket names no site, so this attribution rests on telemetry.\n\nTimeline (UTC, 2026-12-04):\n- 08:26:12: aaa-1 converged with 15 OSPF FIB routes. Traffic from 172.16.2.10 to hq and aab followed.\n- About 08:26:47-52: aaa went dark. aaa-1 interface samples are missing until 08:27:12. hq-1 tunnels t1 (aaa-1) and t2 (aaa-2) went down. hq-1 OSPF FIB fell from 13 to 9, and aab-1 and aac-1 fell from 15 to 11.\n- 08:27:11 (aaa-1) and 08:27:21 (aaa-2): FRR and keepalived restarted, with 'zombie pid file' messages on both, which indicates an unclean stop. aaa-1 went VRRP backup then master again at 08:27:15.\n- 08:27:12-17 onward: tunnels recovered, but OSPF did not. aaa-1 is in ExStart with both hq-1 (gre1) and aab-1 (gre11). hq-1 shows Exchange towards aaa-1 and aab-1 shows ExStart. aaa-1 OSPF FIB stayed at 0 through 08:28:07, whereas initial convergence earlier took about 10 s.\n\nLikely mechanism (inferred, not confirmed): the OSPF interface MTU on aaa-1's tunnels is now smaller than on its peers, probably because running config or interface state after the restart differs from what the peers expect. aaa-1 would reject the peers' database description packets and stay in ExStart. hq-1 (lower router ID, slave) advances to Exchange, and aab-1 (higher router ID, master) stays in ExStart, which matches what is observed. Small hellos and tunnel probes still pass. Running config and MTU could not be read, and the intended config sets no MTU. Loss of OSPF database description packets in the aaa-1 direction has not been ruled out. The cause of the restart is not visible in the logs.\n\nThe observation window after the restart is only about 1 minute, and the ticket says 'since a while'. The telemetry for these sites shows the outage starting only around 08:26:47.",
+ "recommended_actions": [
+  "On aaa-1, check 'show ip ospf neighbor' and 'show ip ospf interface', and compare 'ip link show gre1/gre11' MTU with hq-1 gre1 and aab-1 gre11. Also check gre3 and gre12 and the WAN eth2 MTU.",
+  "If the MTU differs, restore the correct tunnel MTU on aaa-1, ideally persistently, and confirm the adjacencies reach Full and the OSPF routes return (aaa-1 had 15 in the FIB before).",
+  "If the MTU matches, capture OSPF packets on gre1 at both ends to find lost or filtered database description packets, and diff aaa-1 and aaa-2 running config against the intended config.",
+  "Find out why aaa-1 and aaa-2 stopped and restarted around 08:26:47-08:27:21 (power, crash, maintenance or automation). Check aaa-2's tunnel MTU too, so a failover does not hit the same fault.",
+  "Do not rely on a VRRP failover to aaa-2 as a workaround until its configuration and MTU are verified.",
+  "Confirm with the customer that the affected users are at site aaa, and verify application reachability after the fix.",
+  "Separately, investigate hq-1 to aac-1 secondary tunnel t15."
+ ],
+ "other_findings": "- hq-1 gre15 (t15, regional-secondary to aac-1) has been down (status 3) in every sample checked, including before the aaa event. aac-1 is still reachable over primary t9, but it lacks that redundancy.\n- 'ospf consistency: N over-advertised route(s)' messages appear across many devices, including aaa-1 before the event. I saw no link to this outage, but did not investigate them in depth.\n- Fleet-wide log noise (conntrack table full, DHCP pool exhausted, NTP offset, IKE retransmits, linkmon probe loss, disk usage) was not tied to this ticket. Some of it deserves separate follow-up.",
+ "confidence": 0.7,
+ "submitted_at": 1796375804.367784,
+ "tool_calls_before": 42,
+ "profile": [
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "status": "STILL PRESENT at the last sample (2026-12-04 08:28:07Z). aaa-1 is back up and VRRP master, and its monitored tunnels show up with 0% loss. Its OSPF adjacencies to hq-1 and aab-1 are still not Full, and it has 0 OSPF routes in the FIB. OSPF route counts on hq-1, aab-1 and aac-1 have not recovered to pre-outage levels.",
+ "diagnosis": "Site aaa (172.16.2.0/24) is unreachable from HQ because OSPF on aaa-1, the active gateway, did not re-converge after the power outage. The overlay transport itself recovered.\n\nTimeline (UTC, 2026-12-04):\n- 08:26:12-08:26:47: healthy. aaa-1 neighbours hq-1 (gre1) and aab-1 (gre11) were Full, aaa-1 had 15 OSPF FIB routes, and HQ<->aaa traffic reached about 32 Mbps on gre1.\n- Between 08:26:47 and 08:26:52: tunnels to aaa-1 and aaa-2 went down (power loss).\n- 08:27:11: aaa-1 daemons restarted. 08:27:15: aaa-1 became VRRP master. aaa-2 restarted at 08:27:21 and is backup.\n- 08:27:12: tunnels to aaa-1 recovered.\n- 08:27:17 to 08:28:07: aaa-1 shows neighbour state ExStart (5) on both gre1 and gre11. hq-1 shows Exchange/Loading (6) towards aaa-1. aab-1 shows ExStart (5) towards aaa-1. aaa-1 has 6 OSPF RIB routes and 0 FIB routes. hq-1 OSPF FIB routes remain at 9 (13 before), aab-1 and aac-1 at 11 (15 before).\n\nMost likely cause (inferred, not directly observed): an MTU mismatch on aaa-1's GRE tunnels after the reboot, with aaa-1 lower than its peers, probably a non-persisted MTU setting. Hellos pass, but database description negotiation fails. The state pattern fits this: aaa-1 (router id .3) rejects DBDs from both peers; hq-1 (.1, slave) advances to Exchange, while aab-1 (.5, master) stays in ExStart. Small tunnel probes stay green. The MTU values themselves could not be read, since there is no live device access, MTU metric or OSPF log. Another cause of DBDs from peers being rejected or dropped towards aaa-1 (for example a filter on OSPF packets) is not excluded.\n\nRuled out: ISP line LINE-0031 (all three probes up), tunnels t1/t3/t11/t12 (up, 0% loss, RTT about 4.1 ms after recovery), daemons (zebra, ospfd, keepalived up), HA (aaa-1 master, aaa-2 backup, as designed). The 'ip ospf passive' lines on GRE interfaces in the central config are not the cause: hq-1 and aab-1 carry the same lines yet form adjacencies, and the standby nodes have no neighbours both before and after the outage.",
+ "recommended_actions": [
+  "On aaa-1, run 'ip -d link show' and 'vtysh -c \"show ip ospf interface\"' for gre1 and gre11 (also gre3 and gre12), and compare MTU with hq-1 gre1 and aab-1 gre11.",
+  "If they differ, restore the matching MTU on aaa-1 and persist it so it survives a reboot. Prefer this over 'ip ospf mtu-ignore', which would hide the mismatch and may leave large packets failing.",
+  "If MTUs match, run 'debug ospf packet dd' or capture OSPF (IP protocol 89) on gre1 at both ends to see why DBDs are rejected or lost, and check aaa-1 for a filter or running-config difference against intent.",
+  "Check aaa-2 tunnel MTU and boot configuration too, since it also lost power and could fail the same way if it becomes master. Do not force a failover to it before checking.",
+  "Verify the fix: aaa-1 neighbours Full on gre1 and gre11, 172.16.2.0/24 installed on hq-1, and ping plus a large-packet transfer from 172.16.1.10 to 172.16.2.10 succeeds."
+ ],
+ "confidence": 0.75,
+ "other_findings": "aac-1 secondary tunnels t15 and t16 are down for the whole observed window, and its line LINE-0072 fails all probes. Inventory lists that line as 'inactive (provisioned, not in use)', so this is unrelated. aaa-2 logged ospfd 'unknown ifindex 0' errors at initial start (08:26:00), before the outage. Keepalived on aaa-1 warns that script_security is not enabled. Telemetry only starts at about 08:26:00, so earlier history is unavailable.",
+ "submitted_at": 1796375645.284378,
+ "tool_calls_before": 31,
+ "profile": [
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ]
+}

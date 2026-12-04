@@ -152,7 +152,7 @@ ul.tight{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
     </div>
     <div class="card">
       <div class="big">19–26</div>
-      <p class="small">live <code>vtysh</code> commands per session, starting at call 6–13. Otto's real trace used none: it worked from metrics and logs only. Removing live device access is the next test (in progress).</p>
+      <p class="small">live <code>vtysh</code> commands per session, starting at call 6–13. Otto's real trace used none: it worked from metrics and logs only. Without live device access the corrected case 01 is still solved (5 of 6 full, one omitted a fact). Placed inside a simulated estate of 300 more sites with 7 days of history, it was solved 5 of 5, but the vague-ticket sessions found the site through a new tell: only emulated devices emitted routing-daemon log lines, so a filter on <code>ospfd</code> returned the incident site alone. That tell is fixed in the generator; the next check is whether agents still reach the site as fast.</p>
     </div>
   </div>
   <h3>The one setting that did hurt, and its caveat</h3>

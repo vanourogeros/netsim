@@ -1,0 +1,23 @@
+{
+ "status": "Still ongoing at 08:28:11Z. aaa-1 is VRRP master with 0 OSPF routes in its FIB, and its adjacencies to hq-1 and aab-1 are still not Full in the latest samples (08:28:07). hq-1 has 9 OSPF FIB routes, down from 13 before the outage. The last sampled HQ-to-172.16.2.10 flow was a ping at 08:27:06, while aaa-1 was still down or booting. Only about 1 minute of post-boot data exists.",
+ "diagnosis": "SD-WAN routing to site aaa is broken because OSPF on aaa-1 cannot complete database exchange over the overlay tunnels after the power outage. The most likely cause is that aaa-1's GRE tunnel interfaces came back with a lower MTU than the peer ends (OSPF MTU mismatch). This is inferred from the neighbour-state pattern; I could not read the running MTU or configuration.\n\nTimeline:\n- Before the outage, aaa-1's adjacencies to hq-1 (gre1) and aab-1 (gre11) were Full, with 15 OSPF routes in the FIB.\n- Telemetry from aaa-1 stops after 08:26:47. It restarted at 08:27:11 and became VRRP master at 08:27:15.\n- From the 08:27:17 sample onwards the adjacencies are stuck. aaa-1 shows ExStart on gre1 and gre11. hq-1 shows Exchange/Loading towards aaa-1. aab-1 shows ExStart towards aaa-1.\n- aaa-1 has 0 OSPF routes in the FIB (6 in the RIB), so there is no working overlay routing between 172.16.1.0/24 and 172.16.2.0/24.\n\nWhy MTU: aaa-1 (router ID .3) appears to reject the database description packets from both peers. hq-1 (lower ID) accepts aaa-1's packet and advances to Exchange. aab-1 (higher ID) waits in ExStart for a reply that never comes. This is what happens when aaa-1's interface MTU is smaller than the MTU the peers advertise.\n\nWhat is healthy, which explains why the gateway \"looks fine\": ISP line LINE-0031 probes are up; all four tunnels are up with about 4.1 ms RTT; zebra, ospfd, staticd, mgmtd and keepalived are running; sampled interface counters show no errors or drops. Hellos and small probes pass, so these checks would not show an MTU problem. hq-1's adjacencies to aab-1 and aac-1 are Full, so the fault is specific to aaa-1's adjacencies.\n\nNot verified: actual MTU values on either end. A one-way filtering or corruption of OSPF database packets towards aaa-1 is a less likely alternative.",
+ "recommended_actions": [
+  "On aaa-1, compare the MTU of gre1, gre3, gre11 and gre12 (ip -d link show; vtysh 'show ip ospf interface') with hq-1 gre1, hq-2 gre3, aab-1 gre11 and aab-2 gre12.",
+  "If aaa-1's MTU differs, restore the intended tunnel MTU to match the peers and make it persistent across reboots. Check boot or provisioning scripts for why it was lost.",
+  "Verify that the adjacencies to hq-1 and aab-1 reach Full, OSPF routes are installed on aaa-1 and hq-1, and 172.16.1.10 can reach 172.16.2.10.",
+  "If the MTUs match, capture OSPF packets on both ends of gre1 (debug ospf packet dd, tcpdump) to find where database description packets are rejected or lost, and check the underlay path MTU and filters.",
+  "Avoid using ip ospf mtu-ignore as a permanent fix, because it hides the mismatch and large packets may still be dropped.",
+  "Before considering a failover to aaa-2 as a workaround, check its tunnel MTU too, since it also restarted and its OSPF health as master is unproven."
+ ],
+ "other_findings": "- aaa-2 also restarted (08:27:21) and is VRRP backup. Its 0 OSPF neighbours match the other standby gateways (hq-2, aab-2).\n- The intended FRR configs show 'ip ospf passive' on the tunnel interfaces of the gateways checked (aaa-1, hq-1, aab-1), including masters that do form adjacencies. It is presumably toggled by the HA notify script, but I did not verify that.\n- aaa-2 logged ospfd 'unknown ifindex 0' errors at 08:26:00, during the initial startup of the whole environment. There is no evidence they relate to this ticket.\n- Bulk traffic on ports 5201/5202 involving site aaa was running before the outage (about 30 Mbps on LINE-0031).\n- aac-1's second line, LINE-0072, is provisioned but not in use.",
+ "confidence": 0.8,
+ "submitted_at": 1796375631.8983686,
+ "tool_calls_before": 27,
+ "profile": [
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ]
+}

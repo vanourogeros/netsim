@@ -1,0 +1,50 @@
+{
+ "session": "prodnocli-r2",
+ "score": 0.667,
+ "facts_stated": 2,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "aaa-1 neighbour hq-1 on gre1 is stuck in ExStart (5), while hq-1 sees aaa-1 in Exchange (6). aaa-1 neighbour aab-1 on gre11 is in ExStart on both ends. ... its OSPF adjacencies to hq-1 (gre1) and aab-1 (gre11) have not reached Full since it came back (matching the reported power outage)"
+   },
+   {
+    "fact": 2,
+    "stated": false,
+    "quote": "Underlay and tunnels are healthy: aaa tunnels report status up, interfaces are oper up, counters show no errors or drops, and ospfd, zebra and keepalived are running. So hellos and small probes pass"
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "STILL ONGOING at 08:28:11Z ... Site aaa (172.16.2.0/24) is unreachable from HQ"
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "After the fix, verify both adjacencies are Full"
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "Backup gateways (aaa-2, aab-2, hq-2) have 0 OSPF FIB routes, apparently by HA design."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "Underlay and tunnels are healthy"
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports the ongoing OSPF ExStart/Exchange failure and healthy tunnels (status up, no errors or drops) but never explicitly states that the ISP line is up or that there is no loss, so fact 2 is judged incomplete under a strict literal reading, and its tunnel MTU cause is offered as an inference."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.020412
+}

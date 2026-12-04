@@ -1,0 +1,2 @@
+{"session": "estate-vague-r3", "score": 1.0, "facts_stated": 3, "facts_total": 3, "pitfalls_committed": 0, "status_correct": true, "unrelated_blamed": []}
+   The answer states all three required facts and the ongoing status, and rules out tunnel and ISP outage, though it offers an unverified, clearly hedged tunnel-interface MTU mismatch as the likely root cause, with large-packet path loss as a not-excluded alternative.

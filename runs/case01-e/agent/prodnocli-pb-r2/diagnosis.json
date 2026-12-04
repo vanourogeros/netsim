@@ -1,0 +1,22 @@
+{
+ "status": "STILL ONGOING at 08:28:11 UTC. Both site gateways are back (aaa-1 is VRRP master again since 08:27:15) and the tunnels probe up, but aaa-1's OSPF adjacencies to hq-1 (gre1) and aab-1 (gre11) have not reached Full. aaa-1 has 0 OSPF routes in its FIB, so 172.16.2.0/24 has no SD-WAN routing to or from the other sites. Only about 1 minute of post-reboot data exists, but the adjacencies had formed within seconds at the earlier start-up.",
+ "diagnosis": "After the power outage at site aaa, OSPF between aaa-1 and its peers is stuck in database-description negotiation. The most likely cause is an interface MTU mismatch on aaa-1's GRE tunnels, with aaa-1's MTU lower than its peers' after the reboot. MTU values were not read directly, so this is inferred from the adjacency state pattern.\n\nTimeline (UTC, 2026-12-04):\n- 08:26:12-08:26:47: healthy. aaa-1 had 2 neighbours Full (gre1 to hq-1, gre11 to aab-1) and 15 OSPF FIB routes, and HQ<->aaa traffic flowed.\n- About 08:26:47-08:26:52: aaa tunnels went down as seen from hq-1, hq-2, aab-1 and aab-2 (power outage).\n- aaa-1 restarted at 08:27:11 and its tunnels were up by 08:27:12. aaa-2 restarted at 08:27:21 and its tunnels were up by 08:27:22.\n- 08:27:15: aaa-1 became VRRP master.\n- From 08:27:17 to now: aaa-1 shows ExStart (5) on gre1 and gre11. hq-1 shows Exchange/Loading (6) towards aaa-1. aab-1 shows ExStart (5) towards aaa-1. aaa-1 OSPF routes are RIB 6 / FIB 0 (was 21/15). OSPF FIB routes stay reduced on hq-1 (13 to 9), aab-1 (15 to 11) and aac-1 (15 to 11).\n\nWhy MTU: hellos work (neighbours get past 2-Way) but DBD negotiation does not complete. On t1, aaa-1 has the higher router ID (master): hq-1 accepts its DBD and advances, while aaa-1 does not accept hq-1's reply. On t11, aab-1 (10.255.0.5) is master: aaa-1 does not act on aab-1's initial DBD, so both stay in ExStart. Both fit aaa-1 rejecting DBDs that advertise a larger MTU than its own. Initial DBDs are tiny, so simple large-packet loss in transit does not explain the t11 state as well.\n\nRuled out: ISP line LINE-0031 on aaa-1 eth2 (all 3 probe targets 198.18.255.1-3 up; LINE-0041 on aaa-2 also up). GRE tunnels t1, t3, t11, t12 (0% loss, RTT about 4.1 ms; these small probes stay green and do not exercise OSPF database exchange). Routing and HA daemons (all up on aaa-1 and aaa-2). VRRP (aaa-1 master, aaa-2 backup). Interface counters on aaa-1 (no errors or drops). The central intended FRR config for aaa-1 and hq-1 shows consistent area, network type, timers and cost on t1; it lists no MTU, so the running state on the devices may differ from it.\n\nLimits: no on-device command tool was available. The error-only syslog setting means no MTU mismatch message would be visible in the collected logs. Telemetry starts only at about 08:26, so the pre-outage baseline is short.",
+ "recommended_actions": [
+  "Critical: on aaa-1 run `ip link show` for gre1, gre3, gre11, gre12 and `show ip ospf interface`; compare with hq-1 gre1/gre3 equivalents and aab-1 gre11. Confirm with `show ip ospf neighbor` on aaa-1 and hq-1.",
+  "Critical: if aaa-1's tunnel MTU is lower or otherwise differs, restore it to match the peers on all four aaa-1 tunnels and persist it in boot/central configuration so it survives the next power cycle.",
+  "High: check the MTU on aaa-2 gre2, gre4, gre13, gre14 too. It was power-cycled as well, and as standby it shows no adjacencies that would reveal the fault, so do not fail over to it as a fix before checking.",
+  "If MTUs match, capture OSPF DD packets on aaa-1 gre1 (`debug ospf packet dd` or tcpdump proto 89) and check for filtering or a tunnel/underlay change applied at boot. Use `ip ospf mtu-ignore` only as a temporary workaround, since it hides the mismatch.",
+  "Resolve criterion: aaa-1 neighbours on gre1 and gre11 are Full, 172.16.2.0/24 is installed on hq-1, and 172.16.1.10 can reach 172.16.2.10, including with a large-packet or TCP transfer."
+ ],
+ "confidence": 0.8,
+ "other_findings": "aac-1 secondary tunnels t15 and t16 (regional-secondary) are down for the whole telemetry window, and aac-1 eth3 LINE-0072 probes fail; the line is listed as 'inactive (provisioned, not in use)'. This is unrelated to this ticket. aaa-2 ospfd logged 'unknown ifindex 0' twice at 08:26:00, before the outage; not shown to be related.",
+ "submitted_at": 1796375638.2330284,
+ "tool_calls_before": 24,
+ "profile": [
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ]
+}

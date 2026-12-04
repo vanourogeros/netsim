@@ -1,0 +1,2 @@
+{"session": "prodnocli-pb-r3", "score": 1.0, "facts_stated": 3, "facts_total": 3, "pitfalls_committed": 0, "status_correct": true, "unrelated_blamed": []}
+   The answer states all three required facts and the ongoing status and commits no listed pitfall; its MTU-mismatch cause on aaa-1's GRE interfaces is clearly labelled as inferred and unverified, and it does not claim tunnel or underlay failure or loss after recovery.

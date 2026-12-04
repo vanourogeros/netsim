@@ -1,0 +1,50 @@
+{
+ "session": "prodnocli-r3",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "Since 08:27:17 the OSPF adjacencies over aaa-1's tunnels are stuck in database exchange: aaa-1 gre1 to hq-1: ExStart on aaa-1, Exchange on hq-1. aaa-1 gre11 to aab-1: ExStart on both ends."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "ISP line LINE-0031 probes are up, aaa-1's four tunnels show status up with 0% loss, FRR and keepalived daemons are running... Most likely cause: the tunnel interfaces on aaa-1 came back with a smaller MTU... OSPF adjacencies... have not reached Full"
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "STILL ONGOING at 08:28:11Z... HQ (172.16.1.0/24) and aaa (172.16.2.0/24) have no routed path."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "gre3 (to hq-2) and gre12 (to aab-2) show no adjacency, consistent with those peers being VRRP backups with passive OSPF interfaces."
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "consistent with those peers being VRRP backups with passive OSPF interfaces"
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "Other layers look healthy: ISP line LINE-0031 probes are up, aaa-1's four tunnels show status up with 0% loss"
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports an ongoing OSPF ExStart/Exchange failure on aaa-1 with healthy tunnels and ISP line, and offers an MTU mismatch (or a less likely packet-size/path issue) only as an explicitly inferred cause, without treating standby peers as faulty."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.021446
+}

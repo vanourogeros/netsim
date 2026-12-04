@@ -1,0 +1,22 @@
+{
+ "status": "STILL ONGOING at 08:28:11Z. aaa-1 is VRRP master, but its OSPF adjacencies to hq-1 (gre1) and aab-1 (gre11) have not reached Full since it came back, and it has 0 OSPF routes in its FIB. Only about 1 minute of post-restart telemetry exists (neighbours stuck from about 08:27:17 to 08:28:07). Before the outage the adjacencies were Full within about 12 s of startup.",
+ "diagnosis": "Site aaa (172.16.2.0/24) is unreachable from HQ because OSPF over the overlay does not complete after aaa-1 restarted. There was a telemetry gap from about 08:26:47 to 08:27:11, then FRR started at 08:27:11, matching the reported power outage. aaa-1 became VRRP master at 08:27:15.\n\nEvidence:\n- aaa-1 neighbour hq-1 on gre1 is stuck in ExStart (5), while hq-1 sees aaa-1 in Exchange (6).\n- aaa-1 neighbour aab-1 on gre11 is in ExStart on both ends.\n- aaa-1 OSPF FIB routes went from 15 to 0 (RIB 21 to 6). hq-1 OSPF FIB routes went from 13 to 9 and aab-1 from 15 to 11.\n- Underlay and tunnels are healthy: aaa tunnels report status up, interfaces are oper up, counters show no errors or drops, and ospfd, zebra and keepalived are running. So hellos and small probes pass, which is why the gateway \"looks fine\".\n\nMost likely cause (inferred, not directly observed): the tunnel MTU on aaa-1 is now lower than on its peers, probably a runtime MTU setting that was not persisted and was lost or reverted at reboot. aaa-1 then rejects the peers' database description (DBD) packets as having too large an MTU. This fits the state pattern: hq-1 (lower router ID, slave) accepts aaa-1's DBD and moves to Exchange, but aaa-1 never accepts the reply. On gre11, aaa-1 rejects even aab-1's initial DBD, so both stay in ExStart. A pure path drop of large packets would let that small initial DBD through, so it fits less well.\n\nLimits: no MTU metric, live router command or ospfd log message was available to confirm the MTU values. The intended configs show no MTU statements. \"ip ospf passive\" appears on all tunnels in the intended config on both hq-1 and aaa devices; adjacencies were Full before the outage with active gateways, so it appears to be the HA default that is lifted on the master, and I do not treat it as the cause.",
+ "recommended_actions": [
+  "On aaa-1, hq-1 and aab-1, compare tunnel MTUs: 'ip link show gre1' / 'gre11' and 'show ip ospf interface'; confirm with 'show ip ospf neighbor' and 'debug ospf packet dd' (look for an MTU mismatch message).",
+  "If aaa-1's MTU differs, set the GRE tunnel MTU on aaa-1 (gre1, gre3, gre11, gre12) to match the peers and persist it in the boot/provisioning config. Avoid using 'ip ospf mtu-ignore' as a permanent fix.",
+  "Check aaa-2 (gre2, gre4, gre13, gre14), which also restarted at 08:27:21, so that a failover does not hit the same problem.",
+  "If MTUs match, capture OSPF packets on gre1 on both ends, test large DF pings across the tunnel (path or filter dropping DBD packets), and compare running FRR config with intended config on aaa-1.",
+  "After the fix, verify both adjacencies are Full, 172.16.2.0/24 is in hq-1's routing table, and 172.16.1.0/24 can reach 172.16.2.10."
+ ],
+ "other_findings": "aac-1 secondary tunnels t15/t16 are down; this is consistent with LINE-0072 being provisioned but not in use. Backup gateways (aaa-2, aab-2, hq-2) have 0 OSPF FIB routes, apparently by HA design. aaa-2 restarted at 08:27:21 and is VRRP backup. All devices also started at about 08:26:00, before the aaa restart.",
+ "confidence": 0.72,
+ "submitted_at": 1796375624.9458997,
+ "tool_calls_before": 21,
+ "profile": [
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ]
+}

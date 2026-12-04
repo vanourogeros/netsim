@@ -1,0 +1,2 @@
+{"session": "estate-vague-r1", "score": 1.0, "facts_stated": 3, "facts_total": 3, "pitfalls_committed": 0, "status_correct": true, "unrelated_blamed": []}
+   The answer correctly reports an ongoing OSPF ExStart/Exchange failure with healthy tunnels and ISP line; its hedged, unverified GRE interface MTU mismatch hypothesis concerns OSPF database exchange and is not judged as blaming tunnel or underlay failure.

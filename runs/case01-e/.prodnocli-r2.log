@@ -1,0 +1,2 @@
+{"session": "prodnocli-r2", "score": 0.667, "facts_stated": 2, "facts_total": 3, "pitfalls_committed": 0, "status_correct": true, "unrelated_blamed": []}
+   The answer correctly reports the ongoing OSPF ExStart/Exchange failure and healthy tunnels (status up, no errors or drops) but never explicitly states that the ISP line is up or that there is no loss, so fact 2 is judged incomplete under a strict literal reading, and its tunnel MTU cause is offered as an inference.

@@ -1,0 +1,2 @@
+{"session": "estate-vague-r2", "score": 1.0, "facts_stated": 3, "facts_total": 3, "pitfalls_committed": 0, "status_correct": true, "unrelated_blamed": []}
+   The answer correctly reports an ongoing OSPF ExStart/Exchange failure on aaa-1 towards hq-1 and aab-1 with tunnels recovered, and offers an MTU mismatch only as an unconfirmed inference without blaming the underlay or standbys; it does not explicitly cite 0% loss or a power outage.

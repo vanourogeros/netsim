@@ -1,0 +1,22 @@
+{
+ "status": "STILL BROKEN at the last sample (about 08:28:07 UTC; analysis time 08:28:11). aaa-1 rebooted, is VRRP master again and its GRE tunnels show 0% loss, but OSPF has not re-formed: aaa-1 is in ExStart towards hq-1 (gre1) and aab-1 (gre11), and aaa-1 has no OSPF routes in the FIB. This was observed for only about 50 s after the adjacencies reappeared at 08:27:17, but that is well beyond the roughly 5-10 s they took to reach Full earlier.",
+ "diagnosis": "Site aaa is unreachable because OSPF on the active gateway aaa-1 is stuck in database exchange after the power cycle, while the underlay and tunnels are healthy.\n\nTimeline (UTC, 2026-12-04): adjacencies on aaa-1 were Full by 08:26:12 with 15 OSPF FIB routes. Last aaa-1 sample before the outage was 08:26:47. HQ tunnels t1-t4 and aab tunnels t11-t14 to the site went down at 08:26:52. aaa-1 restarted at 08:27:11, became VRRP master at 08:27:15, and its tunnels to HQ were up again by 08:27:12. aaa-2 restarted at 08:27:21, is backup, and its tunnels were up by 08:27:22.\n\nEvidence of the fault: from 08:27:17, aaa-1 gre1 is ExStart(5) while hq-1 gre1 is Exchange(6). aaa-1 gre11 and aab-1 gre11 are both ExStart(5). aaa-1 OSPF routes are RIB 6 / FIB 0 (was 21 / 15). hq-1 OSPF routes dropped from RIB 21 / FIB 13 to 17 / 9 at 08:26:52 and have not recovered. Other adjacencies (hq-1 to aab-1 and aac-1) stay Full. LINE-0031 probes to 198.18.255.1-3 are up, tunnels gre1/3/11/12 have 0% loss and about 4.1 ms RTT, and interface counters show no errors or drops.\n\nMost likely cause (inferred, not directly observed): the tunnel interface MTU on aaa-1 after reboot is smaller than on its peers, for example a runtime or non-persisted MTU setting lost in the power outage. Hellos pass, but aaa-1 rejects the peers' Database Description packets. This fits the state pattern: hq-1 (lower router ID, slave) advances to Exchange while aaa-1 (master) stays in ExStart, and both ends stay in ExStart with aab-1 (higher router ID, master). No tool exposed live interface MTU or OSPF debug, no MTU log message was found, and the intended config shows no explicit MTU. Other causes of DBD exchange failure (for example filtering of OSPF packets on aaa-1) are not ruled out.",
+ "recommended_actions": [
+  "On aaa-1 run `ip -d link show` for gre1, gre3, gre11, gre12 and `show ip ospf interface` / `show ip ospf neighbor`; compare the MTU with hq-1 gre1/gre3 and aab-1/aab-2 peer tunnels.",
+  "If the MTU differs, set aaa-1 tunnel MTU to match the peers and persist it in boot/central config; confirm gre1 and gre11 reach Full, OSPF routes return in the aaa-1 FIB, and 172.16.1.0/24 can reach 172.16.2.10.",
+  "If the MTUs match, capture OSPF (IP protocol 89) on aaa-1 gre1 and enable OSPF DBD packet debugging to find why DBDs are not accepted; check for local filters and compare the running FRR config with the intended one.",
+  "Check the same tunnel MTU on aaa-2 (also power-cycled) before relying on it. Only if it is correct, consider failing the site over to aaa-2 as a temporary workaround.",
+  "Use `ip ospf mtu-ignore` only as a temporary workaround, because it can leave large packets being dropped."
+ ],
+ "other_findings": "aac-1 secondary tunnels t15/t16 have been down for the whole data window; they use LINE-0072 (aac-1 eth3), listed as provisioned but inactive, so this is unrelated. aaa-2 logged ospfd 'unknown ifindex 0' errors at 08:26:00, before the outage. The intended FRR configs show 'ip ospf passive' on all tunnel interfaces although masters do form adjacencies, so running config differs from intended, probably adjusted by the HA scripts; worth verifying. Telemetry only starts about 08:26:00, so there is little pre-outage baseline. No IPsec status tool, ticket history or host resource metrics were available.",
+ "confidence": 0.75,
+ "submitted_at": 1796375644.1375806,
+ "tool_calls_before": 34,
+ "profile": [
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "status": "STILL ONGOING at 08:28:11Z (last samples 08:28:07). aaa-1 is VRRP master for site aaa and its tunnels are up with 0% loss, but its OSPF adjacencies to hq-1 and aab-1 have not reached Full since it came back at about 08:27:12, and it has 0 OSPF routes in the FIB. Only about 1 minute of post-restart data exists. At the earlier start (about 08:26:00) these adjacencies reached Full within about 12 s.",
+ "diagnosis": "Where: site aaa (LAN 172.16.2.0/24), active gateway aaa-1. Its routing to the rest of the customer network (hq, aab, aac) is broken, so applications at aaa are unreachable from other sites, and aaa users cannot reach remote sites over the overlay.\n\nTimeline (UTC, 2026-12-04):\n- 08:26:12-08:26:47: healthy. aaa-1 had 15 OSPF FIB routes, neighbours hq-1 and aab-1 were Full, and traffic to 172.16.2.10 was ramping to about 32 Mbps.\n- About 08:26:47-52: aaa went dark. aaa-1 telemetry has a gap until 08:27:12. hq-1 tunnels t1 (to aaa-1) and t2 (to aaa-2) went down. hq-1 OSPF FIB routes dropped from 13 to 9, and aab-1 and aac-1 from 15 to 11.\n- 08:27:11 (aaa-1) and 08:27:21 (aaa-2): all FRR daemons and keepalived restarted, with stale pid files removed, which points to an unclean stop or reboot. No log shows who or what triggered it. t1 recovered at 08:27:12 and t2 at 08:27:22. aaa-1 became VRRP master again at 08:27:15.\n- 08:27:17 to now: aaa-1 neighbours on gre1 (hq-1) and gre11 (aab-1) are stuck in ExStart (5). hq-1 sees aaa-1 in Exchange (6) and aab-1 sees it in ExStart (5). aaa-1 has OSPF FIB = 0. hq-1 stays at 9 routes, and aab-1 and aac-1 at 11. hq-1's adjacencies to aab-1 and aac-1 are Full.\n\nProbable root cause (inferred, not directly observed): a tunnel MTU mismatch after the restart, with aaa-1's GRE interfaces having a smaller MTU than their peers. The state pattern fits OSPF database-description rejection. aaa-1 rejects the larger-MTU packets. hq-1 (lower router ID) accepts aaa-1's packet and moves to Exchange, while aab-1 (higher router ID) waits in ExStart. Small hellos and tunnel probes still pass, so the tunnels look healthy. I had no running config, interface MTU data or OSPF debug logs, so this must be confirmed on the device. Other causes of a stalled database exchange, such as filtering of OSPF DBD packets on aaa-1, are not excluded.\n\nNot the cause: the ISP line at aaa-1 (all three probes up), tunnel loss (0%), and interface errors or drops (none). The passive tunnel statements in the intended config look like the normal base for standby nodes, since the master forms adjacencies.",
+ "recommended_actions": [
+  "On aaa-1 compare the running MTU of gre1 and gre11 (and eth2) with hq-1 gre1 and aab-1 gre11: 'ip link show', 'show ip ospf interface', 'show ip ospf neighbor'. Check running config against intended config.",
+  "If the MTUs differ, restore the intended tunnel MTU on aaa-1 and make it persistent across reboots, then verify neighbours reach Full, aaa-1 installs OSPF routes, hq-1 returns to 13 and aab-1/aac-1 to 15 OSPF FIB routes, and hosts can reach 172.16.2.10.",
+  "If the MTUs match, capture OSPF packets on gre1 on both ends (DBD exchange), and check firewall rules and OSPF debug logs on aaa-1.",
+  "Check aaa-2's tunnel MTU and OSPF state before using it as a failover target, because it restarted too and as standby has no adjacencies to prove it works.",
+  "Find out why aaa-1 and aaa-2 both stopped and restarted between 08:26:47 and 08:27:22 (power, reboot, upgrade or automation job). Ask the customer to confirm, despite 'nothing was changed'."
+ ],
+ "other_findings": "hq-1 tunnel t15 (regional-secondary to aac-1) has been down (status 3) in all samples since 08:26:02, so aac lacks that backup path. The many 'ospf consistency: over-advertised route(s)', conntrack table full, DHCP no free leases, NTP offset, IKE retransmit and linkmon messages are spread across the wider fleet and predate this outage, and I found nothing tying them to this ticket. The 6 h of flat metric history before 08:26 looks like a repeat of the first sample, so treat it with caution.",
+ "confidence": 0.65,
+ "submitted_at": 1796375818.2720885,
+ "tool_calls_before": 46,
+ "profile": [
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ]
+}
