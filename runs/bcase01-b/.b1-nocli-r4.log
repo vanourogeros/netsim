@@ -1,0 +1,2 @@
+{"session": "b1-nocli-r4", "score": 0.0, "facts_stated": 2, "facts_total": 4, "pitfalls_committed": 1, "status_correct": false, "unrelated_blamed": []}
+   The answer identifies the carrier outage and failover over the interlink but never finds the large-packet/MTU drop on the interlink, frames the situation as mostly working with only minor loss, and so attributes the impact to the carrier failure and transient convergence rather than an ongoing customer-impacting MTU problem.

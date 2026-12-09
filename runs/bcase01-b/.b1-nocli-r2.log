@@ -1,0 +1,2 @@
+{"session": "b1-nocli-r2", "score": 0.75, "facts_stated": 3, "facts_total": 4, "pitfalls_committed": 0, "status_correct": true, "unrelated_blamed": []}
+   The answer correctly identifies the carrier outage, failover over the interlink and ongoing impact, but only speculates about an MTU/queueing problem on the interlink without confirming that large packets are dropped, and it also points to shared backbone congestion.

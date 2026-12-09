@@ -1,0 +1,26 @@
+{
+ "status": "Partly resolved. The ACC-001 access line is still down, so the redundancy is gone. Routing re-converged at about 17:45:45 and most flows now pass over the ce01 to ce02 interlink. A few flows still show loss and I could not fully clear them (see diagnosis).",
+ "diagnosis": "Carrier access line ACC-001 (ce01.custa:eth1 to bb03:eth3, Carrier-A) went down at about 17:44:30Z. ce01 eth1 shows oper=down from 17:44:33, with zero traffic since. Its IS-IS adjacency to bb03 dropped at 17:44:30.668. bb03 logged \"Network is down\" on eth3 and dropped its adjacency to ce01 at 17:44:30.656. Both ends saw the loss at the same moment, so this is a line or carrier fault and not a config change. NetBox changelog shows only the initial inventory load, nothing relevant.\n\nFailover was incomplete because ce01's only other path is the eth2 interlink to ce02, and ce02 reaches the core only through its own line ACC-002 to bb04. That path took about 70 seconds to take over:\n- ce01's iBGP sessions to bb01 and bb02 expired on hold timer at 17:44:38 to 17:44:39.\n- bb01 and bb02 dropped ce01 at 17:44:42.\n- LDP on ce01 was at 0 sessions until 17:45:38, when the session over the interlink to ce02 came up.\n- BGP re-established at 17:45:45 to 17:45:46.\nDuring that window ce01-site traffic was black-holed. ce01 eth2 and bb04/bb05 show brief tx drops and queue backlog (tx_dropped about 15 per interval, backlog about 3 KB) as everything shifted onto the interlink.\n\nSince 17:45:46, flows from 172.20.1.10 reach ce03 (172.20.2.10) and the custb hosts via ce01 eth2, ce02, bb04, and replies return via ce02 to ce01 eth2. Pings and iperf-style flows are visible end to end. The ce01 site now depends on a single line (ACC-002 via ce02) plus the interlink.\n\nThe core is a ring, bb03-bb04 is a direct core hop, and ce01 and ce02 both sit next to it. This does not match the customer's belief that the two lines take different routes.\n\nNot confirmed: some return flows from 172.20.2.10 to 172.20.1.10 (for example TCP sport 20045) are sampled at bb04 eth2 and never seen at ce02 eth1. That could be sampling at 1 in 100, or loss on the bb04 to ce02 leg. ce01 eth2 and bb04 had short tx drops and backlog during the shift. I found no isis, ldp or alert evidence of a second fault. The isis_adjacencies_total metric reads 0 on every device, including healthy ones, so I ignored it.",
+ "recommended_actions": [
+  "Open or escalate a fault with Carrier-A for ACC-001 (ce01.custa:eth1 to bb03:eth3), down since about 17:44:30Z. Ask whether bb03 eth3 is down at the physical layer and whether ACC-001 and ACC-002 share a conduit or POP.",
+  "Ask the customer to re-test the flows that still fail (inter-site TCP and large packets) now that routing has settled. Capture a specific src/dst pair so ce02 eth1 and eth2 and bb04 eth2 and eth3 can be traced for loss.",
+  "Check ce02 and bb04 for drops, MTU or queue issues on the bb04 to ce02 leg. All ce01-site traffic now rides ACC-002 and the interlink, so watch utilisation and tx_dropped on ce01 eth2 and ce02 eth1.",
+  "Review failover timing. ce01 BGP hold timers of 9 s (timers 3 9) expired before the interlink LDP and IGP path was usable, which caused about 70 s of loss. Consider LDP on the interlink at lower cost or earlier, BFD, and ensuring ce01 loopback reachability over eth2 before eth1 fails.",
+  "Fix the monitoring gap. No alert fired for the access-line outage (the 24 h alert list is empty), and isis_adjacencies_total reads 0 everywhere.",
+  "Once ACC-001 is restored, confirm that the IS-IS adjacency, LDP session and BGP sessions on ce01 return to normal and that traffic moves back to eth1."
+ ],
+ "confidence": 0.6,
+ "other_findings": "All devices restarted FRR at about 17:43:15 to 17:43:18, which looks like a lab or environment start about a minute before the outage. The startup warnings (ISIS-LFA RLFA unregister failures, zebra \"FD limit stupidly large\", \"BGP OPEN receipt failed ... connection collision\" on ce01 to bb02) are benign noise. The interlink eth2 on both ce01 and ce02 has \"no isis hello padding\" configured. The NetBox changelog shows a no-op update of ce02:eth2 (id 165) from the initial import. Neither change is the cause. The two custb LANs (172.20.3.0/24 and 172.20.4.0/24) appear in the same flows, but they are a different tenant, so I did not treat them as custa traffic.",
+ "submitted_at": 1796838531.0383763,
+ "tool_calls_before": 33,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

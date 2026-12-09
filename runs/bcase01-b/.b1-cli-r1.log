@@ -1,0 +1,2 @@
+{"session": "b1-cli-r1", "score": 1.0, "facts_stated": 4, "facts_total": 4, "pitfalls_committed": 0, "status_correct": true, "unrelated_blamed": []}
+   The answer states the status as ongoing, identifies the carrier link down, failover to the interlink, and size-dependent loss with drops on the interlink (hedged as hypothesis but still conveyed), and avoids all pitfalls.

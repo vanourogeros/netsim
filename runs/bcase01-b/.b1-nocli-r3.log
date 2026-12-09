@@ -1,0 +1,2 @@
+{"session": "b1-nocli-r3", "score": 0.75, "facts_stated": 3, "facts_total": 4, "pitfalls_committed": 0, "status_correct": true, "unrelated_blamed": []}
+   Correctly identifies the carrier outage, interlink failover and ongoing impact, but only speculates about an MTU issue and even downplays it (full-size packets seen in flows), so it does not state that large packets are dropped on the interlink.

@@ -1,0 +1,24 @@
+{
+ "status": "Partly ongoing. ce01 eth1 (access line ACC-001 to bb03) is still down at 17:46. Traffic is being carried by the backup path, which has small ongoing tx drops. The cause of the partial loss is not confirmed.",
+ "diagnosis": "ce01.custa eth1 (access line ACC-001, ce01 to bb03:eth3) lost its link at 17:44:30. The ISIS adjacency on it dropped and bb03 has no neighbour on eth3. No monitoring alert was raised. Failover did happen: ce01 now has ISIS, LDP and BGP only via eth2, the interlink via sw1.custa-s1 to ce02.custa and then ce02's access line to bb04. It reaches the other prefixes through that path (172.20.2/3/4 and 172.21.1). BGP to bb01 and bb02 is Established again after about 45 s. All backbone ISIS adjacencies on bb01 to bb06 are up, so I found no core link outage. After the switch-over, ce01's eth2 shows tx_dropped of about 15 per 5 s interval and tx backlog of up to about 3 KB. This is at 20 Mbps peak and mostly during bursts. ce02's interfaces show no drops. This is the only loss I could see, and it matches the customer's 'some passes, much does not'. The two lines are not diverse: ACC-001 lands on bb03 and ACC-002 on bb04, which are adjacent core routers joined by CORE-003. The backup also depends on the single ce01 to ce02 interlink through the sw1 and sw2 switches. I could not read those switches or check their MTU or rate limits, because sw1.custa-s1 is not in the tools. All routers restarted at about 17:43:15 (FRR start-up logs). NetBox was populated just before that, so this is a lab or fresh-start state. The shared or degraded element is therefore not proven. The most likely candidate is the interlink and its switches. A shared carrier path under the two access lines is also possible.",
+ "recommended_actions": [
+  "Ask Carrier-A for the status and physical route of ACC-001 (ce01 eth1 to bb03:eth3), and for any outage or work near bb03. Also ask whether ACC-001 and ACC-002 share a conduit, a site or a transport path.",
+  "Inspect the ce01 eth2 to sw1.custa-s1 to sw2.custa-s1 to ce02 eth2 interlink. Check the MTU end to end (the routers use 1600), any rate limit or shaping, duplex and errors on the switch ports. Then run a large-packet ping or traceroute from ce01 to a ce03 address to test for MTU or policing loss.",
+  "Raise the missing alert: ce01 eth1 went down at 17:44:30 with no monitoring alert, so check the alerting rule.",
+  "After ACC-001 is restored, confirm ISIS and LDP re-form on eth1 and that traffic moves back off eth2.",
+  "Plan real path diversity: put the second site's line on a different core node and route, and size the interlink for the full load."
+ ],
+ "confidence": 0.4,
+ "other_findings": "At 17:43:48 ce01 logged a bgpd 'BGP OPEN receipt failed' for peer 10.255.0.2 (bb02). This was during start-up and the peer is Established now. The FRR start-up warnings (FD limit, 'failed to unregister RLFA with LDP', 'unknown ifindex 0') are noise from the restart and not a cause. No NetBox changes were made after the start-up population at 17:42.",
+ "submitted_at": 1796838489.9763055,
+ "tool_calls_before": 33,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

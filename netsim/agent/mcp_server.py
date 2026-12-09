@@ -100,6 +100,24 @@ NETBOX_TOOL = (
     "results are paginated (limit up to 200, offset).",
     _schema({"path": {"type": "string"}, "params": {"type": "object", "description": "query parameters"}}, ["path"]))
 
+_NB_NOTE = ("NetBox is the recorded inventory (what was documented), not live state. object_type is "
+            "'app.model', e.g. dcim.device, dcim.interface, dcim.site, dcim.cable, circuits.circuit, "
+            "circuits.circuittermination, circuits.provider, ipam.ipaddress, ipam.prefix, tenancy.tenant.")
+BELNET_NETBOX = [
+    ("netbox_get_objects", "List NetBox objects of one type with standard NetBox filters (a page: count, "
+     "next, previous, results). " + _NB_NOTE,
+     _schema({"object_type": {"type": "string"}, "filters": {"type": "object"},
+              "fields": {"type": "array", "items": {"type": "string"}},
+              "limit": {"type": "integer"}, "offset": {"type": "integer"}}, ["object_type"])),
+    ("netbox_get_object_by_id", "One NetBox object by numeric id.",
+     _schema({"object_type": {"type": "string"}, "object_id": {"type": "integer"}}, ["object_type", "object_id"])),
+    ("netbox_search_objects", "Free-text search across NetBox object types; returns a map keyed by object type.",
+     _schema({"query": {"type": "string"}, "object_types": {"type": "array", "items": {"type": "string"}},
+              "limit": {"type": "integer"}}, ["query"])),
+    ("netbox_get_changelogs", "NetBox change log entries (who changed which record, when).",
+     _schema({"filters": {"type": "object"}, "limit": {"type": "integer"}})),
+]
+
 FREEFORM_SUBMIT = (
     "submit_diagnosis", "Submit the final diagnosis (once), in your own words.",
     _schema({
@@ -127,6 +145,10 @@ class Server:
         if "netbox" in prof:       # the source of truth replaces the built-in inventory tools
             self.tools = [t for t in self.tools if t[0] not in
                           ("list_devices", "get_hosts_by_ip", "get_device_interfaces", "get_isp_lines")] + [NETBOX_TOOL]
+        if "belnet" in prof:       # inventory through the four NetBox operations Otto has
+            self.tools = [t for t in self.tools if t[0] not in
+                          ("list_devices", "get_hosts_by_ip", "get_device_interfaces", "get_isp_lines",
+                           "netbox_get")] + BELNET_NETBOX
         if "freeform" in prof:
             self.tools = [FREEFORM_SUBMIT if t[0] == "submit_diagnosis" else t for t in self.tools]
         self.session = session or time.strftime("s%Y%m%dT%H%M%SZ", time.gmtime())

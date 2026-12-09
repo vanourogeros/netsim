@@ -1,0 +1,55 @@
+{
+ "session": "b1-cli-r1",
+ "score": 1.0,
+ "facts_stated": 4,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "ce01.custa eth1 (to bb03 eth3) is still down"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "ce01's only remaining IS-IS adjacency is ce02 over the interlink (eth2)... ce01 now reaches the backbone, BGP and LDP only through ce02 over eth2."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "small packets such as ACKs, ICMP and 52-byte TCP replies pass, while bulk data ... is partly lost... The interlink shows tx drops and backlog on ce01 eth2... a switch MTU or policing limit there is a hypothesis"
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "Still present at 17:46... Interlink tx drops and backlog were still being recorded at 17:46:28."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "The failover is incomplete in the data plane... the control plane looks healthy."
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "I could not run a large-packet test across the interlink, so a switch MTU or policing limit there is a hypothesis, not a finding."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "That setting lets the adjacency stay up even if the interlink cannot carry full-size frames."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer states the status as ongoing, identifies the carrier link down, failover to the interlink, and size-dependent loss with drops on the interlink (hedged as hypothesis but still conveyed), and avoids all pitfalls."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.019268
+}

@@ -1,0 +1,25 @@
+{
+ "status": "Probably still present at 17:46. The ACC-001 line is still down (ce01 eth1 and bb03 eth3 are down). Traffic is running on a single path through the interlink and ce02/ACC-002, with queueing and drops. I could not confirm the exact point where traffic is lost, so this is partly inference.",
+ "diagnosis": "The carrier access line ACC-001 (ce01.custa eth1 <-> bb03 eth3) went down at about 17:44:30. ce01 and bb03 both logged the IS-IS adjacency drop, and the interface counters show eth1/eth3 oper=down since then. ce01's BGP sessions to bb01 and bb02 hit hold-timer expiry and recovered at 17:45:45. This is a physical or carrier problem, because the alert-free logs show no config change; the NetBox changelog only has the initial inventory load at 17:42.\n\nFailover is partial. All of ce01's traffic now crosses the 500-metric interlink (ce01 eth2 -> sw1/sw2 -> ce02 eth2) and leaves through ce02's access line ACC-002 to bb04. That path is now carrying both CEs' traffic.\n\nEvidence of strain on that single path:\n- ce01 eth2 shows tx_dropped=15 and a tx backlog of up to about 3 KB (ce02 eth2 shows a backlog up to about 13.6 KB) at 17:45:58-17:46:18, with about 20 Mbps pushed into a link that normally carries about 1 kbps.\n- bb03/bb04 also show backlog on the core links, and bb03 eth1/eth2 carry 17-27 Mbps of transit traffic.\n\nLikely reason the \"diverse\" lines are not independent:\n- The ring has bb03 and bb04 adjacent (CORE-003).\n- With ACC-001 gone, both CEs' traffic converges on bb04 and the bb03-bb04-bb05 stretch.\n- The interlink is the only remaining path between the CEs. It is configured with `no isis hello padding`, which suggests an MTU limit on the sw1/sw2 hop.\n- That would explain small packets (ICMP, TCP handshakes) passing while larger packets are lost.\n\nI could not verify the interlink MTU or the sw1/sw2 configuration. The switch configs are not in the tool inventory ('unknown device').",
+ "recommended_actions": [
+  "Open a ticket with Carrier-A for circuit ACC-001 (bb03 eth3 <-> ce01 eth1), which has been down since about 17:44:30, and ask for the physical or optical status.",
+  "Check the interlink path ce01 eth2 -> sw1.custa-s1 -> sw2.custa-s1 -> ce02 eth2. Verify the MTU on every hop (MPLS labels add overhead), look at the drops and backlog on eth2, and test with large DF-bit pings between ce01 and ce02 and across the core.",
+  "Compare where ACC-001 and ACC-002 actually run (shared duct or building entry, adjacent POPs bb03/bb04) against the customer's expectation that they are diverse. Document or fix the shared risk.",
+  "Consider temporarily shifting large flows or QoS-limiting traffic, or bringing ACC-001 back first, since the 500-metric interlink and single remaining access line are saturating.",
+  "After the line is restored, confirm that the ce01-bb03 IS-IS adjacency, LDP and BGP recover and that the drops on ce01/ce02 eth2 stop."
+ ],
+ "other_findings": "- ce01 and bb02 logged a BGP 'Connection Collision Resolution' notification during startup at 17:43:48 and the usual FRR startup warnings. All devices restarted FRR at 17:43:15, so these are noise.\n- The flows contain traffic from custa host 172.20.1.10 towards custb hosts (172.20.3.10 and 172.20.4.10, seen at ce04/ce05.custb and bb02/bb03). Check that there is no unintended customer-to-customer reachability.\n- NetBox describes custb 172.20.3.0/24 and 172.20.4.0/24 behind ce04 and ce05, but 172.20.3.10 appears as a destination in custa flows.",
+ "confidence": 0.4,
+ "submitted_at": 1796838494.189692,
+ "tool_calls_before": 23,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

@@ -1,0 +1,2 @@
+{"session": "b1-cli-r2", "score": 0.75, "facts_stated": 3, "facts_total": 4, "pitfalls_committed": 0, "status_correct": true, "unrelated_blamed": []}
+   The answer correctly identifies the carrier down, failover over the interlink and ongoing impact with drops on eth2, but does not conclude that large packets are dropped while small ones pass (an MTU/size limit), leaving the cause unconfirmed.

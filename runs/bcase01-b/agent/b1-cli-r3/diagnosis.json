@@ -1,0 +1,25 @@
+{
+ "status": "Partly resolved, still degraded. The routing failover has converged, but I could not confirm that traffic is flowing normally. ACC-001 is still down. ce01 reaches the backbone only through the ce02 interlink (eth2), where tx_dropped is non-zero (1\u201316 per interval since 17:45:58). I have no loss or latency measurement across the interlink.",
+ "diagnosis": "Access line ACC-001 (ce01.custa:eth1 <-> bb03:eth3, Carrier-A) went down at about 17:44:30 UTC. It is a physical or carrier fault. ce01 eth1 shows line protocol down and the IS-IS adjacency to bb03 dropped at 17:44:30. bb03 eth3 reports oper down from 17:44:33. Both ends see it down with no errors, which points to the line itself.\n\nce01's BGP sessions to bb01 and bb02 then hit hold-timer expiry at 17:44:38 and re-established at 17:45:45.\n\nce01 now has a single path to the backbone: eth2 to ce02 (IS-IS metric 500), then ce02's own access line ACC-002 to bb04. IS-IS and BGP have converged. All remote LANs (172.20.2/3/4.0/24 and 172.21.1.0/24) are reachable via 10.0.0.19, and the backbone adjacencies are healthy. I found no alerts and no other fault in the core.\n\nThe ce01 and ce02 access lines were assumed to be diverse, but both terminate on adjacent backbone nodes (bb03 and bb04, joined by CORE-003). The interlink is also a switched segment (sw1/sw2.custa-s1). So all of ce01's traffic now shares ce02's line and the interlink.\n\nThe \"some traffic passes, much does not\" symptom is not fully explained:\n- ce01 eth2 shows bursts of 20 Mbps tx and tx_dropped of 1\u201316 per interval, with some backlog, since the failover.\n- The interlink (ce01 eth2 <-> sw1/sw2 <-> ce02 eth2) is configured with `no isis hello padding`, which suggests a known frame-size problem on that segment.\n- Flows show small packets and ACKs passing, and some full-size packets arriving on eth2 as well.\n\nMy working hypothesis is that the switch segment drops or limits larger frames and MPLS-labelled packets (about 1500B plus labels) while small packets pass. The failover is the first time this segment carries real traffic. I could not verify this. sw1/sw2.custa-s1 are not reachable through the tools (unknown device), and flows show no egress interface.",
+ "recommended_actions": [
+  "Open or escalate a ticket with Carrier-A for ACC-001 (ce01.custa:eth1 <-> bb03:eth3), which has been down since about 17:44:30 UTC. Ask for the fault cause and an ETA.",
+  "Check MTU and frame-size handling on sw1.custa-s1 and sw2.custa-s1 and the ce01/ce02 eth2 interlink. Allow at least 1508 bytes (ideally the same 1600 as the ce interfaces) so labelled full-size packets pass. Test with DF-bit pings of increasing size between ce01 and ce02 across eth2 and toward the remote sites.",
+  "Look at the switch port counters and drops on the interlink. Consider the capacity of ce02's single access line, which now carries both sites' traffic.",
+  "Review the 'no isis hello padding' and lsp-mtu 1400 workarounds on the interlink. They hide the fact that the segment cannot carry full-size frames.",
+  "Review the diversity of the two access lines. ACC-001 and ACC-002 land on adjacent nodes, bb03 and bb04, and share the CORE-003 neighbourhood. Confirm with Carrier-A that they take separate physical routes.",
+  "After the line is restored, confirm that ce01 returns to eth1 (metric 50) and that the interlink drops stop."
+ ],
+ "confidence": 0.55,
+ "other_findings": "Startup noise at 17:43:15\u201317:43:18 (FRR restarts, 'FD Limit ... stupidly large', 'ISIS-LFA failed to unregister RLFA with LDP', 'unknown ifindex 0' and a BGP collision notification on ce01) predates the outage and is not the cause. NetBox inventory was loaded at 17:42, so there are no relevant recent changes there. No alerts were raised in the monitoring system for this event, so the carrier-link outage has no alert recorded.",
+ "submitted_at": 1796838490.1956327,
+ "tool_calls_before": 30,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

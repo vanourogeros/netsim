@@ -225,6 +225,27 @@ class Collectors:
                     m("ospf_neighbor", 1, neighbor_id=rid, iface=iface, state=st,
                       peer_host=self._tunnel_peer(name, iface))
             m("ospf_neighbors_total", sum(len(v) if isinstance(v, list) else 1 for v in nbrs.values()))
+        def walk(x):
+            if isinstance(x, dict):
+                yield x
+                for v in x.values():
+                    yield from walk(v)
+            elif isinstance(x, list):
+                for v in x:
+                    yield from walk(v)
+        if "isis" in sec:
+            adj = [d for d in walk(js("isis") or {}) if "adj" in d and isinstance(d.get("interface"), dict)]
+            for d in adj:
+                i = d["interface"]
+                m("isis_adjacency", str(i.get("state", "")).lower() == "up", neighbor=d["adj"],
+                  iface=i.get("name", ""), state=i.get("state", ""))
+            m("isis_adjacencies_total", len(adj))
+        if "ldp" in sec:
+            nb = [d for d in walk(js("ldp") or {}) if "neighborId" in d]
+            for d in nb:
+                m("ldp_session_up", str(d.get("state", "")).upper() == "OPERATIONAL",
+                  neighbor=d["neighborId"], state=d.get("state", ""))
+            m("ldp_sessions_total", len(nb))
         bgp = js("bgp")
         if bgp:
             for peer, x in bgp.get("peers", {}).items():

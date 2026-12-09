@@ -1,0 +1,26 @@
+{
+ "status": "Partly resolved and still degraded as of 17:46. Routing has converged and traffic flows over the interlink (up to about 20 Mbps). The ACC-001 access line (ce01.custa eth1 to bb03 eth3) is still down. Small tx drops and backlog are still being seen on the ce01 and ce02 interlink eth2 ports, so loss is likely still present. I could not confirm the exact cause of the loss.",
+ "diagnosis": "The carrier access line ACC-001 (ce01.custa eth1 to bb03 eth3, Carrier-A) went down at 17:44:30Z. Both ends show it: ce01 eth1 has oper=down, bb03 eth3 has oper=down, and bb03 isisd logs \"Network is down\" on eth3. The IS-IS adjacency ce01 to bb03 dropped at that moment. ce01's BGP sessions to bb01 and bb02 hit hold-timer expiry at 17:44:38 and re-established at 17:45:45 over the backup path. No monitoring alert fired for it. The failure is a physical line or carrier fault, not a config change. NetBox shows no relevant change, and the last change was an MTU-neutral update on ce02 eth2 at 17:42.\n\nAfter the outage, ce01 traffic fails over to the single interlink ce01 eth2 to sw1/sw2 to ce02 eth2 (IS-IS metric 500), then out via ce02's access line to bb04. All ce01 LAN traffic (172.20.1.0/24) now hairpins through that one link and through ce02's access line. Rates reach about 20 Mbps (about 1,700 pps), with tx drops and a growing tx backlog on ce01 and ce02 eth2 (for example, 15 drops per interval and a 13.6 KB backlog on ce02). This matches the \"partial failover\" the customer reports. The \"different routes\" assumption is also wrong. The access lines (ACC-001 on bb03, ACC-002 on bb04) are both Carrier-A and share the same backbone ring. The interlink is a single path that was not sized for the whole site's traffic.\n\nPossible cause of the \"much does not pass\" symptom, not confirmed: the interlink has \"no isis hello padding\" on both ends and an MTU of 1600 in NetBox. This can hide an MTU mismatch on the intermediate switches sw1 and sw2. They are not in NetBox or telemetry, so I could not check their MTU. Flows show full-size packets of about 1,500 bytes being carried in the sampled data, so any MTU problem is not total.",
+ "recommended_actions": [
+  "Open a ticket with Carrier-A for ACC-001 (ce01.custa eth1 to bb03 eth3), down since 17:44:30Z, and ask for a line test and the physical route of the circuit.",
+  "Ask Carrier-A to confirm that ACC-001 and ACC-002 (and the core lines CORE-002/CORE-003) do not share a duct or other shared-risk group.",
+  "Check the interlink path through sw1.custa-s1 and sw2.custa-s1. Look at port MTU, errors and drops, and run a large-packet DF ping between ce01 and ce02 across it. Re-enable IS-IS hello padding temporarily so a MTU problem would show up.",
+  "Check queueing and shaping on the interlink and on ce02 eth1. Ask the customer whether the interlink is faster than the access line, and tell them that all site traffic is now on that single path.",
+  "Add monitoring and alerting for access-line carrier loss. No alert fired for this outage.",
+  "Keep the ticket open until ACC-001 is restored, then confirm the IS-IS adjacency to bb03 comes back and traffic moves off the interlink."
+ ],
+ "confidence": 0.55,
+ "other_findings": "Flows show 172.20.1.10 exchanging traffic with custb hosts (172.20.3.10, 172.20.4.10). That may be a test, but check whether customer isolation is intended. ce01 and ce02 logged an unexpected \"BGP OPEN receipt failed / Connection Collision Resolution\" on bb02 at 17:43:48. That was at start-up and is unrelated. Several FRR warnings (FD limit, \"failed to unregister RLFA with LDP\") appear on all devices at the 17:43 restart and are not related to this ticket. All devices restarted FRR at 17:43:15, about one minute before the outage.",
+ "submitted_at": 1796838493.1643956,
+ "tool_calls_before": 25,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

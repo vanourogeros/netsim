@@ -1,0 +1,26 @@
+{
+ "status": "Probably still present, with moderate confidence. As of 17:46:30 ce01.custa eth1 (ACC-001 to bb03:eth3) is still down. All of site custa-s1's traffic is on ce02's line and on the ce01-ce02 interlink. The backbone path shows rising tx backlog of 13-15 KB on bb03 eth1, bb04 eth1 and bb05 eth1/eth2, but no drops. I found no drops, errors or alerts that would explain the customer's \"much does not pass\".",
+ "diagnosis": "The access line ACC-001 (ce01.custa:eth1 <-> bb03:eth3, Carrier-A) went down at about 17:44:30Z. Evidence:\n- bb03 eth3 reports oper down.\n- Both ends logged the IS-IS adjacency going down at 17:44:30 (\"Network is down\" on bb03).\n- ce01's BGP sessions to bb01 and bb02 then expired with Hold Timer Expired at 17:44:38 and 17:44:39.\n- The sessions re-established at 17:45:45 over the eth2 interlink via ce02.\n\nSince then ce01's traffic goes over its eth2 interlink (IS-IS metric 500) to ce02, then through ce02's access line to bb04. This failover is only partly effective:\n1. The two access lines are not diverse. They land on adjacent backbone nodes bb03 and bb04 and then share the same core segments, so the customer's belief that the lines take different routes is not borne out. The load is now concentrated on bb03/bb04 and the links onward, at roughly 15-30 Mbps with growing backlog.\n2. Sessions and flows were disrupted for 1-2 minutes by the BGP and IS-IS reconvergence. TCP and UDP flows from 172.20.1.10 to sites 172.20.2.10, .3.10 and .4.10 now arrive on ce01 eth2 and leave toward the clients.\n3. The failover path is the interlink, which is configured with no isis hello padding and has a small number of tx_dropped (15-16 per interval) on ce01 eth2. This suggests an MTU or queueing problem on that path. I could not confirm it; sw1/sw2 are not in the device inventory.\n\nI could not identify a specific cause for the \"much traffic does not pass\" symptom. The most probable causes are the shared backbone segments and the interlink MTU or queueing issue, but neither is proven. The root trigger is the ACC-001 loss, and the carrier or physical layer behind it is unknown.",
+ "other_findings": "- All devices, including ce01, ce02, the backbone routers and the switches, restarted FRR at about 17:43:15, so the lab was freshly started shortly before the incident.\n- There are benign FRR warnings: \"failed to unregister RLFA with LDP\" and \"unknown ifindex 0\".\n- ce01 and ce02 interlink interfaces use \"no isis hello padding\", so IS-IS adjacencies can stay up even if large frames are not passing on the interlink. That could mask an MTU problem.\n- sw1.custa-s1 and sw2.custa-s1 are referenced in the interface descriptions but are not in the inventory, so I could not inspect them.\n- No monitoring alerts exist in the last 24 hours, although the ACC-001 outage was reported.",
+ "recommended_actions": [
+  "Ask Carrier-A for the status of ACC-001 (ce01:eth1 <-> bb03:eth3) and check the physical layer, optics and cable on bb03 eth3 and ce01 eth1.",
+  "Test large-packet (DF-bit) pings across the ce01 eth2 to ce02 eth2 interlink and through sw1/sw2 to check for an MTU mismatch (interfaces are documented with MTU 1600). Check the switch ports too.",
+  "Check the shared backbone path (CORE-002 and CORE-003, bb02/bb03/bb04) for congestion or drops, and review whether the ACC-001 and ACC-002 routes really are diverse.",
+  "Verify IS-IS and BGP routing tables on ce01, ce02, bb03, bb04 for any suboptimal or asymmetric paths while ACC-001 is down.",
+  "Once ACC-001 is restored, confirm that traffic returns to eth1 and that the ce01 BGP and IS-IS sessions are stable.",
+  "Create a monitoring alert for the access-link outage, since none fired."
+ ],
+ "confidence": 0.4,
+ "submitted_at": 1796838483.551483,
+ "tool_calls_before": 20,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

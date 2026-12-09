@@ -31,6 +31,10 @@ METRIC_HELP = {
     "bgp_peer_up": "1 if the BGP session is Established. labels: peer, peer_host",
     "route_total": "routes per protocol as zebra reports them. labels: proto, table=rib|fib",
     "kernel_route_total": "routes per protocol in the kernel forwarding table. labels: proto",
+    "isis_adjacency": "1 if the IS-IS adjacency is Up. labels: neighbor, iface, state",
+    "isis_adjacencies_total": "number of IS-IS adjacencies",
+    "ldp_session_up": "1 if the LDP session is operational. labels: neighbor (LDP id), state",
+    "ldp_sessions_total": "number of LDP neighbours",
     "tunnel_status": "in-band tunnel monitor: 0 up, 1 slow (loss > 20%), 3 down. labels: tunnel, iface, remote_host, partition",
     "tunnel_loss_pct": "tunnel monitor loss in percent. labels as tunnel_status",
     "tunnel_rtt_ms": "tunnel monitor round-trip time. labels as tunnel_status",
@@ -42,7 +46,22 @@ METRIC_HELP = {
 # OSPF neighbour states as numeric codes, the way Otto's neighbour tool returns them
 OSPF_CODE = {"Down": 1, "Attempt": 2, "Init": 3, "2-Way": 4, "TwoWay": 4, "ExStart": 5,
              "Exchange": 6, "Loading": 6, "Full": 7}
-PROFILES = {"rich", "otto", "no_cli", "no_probes", "freeform", "prod", "netbox"}
+PROFILES = {"rich", "otto", "no_cli", "no_probes", "freeform", "prod", "netbox", "belnet"}
+ROUTER_ROLES = ("spine", "leaf", "gateway", "backbone", "cpe")
+HIDDEN_ROLES = ("isp", "switch")      # not the operator's equipment: not in inventory, monitoring or CLI
+NB_TYPES = {}
+_NB_APPS = ("dcim", "ipam", "circuits", "tenancy", "virtualization", "vpn", "extras", "core", "wireless")
+_NB_PLURAL = {"ipaddress": "ip-addresses", "prefix": "prefixes", "circuittermination": "circuit-terminations",
+              "circuittype": "circuit-types", "devicetype": "device-types", "devicerole": "device-roles",
+              "ipaddress_": "", "objectchange": "object-changes", "customfield": "custom-fields",
+              "l2vpn": "l2vpns", "vrf": "vrfs", "vlan": "vlans", "iprange": "ip-ranges",
+              "cabletermination": "cable-terminations", "frontport": "front-ports", "rearport": "rear-ports",
+              "sitegroup": "site-groups", "tenantgroup": "tenant-groups", "virtualmachine": "virtual-machines",
+              "vminterface": "interfaces", "routetarget": "route-targets", "fhrpgroup": "fhrp-groups",
+              "providernetwork": "provider-networks", "provideraccount": "provider-accounts",
+              "l2vpntermination": "l2vpn-terminations", "tunneltermination": "tunnel-terminations",
+              "inventoryitem": "inventory-items", "platform": "platforms", "manufacturer": "manufacturers"}
+_NB_HYPHEN = {}
 PROD = {"otto", "no_probes", "freeform"}    # closest to what Otto has
 
 
@@ -184,8 +203,8 @@ class Run:
 
     def _device(self, name, roles=None):
         n = self.topo["nodes"].get(name)
-        if n is None or n["role"] == "isp":
-            raise ToolError(f"unknown device {name!r}; use list_devices")
+        if n is None or n["role"] in HIDDEN_ROLES:
+            raise ToolError(f"unknown device {name!r}")
         if roles and n["role"] not in roles:
             raise ToolError(f"{name} is a {n['role']}, not one of {roles}")
         return n
@@ -209,9 +228,16 @@ class Run:
     def list_devices(self, site=None):
         out = []
         for name, n in self.topo["nodes"].items():
-            if n["role"] == "isp" or (site and n.get("site") != site):
+            if n["role"] in HIDDEN_ROLES or (site and n.get("site") != site):
                 continue
             d = {"device": name, "role": n["role"], "site": n.get("site")}
+            if n["role"] in ("backbone", "cpe"):
+                d["router_id"] = n["loopback"]
+                if n.get("customer"):
+                    d["customer"] = n["customer"]
+                    d["lan"] = n.get("lan")
+                out.append(d)
+                continue
             if n["role"] == "gateway":
                 d["ha"] = {1: "primary (clusterPrio=1)", 2: "secondary (clusterPrio=2)"}.get(
                     n.get("cluster_prio"), "none (single gateway)")
@@ -257,10 +283,11 @@ class Run:
         n = self._device(device)
         out = []
         for ifn, i in n["interfaces"].items():
+            peer, peer_if = self._recorded_peer(device, ifn)
             d = {"interface": ifn, "kind": i["kind"], "ip": i.get("ip"),
-                 "mtu": 1476 if i["kind"] == "tunnel" else self.topo.get("mtu", 1500),   # as recorded, not as running
-                 "peer_device": i["peer"] if self.topo["nodes"][i["peer"]]["role"] != "isp" else "ISP",
-                 "peer_interface": i["peer_if"] if self.topo["nodes"][i["peer"]]["role"] != "isp" else None}
+                 # as recorded, not as running
+                 "mtu": 1476 if i["kind"] == "tunnel" else i.get("mtu", self.topo.get("mtu", 1500)),
+                 "peer_device": peer, "peer_interface": peer_if}
             for k in ("tunnel_id", "partition", "cost", "line_id"):
                 if k in i:
                     d["ospf_cost" if k == "cost" else k] = i[k]
@@ -268,6 +295,25 @@ class Run:
                 d["underlay"] = {"local": i["local"], "remote": i["remote"]}
             out.append(d)
         return {"device": device, "interfaces": out}
+
+    def _recorded_peer(self, device, ifn):
+        """The far end as the inventory records it. Equipment that is not the operator's
+        is invisible: an ISP shows as "ISP", and a link through customer switches is
+        recorded as a cable to the router at the other end."""
+        nodes = self.topo["nodes"]
+        seen, dev, i = {device}, device, nodes[device]["interfaces"][ifn]
+        while True:
+            peer, peer_if = i["peer"], i["peer_if"]
+            role = nodes[peer]["role"]
+            if role == "isp":
+                return "ISP", None
+            if role != "switch":
+                return peer, peer_if
+            seen.add(peer)
+            nxt = [(k, v) for k, v in nodes[peer]["interfaces"].items() if v["peer"] not in seen]
+            if not nxt:
+                return None, None
+            dev, i = peer, nxt[0][1]
 
     def get_isp_lines(self, device=None):
         out = []
@@ -284,7 +330,7 @@ class Run:
 
     def get_device_config(self, device):
         """Intended configuration as held centrally (not necessarily what runs)."""
-        n = self._device(device, ("spine", "leaf", "gateway"))
+        n = self._device(device, ROUTER_ROLES)
         snap = f"{self.dir}/snapshots/analysis/config/{device}"       # as of analysis time
         base = snap if os.path.isdir(snap) else f"{self.dir}/lab/config/{device}"
         out = {"device": device}
@@ -539,6 +585,79 @@ class Run:
             raise ToolError(str(e)[:400])
         return _slim(res)
 
+    def _nb(self):
+        from ..netbox.client import NetBox
+        if "netbox" not in self._cache:
+            self._cache["netbox"] = NetBox()
+        return self._cache["netbox"]
+
+    def _nb_path(self, object_type):
+        if not NB_TYPES:
+            nb = self._nb()
+            for base in ("/api/core/object-types/", "/api/extras/object-types/"):
+                try:
+                    off = 0
+                    while True:
+                        page = nb.get(base, limit=200, offset=off)
+                        for t in page["results"]:
+                            key = f"{t['app_label']}.{t['model']}"
+                            ep = t.get("rest_api_endpoint")
+                            if not ep and t.get("app_label") in _NB_APPS:      # older NetBox: derive it
+                                m = t["model"]
+                                plural = _NB_PLURAL.get(m, m + "es" if m.endswith(("s", "x")) else m + "s")
+                                ep = f"/api/{t['app_label']}/{_NB_HYPHEN.get(m, plural)}/"
+                            if ep:
+                                NB_TYPES[key] = ep
+                        off += 200
+                        if not page.get("next"):
+                            break
+                    break
+                except RuntimeError:
+                    continue
+        if object_type not in NB_TYPES:
+            raise ToolError(f"unknown object_type {object_type!r}; examples: dcim.device, dcim.interface, "
+                            "dcim.site, dcim.cable, circuits.circuit, circuits.circuittermination, "
+                            "ipam.ipaddress, ipam.prefix, tenancy.tenant")
+        return NB_TYPES[object_type]
+
+    def netbox_get_objects(self, object_type, filters=None, fields=None, limit=None, offset=None):
+        params = dict(filters or {})
+        params["limit"] = min(int(limit or 50), 200)
+        if offset:
+            params["offset"] = int(offset)
+        if fields:
+            params["fields"] = ",".join(fields) if isinstance(fields, list) else fields
+        try:
+            return _slim(self._nb().get(self._nb_path(object_type), **params))
+        except RuntimeError as e:
+            raise ToolError(str(e)[:400])
+
+    def netbox_get_object_by_id(self, object_type, object_id):
+        try:
+            return _slim(self._nb().get(f"{self._nb_path(object_type)}{int(object_id)}/"))
+        except RuntimeError as e:
+            raise ToolError(str(e)[:400])
+
+    def netbox_search_objects(self, query, object_types=None, limit=None):
+        out = {}
+        for t in object_types or ["dcim.device", "dcim.site", "dcim.interface", "circuits.circuit",
+                                  "ipam.ipaddress", "tenancy.tenant"]:
+            try:
+                r = _slim(self._nb().get(self._nb_path(t), q=query, limit=min(int(limit or 10), 50)))
+            except RuntimeError as e:
+                raise ToolError(str(e)[:400])
+            if r.get("results"):
+                out[t] = r["results"]
+        return out
+
+    def netbox_get_changelogs(self, filters=None, limit=None):
+        params = dict(filters or {})
+        params["limit"] = min(int(limit or 20), 100)
+        try:
+            return _slim(self._nb().get("/api/core/object-changes/", **params))
+        except RuntimeError as e:
+            raise ToolError(str(e)[:400])
+
     def list_vtysh_commands(self):
         return {"commands": V.commands(self.topo),
                 "note": "read-only; run on one device at a time; no arguments beyond these"}
@@ -546,7 +665,7 @@ class Run:
     def run_vtysh_command(self, device, command):
         if "no_cli" in self.profile:
             raise ToolError("no live device access in this environment")
-        self._device(device, ("spine", "leaf", "gateway"))
+        self._device(device, ROUTER_ROLES)
         cmd = V.normalize(command)
         allowed = {V.normalize(c): c for c in V.commands(self.topo)}
         if cmd not in allowed:
@@ -583,6 +702,8 @@ def _slim(x):
             if k == "assigned_object" and isinstance(v, dict):
                 dev = v.get("device") or {}
                 out[k] = {"device": dev.get("name") if isinstance(dev, dict) else dev, "interface": v.get("name")}
+            elif isinstance(v, dict) and isinstance(v.get("device"), dict) and "name" in v:
+                out[k] = f"{v['device'].get('name')}:{v['name']}"       # an interface reference
             elif isinstance(v, dict) and "id" in v and ("name" in v or "display" in v) and k not in ("results",):
                 out[k] = v.get("name") or v.get("display")          # nested object -> its name
             elif isinstance(v, dict) and set(v) == {"value", "label"}:

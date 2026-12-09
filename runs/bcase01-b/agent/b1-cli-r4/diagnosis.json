@@ -1,0 +1,24 @@
+{
+ "status": "Probably mostly recovered, but the access line is still down and I could not fully verify end-to-end delivery. ce01 eth1 (ACC-001 to bb03:eth3) has had no carrier since 17:44:30Z (\"line protocol is down\"). At 17:46:30Z all IS-IS adjacencies are up on ce01, ce02 and bb01\u2013bb06. ce01's BGP and LDP sessions to the backbone are re-established through ce02. Customer traffic is now carried over the interlink, with eth2 at about 20 Mbps peak and a few tx drops. The site has no redundancy until ACC-001 is restored.",
+ "diagnosis": "Carrier-side loss of ACC-001 (ce01.custa:eth1 to bb03:eth3, Carrier-A) at 17:44:30Z. ce01 logged the IS-IS adjacency to bb03 going down, and bb03 logged \"Network is down\" on eth3 at the same time. There was no matching alert in monitoring. Neighbouring devices show no errors, so this is probably a line or carrier problem rather than a device fault. Traffic had been flowing on eth1 until then.\n\nThe failover path is ce01 eth2 to the ce02 interlink (IS-IS metric 500) and then ce02's own access line ACC-002 to bb04. That path worked, but only after a gap. ce01's BGP sessions to the route reflectors bb01 and bb02 go via the access line, so both hit hold-timer expiry at 17:44:38\u201339. They only re-established at 17:45:45\u201346, and the BGP routes on ce01 are only about 43 s old. The customer saw loss for roughly 70 s plus reconvergence. After that, all of ce01's traffic goes through ce02 and ACC-002. The two lines were not independent in practice: ce01 now depends entirely on ce02 and bb04. During the gap, flows from 172.20.1.10 towards 172.20.2.10/3.10/4.10 left ce01 with only small packets (about 52 bytes). That suggests return data was stalling or still shifting to the new path.\n\nI did not find a second fault such as an MTU mismatch or a core link failure, and the exact cause of the carrier loss is not visible from our side. Evidence for the remaining loss is limited to eth2 drops on ce01 (15 per interval) and backlog on ce01 and ce02 eth2 during the 17:45:58\u201317:46:18 bursts.",
+ "other_findings": "- ce01 and ce02 restarted FRR at about 17:43:15Z, about 75 s before the link drop. The same restart appears on bb03 and ce02, probably the test or lab start-up, so it is not the cause.\n- Early BGP \"Connection Collision Resolution\" notifications from ce01 and ce02 to 10.255.0.2 at 17:43:48Z are a transient start-up artefact.\n- Interface descriptions on both CEs say \"interlink to sw1/sw2.custa-s1\", but the interlink is actually a direct ce01\u2013ce02 link. NetBox has no circuit for it, so the documentation is stale.\n- The interlink has an IS-IS metric of 500 and no capacity or QoS planning, and it saw tx drops and backlog at up to 20 Mbps. It may be undersized for carrying all of ce01's traffic.\n- ce01's eth1 and eth2 and ce02's eth1 and eth2 all have MTU 1600, so I found no MTU mismatch.",
+ "recommended_actions": [
+  "Open a ticket with Carrier-A for ACC-001 (ce01 to bb03:eth3), loss of carrier since 17:44:30Z, and ask for a fault check and the physical path.",
+  "Ask Carrier-A whether ACC-001 and ACC-002 share a duct, fibre or node. The customer believed the lines were diverse, so compare against the real routes and record any shared risk in NetBox.",
+  "Keep watching ce01/ce02 eth2 for tx drops and backlog, and confirm customer traffic between sites is clean while all traffic runs over the interlink.",
+  "Review BGP and IS-IS timers on ce01 for faster failover, for example BFD or tuned hold timers, so a single access-line loss does not take down the BGP sessions for about 70 s.",
+  "Correct the interlink description and add its circuit to NetBox."
+ ],
+ "confidence": 0.5,
+ "submitted_at": 1796838492.2690005,
+ "tool_calls_before": 32,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

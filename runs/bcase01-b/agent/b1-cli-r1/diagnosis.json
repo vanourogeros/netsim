@@ -1,0 +1,25 @@
+{
+ "status": "Still present at 17:46. ce01.custa eth1 (to bb03 eth3) is still down and the ce01\u2013ce02 interlink is still carrying all of site custa-s1's traffic. Interlink tx drops and backlog were still being recorded at 17:46:28.",
+ "diagnosis": "The carrier-facing access link ce01.custa eth1 to bb03 eth3 (NetBox cable 6) went down at about 17:44:30 to 17:44:33 UTC. ce01 shows \"line protocol is down\", with the last link-down at 17:44:30.65. bb03 logged \"Network is down\" on eth3 at the same time. Its IS-IS neighbors are now only bb02 and bb04. ce01's only remaining IS-IS adjacency is ce02 over the interlink (eth2).\n\nRouting has reconverged. ce01 now reaches the backbone, BGP and LDP only through ce02 over eth2. That path is the metric-500 interlink via sw1/sw2. Both bb01 and bb02 BGP sessions are re-established, and bb04 reaches ce01 via ce02, so the control plane looks healthy.\n\nThe failover is incomplete in the data plane. All custa-s1 traffic, ce01's 172.20.1.0/24 as well as ce02's own, now shares ce02's single access link to bb04 plus the interlink. The interlink shows tx drops and backlog on ce01 eth2 (tx_dropped 15 per 5 s, backlog up to about 3 KB) under 5\u201320 Mbps bursts. Flow records show the pattern: small packets such as ACKs, ICMP and 52-byte TCP replies pass, while bulk data between 172.20.1.10 and 172.20.2.10, .3.10 and .4.10 is partly lost. That matches the customer's \"some traffic passes, much does not\".\n\nThe two lines are not diverse. bb03 and bb04 are both in pop02. The interlink runs through the customer-side switches, with \"no isis hello padding\" configured on it. That setting lets the adjacency stay up even if the interlink cannot carry full-size frames.\n\nAll of the above is confirmed by telemetry. The cause of the carrier link going down is not confirmed. I have no evidence of an error or fault on the cable itself, and the NetBox cable still shows \"connected\". I could not run a large-packet test across the interlink, so a switch MTU or policing limit there is a hypothesis, not a finding.\n\nPossible related event: ce01, ce02 and bb03 all restarted FRR at about 17:43:15, roughly 75 s before the link drop. That looks like a lab or maintenance restart, and I did not establish whether it is connected to the outage.",
+ "other_findings": "1. All devices restarted FRR at about 17:43:15. There is a BGP \"OPEN receipt failed\" for bb02 at 17:43:48 on ce01 and ce02. The sessions recovered by about 17:46.\n2. The monitoring alert list is empty for the last 24 h, even though a link-down occurred. The alerting for the \"link down\" may not be firing.\n3. Cosmetic: ce01 and ce02 show duplicate or inactive local routes, and \"failed to unregister RLFA with LDP\" warnings at startup.\n4. I did not check ce03 (site custa-s2) directly.",
+ "recommended_actions": [
+  "Raise a carrier/provider ticket for the ce01 to bb03 eth3 access circuit (down since about 17:44:30 UTC). Check the physical layer and the bb03 eth3 port, and ask the carrier or pop02 whether there is a fault or maintenance on that circuit.",
+  "Check the interlink path sw1.custa-s1 to sw2.custa-s1 for MTU, policing/shaping and port errors. Test large packets across it, for example DF pings at 1500 and 1600 bytes between 10.0.0.18 and 10.0.0.19.",
+  "Consider re-enabling IS-IS hello padding on the interlink, so an MTU problem shows up as an adjacency failure instead of going unnoticed.",
+  "Review circuit diversity. Both of custa-s1's access lines land in pop02 (bb03 and bb04), and the failover depends on a single interlink. Ask the carrier to confirm separate physical routes.",
+  "Fix the monitoring gap: no alert was raised for the access link down on ce01 eth1.",
+  "As a stopgap, ask the customer to reduce or shape bulk transfers over the interlink until the ce01 to bb03 circuit is restored."
+ ],
+ "confidence": 0.6,
+ "submitted_at": 1796838491.2136104,
+ "tool_calls_before": 29,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

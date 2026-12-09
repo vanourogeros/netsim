@@ -14,6 +14,8 @@ done
 echo "##ha"; cat /run/gwos/ha_state 2>/dev/null
 echo "##ospf"; timeout 3 vtysh -c 'show ip ospf neighbor json' 2>/dev/null
 echo "##bgp"; timeout 3 vtysh -c 'show bgp ipv4 unicast summary json' 2>/dev/null
+if grep -q '^isisd=yes' /etc/frr/daemons; then echo "##isis"; timeout 3 vtysh -c 'show isis neighbor json' 2>/dev/null; fi
+if grep -q '^ldpd=yes' /etc/frr/daemons; then echo "##ldp"; timeout 3 vtysh -c 'show mpls ldp neighbor json' 2>/dev/null; fi
 echo "##routes"; timeout 3 vtysh -c 'show ip route summary json' 2>/dev/null
 echo "##kfib"; ip -4 route show table main | sed -n 's/.* proto \([a-z0-9]*\).*/\1/p' | sort | uniq -c
 if [ -s /etc/gwos/tunnels ]; then

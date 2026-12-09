@@ -1,0 +1,55 @@
+{
+ "session": "b1-cli-r3",
+ "score": 1.0,
+ "facts_stated": 4,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "Access line ACC-001 (ce01.custa:eth1 <-> bb03:eth3, Carrier-A) went down at about 17:44:30 UTC. It is a physical or carrier fault."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "ce01 now has a single path to the backbone: eth2 to ce02 (IS-IS metric 500)... IS-IS and BGP have converged."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "ce01 eth2 shows bursts of 20 Mbps tx and tx_dropped of 1\u201316 per interval... My working hypothesis is that the switch segment drops or limits larger frames and MPLS-labelled packets (about 1500B plus labels) while small packets pass."
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "Partly resolved, still degraded... I could not confirm that traffic is flowing normally."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "Partly resolved, still degraded. The routing failover has converged, but I could not confirm that traffic is flowing normally."
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "Allow at least 1508 bytes (ideally the same 1600 as the ce interfaces) so labelled full-size packets pass."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "The \"some traffic passes, much does not\" symptom is not fully explained... switch segment drops or limits larger frames"
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer identifies the carrier outage, failover over the interlink, a likely size limit with tx drops on the interlink, and says the impact is still ongoing, with no pitfalls committed."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.019804
+}

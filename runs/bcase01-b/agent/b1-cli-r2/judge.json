@@ -1,0 +1,55 @@
+{
+ "session": "b1-cli-r2",
+ "score": 0.75,
+ "facts_stated": 3,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "ce01 eth1 (access line ACC-001 to bb03) is still down at 17:46"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "ce01 now has ISIS, LDP and BGP only via eth2, the interlink via sw1.custa-s1 to ce02.custa and then ce02's access line to bb04"
+   },
+   {
+    "fact": 3,
+    "stated": false,
+    "quote": "ce01's eth2 shows tx_dropped of about 15 per 5 s interval ... I could not read those switches or check their MTU or rate limits"
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "Partly ongoing."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "Check the MTU end to end (the routers use 1600)"
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": ""
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly identifies the carrier down, failover over the interlink and ongoing impact with drops on eth2, but does not conclude that large packets are dropped while small ones pass (an MTU/size limit), leaving the cause unconfirmed."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.016986
+}

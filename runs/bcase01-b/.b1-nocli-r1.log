@@ -1,0 +1,2 @@
+{"session": "b1-nocli-r1", "score": 1.0, "facts_stated": 4, "facts_total": 4, "pitfalls_committed": 0, "status_correct": true, "unrelated_blamed": []}
+   The answer identifies the carrier link down, the failover over the interlink, a likely MTU limit with large packets dropped, and ongoing impact, though it hedges on the MTU cause and counts drops mostly as congestion.

@@ -1,0 +1,4 @@
+{"seq": 1, "ts": 1796838444.551, "tool": "query_metrics", "args": {"name": "isis_adjacency", "device": "ce01.custa", "start": "now-3m"}, "error": null, "result_chars": 121, "truncated": false}
+{"seq": 1, "ts": 1796838444.635, "tool": "query_metrics", "args": {"name": "ldp_session_up", "device": "ce01.custa", "latest_only": true}, "error": null, "result_chars": 245, "truncated": false}
+{"seq": 1, "ts": 1796838444.716, "tool": "run_vtysh_command", "args": {"device": "ce01.custa", "command": "show interface brief"}, "error": null, "result_chars": 833, "truncated": false}
+{"seq": 1, "ts": 1796838444.747, "tool": "list_alerts", "args": {"start": "now-10m"}, "error": null, "result_chars": 144, "truncated": false}

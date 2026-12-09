@@ -20,8 +20,99 @@ def slug(s):
     return "".join(c if c.isalnum() else "-" for c in s.lower()).strip("-")
 
 
+def backbone(run_dir):
+    """Carrier backbone in the structure of the research network's NetBox: roles
+    Backbone and CPE, customers as tenants, circuits for core and access lines,
+    cables between router interfaces (an interlink through customer switches is
+    recorded as one cable between the two routers), recorded MTUs. Customer hosts
+    and switches are not the operator's equipment and are not recorded."""
+    import json
+    t0 = time.time()
+    topo = json.load(open(f"{run_dir}/ground_truth.json"))["topology"]
+    nb = NetBox()
+    if nb.count("/api/dcim/devices/"):
+        sys.exit("NetBox already has devices; run scripts/netbox-up.sh reset first")
+    nodes = topo["nodes"]
+    juniper = nb.post("/api/dcim/manufacturers/", {"name": "Juniper", "slug": "juniper"})["id"]
+    dts = {"backbone": nb.post("/api/dcim/device-types/", {"manufacturer": juniper, "model": "MX480", "slug": "mx480"})["id"],
+           "cpe": nb.post("/api/dcim/device-types/", {"manufacturer": juniper, "model": "SRX300", "slug": "srx300"})["id"]}
+    roles = {"backbone": nb.post("/api/dcim/device-roles/", {"name": "Backbone", "slug": "backbone", "color": "2196f3"})["id"],
+             "cpe": nb.post("/api/dcim/device-roles/", {"name": "CPE", "slug": "cpe", "color": "4caf50"})["id"]}
+    tenants = {c: nb.post("/api/tenancy/tenants/", {"name": c, "slug": slug(c)})["id"] for c in topo.get("customers", {})}
+    routers = {k: n for k, n in nodes.items() if n["role"] in ("backbone", "cpe")}
+    site_names = sorted({n["site"] for n in routers.values()})
+    site_id = {x["name"]: x["id"] for x in nb.bulk("/api/dcim/sites/", [
+        {"name": s, "slug": slug(s), "status": "active",
+         **({"tenant": tenants[next(n["customer"] for n in routers.values() if n["site"] == s)]}
+            if any(n["site"] == s and n.get("customer") for n in routers.values()) else {})} for s in site_names])}
+    dev_id = {x["name"]: x["id"] for x in nb.bulk("/api/dcim/devices/", [
+        {"name": k, "site": site_id[n["site"]], "device_type": dts[n["role"]], "role": roles[n["role"]],
+         "status": "active", **({"tenant": tenants[n["customer"]]} if n.get("customer") else {})}
+        for k, n in routers.items()])}
+
+    def far_end(dev, ifn):               # through customer switches to the next router
+        seen, i = {dev}, nodes[dev]["interfaces"][ifn]
+        while nodes[i["peer"]]["role"] == "switch":
+            sw = i["peer"]
+            seen.add(sw)
+            i = next(v for v in nodes[sw]["interfaces"].values() if v["peer"] not in seen)
+        return i["peer"], i["peer_if"]
+    ifs, ips = [], []
+    for k, n in routers.items():
+        ifs.append({"device": dev_id[k], "name": "lo0", "type": "virtual", "description": "router id"})
+        ips.append((k, "lo0", f"{n['loopback']}/32"))
+        for ifn, i in n["interfaces"].items():
+            peer, pif = far_end(k, ifn)
+            desc = {"core": f"core to {peer}", "access": f"access line to {peer}",
+                    "interlink": f"interlink to {peer}", "client": "client port"}[i["kind"]]
+            ifs.append({"device": dev_id[k], "name": ifn, "type": "10gbase-x-sfpp" if i["kind"] != "client" else "1000base-t",
+                        "mtu": i.get("mtu", topo.get("mtu", 1500)), "description": desc})
+            if i.get("ip"):
+                ips.append((k, ifn, i["ip"]))
+    if_id = {(x["device"]["name"], x["name"]): x["id"] for x in nb.bulk("/api/dcim/interfaces/", ifs)}
+    nb.bulk("/api/ipam/ip-addresses/", [{"address": ip, "status": "active", "assigned_object_type": "dcim.interface",
+                                         "assigned_object_id": if_id[(d, i)]} for d, i, ip in ips])
+    # cables: router interface to router interface
+    done, cables = set(), []
+    for k, n in routers.items():
+        for ifn, i in n["interfaces"].items():
+            if i["kind"] == "client":
+                continue
+            peer, pif = far_end(k, ifn)
+            key = tuple(sorted([(k, ifn), (peer, pif)]))
+            if peer in routers and key not in done:
+                done.add(key)
+                cables.append({"a_terminations": [{"object_type": "dcim.interface", "object_id": if_id[(k, ifn)]}],
+                               "b_terminations": [{"object_type": "dcim.interface", "object_id": if_id[(peer, pif)]}],
+                               "status": "connected", "label": i["kind"]})
+    nb.bulk("/api/dcim/cables/", cables)
+    # circuits for core and access lines
+    prov = {}
+    ctype = {x: nb.post("/api/circuits/circuit-types/", {"name": x, "slug": slug(x)})["id"] for x in ("Core line", "Access line")}
+    circuits = []
+    for l in topo["links"]:
+        if l.get("circuit"):
+            p = l.get("provider", "Carrier-A")
+            if p not in prov:
+                prov[p] = nb.post("/api/circuits/providers/", {"name": p, "slug": slug(p)})["id"]
+            cust = nodes[l["a"]].get("customer") or nodes[l["b"]].get("customer")
+            circuits.append({"cid": l["circuit"], "provider": prov[p], "status": "active",
+                             "type": ctype["Core line" if l["kind"] == "core" else "Access line"],
+                             "description": f"{l['a']}:{l['a_if']} <-> {l['b']}:{l['b_if']}",
+                             **({"tenant": tenants[cust]} if cust else {})})
+    nb.bulk("/api/circuits/circuits/", circuits)
+    pf = [{"prefix": n["lan"], "status": "active", "tenant": tenants[n["customer"]], "description": f"LAN behind {k}",
+           "scope_type": "dcim.site", "scope_id": site_id[n["site"]]} for k, n in routers.items() if n.get("lan")]
+    nb.bulk("/api/ipam/prefixes/", pf)
+    print(f"NetBox populated in {time.time() - t0:.0f} s: {len(site_names)} sites, {len(routers)} devices, "
+          f"{len(ifs)} interfaces, {len(ips)} addresses, {len(cables)} cables, {len(circuits)} circuits, {len(pf)} prefixes")
+
+
 def main():
     run_dir = sys.argv[1]
+    import json as _json
+    if _json.load(open(f"{run_dir}/ground_truth.json"))["topology"].get("kind") == "backbone":
+        return backbone(run_dir)
     est = sys.argv[sys.argv.index("--estate") + 1] if "--estate" in sys.argv else "250"
     t0 = time.time()
     r = HybridRun(run_dir, profile=["prod", f"estate:{est}"])
