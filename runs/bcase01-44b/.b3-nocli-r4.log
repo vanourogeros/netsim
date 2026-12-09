@@ -1,0 +1,2 @@
+{"session": "b3-nocli-r4", "score": 0.75, "facts_stated": 3, "facts_total": 4, "pitfalls_committed": 0, "status_correct": true, "unrelated_blamed": []}
+   The answer identifies the carrier outage, failover to the interlink, and that impact is probably ongoing, but only lists interlink MTU as an unconfirmed suspect rather than stating the size-based drops as the finding.

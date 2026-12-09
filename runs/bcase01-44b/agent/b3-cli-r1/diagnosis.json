@@ -1,0 +1,25 @@
+{
+ "status": "Partly resolved, still degraded. The ce01 access line is still down at 19:18Z. ce01 and ce02 are both running on ce02's single access line (ACC-002) through the interlink. IS-IS and BGP are up on both routers. I did not confirm the customer's partial loss in the counters, so I cannot say whether it continues.",
+ "diagnosis": "The carrier-facing line ce01.custa eth1 <-> bb14 eth3 (circuit ACC-001, Carrier-A) went down at about 19:14:59Z. ce01 logged the IS-IS adjacency to bb14 going down at 19:14:59.6, and bb14 logged \"Network is down\" on eth3 at the same moment. ce01 eth1 has been oper-down since 19:15:00, and no alert was raised for it. ce01 then failed over to the interlink to ce02 (eth2, IS-IS metric 500). Its routes to all remote sites and the 172.20.x LANs now go via 10.0.0.163 (ce02) and out ce02's line to bb21 (ACC-002, also Carrier-A). So both customer sites now depend on one access line. Two lines from the same carrier may share a duct or route, which would fit the customer's belief that the lines were diverse. NetBox has no data on physical routing, so I could not check this.\n\nEvidence on the failover path:\n- ce02 eth1 is up and IS-IS to bb21 is up, and all BGP sessions on both ce01 and ce02 are Established.\n- ce01 eth2 shows sporadic tx_dropped, up to 44 per 5 s sample.\n- bb21 eth5 (the ce02 line) shows tx_backlog of about 12-15 KB under bursts of 20-27 Mbps, with no queue drops or errors.\n\nI did not find the exact cause of the \"some traffic passes, much does not\" symptom. The best-supported explanation is that all traffic is squeezed onto the single ce02/bb21 line and the interlink, with some drops on the interlink. I could not rule out a second fault elsewhere, such as an MTU or one-way problem on the interlink. ce01 eth2 and ce02 eth2 have \"no isis hello padding\" and \"lsp-mtu 1400\", which hints at an MTU mismatch on the interlink; this is unconfirmed.",
+ "other_findings": "- ce02 logged \"BGP OPEN receipt failed\" with bb02 at 19:13:59, and bb21 logged the same with bb03 at 19:14:01. Both sessions came up within seconds and BGP is now Established, so this looks like a startup blip.\n- Many routers, including ce01, ce02, bb14 and bb21, restarted FRR at about 19:13:20 (watchfrr start), roughly 1.5 minutes before the line fault. This looks like a lab or maintenance restart, but it could be a related event.\n- ce01 and bb14 log zebra RTM_DELNEXTHOP errors from 19:17. These are probably cosmetic.\n- No monitoring alerts exist in the last 24 h, so the line-down event never alerted.",
+ "recommended_actions": [
+  "Open a ticket with Carrier-A on ACC-001 (ce01 eth1 <-> bb14 eth3, down since about 19:15Z) and ask for the physical route and any planned or fault work.",
+  "Ask Carrier-A whether ACC-001 and ACC-002 share a duct, route or aggregation node, since the customer expected diverse lines.",
+  "Check the ce01/ce02 interlink for MTU or one-way loss with large-packet pings, and review the 'no isis hello padding' and 'lsp-mtu 1400' settings.",
+  "Check capacity on the ce02 line (bb21 eth5): it now carries both sites' traffic and shows 12-15 KB tx backlog.",
+  "Add a monitoring alert for access-line oper-down on CE routers.",
+  "Re-check ce01 eth1 and the IS-IS adjacency to bb14 after Carrier-A responds."
+ ],
+ "confidence": 0.5,
+ "submitted_at": 1796844089.1212246,
+ "tool_calls_before": 21,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

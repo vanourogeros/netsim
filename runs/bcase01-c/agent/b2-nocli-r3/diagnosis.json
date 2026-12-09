@@ -1,0 +1,26 @@
+{
+ "status": "Partly resolved, and I think it is still degraded. ce01's access line is still down, so ce01 is running on the single interlink via ce02 and bb04. After a gap of about 70 s, LDP and BGP on ce01 recovered at 18:56:50\u201318:56:53. Flows in both directions are visible again from 18:57. The interlink shows small ongoing tx drops and backlog (ce01 eth2 and ce02 eth1/eth2, 1\u201317 packets per 5 s). So the site is still on a single path with no redundancy, and some loss may remain.",
+ "diagnosis": "The carrier access line ACC-001 (ce01.custa eth1 <-> bb03 eth3, Carrier-A) failed at about 18:55:37\u201340Z on 2026-12-09. Both ends went down together. ce01 eth1 is oper down and reports \"circuit is being brought down\". bb03 eth3 is oper down and logs \"recvfrom(): Network is down\" and \"Send L2 IIH failed\". The ce01\u2013bb03 IS-IS adjacency dropped at 18:55:37. This is a genuine line or carrier failure, not a configuration change. There are no NetBox changes after 17:42, and no monitoring alerts fired, which is itself a monitoring gap.\n\nAfter the failure, ce01 has only the ce01\u2013ce02 interlink (eth2, IS-IS metric 500) to reach the backbone, via ce02's ACC-002 line to bb04. ce01's LDP session count dropped from 1 to 0 at 18:55:40 and returned only at 18:56:50. BGP to bb01 and bb02 re-established at 18:56:52\u201353. During that window, traffic for the two sites was black-holed or only partly forwarded. That explains \"some traffic passes, much does not.\"\n\nThe customer's belief that the two lines take different routes may be wrong. The topology is a single ring (bb01\u2013bb06) and both access lines attach to adjacent backbone nodes, bb03 and bb04. They are probably not independently routed. This is unverified, because there is no physical path data in NetBox. The interlink is also now carrying all of ce01's traffic. ce02 eth1 and eth2 and ce01 eth2 show small repeated tx_dropped and queue backlog (up to about 13 KB) during bursts of 5\u201320 Mbps. The interlink was designed as a high-metric backup and may be undersized or have different MTU or queue behaviour. The interlink also has \"no isis hello padding\" configured, which can hide an MTU mismatch. Large packets may be dropped while IS-IS hellos still pass, and this would match partial loss. I could not confirm this.\n\nEverything also restarted at 18:54:22 (all FRR daemons on every router). bb01 sent BGP hold-timer-expired notifications to its peers at 18:55:06, before the line failed. That is probably restart-related convergence noise, but it adds to the instability.",
+ "recommended_actions": [
+  "Open a ticket with Carrier-A for ACC-001 (ce01.custa eth1 <-> bb03 eth3). Ask for the fault cause and ETA, and for the physical routing of ACC-001 and ACC-002 to check for a shared duct or shared node (diversity).",
+  "On the interlink, test large unfragmented pings between ce01 and ce02 (eth2 to eth2, sizes 1400\u20131600 with DF set). Verify the real MTU against the 1600 documented in NetBox, and remove 'no isis hello padding' on eth2 if an MTU mismatch is found.",
+  "Check the interlink capacity and QoS. ce01 eth2 and ce02 eth1/eth2 show tx drops and backlog under 5\u201320 Mbps bursts. Resize it or shape traffic if it is undersized.",
+  "On ce01, ce02, bb03 and bb04, confirm LDP and BGP state and routes for 172.20.1.0/24 and 172.21.1.0/24 (label bindings, next-hop reachability) now that ACC-001 is down. Verify bidirectional reachability to ce03's LAN.",
+  "Add alerting for access-line loss. No alerts fired for this outage. Also reduce reconvergence time (BFD on access and inter-link, faster LDP session recovery).",
+  "Review why all routers restarted FRR at 18:54:22 and why bb01 sent hold-timer-expired notifications at 18:55:06."
+ ],
+ "confidence": 0.55,
+ "other_findings": "The isis_adjacencies_total metric reports 0 on every device even though adjacencies are up, so that metric is unreliable. The NetBox changelog shows nothing relevant after 17:42. There was a burst of FRR warnings at startup (zebra \"FD limit stupidly large\", \"unknown ifindex 0\"), which are cosmetic. On ce05.custb and ce04.custb, \"BGP OPEN receipt failed\" errors appeared during the 18:54 restart and are unrelated to this ticket.",
+ "submitted_at": 1796843146.6725473,
+ "tool_calls_before": 21,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

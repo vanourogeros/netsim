@@ -1,0 +1,25 @@
+{
+ "status": "Mostly recovered, but not fully verified. At 18:57 traffic between the two custa sites was flowing over the backup path (ce01 \u2192 interlink \u2192 ce02 \u2192 bb04). The primary line ACC-001 is still down. There are small tx drops on the ce01\u2013ce02 interlink, so some degradation may remain.",
+ "diagnosis": "The carrier access line ACC-001 (ce01.custa eth1 <-> bb03 eth3) went operationally down at about 18:55:40 UTC. ce01 eth1 shows oper=down from that point, and bb03 logged \"eth3 Network is down\" at 18:55:37. No alert fired for this. bb03 and bb04 have no adjacency with ce01 any more.\n\nSince then ce01 has only one path out: the interlink to ce02 (eth2, IS-IS metric 500), then ce02's own access line ACC-002 to bb04. ce01's IS-IS and LDP routes via 10.0.0.21 are about 2 minutes old. BGP/MPLS routes to the other sites were relearned about 43 s before the check, so convergence took roughly 75 s.\n\nDuring that window much of the traffic was black-holed, so only part of it got through. Flow records show the failover traffic is now passing. Examples are UDP 172.20.1.10\u2192172.20.2.10 seen at ce01, ce02, bb04, bb05, bb06 and ce03, and 172.20.4.10\u2192172.20.1.10 returning via bb02/bb03/bb04/ce02/ce01.\n\nWhy the failover is thin: the customer believed they had two independent lines, but after ACC-001 failed everything depends on a single carrier line, ACC-002 on bb04, plus the 500-metric interlink between ce01 and ce02. The interlink and ACC-002 are now a shared bottleneck and single point of failure. They carry bursts of about 20 Mbps. ce01 eth2 shows tx_dropped of roughly 15 with a tx backlog of about 3 kB, and bb04 eth2 shows a similar backlog. That is small and probably only part of the \"much does not pass\" complaint.\n\nI did not find an IS-IS, LDP or BGP fault on the backbone itself. All LDP sessions are up and the core links bb03\u2013bb04\u2013bb05\u2013bb06 show no errors or drops.\n\nCaveat: all devices restarted at about 18:54:22, so there is no longer history to compare against. Evidence of ongoing loss is limited to the small drop counters and sampled 1:100 flows. I could not run \"show interface\" (not permitted), so I could not check MTU, speed or duplex on the interlink.",
+ "other_findings": "- The monitoring system raised no alerts for the ACC-001 outage; list_alerts was empty for the last 24 h.\n- All devices (ce, bb, hosts) restarted at about 18:54:22, so uptimes and route ages are about 3 min.\n- bgpd on ce04.custb and ce05.custb logged \"BGP OPEN receipt failed\" for peer 10.255.0.1 at 18:54. Several routers logged \"Connection reset by peer\" from 10.255.0.1 (bb01) at 18:55:07. These are probably restart noise, but BGP to bb01 is worth checking.\n- Repeated \"ISIS-LFA: failed to unregister RLFA with LDP\" and \"unknown ifindex 0\" warnings on the backbone and CE routers are cosmetic.\n- ce01 eth2 has \"no isis hello padding\" configured, unlike the other links. This is possibly a leftover MTU workaround, and the interlink MTU is not verified.",
+ "recommended_actions": [
+  "Open a ticket with Carrier-A for ACC-001 (ce01.custa eth1 <-> bb03 eth3). Check the physical line, the bb03 eth3 port and the optic, and ask for a restoration ETA.",
+  "Confirm the actual physical routing of ACC-001 and ACC-002 with the carrier (shared duct or shared risk). Until ACC-001 is back, the customer has no redundancy.",
+  "Check the interlink ce01 eth2 <-> ce02 eth2 and ACC-002 for capacity and drops. Look at MTU, speed and duplex and the tx drops on ce01 eth2. Consider a shaper or QoS to protect critical traffic while on the single path.",
+  "Ask the customer to re-test inter-site traffic and give examples of failing flows (source, destination, port, size) so MTU or asymmetric loss can be ruled out.",
+  "Add a monitoring alert for access-line down and for IS-IS adjacency loss on CE routers.",
+  "Check the BGP sessions to bb01 (10.255.0.1) for resets after the 18:54 restart."
+ ],
+ "confidence": 0.55,
+ "submitted_at": 1796843158.805563,
+ "tool_calls_before": 26,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

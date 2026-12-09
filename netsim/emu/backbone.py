@@ -46,8 +46,11 @@ def build(sc):
     n = bb["routers"]
     rng = random.Random(f"backbone-{sc.get('name')}")
     names = [f"bb{i:02d}" for i in range(1, n + 1)]
+    sizes = bb.get("site_sizes") or [2] * ((n + 1) // 2)
+    site_of = [f"pop{k + 1:02d}" for k, sz in enumerate(sizes) for _ in range(sz)][:n]
+    site_of += [f"pop{len(sizes) + 1:02d}"] * (n - len(site_of))
     for i, name in enumerate(names, 1):
-        b.node(name, "backbone", loopback=f"10.255.0.{i}", index=i, site=f"pop{(i + 1) // 2:02d}",
+        b.node(name, "backbone", loopback=f"10.255.0.{i}", index=i, site=site_of[i - 1],
                reflector=i <= bb.get("reflectors", 2), exports_flows=True)
     state = {"m": 0}
 
@@ -64,11 +67,16 @@ def build(sc):
     for i in range(n):                                   # ring: most routers have two neighbours
         p2p(names[i], names[(i + 1) % n], "core", 100, CORE_MTU, CORE_MTU, circuit=f"CORE-{i + 1:03d}")
     seen = {(i, (i + 1) % n) for i in range(n)}
-    for _ in range(bb.get("chords", 1)):                 # a few hubs
-        i, j = rng.sample(range(n), 2)
-        if (i, j) not in seen and (j, i) not in seen and abs(i - j) not in (1, n - 1):
+    hubs = rng.sample(range(n), bb["hubs"]) if bb.get("hubs") else None
+    want, tries = n + bb.get("chords", 1), 0
+    while len(seen) < want and tries < 50 * want:        # chords, concentrated on a few hub routers
+        tries += 1
+        i = rng.choice(hubs) if hubs else rng.randrange(n)
+        j = rng.randrange(n)
+        if i != j and (i, j) not in seen and (j, i) not in seen:
             seen.add((i, j))
-            p2p(names[i], names[j], "core", 150, CORE_MTU, CORE_MTU, circuit=f"CORE-{len(seen):03d}")
+            p2p(names[i], names[j], "core", rng.choice((80, 120, 150, 200, 400)), CORE_MTU, CORE_MTU,
+                circuit=f"CORE-{len(seen):03d}")
     k = site_j = host_k = 0
     customers = {}
     for cust in sc.get("customers", []):
@@ -110,7 +118,8 @@ def build(sc):
                            "interlink", a_mtu=xm, b_mtu=ym)
                 for cpe in cpes:
                     ifn = next(i for i, v in b.nodes[cpe]["interfaces"].items() if v["kind"] == "interlink")
-                    b.nodes[cpe]["interfaces"][ifn].update(metric=500, isis=True, no_padding=True)
+                    other = cpes[1] if cpe == cpes[0] else cpes[0]
+                    b.nodes[cpe]["interfaces"][ifn].update(metric=500, isis=True, no_padding=True, far=other)
                     b.nodes[cpe]["interlink_if"] = ifn
             host_k += 1
             h = f"host{host_k}"
@@ -135,7 +144,7 @@ def frr_conf(name, n, topo, sc):
            "interface lo", f" ip address {n['loopback']}/32", " ip router isis CORE", " isis passive", "!"]
     ldp_ifs = []
     for ifn, i in n["interfaces"].items():
-        out += [f"interface {ifn}", f" description {i['kind']} to {i['peer']}"]
+        out += [f"interface {ifn}", f" description {i['kind']} to {i.get('far', i['peer'])}"]
         if i.get("ip"):
             out.append(f" ip address {i['ip']}")
         if i.get("isis"):
@@ -185,6 +194,9 @@ def files(topo, sc):
         if n["role"] in ("backbone", "cpe"):
             boot = ["sysctl -qw net.ipv4.ip_forward=1 net.ipv4.conf.all.rp_filter=0 net.ipv4.conf.default.rp_filter=0 "
                     "net.mpls.platform_labels=1048575 net.ipv4.tcp_l3mdev_accept=1 2>/dev/null",
+                    # the routers' own TCP sessions (BGP, LDP) recover from a path that silently
+                    # drops full-size packets; customer hosts do not have this
+                    "sysctl -qw net.ipv4.tcp_mtu_probing=2 net.ipv4.tcp_base_mss=1200",
                     "sysctl -qw net.mpls.conf.lo.input=1"]
             boot += [f"sysctl -qw net.mpls.conf.{i}.input=1" for i, v in n["interfaces"].items() if v.get("isis")]
             out[name] = {"frr/frr.conf": frr_conf(name, n, topo, sc), "frr/daemons": DAEMONS,

@@ -1,0 +1,2 @@
+{"session": "b2-nocli-r2", "score": 0.75, "facts_stated": 3, "facts_total": 4, "pitfalls_committed": 0, "status_correct": true, "unrelated_blamed": []}
+   The answer correctly reports the carrier-link failure, the failover onto the interlink and the ongoing impact, but attributes the loss to queue congestion and reconvergence blackholing rather than a size/MTU limit with large packets dropped, and only suggests an MTU test.

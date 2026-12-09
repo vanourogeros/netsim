@@ -1,0 +1,25 @@
+{
+ "status": "Unresolved. ce01's primary line is still down as of 19:02, and the customer-facing partial loss may still be present. I could not confirm it from telemetry. Traffic is flowing over the ce01\u2013ce02 interlink with no errors or drops.",
+ "diagnosis": "The access line ACC-001 (ce01.custa:eth1 <-> bb14:eth3, Carrier-A) went down at 19:00:15Z. bb14 and ce01 both logged the IS-IS adjacency dropping (\"circuit is being brought down\"). bb14 then logged \"Network is down\" on eth3. ce01 eth1 has been oper-down since then. Traffic moved immediately to the backup path: ce01 -> interlink eth2 (metric 500) -> ce02 -> bb21:eth5 -> backbone. The ce01\u2013ce02 IS-IS adjacency and LDP session stayed up. ce01's three BGP sessions to bb01, bb02 and bb03 stayed up. The interlink and bb21 uplink show no errors, only a few tx drops and some tx backlog under 20\u201323 Mbps bursts. I did not find the cause of the \"much of the traffic doesn't pass\" symptom. A hidden shared failure behind the two \"diverse\" lines (bb14 side vs bb21 side) is possible but unproven. I saw no alerts, no other adjacency changes and no config differences that explain it. The interlink also carries \"no isis hello padding\", which can hide an MTU problem on that link. I could not test an MTU problem. The flow data showed 1500-byte packets crossing eth2, which argues against it. Flow sampling returned no records between 172.20.1.0/24 and 172.21.1.0/24, so I could not check loss for the actual inter-site flows. All devices, including these two routers, restarted FRR at about 18:58, so telemetry history is short.",
+ "other_findings": "All FRR daemons restarted around 18:58:35 on many devices. This is probably lab or maintenance noise, but it limits the history. The NetBox change log shows bulk prefix creation at 19:09 (after the ticket time). The monitoring alert list was empty for the last 24h, so the carrier outage was not alerted on in this feed. The ldp_sessions_total and isis_adjacencies_total metrics on ce01 look unreliable. For example, isis_adjacencies_total reads 0 while adjacencies are up.",
+ "recommended_actions": [
+  "Open or escalate a fault with Carrier-A on ACC-001 (ce01:eth1 <-> bb14:eth3) and ask for the physical route. Check whether it shares duct, fibre or equipment with ACC-002 (ce02:eth1 <-> bb21:eth5).",
+  "From the CLI on ce01, ce02 and bb21, run the checks I couldn't: 'show ip route 172.21.1.0/24', and ping with DF-bit and large sizes across the interlink and to the remote site to rule out an MTU or MPLS label problem. Compare the path in both directions (asymmetric routing or LDP label issues).",
+  "Run 'show isis neighbor', 'show mpls ldp binding' and 'show ip bgp 172.21.1.0/24' on ce01 and ce02 to confirm the remote site prefix is reachable via ce02 and that labels exist for the BGP next hops.",
+  "Check whether the 19:00 interlink and bb21 uplink bursts of 20+ Mbps hit a bandwidth limit (the backup path may be slower than the primary), and consider QoS or capacity on ce01\u2013ce02 and ACC-002.",
+  "Review the interlink config (metric 500, no isis hello padding) and remove the padding exception if there is no reason for it, so MTU mismatches show up as adjacency failures."
+ ],
+ "confidence": 0.4,
+ "submitted_at": 1796843410.64942,
+ "tool_calls_before": 30,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

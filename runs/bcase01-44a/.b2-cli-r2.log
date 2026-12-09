@@ -1,0 +1,2 @@
+{"session": "b2-cli-r2", "score": 0.75, "facts_stated": 3, "facts_total": 4, "pitfalls_committed": 0, "status_correct": true, "unrelated_blamed": []}
+   The answer identifies the carrier link down and failover over the interlink and says the problem persists, but it only lists MTU as an unconfirmed candidate and never states that large packets are dropped on the interlink, so fact 3 is missed.

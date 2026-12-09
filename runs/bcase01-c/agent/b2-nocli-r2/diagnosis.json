@@ -1,0 +1,26 @@
+{
+ "status": "Probably still present at 18:57. ce01's access line is still down and all of ce01's traffic runs over the 500-metric interlink to ce02. The interlink shows queue backlog and tx drops under load. Return traffic from ce03 (172.20.2.10) to ce01's LAN stops arriving at 18:55:31, and ce01 sees no return flow from that host after that. I have not proven why return traffic fails.",
+ "diagnosis": "The ce01.custa access line to bb03 (ACC-001, ce01 eth1 <-> bb03 eth3) went down at 18:55:37. ce01 eth1 went oper-down. bb03 logged \"Network is down\" on eth3, and the IS-IS adjacencies between ce01 and bb03 dropped on both ends. Before that, at 18:55:06, the whole iBGP mesh flapped. bb01 sent hold-timer-expired notifications to every peer, including ce01, ce03, ce05, bb03, bb04 and bb05. Both ce01 and ce02 had also restarted FRR at about 18:54:22. ce01 now has a single IS-IS adjacency and LDP session, both to ce02. Its BGP sessions to bb01 and bb02 hold-timed out at 18:55:45 and only re-established at 18:56:52.\n\nAll ce01 traffic now goes eth2 -> ce02 -> bb04. This path is not diverse: the two \"different\" lines converge on that single interlink. ce01 and ce02 eth2 show repeated tx_dropped and tx backlog under 20 Mbps bursts, and bb04 eth3 shows backlog. Flows show ce01 sending toward 172.20.2.10 (behind ce03) with only small or one-directional records after 18:55:30. Return traffic from 172.20.2.10 was still being forwarded to bb03 and ce01 eth1 until the line died. Return flows from other hosts do arrive on eth2. That fits partial blackholing of some flows during the reconvergence or failover, with the rest passing over the single interlink. It is the likely explanation for \"some passes, much does not\".\n\nI could not confirm the physical cause of the line failure. No monitoring alerts were raised. I also could not confirm why the 18:55:06 BGP flap happened.",
+ "other_findings": "- The interlink eth2 on both ce01 and ce02 has \"no isis hello padding\" and lsp-mtu 1400. That is non-standard and can hide an MTU problem on the interlink. NetBox lists eth2 at MTU 1600 and the LAN port at 1500. It is not proven to be the cause here.\n- ce01 and ce02 are both single-homed to the same carrier (Carrier-A) through adjacent backbone routers bb03 and bb04, which are directly linked. Their path diversity is weaker than the customer believes.\n- Several FRR \"failed to unregister RLFA with LDP\" and \"unknown ifindex 0\" log messages appeared during the 18:54 restart. This looks like startup noise.\n- The monitoring system raised no alerts at all despite the link failure and BGP flap.",
+ "recommended_actions": [
+  "Check with Carrier-A on the physical state of ACC-001 (ce01 eth1 <-> bb03 eth3), including the optic, fibre and any ticket for a line outage from 18:55:37.",
+  "On bb03 and bb01, check the routes and LDP labels toward ce01 (10.255.1.1/32 and 172.20.1.0/24). Confirm the paths to ce03 reconverged through bb04 and ce02, and that nothing stale still points at the dead eth3.",
+  "Check the ce01 <-> ce02 interlink for MTU and capacity. Test with large pings (about 1500 bytes) across eth2, and reconsider the no-hello-padding and lsp-mtu 1400 settings.",
+  "Investigate why bb01 hold-timer-expired all BGP sessions at 18:55:06 and why ce01's BGP to bb01 and bb02 took until 18:56:52 to recover.",
+  "Ask the customer to re-test specific failing flows, such as 172.20.1.x to 172.20.2.10, now that BGP has re-established.",
+  "Once the line is restored, review path diversity between ACC-001 and ACC-002 with Carrier-A and add alerting for access-line and IS-IS adjacency loss."
+ ],
+ "confidence": 0.5,
+ "submitted_at": 1796843146.329482,
+ "tool_calls_before": 27,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

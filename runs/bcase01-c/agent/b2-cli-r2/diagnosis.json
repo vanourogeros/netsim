@@ -1,0 +1,25 @@
+{
+ "status": "Partly resolved, not fully confirmed. ACC-001 (ce01.custa eth1 <-> bb03 eth3) is still down. Routing has reconverged onto the ce01 -> ce02 interlink -> bb04 path. IS-IS, LDP and both iBGP sessions on ce01 are up (BGP restored at 18:56:52). Flows from 172.20.1.10 to 172.20.2.10 now cross ce01, ce02, bb04, bb05, bb06 and ce03. I found no hard loss on that path, only small interlink tx drops. ce01 is running on a single path with no redundancy until ACC-001 is restored. I could not explain the \"much traffic does not pass\" report beyond the outage window.",
+ "diagnosis": "The carrier access line ACC-001 (Carrier-A, ce01.custa eth1 <-> bb03 eth3) failed at about 18:55:37Z on 2026-12-09. Both ends saw it. ce01 logged eth1 \"line protocol is down\" and its IS-IS adjacency to bb03 dropped. bb03 logged \"eth3 Network is down\" and its adjacency to ce01 dropped. The interface counters show eth1 oper=down from 18:55:40, and bb03 has no neighbor on eth3. Nothing in the logs shows a cause on either router: no config change, no errors, no flaps before the drop. The cause looks external, in the carrier line or its physical path. No alerts were raised in the monitoring system for this outage.\n\nFailover to ce02 was incomplete for about 70 seconds. The ce01 iBGP sessions to bb01 and bb02 (loopback-sourced, 3/9 timers) hit hold-timer expiry at 18:55:45-46. They stayed down until 18:56:52-54, and ce01's BGP table, including the routes to the other site, was only repopulated then. Until then the other site's prefixes could not be learned or used, so only some traffic flowed. Throughout that gap eth2 (the interlink) carried only background traffic, with no sustained load until 18:57:05.\n\nAfter 18:56:55 ce01 reaches everything via the interlink (metric 500) to ce02, then bb04. Remote prefixes 172.20.2.0/24, 172.20.3.0/24, 172.20.4.0/24 and 172.21.1.0/24 resolve via 10.0.0.21 with MPLS labels. ce03 (172.20.2.0/24) reaches ce01's loopback via bb04 and ce02 (metric 810). I saw only minor tx drops and queue backlog on the ce01/ce02 interlink at 18:57:05-18:57:35. I did not confirm that the interlink path is congested, and it cannot be tested with the read-only tools.\n\nBecause ce01 and ce02 both hang off bb03 and bb04, the two lines are not independent. All custa traffic now depends on ACC-002 and the bb04 core, with CORE-003 (bb03-bb04) as backup.",
+ "other_findings": "1. The interlink eth2 on both CPEs has \"no isis hello padding\", and its metric is 500. The unpadded hellos mean IS-IS would not reveal an MTU problem on that link, but NetBox, `show interface` and the config all say MTU 1600. I saw no evidence of an MTU issue. I cannot run large-packet tests, so a path-MTU check is worth doing.\n2. Most FRR daemons on all routers restarted at 18:54:22, about 90 seconds before the outage. ce01 eth2/eth3 also show link flaps at that time. Treat the lab/network as freshly converged. Several early iBGP resets (bb01-bb03 at 18:55:07) are probably part of the same churn.\n3. The ce01-bb03 down event at 18:55:37 has no accompanying NetBox or config change; the latest NetBox changes were at 17:42, the initial inventory load.",
+ "recommended_actions": [
+  "Open or escalate a ticket with Carrier-A for circuit ACC-001 (ce01.custa eth1 <-> bb03 eth3), down since about 18:55:37Z, and ask for a physical-path or fibre route check against ACC-002 (ce02 <-> bb04). The customer's belief that the two lines were diverse should be verified.",
+  "Check the physical status of ce01 eth1 and bb03 eth3 (optics, cable and carrier hand-off) and ask the carrier for logs or maintenance notices.",
+  "Monitor interlink eth2 on ce01/ce02 for drops and queue backlog while the traffic is carried on it. Do a large-packet (about 1500 byte DF) ping test across it to rule out an MTU problem.",
+  "Confirm with the customer that site-to-site traffic works now, using the test flows 172.20.1.10 -> 172.20.2.10 and 172.20.1.10 -> 172.20.3.10 / 172.20.4.10, and that failures were limited to 18:55:37-18:56:55.",
+  "After the line is restored, verify that the ce01 IS-IS adjacency to bb03 and the iBGP sessions come up and that traffic moves back to the metric-50 path.",
+  "Consider tuning BGP hold timers or adding BFD on the CPE-to-backbone sessions to cut the ~70 s reconvergence gap, and add an alert for ISP-line outages, since none fired for this one."
+ ],
+ "confidence": 0.55,
+ "submitted_at": 1796843165.606307,
+ "tool_calls_before": 40,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

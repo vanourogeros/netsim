@@ -1,0 +1,55 @@
+{
+ "session": "b2-cli-r4",
+ "score": 0.75,
+ "facts_stated": 3,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "Access line ACC-001 (ce01.custa:eth1 <-> bb03:eth3, Carrier-A) went down at 18:55:37Z... bb03 eth3 shows down."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "ce01 now reaches the backbone only through the interlink to ce02 (eth2, IS-IS metric 500) and then ce02's access line to bb04"
+   },
+   {
+    "fact": 3,
+    "stated": false,
+    "quote": "I could not prove an MTU or size-dependent drop."
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "Still present at 18:57Z."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "The interlink and access interfaces are all at MTU 1600 and show no errors or drops in the counters. I could not prove an MTU or size-dependent drop."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": ""
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports the ongoing carrier-down and failover via ce02, but it only speculates about MTU and explicitly fails to confirm size-dependent drops on the interlink, so fact 3 is not stated."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.01826
+}

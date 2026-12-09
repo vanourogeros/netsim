@@ -1,0 +1,25 @@
+{
+ "status": "Probably still present, but only partly confirmed. ce01's access line to bb14 (eth1, ACC-001) is still down as of 19:18. Traffic is flowing over the ce01\u2194ce02 interlink and ce02's line to bb21 (up to about 27 Mbps, ICMP and iperf flows in both directions). IS-IS, LDP and BGP are all up. I could not find the specific cause of the reported partial loss.",
+ "diagnosis": "At 19:14:59Z the carrier-facing access line ce01.custa:eth1 \u2194 bb14:eth3 (circuit ACC-001, Carrier-A) went down. ce01 reports eth1 oper=down from 19:15:00. bb14 logged \"Network is down\" on eth3, dropped the IS-IS adjacency to ce01 and could not transmit hellos. The error counters on ce01 eth1 are zero and there are no alerts, so this looks like a loss of carrier or line rather than a configuration change. Before this, all FRR daemons on ce01, ce02, bb14 and bb21 had restarted at about 19:13 and re-converged by about 19:14:10 (BGP to bb01/02/03 up), so the outage came after a clean start.\n\nAfter the failure, traffic moved to the ce01 eth2 \u2194 ce02 eth2 interlink (IS-IS metric 500) and out through ce02 eth1 to bb21. Both ends of the interlink show rates of 20 Mbps or more from 19:15, and the adjacencies are Up on both ends.\n\nSigns of degraded forwarding on the failover path, which fit \"some traffic passes, much does not\" but are not proven to be the cause:\n- ce01 eth2 shows repeated tx_dropped (1 to 44 per interval) from 19:15:30 on, and intermittent tx backlog. Both ce routers use \"no isis hello padding\" on the interlink, and the interlink is the only configured difference between the two routers' interfaces.\n- Both CEs show one IS-IS route in the RIB that is missing from the FIB. ce01 has 169 in the RIB and 168 in the FIB. ce02 has 169 and 167.\n- zebra on ce01 logged bursts of \"Failed to uninstall Nexthop ID \u2026 / RTM_DELNEXTHOP No such file\" at 19:17:11 and 19:17:59, which suggests stale or inconsistent nexthop state in the kernel.\n\nThe customer's claim that the two lines take different routes cannot be confirmed. NetBox shows ACC-001 and ACC-002 are both Carrier-A, terminating on bb14 and bb21. These sit on a single linear core chain (bb13\u2013bb14\u2013bb15 \u2026 bb20\u2013bb21\u2013bb22) with a bb10\u2194bb21 cross-link, so any fault in that chain affects both lines. I found no evidence of a core-line fault in the data. No flows between the two customer LANs (172.20.1.0/24 and 172.21.1.0/24) appeared in the last 10 minutes.",
+ "other_findings": "- All four devices I checked (ce01, ce02, bb14, bb21) restarted FRR at about 19:13, shortly before the ticket. I don't know why.\n- The \"failed to unregister RLFA with LDP\" and \"FD limit\" messages at startup are noise.\n- A BGP collision (Cease/Connection Collision Resolution) on ce02 toward bb02 at 19:13:59 cleared itself.\n- NetBox changelog shows only a bulk creation of prefixes at 19:09, with no change to the custa circuits.\n- No monitoring alerts were raised in the last 24 h, although a carrier link outage was reported. The alert pipeline may have a gap.",
+ "recommended_actions": [
+  "Open or escalate a fault with Carrier-A for ACC-001 (ce01:eth1 \u2194 bb14:eth3), down since 19:14:59Z, and ask for the physical route and any shared conduit with ACC-002 (ce02 \u2194 bb21).",
+  "On ce01 and ce02, compare 'show ip route isis' with the kernel routes (ip route) to find the IS-IS route that is in the RIB but not the FIB. Fix the zebra nexthop inconsistency, for example by clearing the stale nexthop groups or restarting zebra in a maintenance window.",
+  "Check MTU on the ce01\u2013ce02 interlink and on the link to bb21, and test with large DF pings from LAN to LAN. Investigate the tx_dropped on ce01 eth2 and reconsider 'no isis hello padding' on that link.",
+  "Once the ACC-001 line is repaired, check that routing returns to ce01 eth1 and that the remaining loss stops. Ask the customer for example source/destination pairs that fail so they can be traced through the flow data.",
+  "Check why the 19:13 restart of FRR happened on all four devices and why no alert fired for the link-down event."
+ ],
+ "confidence": 0.45,
+ "submitted_at": 1796844103.405495,
+ "tool_calls_before": 27,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

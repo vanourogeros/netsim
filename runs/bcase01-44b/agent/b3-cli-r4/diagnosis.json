@@ -1,0 +1,25 @@
+{
+ "status": "Probably not an active routing problem now, but I could not confirm that. At 19:18 the control plane at site 1 is healthy and traffic is flowing over the interlink and ce02's line. The ce01 line (ACC-001) is still down. I could not reproduce the customer's \"much traffic does not pass\" symptom in the telemetry. Treat it as unconfirmed until the customer retests.",
+ "diagnosis": "The access line ACC-001 (ce01.custa eth1 <-> bb14 eth3, Carrier-A) went down at about 19:14:59 UTC. ce01 logged \"Adjacency to bb14 (eth1) ... Up to Down, circuit is being brought down\" and eth1 shows oper down from 19:15:00. bb14 logged \"Network is down\" on eth3 at the same moment. isis_adjacencies_total dropped by one only on ce01 (2 to 1) and bb14 (4 to 3). No other IS-IS adjacency in the backbone changed, so this is a failure of that single access line and not a wider backbone event.\n\nFailover to the second line worked at the control plane. ce01 now reaches everything through its interlink to ce02 (eth2, IS-IS metric 500) and then ce02's line to bb21 (ACC-002). IS-IS to ce02 is up and LDP is OPERATIONAL. All 3 BGP sessions on ce01 are Established, and ce02 and ce01 each hold the full set of customer prefixes. The interlink carries the traffic: eth2 rose from about 1 pps to over 1,000 pps at 19:15, with 0 errors. Flows from 172.20.1.10 now enter ce02 on eth2 and reach ce03 (172.20.2.10, the other site) on its eth1.\n\nI found no routing fault, MTU mismatch, or interface error that explains the customer's \"some traffic passes, much does not\" symptom. MTU is 1600 on both ce01 and ce02 interfaces and matches NetBox. There were no errors or drops beyond a few small tx_dropped counts on ce02 eth2 and short egress backlogs while traffic shifted. The loss window was probably the roughly 5 to 10 seconds around the cutover; I have not confirmed that.\n\nThe \"different routes\" assumption is also unconfirmed. Both lines are Carrier-A access circuits ACC-001 and ACC-002, and nothing in NetBox shows whether they share a duct or path. After the failure, all site 1 traffic runs on ACC-002 and the 10G interlink at ce02, which is a single point of failure.\n\nLimits: all devices in the lab restarted around 19:13, so history before then is missing, and the telemetry window is only about 5 minutes.",
+ "other_findings": "1. All FRR daemons on ce01, ce02 and bb14 restarted at about 19:13 UTC, before the line failure. Cause unknown, and logs before 19:13 are empty.\n2. bgpd on ce02 logged \"BGP OPEN receipt failed for peer 10.255.0.2\" at 19:13:59, and bb21 logged the same for 10.255.0.3 at 19:14:01. These look like startup noise. All sessions were Established again by about 19:14.\n3. bb14 zebra logged a failed nexthop uninstall (RTM_DELNEXTHOP) at 19:17:10. Likely cosmetic.\n4. ce01 and ce02 have \"no isis hello padding\" on the interlink. This would hide an MTU mismatch from IS-IS hellos, so a path-MTU check on the interlink is worthwhile (see actions).\n5. list_alerts returned nothing for the last 24 hours, so monitoring did not raise an alert for this event.",
+ "recommended_actions": [
+  "Open or escalate a ticket with Carrier-A for ACC-001 (ce01.custa eth1 <-> bb14 eth3) and ask for the cause and an ETR. Ask whether it shares a physical path or duct with ACC-002 (ce02 <-> bb21).",
+  "Ask the customer for specific failing flows (source, destination, port, packet size and start time) and whether the problem is still present. Then run large-packet pings (DF set, roughly 1400 to 1500 bytes) from ce01 and ce02 across the interlink and to ce03 to rule out a path-MTU or MPLS label overhead problem.",
+  "Check the interlink between ce01 and ce02 end to end, including any intermediate device, and consider removing 'no isis hello padding' so IS-IS can detect MTU problems.",
+  "Watch ce02 eth1/eth2 and bb21 eth5 for drops or queue backlog while the whole site runs on one line, and check whether ACC-002 and the interlink have enough capacity.",
+  "When ACC-001 comes back, confirm the IS-IS adjacency to bb14 and traffic returning to the metric-50 path, and check for flapping.",
+  "Find out why the ce01, ce02 and bb14 FRR daemons restarted at about 19:13 UTC, and review why monitoring raised no alert for this line failure."
+ ],
+ "confidence": 0.55,
+ "submitted_at": 1796844112.6829927,
+ "tool_calls_before": 36,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

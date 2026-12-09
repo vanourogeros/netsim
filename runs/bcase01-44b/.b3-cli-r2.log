@@ -1,0 +1,2 @@
+{"session": "b3-cli-r2", "score": 0.75, "facts_stated": 3, "facts_total": 4, "pitfalls_committed": 0, "status_correct": true, "unrelated_blamed": []}
+   Correctly identifies the carrier line down, failover via the interlink and the ongoing impact, but only speculates about MTU ('may be', untested) and attributes the impact mainly to capacity/design, so the large-packet drop fact is not established.

@@ -1,0 +1,26 @@
+{
+ "status": "Still present at 19:18 UTC. ce01.custa eth1 (access line ACC-001 to bb14:eth3) is still down. ce01 has only one IS-IS adjacency, to ce02 over the interlink, and all of its routes use eth2. I could not confirm which flows are failing, because flow records for 172.20.1.0/24 to 172.21.1.0/24 returned nothing in the last 5 minutes. Between ce01 and ce02 the interlink and the ce02-bb21 uplink show no errors or queue drops. The only loss visible is small, intermittent tx_dropped on ce01 eth2, up to 44 drops per 5 s.",
+ "diagnosis": "The carrier access line ACC-001 (ce01.custa:eth1 <-> bb14:eth3, Carrier-A) went down at about 19:14:59 UTC. ce01 eth1 reports oper down from 19:15:00, and bb14 logged \"Network is down\" and \"Send L2 IIH on eth3 failed\" at 19:14:59. There was no alert and no config change; NetBox shows only unrelated prefix creations. ce01's IS-IS and BGP adjacencies to the backbone are gone, and ce01 now reaches the network only through ce02. Routes to the backbone and to the other site go via ce02 eth2 (metric 500), then ce02 eth1 to bb21. All of ce01's traffic therefore runs over the interlink and the single remaining line ACC-002 (ce02-bb21:eth5). The interlink and the bb21 interfaces carry a lot of traffic (up to 20-27 Mbps) with no errors. I found no sign of a second physical failure. The customer's \"incomplete failover\" is most likely the design. After the loss of ACC-001, both sites depend on one access line, plus a low-capacity or low-priority interlink that has 'no isis hello padding' and a 500 metric. Packet loss on ce01 eth2 is small but non-zero, and large packets may be the ones affected. The ticket says the lines were believed to take different routes. I could not check that from the data I have, so the shared-path question is not answered here. I did not identify the underlying fault. It could be a carrier fibre cut, a CPE or optic problem, or a bb14 port problem. Telemetry shows only that the link went down at 19:14:59.",
+ "other_findings": "1) ce01, ce02, bb14 and many other nodes restarted FRR at about 19:13 UTC, which is just before the outage. This looks like a lab/topology restart rather than a cause. 2) Repeated zebra errors \"Failed to uninstall Nexthop ID ... from kernel / RTM_DELNEXTHOP No such file\" on ce01 and bb14 at 19:17:11 and 19:17:59. 3) ISIS-LFA \"failed to unregister RLFA with LDP\" warnings. 4) ce01 and ce02 have a 'lsp-mtu 1400' setting and 'no isis hello padding' on the interlink, which could mask an MTU mismatch. I did not test this directly. 5) No alerts were raised in the last 24 h, so monitoring did not fire on the access-line loss.",
+ "recommended_actions": [
+  "Open a ticket with Carrier-A for circuit ACC-001 (ce01.custa eth1 <-> bb14 eth3). Down since about 19:14:59 UTC. Ask for the physical route and any fibre or maintenance event.",
+  "Ask Carrier-A to confirm whether ACC-001 and ACC-002 share a duct, node or aggregation point. Check for shared-risk groups in NetBox for these circuits.",
+  "Have someone check the ce01 eth1 and bb14 eth3 optics and cabling, and the physical port state.",
+  "Check MTU end to end on the ce01-ce02 interlink and on the ce02-bb21 line, because the failover path depends on both. Test with large don't-fragment pings if possible.",
+  "Review the capacity and QoS of the interlink, as it now carries the full load of both sites with a single remaining line.",
+  "After the line is restored, check that ce01 re-forms IS-IS and BGP with bb14 and that traffic returns to eth1.",
+  "Add alerting for access-line down events, since none were raised."
+ ],
+ "confidence": 0.45,
+ "submitted_at": 1796844094.632284,
+ "tool_calls_before": 28,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

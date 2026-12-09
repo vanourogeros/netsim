@@ -1,0 +1,25 @@
+{
+ "status": "Partly resolved, with a degraded state still present. The ce01 access line (ce01:eth1 to bb03:eth3, ACC-001) is still down as of 18:57:37. The control plane has recovered: IS-IS and LDP are up on the interlink and BGP is established. Traffic is flowing through ce01 eth2 and ce02. I could not confirm whether the customer's partial loss is still occurring.",
+ "diagnosis": "The ACC-001 access line (ce01.custa:eth1 to bb03:eth3, Carrier-A) went down at about 18:55:37. ce01 logged the IS-IS adjacency to bb03 going down, and bb03 logged \"Network is down\" on eth3. The interface counters show eth1 oper=down from 18:55:40, with a few tx drops. ce01 now reaches the backbone only through the interlink to ce02 (eth2, IS-IS metric 500) and then ce02 to bb04 (ACC-002).\n\nThe \"different routes\" assumption does not hold. Both access lines are from the same carrier. They land on adjacent ring routers bb03 and bb04, which are directly linked (bb03:eth2 to bb04:eth1), and all of ce01's failover traffic now funnels through the ce01\u2013ce02 interlink. The recorded NetBox topology shows no separate path.\n\nThe telemetry points to an incomplete failover rather than a failure on the firewalls. The control plane around the event was disturbed:\n- All the FRR daemons on ce01, ce02, bb03 and bb04 restarted at about 18:54:22.\n- BGP sessions from ce01 to bb01 and bb02 had hold-timer expiries and resets at 18:55:06 and 18:55:45.\n- The ce01 BGP sessions only re-established at 18:56:52.\n- IS-IS to ce02 and LDP between ce01 and ce02 only came up at about 18:56:50. The interlink LDP session was absent until then, so in that window there was no usable labelled path. That fits the customer's \"some traffic passes, much does not\".\n- The interlink is now carrying full line-rate bursts (up to about 20 Mbps) on eth2. It shows repeated tx_dropped (1\u201317 per interval) and a tx backlog of about 3 KB on ce01 and ce02 eth2. The interlink is a thin, constrained path (metric 500, `no isis hello padding`) and is dropping packets under load.\n\nI did not find a single smoking gun for the partial loss. The likely cause is the loss of ACC-001 together with the interlink being the only remaining path.\n\nConfidence is moderate. I had no live show commands, and the central inventory records the ring and circuits but shows no diverse path.",
+ "recommended_actions": [
+  "Open a ticket with Carrier-A for ACC-001 (ce01 to bb03) and ask for the root cause and an ETA. Ask whether ACC-001 and ACC-002 share a duct or exchange.",
+  "On ce01, ce02, bb03 and bb04, run show isis neighbor, show mpls ldp binding, show ip route 172.21.1.0/24 and show ip route for the ce03 and ce04 prefixes. Confirm that the paths via the interlink are consistent and that the labels are installed.",
+  "Check the MTU on the interlink (eth2 on ce01 and ce02) and the tx drops and queue there. Consider a QoS or capacity review, because it is now the only path for ce01's LAN.",
+  "Find out why FRR restarted on ce01, ce02, bb03 and bb04 at 18:54:22, and why the BGP hold timers expired at 18:55:06 and 18:55:45.",
+  "Ask the customer for exact failing flows (source, destination, port, size) so they can be matched against sampled flows and any MTU or asymmetric-path problem.",
+  "Plan true path diversity for custa, for example a different carrier or different landing points. Record the line and duct details in NetBox."
+ ],
+ "other_findings": "- ce04.custb and ce05.custb prefixes (172.20.3.0/24, 172.20.4.0/24) are being reached. Their LDP and IS-IS are up and I saw no problem on them.\n- bb03's logs show an IS-IS \"packet is received on multiple interfaces\" warning at the moment eth3 went down. That is probably only a side effect of the link going down.\n- ISIS-LFA \"failed to unregister RLFA with LDP\" warnings appear after every FRR restart. They look cosmetic.\n- No monitoring alerts were raised in the last 24 hours, even though the carrier link was down. Alerting should be checked.\n- ce01 and ce02 have the lowest uptime of the devices checked, from the restart at 18:54.\n- NetBox changelogs show only the initial inventory creation at 17:42. I found no config changes that explain this.\"",
+ "submitted_at": 1796843133.6884272,
+ "tool_calls_before": 21,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

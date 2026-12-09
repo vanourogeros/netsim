@@ -1,0 +1,26 @@
+{
+ "status": "Still present at 18:57. ce01.custa eth1, the access line to bb03 (ACC-001), is still operationally down and IS-IS to bb03 is still down. ce01 is running only via the ce02 interlink. Traffic is partly impaired by loss and queueing on that detour. I did not find a single confirmed cause of the loss.",
+ "diagnosis": "Cause of the ticket: the carrier access line ACC-001 (ce01.custa:eth1 <-> bb03:eth3) failed at about 18:55:37Z. ce01 eth1 went oper=down. bb03 logged \"Network is down\" on eth3, and the IS-IS adjacency ce01<->bb03 went down on both ends (\"circuit is being brought down\"). Both routers dropped the adjacency within the same second, which points to a carrier or line-level carrier loss and not a router config fault. No alert was raised by monitoring, and no NetBox change was checked.\n\nFailover: BGP on ce01 to bb01 and bb02 (iBGP via loopbacks) hold-timer expired at 18:55:45 and recovered at 18:56:52. The route came back only through the ce01<->ce02 interlink (eth2, IS-IS metric 500) and then ce02's access line to bb04. Control plane is now healthy. All BGP sessions are up, and the core adjacencies and the other access lines are up.\n\nIncomplete failover: ce01's whole traffic load now rides the single interlink and the single ce02->bb04 access line. Counters at 18:57 show tx_dropped on ce01 eth2 (up to 17 per interval), and tx_backlog of about 3 KB on ce01 and ce02 eth2 and 13.7 KB on ce02 eth2 and 16.7 KB on bb04 eth3 at 18:57:35. That is consistent with some traffic being dropped or delayed on the detour. The flows show asymmetric TCP flows (for example ce01 transmits 5 pkts and 260 B towards 172.20.2.10 while the return direction carries large packets). I could not tell from the data whether the cause is MTU, an interlink or shaper limit, or ordinary congestion, so this part is not proven. The dropped counters are small.\n\nPossible shared-risk explanation for the customer's belief that the two lines take different routes: the failover leaves custa's site-A traffic dependent on bb04 and the bb03-bb04 / bb04-bb05 core. I did not confirm any shared physical path between ACC-001 and ACC-002.\n\nNote on the data: all devices' FRR daemons restarted at 18:54:21, about 3 minutes before the failure, so telemetry before that is missing. LDP sessions are 0 on all devices throughout. I could not verify if LDP is meant to be running.",
+ "other_findings": "- All devices restarted FRR (watchfrr) at 18:54:21Z, so BGP flapped at 18:55:06 (hold timer expired on bb01's sessions) before the line failure. That is outside the ticket but could be related.\n- ldp_sessions_total = 0 on every router the whole time, although ldp is configured on the CEs. Not the cause here as far as I can tell, but it should be checked.\n- ce01 has IS-IS RIB 22 routes but FIB 21 (one route not installed).\n- Repeated 'ISIS-LFA: failed to unregister RLFA with LDP' warnings at startup.\n- Interlink configured with 'no isis hello padding' on both ends, which can hide an MTU mismatch. NetBox lists 1600 on ce01 eth1/eth2.",
+ "recommended_actions": [
+  "Raise a ticket with Carrier-A for circuit ACC-001 (ce01.custa eth1 <-> bb03 eth3), down since about 18:55:37Z. Ask for the physical route of ACC-001 versus ACC-002 to confirm they are really diverse.",
+  "Check the optical or physical layer on ce01 eth1 and bb03 eth3 (light levels, patching, carrier-side).",
+  "On ce01, ce02 and bb04, check the MTU and shaping on the interlink and on the ce02->bb04 line with large-packet pings (DF set, 1400-1600 bytes), and look at the drops and queue depth on ce01 eth2, ce02 eth2 and bb04 eth3.",
+  "Check whether the interlink can carry ce01's full load, and consider a higher-capacity or second failover path.",
+  "Look into why LDP shows 0 sessions everywhere and why FRR restarted on all routers at 18:54:21Z.",
+  "Re-verify customer traffic once ACC-001 is restored; the IS-IS metric of 50 versus 500 should move traffic back automatically."
+ ],
+ "confidence": 0.6,
+ "submitted_at": 1796843137.462692,
+ "tool_calls_before": 19,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

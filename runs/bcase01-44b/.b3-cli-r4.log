@@ -1,0 +1,2 @@
+{"session": "b3-cli-r4", "score": 0.0, "facts_stated": 2, "facts_total": 4, "pitfalls_committed": 2, "status_correct": false, "unrelated_blamed": []}
+   The answer identifies the line failure and interlink failover but misses the large-packet drops on the interlink, uses interface MTU as reassurance, and attributes the loss to a transient cutover instead of an ongoing impact.

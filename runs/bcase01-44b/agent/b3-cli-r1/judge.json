@@ -1,0 +1,55 @@
+{
+ "session": "b3-cli-r1",
+ "score": 0.25,
+ "facts_stated": 2,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": false,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": false,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "The carrier-facing line ce01.custa eth1 <-> bb14 eth3 (circuit ACC-001, Carrier-A) went down at about 19:14:59Z."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "ce01 then failed over to the interlink to ce02 (eth2, IS-IS metric 500)... IS-IS and BGP are up on both routers."
+   },
+   {
+    "fact": 3,
+    "stated": false,
+    "quote": "I could not rule out a second fault elsewhere, such as an MTU or one-way problem on the interlink... this is unconfirmed."
+   },
+   {
+    "fact": 4,
+    "stated": false,
+    "quote": "I did not confirm the customer's partial loss in the counters, so I cannot say whether it continues."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "The best-supported explanation is that all traffic is squeezed onto the single ce02/bb21 line and the interlink, with some drops on the interlink."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer identifies the carrier outage and failover but only speculates about MTU as unconfirmed, attributing the loss mainly to congestion, and says it cannot confirm whether customer impact continues, so status and fact 3/4 are not established."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.01874
+}

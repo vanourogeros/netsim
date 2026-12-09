@@ -1,0 +1,25 @@
+{
+ "status": "Probably still present at 19:02Z, but I could not confirm the cause. The ce01 to bb14 access line (ACC-001) has been down continuously since 19:00:15Z. The partial packet loss on the interlink fallback path is only suggested by the data, not proven.",
+ "diagnosis": "Primary event: the carrier access line ACC-001 (ce01.custa:eth1 <-> bb14:eth3) went down at 19:00:15Z. Both ends logged \"IS-IS adjacency Up->Down, circuit is being brought down\". bb14 also logged \"Network is down\" when it tried to send IIH on eth3. The interface counters show eth1 on ce01 and eth3 on bb14 oper=down with zero traffic since then. It was a clean loss of carrier at about the same instant on both ends. There were no errors beforehand and no other adjacency changes in the network. The monitoring system raised no alert for it, so the outage was visible only in syslog and counters.\n\nEffect: ce01 lost its direct path to the backbone. Its IS-IS routes dropped by one and the connected and local routes dropped by one, but the BGP sessions to bb01/02/03 stayed up. All ce01 traffic now runs through the ce01<->ce02 interlink (eth2, IS-IS metric 500) and out ce02:eth1 to bb21. Both ce01 and ce02 are therefore using one access line, ACC-002, so the redundancy is gone.\n\nIncomplete failover (suggested, not proven): this is a single fallback path, not a diverse one. During the failover window, ce01 eth2 showed tx_dropped (up to 17 per interval) and tx backlog. bb21 eth5 toward ce02 showed backlog bursts of about 13 KB. In the sampled flows, many TCP flows from 172.20.1.10 show only small packets going out and few or no returns. Many ICMP probes from 172.20.1.10 have no visible reply. The interlink has `no isis hello padding` configured on both ends and nowhere else. This is a common workaround for an MTU problem on that link, so a reduced MTU on the interlink or its underlay is a candidate cause for large packets being dropped while IS-IS hellos and BGP keepalives pass. This fits \"some traffic passes, much does not\". I could not test the MTU with these tools. The interlink and eth1/eth2 counters show no rx or tx errors.\n\nDiversity claim: NetBox shows ACC-001 on bb14 and ACC-002 on bb21, both Carrier-A. No SRLG or shared-conduit data is recorded, so I could not verify the customer's belief that the two lines take different routes. That needs a check with the carrier.\n\nNot found: no firewall, BGP or LDP fault on the customer side, and no other link failures in the backbone in this window. The only core event is the loss of ACC-001. The telemetry showed bb14's IS-IS adjacency total as 0 for the whole period, which looks like a metric or collection oddity.",
+ "other_findings": "1) There is no monitoring alert for the ACC-001 outage; check alert coverage for access lines. 2) The boot-time log noise on all devices (FD limit, \"failed to unregister RLFA with LDP\", \"unknown ifindex 0\") shows a mass restart at about 18:58:35Z, shortly before the line drop. This is probably the lab or monitoring start-up, but it means the baseline is only about 90 s old. 3) bb14 reports 0 IS-IS adjacencies in the metric store during the whole window, even before the failure, even though the ce01 adjacency was up at 18:58:41. This is likely a metric or collection problem. 4) NetBox changelog entries at 19:09Z (after the ticket time) show prefixes and circuits being created. This is unrelated bulk data loading and I could not use it for this diagnosis.",
+ "recommended_actions": [
+  "Open or escalate a ticket with Carrier-A for ACC-001 (ce01 <-> bb14:eth3): carrier loss since 19:00:15Z. Ask for the cause, an ETA, and whether it shares a conduit or path with ACC-002 (bb21:eth5).",
+  "On ce01 and ce02, check the interlink MTU (eth2 <-> eth2) with DF-bit pings at 1400-1500 bytes. If large packets fail, fix the MTU or the underlay, or clamp TCP MSS, and review why `no isis hello padding` was set there.",
+  "Check the interlink capacity and queue on ce01 eth2 and ce02 eth2 and on ce02:eth1 <-> bb21:eth5. The traffic from both sites now shares one line, and tx_dropped and backlog are non-zero.",
+  "Check hardware status on bb14:eth3 and ce01:eth1 (optics, cable, port, circuit hand-off). Restore the line, then confirm the IS-IS adjacency to bb14 and the BGP paths come back.",
+  "Add an alert for access-line carrier-down and redundancy-loss events. Verify and document physical diversity of ACC-001 and ACC-002 in NetBox."
+ ],
+ "confidence": 0.5,
+ "submitted_at": 1796843421.3393724,
+ "tool_calls_before": 32,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

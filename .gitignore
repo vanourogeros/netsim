@@ -13,3 +13,5 @@ runs/*-big*/telemetry/
 runs/*-big*/lab/
 .netbox.env
 data/belnet/
+runs/bcase01-44*/telemetry/
+runs/bcase01-44*/lab/

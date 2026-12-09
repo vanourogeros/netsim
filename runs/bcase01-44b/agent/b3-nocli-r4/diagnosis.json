@@ -1,0 +1,25 @@
+{
+ "status": "Probably still present, but I could not confirm it. ce01's access line (eth1 to bb14) was still down at 19:18. Control plane is healthy: IS-IS, LDP and all 3 BGP sessions are up on both CEs, with no new alerts. I saw no clear packet loss, and eth2 tx_dropped is only 0\u201344 packets per 5 s interval. I could not reproduce or pinpoint the customer's partial loss from the available data.",
+ "diagnosis": "The carrier-facing line ce01.custa eth1 <-> bb14 eth3 (circuit ACC-001, Carrier-A) went down at about 19:14:59 UTC. Evidence: the ce01 IS-IS adjacency to bb14 dropped (\"circuit is being brought down\"), eth1 oper=down since 19:15:00, bb14 logged \"eth3 Network is down\", and the LDP session to 10.255.0.14 was lost. ce01 correctly failed over onto the interlink to ce02 (eth2, IS-IS metric 500). All traffic now leaves via ce02 and its line to bb21 (ACC-002). ce01's eth2 shows small, intermittent tx_dropped counts since the failover, but no errors.\n\nWhy failover is incomplete: I could not prove the cause. Leading suspects, in order:\n1. The interlink eth2 is the only config-different link. It has \"no isis hello padding\" on both ends, which hides an MTU mismatch. IS-IS and BGP stay up but full-size packets can be dropped. NetBox says MTU 1600, but the live MTU was not visible to me.\n2. The two lines may not be diverse in the backbone. bb14 and bb21 may share a path or node. NetBox has no circuit terminations to confirm.\n3. FIB/RIB mismatch on ce01. There are 169 IS-IS routes in the RIB against 168 in the FIB. zebra logged repeated \"Failed to uninstall Nexthop ID\" errors at 19:17:11, and bb14 logged the same, so some routes may have stale or missing next-hops.\n\nObserved flows between 172.20.1.10 and 172.20.15/18.10 show large packets in one direction and only small ACK-sized packets in the other. That is consistent with partial one-way loss of large packets, but it is not conclusive. I saw no flows between the two customer sites' LANs (172.20.1.0/24 and 172.21.1.0/24) in the last 2 minutes.\n\nEverything restarted at about 19:13 (FRR restarted on ce01, ce02 and the bb nodes, and the BGP sessions came back by 19:14). That restart is a separate, earlier event.",
+ "other_findings": "- NetBox changelog shows a bulk creation of prefixes at 19:09 by admin. This is probably unrelated.\n- ce02 logged \"BGP OPEN receipt failed for peer 10.255.0.2\" at 19:13:59. This is a one-off during the restart, and the session is up now.\n- Both CEs and bb14 log zebra RTM_DELNEXTHOP \"No such file or directory\" errors at 19:17:11 (kernel next-hop cleanup failing).\n- ce01's eth2 has tx_dropped spikes, but no queue drops.",
+ "recommended_actions": [
+  "Ask Carrier-A to check ACC-001 (ce01 eth1 <-> bb14 eth3) for a fibre, optic or port fault, and get an ETA.",
+  "On ce01 and ce02, check the live MTU on the eth2 interlink. Test with ping -M do -s 1472 across 10.0.0.162/163, and remove 'no isis hello padding' so IS-IS exposes any MTU problem.",
+  "Check whether ACC-001 and ACC-002 share a backbone node or path (bb14 and bb21 upstream). Add the circuit terminations to NetBox to document the real diversity.",
+  "On ce01, compare 'show ip route' with the kernel table (ip route) and clear the stale nexthop groups, for example by restarting zebra in a maintenance window.",
+  "Confirm with the customer which specific flows fail (size, direction, site pair) and run a traceroute and path-MTU test from the host behind ce01 to the host behind ce02."
+ ],
+ "confidence": 0.45,
+ "submitted_at": 1796844097.1654472,
+ "tool_calls_before": 30,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

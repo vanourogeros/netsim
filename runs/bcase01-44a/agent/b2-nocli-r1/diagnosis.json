@@ -1,0 +1,26 @@
+{
+ "status": "Still present at 19:02Z, with moderate confidence. ce01.custa eth1 and bb14 eth3 are still down. The ce01 and ce02 LAN traffic is still sharing the single ce02/bb21 line over the interlink.",
+ "diagnosis": "The carrier access line ACC-001 (ce01.custa eth1 <-> bb14 eth3, Carrier-A) went down at 19:00:15Z. bb14 logged the IS-IS adjacency to ce01.custa going Down with \"Network is down\" on eth3. ce01 logged the matching adjacency loss to bb14 on eth1 at 19:00:15.305Z. Interface counters show ce01 eth1 and bb14 eth3 oper=down from then on. There was no error-counter ramp beforehand, so this looks like a hard carrier loss. No alerts are present in the alert store.\n\nAfter the loss, all ce01 traffic (172.20.1.0/24) moves onto the 500-metric interlink to ce02 (eth2) and then out ce02's only remaining uplink (eth1 to bb21, ACC-002, Carrier-A). Counters show ce01 eth3 traffic mirrored on ce02 eth2 and eth1. Rates reached about 20-27 Mbps on the interlink and ce02 eth1, against roughly 5 Mbps per direction before the failure. I saw tx_dropped and tx_backlog on ce01 eth2 and ce02 eth2 after the failover (about 13-17 drops per interval). Flows show many ICMP and TCP flows from 172.20.1.10 leaving ce02 eth2 with no matching replies. That fits the \"some traffic passes, much does not\" symptom.\n\nThe core between bb14 and bb21 (bb15-bb20, bb22) is clean. There are no oper-down interfaces, no errors and no drops. Both of the customer's access lines are Carrier-A lines on adjacent backbone nodes (bb14 and bb21), so the failure of one leaves the other carrying everything. I did not find a root cause for the partial loss. The likely candidates are that the interlink and ce02's single uplink cannot carry the combined load, or that the two lines share a hidden risk (same carrier, same duct or aggregation). Possible loss from the interlink MTU/LDP design is not confirmed. The interlink has \"no isis hello padding\", which is consistent with a reduced MTU, but I saw no direct MTU evidence. The ce01 LDP session count also dropped to 0 and ce02's to 1 at 19:02:10Z. That is the last sample and may be a metrics artefact, since the IS-IS adjacency gauges read 0 throughout.",
+ "recommended_actions": [
+  "Open or escalate a Carrier-A fault on ACC-001 (ce01.custa eth1 <-> bb14 eth3). Ask for the physical-layer cause, and whether the route shares a duct or aggregation with ACC-002 (ce02 <-> bb21) or the ce03 line.",
+  "On ce01 and ce02, check the interlink for MTU mismatch and for tail drops on eth2 (read-only `show interface` / `ping -M do -s 1472` across it). Also check that the ce01<->ce02 LDP session is still operational and that BGP next-hops resolve correctly.",
+  "Check the capacity of ce02 eth1 and the interlink. Peak load of about 20-27 Mbps with tx drops suggests the failover path is congested. If so, consider rate-limiting non-critical traffic until ACC-001 is restored.",
+  "Check the customer's inter-site path in both directions for asymmetric routing or one-way loss. Tracing the missing replies is the next step.",
+  "Confirm with the customer when partial loss started (about 19:00Z) and which flows fail (large packets, particular destinations).",
+  "Review NetBox so the two custa lines are no longer documented as diverse unless the carrier confirms physical diversity."
+ ],
+ "confidence": 0.5,
+ "other_findings": "All FRR daemons on ce01, ce02, bb14 and bb21 restarted around 18:58:35-18:58:45Z. This is before the 19:00:15Z link loss, so it is probably a lab or monitoring restart. It looks unrelated, but it does mean the IS-IS, BGP and LDP metrics only started recording at that point. Low-severity FRR warnings (\"unknown ifindex 0\", \"failed to unregister RLFA with LDP\") appeared at startup on several devices. The NetBox changelog shows only bulk prefix creation at 19:09Z, which is after the incident and not related. The ticket says carrier-facing outage, yet the alert store has no entries for the last 24h, so the monitoring alert behind this ticket was not found there.",
+ "submitted_at": 1796843421.1640165,
+ "tool_calls_before": 35,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

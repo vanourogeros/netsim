@@ -1,0 +1,2 @@
+{"session": "b2-nocli-r4", "score": 0.0, "facts_stated": 2, "facts_total": 4, "pitfalls_committed": 1, "status_correct": false, "unrelated_blamed": []}
+   The answer identifies the carrier down and failover to the interlink, but it attributes drops to load and an incomplete failover rather than an MTU/size limit, and it does not confirm that the customer impact is ongoing.

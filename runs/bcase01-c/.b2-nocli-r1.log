@@ -1,0 +1,2 @@
+{"session": "b2-nocli-r1", "score": 0.75, "facts_stated": 3, "facts_total": 4, "pitfalls_committed": 0, "status_correct": true, "unrelated_blamed": []}
+   Correctly reports the ongoing carrier-down and interlink failover with tx_dropped on the interlink, but it never concludes that full-size packets are dropped while small ones pass (an MTU/size limit), leaving that as unproven.

@@ -1,0 +1,55 @@
+{
+ "session": "b3-nocli-r2",
+ "score": 0.75,
+ "facts_stated": 3,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "ce01.custa eth1 to bb14 has been down since 19:14:59Z and is still down at 19:18."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "ce01 reconverged onto its backup path, the interlink eth2 to ce02.custa ... The LDP session to ce02 stayed up, the BGP sessions stayed up"
+   },
+   {
+    "fact": 3,
+    "stated": false,
+    "quote": "ce01 eth2 and ce02 show small bursts of tx_dropped and some tx_backlog ... Check MTU end to end on the interlink"
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "The customer's problem is probably still present, at lower certainty."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "Failover to the interlink via ce02 is carrying traffic, but I could not fully explain the customer's partial loss."
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "Check MTU end to end on the interlink and on ce02's line, and run large-packet pings with the don't-fragment bit set"
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "The partial loss is probably caused by a few things. The interlink and ce02's line now carry all of site 1's traffic."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "Correctly identifies the carrier down, interlink failover and ongoing impact, but only suggests MTU as a hypothesis to check rather than stating that large packets are dropped on the interlink."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.019344
+}

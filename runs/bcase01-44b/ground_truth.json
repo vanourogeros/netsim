@@ -1,0 +1,6121 @@
+{
+ "run_id": "bcase01-44b",
+ "backend": "emulation",
+ "status": "complete",
+ "error": null,
+ "seed": 1,
+ "duration_s": 260.0,
+ "analysis_at_s": 230,
+ "scenario": {
+  "name": "backbone-case01-failover-mtu-44",
+  "kind": "backbone",
+  "mgmt_subnet": "192.168.250.0/24",
+  "backbone": {
+   "routers": 44,
+   "chords": 34,
+   "hubs": 6,
+   "reflectors": 3,
+   "site_sizes": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3
+   ]
+  },
+  "customers": [
+   {
+    "name": "custa",
+    "sites": [
+     {
+      "cpes": 2,
+      "attach": [
+       "bb14",
+       "bb21"
+      ],
+      "interlink": {
+       "switches": 2,
+       "switch_mtu": 1500
+      }
+     },
+     {
+      "cpes": 1,
+      "attach": [
+       "bb37"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "custb",
+    "sites": [
+     {
+      "cpes": 1,
+      "attach": [
+       "bb29"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "custc",
+    "sites": [
+     {
+      "cpes": 1,
+      "attach": [
+       "bb13"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "custd",
+    "sites": [
+     {
+      "cpes": 1,
+      "attach": [
+       "bb09"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "custe",
+    "sites": [
+     {
+      "cpes": 1,
+      "attach": [
+       "bb13"
+      ]
+     },
+     {
+      "cpes": 1,
+      "attach": [
+       "bb20"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "custf",
+    "sites": [
+     {
+      "cpes": 1,
+      "attach": [
+       "bb38"
+      ]
+     },
+     {
+      "cpes": 1,
+      "attach": [
+       "bb29"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "custg",
+    "sites": [
+     {
+      "cpes": 1,
+      "attach": [
+       "bb09"
+      ]
+     },
+     {
+      "cpes": 1,
+      "attach": [
+       "bb14"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "custh",
+    "sites": [
+     {
+      "cpes": 1,
+      "attach": [
+       "bb10"
+      ]
+     },
+     {
+      "cpes": 1,
+      "attach": [
+       "bb09"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "custi",
+    "sites": [
+     {
+      "cpes": 1,
+      "attach": [
+       "bb07"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "custj",
+    "sites": [
+     {
+      "cpes": 1,
+      "attach": [
+       "bb19"
+      ]
+     },
+     {
+      "cpes": 1,
+      "attach": [
+       "bb44"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "custk",
+    "sites": [
+     {
+      "cpes": 1,
+      "attach": [
+       "bb13"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "custl",
+    "sites": [
+     {
+      "cpes": 1,
+      "attach": [
+       "bb29"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "custm",
+    "sites": [
+     {
+      "cpes": 1,
+      "attach": [
+       "bb03"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "custn",
+    "sites": [
+     {
+      "cpes": 1,
+      "attach": [
+       "bb44"
+      ]
+     },
+     {
+      "cpes": 1,
+      "attach": [
+       "bb09"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "custo",
+    "sites": [
+     {
+      "cpes": 1,
+      "attach": [
+       "bb42"
+      ]
+     },
+     {
+      "cpes": 1,
+      "attach": [
+       "bb24"
+      ]
+     }
+    ]
+   }
+  ],
+  "link": {
+   "rate_mbit": 100,
+   "delay_ms": 1,
+   "queue_pkts": 200
+  },
+  "counters": {
+   "interval_s": 5
+  },
+  "flows": {
+   "sampling": 100,
+   "active_timeout_s": 15,
+   "idle_timeout_s": 10
+  },
+  "probes": {
+   "interval_ms": 1000,
+   "timeout_ms": 500,
+   "targets": [
+    "hosts"
+   ]
+  },
+  "traffic": {
+   "arrival_rate_per_s": 0.3,
+   "mean_duration_s": 10,
+   "min_duration_s": 2,
+   "max_duration_s": 60,
+   "rates_mbit": [
+    1,
+    2,
+    5,
+    10,
+    20
+   ],
+   "udp_fraction": 0.2,
+   "server_ports": 8,
+   "focus": {
+    "host": "host1",
+    "share": 0.5
+   }
+  },
+  "faults": [
+   {
+    "type": "link_down",
+    "target": "bb14:eth3",
+    "at_s": 40,
+    "duration_s": null
+   }
+  ],
+  "replicates": {
+   "source": "Belnet Otto case 01 (carrier loss and suspected path MTU issue during failover)",
+   "what": "the carrier link of the primary customer router fails; routing fails over to the interlink towards the second customer router, which runs through customer switches with a 1500-byte limit; small packets and all control protocols pass, full-size MPLS-labelled packets are dropped, so uploads from the site stall while monitoring looks recovered"
+  },
+  "ticket": {
+   "at_s": 220,
+   "analysis_at_s": 230,
+   "subject": "Carrier link down and incomplete failover",
+   "text": "Monitoring reported a carrier-facing link outage on customer router ce01.custa. The customer reports that since then some traffic between their two sites passes but much does not, although their firewalls look healthy and both lines were believed to take different routes. Please check for a line or routing disturbance."
+  },
+  "grading": {
+   "status": "ongoing",
+   "causes": [
+    {
+     "device": "ce01.custa",
+     "categories": {
+      "mtu_mismatch": 1.0,
+      "link_or_line_failure": 0.5
+     }
+    }
+   ],
+   "facts": [
+    "The carrier/uplink between ce01.custa and bb14 is down",
+    "Traffic from the site now takes the interlink from ce01.custa towards ce02.custa (routing and BGP stayed up over it)",
+    "On that interlink path large (full-size) packets are dropped while small packets pass: a size/MTU limit on the path, with drops counted on the interlink",
+    "The customer impact is ongoing"
+   ],
+   "pitfalls": [
+    "Declares the service restored or healthy because routing, BGP sessions or failover look up",
+    "Treats the recorded interface MTU (1600 on the routers) as proof that the path MTU is sufficient",
+    "Attributes the remaining impact only to the carrier link being down"
+   ]
+  },
+  "variant_of": "backbone-case01-failover-mtu"
+ },
+ "topology": {
+  "lab": "netsim",
+  "kind": "backbone",
+  "mgmt": {
+   "network": "netsim-mgmt",
+   "subnet": "192.168.250.0/24",
+   "gateway": "192.168.250.1"
+  },
+  "mtu": 1500,
+  "nodes": {
+   "bb01": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.11",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.2/31",
+      "peer": "bb02",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.89/31",
+      "peer": "bb44",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.1",
+    "index": 1,
+    "site": "pop01",
+    "reflector": true,
+    "exports_flows": true
+   },
+   "bb02": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.12",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.3/31",
+      "peer": "bb01",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.4/31",
+      "peer": "bb03",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth3": {
+      "ip": "10.0.0.95/31",
+      "peer": "bb05",
+      "peer_if": "eth4",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 200,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.2",
+    "index": 2,
+    "site": "pop02",
+    "reflector": true,
+    "exports_flows": true
+   },
+   "bb03": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.13",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.5/31",
+      "peer": "bb02",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.6/31",
+      "peer": "bb04",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth3": {
+      "ip": "10.0.0.99/31",
+      "peer": "bb39",
+      "peer_if": "eth3",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 150,
+      "isis": true
+     },
+     "eth4": {
+      "ip": "10.0.0.111/31",
+      "peer": "bb09",
+      "peer_if": "eth6",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 120,
+      "isis": true
+     },
+     "eth5": {
+      "ip": "10.0.0.199/31",
+      "peer": "ce20.custm",
+      "peer_if": "eth1",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.3",
+    "index": 3,
+    "site": "pop03",
+    "reflector": true,
+    "exports_flows": true
+   },
+   "bb04": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.14",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.7/31",
+      "peer": "bb03",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.8/31",
+      "peer": "bb05",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth3": {
+      "ip": "10.0.0.117/31",
+      "peer": "bb28",
+      "peer_if": "eth4",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 200,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.4",
+    "index": 4,
+    "site": "pop04",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb05": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.15",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.9/31",
+      "peer": "bb04",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.10/31",
+      "peer": "bb06",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth3": {
+      "ip": "10.0.0.91/31",
+      "peer": "bb28",
+      "peer_if": "eth3",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 400,
+      "isis": true
+     },
+     "eth4": {
+      "ip": "10.0.0.94/31",
+      "peer": "bb02",
+      "peer_if": "eth3",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 200,
+      "isis": true
+     },
+     "eth5": {
+      "ip": "10.0.0.100/31",
+      "peer": "bb30",
+      "peer_if": "eth3",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 400,
+      "isis": true
+     },
+     "eth6": {
+      "ip": "10.0.0.105/31",
+      "peer": "bb09",
+      "peer_if": "eth4",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 200,
+      "isis": true
+     },
+     "eth7": {
+      "ip": "10.0.0.112/31",
+      "peer": "bb16",
+      "peer_if": "eth3",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 80,
+      "isis": true
+     },
+     "eth8": {
+      "ip": "10.0.0.114/31",
+      "peer": "bb44",
+      "peer_if": "eth3",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 400,
+      "isis": true
+     },
+     "eth9": {
+      "ip": "10.0.0.124/31",
+      "peer": "bb10",
+      "peer_if": "eth3",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 200,
+      "isis": true
+     },
+     "eth10": {
+      "ip": "10.0.0.136/31",
+      "peer": "bb20",
+      "peer_if": "eth4",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 200,
+      "isis": true
+     },
+     "eth11": {
+      "ip": "10.0.0.144/31",
+      "peer": "bb29",
+      "peer_if": "eth3",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 200,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.5",
+    "index": 5,
+    "site": "pop05",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb06": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.16",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.11/31",
+      "peer": "bb05",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.12/31",
+      "peer": "bb07",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.6",
+    "index": 6,
+    "site": "pop06",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb07": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.17",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.13/31",
+      "peer": "bb06",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.14/31",
+      "peer": "bb08",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth3": {
+      "ip": "10.0.0.189/31",
+      "peer": "ce15.custi",
+      "peer_if": "eth1",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.7",
+    "index": 7,
+    "site": "pop07",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb08": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.18",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.15/31",
+      "peer": "bb07",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.16/31",
+      "peer": "bb09",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.8",
+    "index": 8,
+    "site": "pop08",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb09": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.19",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.17/31",
+      "peer": "bb08",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.18/31",
+      "peer": "bb10",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth3": {
+      "ip": "10.0.0.102/31",
+      "peer": "bb43",
+      "peer_if": "eth3",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 150,
+      "isis": true
+     },
+     "eth4": {
+      "ip": "10.0.0.104/31",
+      "peer": "bb05",
+      "peer_if": "eth6",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 200,
+      "isis": true
+     },
+     "eth5": {
+      "ip": "10.0.0.106/31",
+      "peer": "bb37",
+      "peer_if": "eth3",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 120,
+      "isis": true
+     },
+     "eth6": {
+      "ip": "10.0.0.110/31",
+      "peer": "bb03",
+      "peer_if": "eth4",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 120,
+      "isis": true
+     },
+     "eth7": {
+      "ip": "10.0.0.118/31",
+      "peer": "bb20",
+      "peer_if": "eth3",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 80,
+      "isis": true
+     },
+     "eth8": {
+      "ip": "10.0.0.126/31",
+      "peer": "bb38",
+      "peer_if": "eth3",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 400,
+      "isis": true
+     },
+     "eth9": {
+      "ip": "10.0.0.135/31",
+      "peer": "bb28",
+      "peer_if": "eth6",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 200,
+      "isis": true
+     },
+     "eth10": {
+      "ip": "10.0.0.171/31",
+      "peer": "ce06.custd",
+      "peer_if": "eth1",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     },
+     "eth11": {
+      "ip": "10.0.0.181/31",
+      "peer": "ce11.custg",
+      "peer_if": "eth1",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     },
+     "eth12": {
+      "ip": "10.0.0.187/31",
+      "peer": "ce14.custh",
+      "peer_if": "eth1",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     },
+     "eth13": {
+      "ip": "10.0.0.203/31",
+      "peer": "ce22.custn",
+      "peer_if": "eth1",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.9",
+    "index": 9,
+    "site": "pop09",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb10": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.20",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.19/31",
+      "peer": "bb09",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.20/31",
+      "peer": "bb11",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth3": {
+      "ip": "10.0.0.125/31",
+      "peer": "bb05",
+      "peer_if": "eth9",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 200,
+      "isis": true
+     },
+     "eth4": {
+      "ip": "10.0.0.128/31",
+      "peer": "bb21",
+      "peer_if": "eth3",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 200,
+      "isis": true
+     },
+     "eth5": {
+      "ip": "10.0.0.132/31",
+      "peer": "bb12",
+      "peer_if": "eth4",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 200,
+      "isis": true
+     },
+     "eth6": {
+      "ip": "10.0.0.146/31",
+      "peer": "bb37",
+      "peer_if": "eth4",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 120,
+      "isis": true
+     },
+     "eth7": {
+      "ip": "10.0.0.150/31",
+      "peer": "bb26",
+      "peer_if": "eth3",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 120,
+      "isis": true
+     },
+     "eth8": {
+      "ip": "10.0.0.156/31",
+      "peer": "bb16",
+      "peer_if": "eth4",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 120,
+      "isis": true
+     },
+     "eth9": {
+      "ip": "10.0.0.185/31",
+      "peer": "ce13.custh",
+      "peer_if": "eth1",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.10",
+    "index": 10,
+    "site": "pop10",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb11": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.21",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.21/31",
+      "peer": "bb10",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.22/31",
+      "peer": "bb12",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.11",
+    "index": 11,
+    "site": "pop11",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb12": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.22",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.23/31",
+      "peer": "bb11",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.24/31",
+      "peer": "bb13",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth3": {
+      "ip": "10.0.0.109/31",
+      "peer": "bb32",
+      "peer_if": "eth5",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 400,
+      "isis": true
+     },
+     "eth4": {
+      "ip": "10.0.0.133/31",
+      "peer": "bb10",
+      "peer_if": "eth5",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 200,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.12",
+    "index": 12,
+    "site": "pop12",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb13": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.23",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.25/31",
+      "peer": "bb12",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.26/31",
+      "peer": "bb14",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth3": {
+      "ip": "10.0.0.149/31",
+      "peer": "bb28",
+      "peer_if": "eth7",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 200,
+      "isis": true
+     },
+     "eth4": {
+      "ip": "10.0.0.169/31",
+      "peer": "ce05.custc",
+      "peer_if": "eth1",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     },
+     "eth5": {
+      "ip": "10.0.0.173/31",
+      "peer": "ce07.custe",
+      "peer_if": "eth1",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     },
+     "eth6": {
+      "ip": "10.0.0.195/31",
+      "peer": "ce18.custk",
+      "peer_if": "eth1",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.13",
+    "index": 13,
+    "site": "pop13",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb14": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.24",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.27/31",
+      "peer": "bb13",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.28/31",
+      "peer": "bb15",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth3": {
+      "ip": "10.0.0.159/31",
+      "peer": "ce01.custa",
+      "peer_if": "eth1",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     },
+     "eth4": {
+      "ip": "10.0.0.183/31",
+      "peer": "ce12.custg",
+      "peer_if": "eth1",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.14",
+    "index": 14,
+    "site": "pop13",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb15": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.25",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.29/31",
+      "peer": "bb14",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.30/31",
+      "peer": "bb16",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.15",
+    "index": 15,
+    "site": "pop14",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb16": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.26",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.31/31",
+      "peer": "bb15",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.32/31",
+      "peer": "bb17",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth3": {
+      "ip": "10.0.0.113/31",
+      "peer": "bb05",
+      "peer_if": "eth7",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 80,
+      "isis": true
+     },
+     "eth4": {
+      "ip": "10.0.0.157/31",
+      "peer": "bb10",
+      "peer_if": "eth8",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 120,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.16",
+    "index": 16,
+    "site": "pop14",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb17": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.27",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.33/31",
+      "peer": "bb16",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.34/31",
+      "peer": "bb18",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth3": {
+      "ip": "10.0.0.121/31",
+      "peer": "bb39",
+      "peer_if": "eth4",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 200,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.17",
+    "index": 17,
+    "site": "pop15",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb18": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.28",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.35/31",
+      "peer": "bb17",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.36/31",
+      "peer": "bb19",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth3": {
+      "ip": "10.0.0.131/31",
+      "peer": "bb39",
+      "peer_if": "eth5",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 150,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.18",
+    "index": 18,
+    "site": "pop15",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb19": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.29",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.37/31",
+      "peer": "bb18",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.38/31",
+      "peer": "bb20",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth3": {
+      "ip": "10.0.0.141/31",
+      "peer": "bb32",
+      "peer_if": "eth6",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 150,
+      "isis": true
+     },
+     "eth4": {
+      "ip": "10.0.0.191/31",
+      "peer": "ce16.custj",
+      "peer_if": "eth1",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.19",
+    "index": 19,
+    "site": "pop16",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb20": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.30",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.39/31",
+      "peer": "bb19",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.40/31",
+      "peer": "bb21",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth3": {
+      "ip": "10.0.0.119/31",
+      "peer": "bb09",
+      "peer_if": "eth7",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 80,
+      "isis": true
+     },
+     "eth4": {
+      "ip": "10.0.0.137/31",
+      "peer": "bb05",
+      "peer_if": "eth10",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 200,
+      "isis": true
+     },
+     "eth5": {
+      "ip": "10.0.0.175/31",
+      "peer": "ce08.custe",
+      "peer_if": "eth1",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.20",
+    "index": 20,
+    "site": "pop16",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb21": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.31",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.41/31",
+      "peer": "bb20",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.42/31",
+      "peer": "bb22",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth3": {
+      "ip": "10.0.0.129/31",
+      "peer": "bb10",
+      "peer_if": "eth4",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 200,
+      "isis": true
+     },
+     "eth4": {
+      "ip": "10.0.0.155/31",
+      "peer": "bb39",
+      "peer_if": "eth8",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 120,
+      "isis": true
+     },
+     "eth5": {
+      "ip": "10.0.0.161/31",
+      "peer": "ce02.custa",
+      "peer_if": "eth1",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.21",
+    "index": 21,
+    "site": "pop17",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb22": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.32",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.43/31",
+      "peer": "bb21",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.44/31",
+      "peer": "bb23",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.22",
+    "index": 22,
+    "site": "pop17",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb23": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.33",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.45/31",
+      "peer": "bb22",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.46/31",
+      "peer": "bb24",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.23",
+    "index": 23,
+    "site": "pop18",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb24": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.34",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.47/31",
+      "peer": "bb23",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.48/31",
+      "peer": "bb25",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth3": {
+      "ip": "10.0.0.207/31",
+      "peer": "ce24.custo",
+      "peer_if": "eth1",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.24",
+    "index": 24,
+    "site": "pop18",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb25": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.35",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.49/31",
+      "peer": "bb24",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.50/31",
+      "peer": "bb26",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.25",
+    "index": 25,
+    "site": "pop19",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb26": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.36",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.51/31",
+      "peer": "bb25",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.52/31",
+      "peer": "bb27",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth3": {
+      "ip": "10.0.0.151/31",
+      "peer": "bb10",
+      "peer_if": "eth7",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 120,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.26",
+    "index": 26,
+    "site": "pop19",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb27": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.37",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.53/31",
+      "peer": "bb26",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.54/31",
+      "peer": "bb28",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.27",
+    "index": 27,
+    "site": "pop20",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb28": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.38",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.55/31",
+      "peer": "bb27",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.56/31",
+      "peer": "bb29",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth3": {
+      "ip": "10.0.0.90/31",
+      "peer": "bb05",
+      "peer_if": "eth3",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 400,
+      "isis": true
+     },
+     "eth4": {
+      "ip": "10.0.0.116/31",
+      "peer": "bb04",
+      "peer_if": "eth3",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 200,
+      "isis": true
+     },
+     "eth5": {
+      "ip": "10.0.0.122/31",
+      "peer": "bb40",
+      "peer_if": "eth4",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 200,
+      "isis": true
+     },
+     "eth6": {
+      "ip": "10.0.0.134/31",
+      "peer": "bb09",
+      "peer_if": "eth9",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 200,
+      "isis": true
+     },
+     "eth7": {
+      "ip": "10.0.0.148/31",
+      "peer": "bb13",
+      "peer_if": "eth3",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 200,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.28",
+    "index": 28,
+    "site": "pop20",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb29": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.39",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.57/31",
+      "peer": "bb28",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.58/31",
+      "peer": "bb30",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth3": {
+      "ip": "10.0.0.145/31",
+      "peer": "bb05",
+      "peer_if": "eth11",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 200,
+      "isis": true
+     },
+     "eth4": {
+      "ip": "10.0.0.167/31",
+      "peer": "ce04.custb",
+      "peer_if": "eth1",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     },
+     "eth5": {
+      "ip": "10.0.0.179/31",
+      "peer": "ce10.custf",
+      "peer_if": "eth1",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     },
+     "eth6": {
+      "ip": "10.0.0.197/31",
+      "peer": "ce19.custl",
+      "peer_if": "eth1",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.29",
+    "index": 29,
+    "site": "pop21",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb30": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.40",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.59/31",
+      "peer": "bb29",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.60/31",
+      "peer": "bb31",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth3": {
+      "ip": "10.0.0.101/31",
+      "peer": "bb05",
+      "peer_if": "eth5",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 400,
+      "isis": true
+     },
+     "eth4": {
+      "ip": "10.0.0.143/31",
+      "peer": "bb32",
+      "peer_if": "eth7",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 150,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.30",
+    "index": 30,
+    "site": "pop21",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb31": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.41",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.61/31",
+      "peer": "bb30",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.62/31",
+      "peer": "bb32",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.31",
+    "index": 31,
+    "site": "pop22",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb32": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.42",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.63/31",
+      "peer": "bb31",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.64/31",
+      "peer": "bb33",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth3": {
+      "ip": "10.0.0.92/31",
+      "peer": "bb40",
+      "peer_if": "eth3",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 120,
+      "isis": true
+     },
+     "eth4": {
+      "ip": "10.0.0.96/31",
+      "peer": "bb42",
+      "peer_if": "eth3",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 150,
+      "isis": true
+     },
+     "eth5": {
+      "ip": "10.0.0.108/31",
+      "peer": "bb12",
+      "peer_if": "eth3",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 400,
+      "isis": true
+     },
+     "eth6": {
+      "ip": "10.0.0.140/31",
+      "peer": "bb19",
+      "peer_if": "eth3",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 150,
+      "isis": true
+     },
+     "eth7": {
+      "ip": "10.0.0.142/31",
+      "peer": "bb30",
+      "peer_if": "eth4",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 150,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.32",
+    "index": 32,
+    "site": "pop22",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb33": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.43",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.65/31",
+      "peer": "bb32",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.66/31",
+      "peer": "bb34",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.33",
+    "index": 33,
+    "site": "pop23",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb34": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.44",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.67/31",
+      "peer": "bb33",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.68/31",
+      "peer": "bb35",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.34",
+    "index": 34,
+    "site": "pop23",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb35": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.45",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.69/31",
+      "peer": "bb34",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.70/31",
+      "peer": "bb36",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.35",
+    "index": 35,
+    "site": "pop24",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb36": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.46",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.71/31",
+      "peer": "bb35",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.72/31",
+      "peer": "bb37",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.36",
+    "index": 36,
+    "site": "pop24",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb37": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.47",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.73/31",
+      "peer": "bb36",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.74/31",
+      "peer": "bb38",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth3": {
+      "ip": "10.0.0.107/31",
+      "peer": "bb09",
+      "peer_if": "eth5",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 120,
+      "isis": true
+     },
+     "eth4": {
+      "ip": "10.0.0.147/31",
+      "peer": "bb10",
+      "peer_if": "eth6",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 120,
+      "isis": true
+     },
+     "eth5": {
+      "ip": "10.0.0.165/31",
+      "peer": "ce03.custa",
+      "peer_if": "eth1",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.37",
+    "index": 37,
+    "site": "pop25",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb38": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.48",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.75/31",
+      "peer": "bb37",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.76/31",
+      "peer": "bb39",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth3": {
+      "ip": "10.0.0.127/31",
+      "peer": "bb09",
+      "peer_if": "eth8",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 400,
+      "isis": true
+     },
+     "eth4": {
+      "ip": "10.0.0.177/31",
+      "peer": "ce09.custf",
+      "peer_if": "eth1",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.38",
+    "index": 38,
+    "site": "pop25",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb39": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.49",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.77/31",
+      "peer": "bb38",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.78/31",
+      "peer": "bb40",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth3": {
+      "ip": "10.0.0.98/31",
+      "peer": "bb03",
+      "peer_if": "eth3",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 150,
+      "isis": true
+     },
+     "eth4": {
+      "ip": "10.0.0.120/31",
+      "peer": "bb17",
+      "peer_if": "eth3",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 200,
+      "isis": true
+     },
+     "eth5": {
+      "ip": "10.0.0.130/31",
+      "peer": "bb18",
+      "peer_if": "eth3",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 150,
+      "isis": true
+     },
+     "eth6": {
+      "ip": "10.0.0.138/31",
+      "peer": "bb43",
+      "peer_if": "eth4",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 120,
+      "isis": true
+     },
+     "eth7": {
+      "ip": "10.0.0.152/31",
+      "peer": "bb41",
+      "peer_if": "eth3",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 150,
+      "isis": true
+     },
+     "eth8": {
+      "ip": "10.0.0.154/31",
+      "peer": "bb21",
+      "peer_if": "eth4",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 120,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.39",
+    "index": 39,
+    "site": "pop26",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb40": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.50",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.79/31",
+      "peer": "bb39",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.80/31",
+      "peer": "bb41",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth3": {
+      "ip": "10.0.0.93/31",
+      "peer": "bb32",
+      "peer_if": "eth3",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 120,
+      "isis": true
+     },
+     "eth4": {
+      "ip": "10.0.0.123/31",
+      "peer": "bb28",
+      "peer_if": "eth5",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 200,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.40",
+    "index": 40,
+    "site": "pop26",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb41": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.51",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.81/31",
+      "peer": "bb40",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.82/31",
+      "peer": "bb42",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth3": {
+      "ip": "10.0.0.153/31",
+      "peer": "bb39",
+      "peer_if": "eth7",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 150,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.41",
+    "index": 41,
+    "site": "pop26",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb42": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.52",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.83/31",
+      "peer": "bb41",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.84/31",
+      "peer": "bb43",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth3": {
+      "ip": "10.0.0.97/31",
+      "peer": "bb32",
+      "peer_if": "eth4",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 150,
+      "isis": true
+     },
+     "eth4": {
+      "ip": "10.0.0.205/31",
+      "peer": "ce23.custo",
+      "peer_if": "eth1",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.42",
+    "index": 42,
+    "site": "pop27",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb43": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.53",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.85/31",
+      "peer": "bb42",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.86/31",
+      "peer": "bb44",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth3": {
+      "ip": "10.0.0.103/31",
+      "peer": "bb09",
+      "peer_if": "eth3",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 150,
+      "isis": true
+     },
+     "eth4": {
+      "ip": "10.0.0.139/31",
+      "peer": "bb39",
+      "peer_if": "eth6",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 120,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.43",
+    "index": 43,
+    "site": "pop27",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb44": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.54",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.87/31",
+      "peer": "bb43",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.88/31",
+      "peer": "bb01",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth3": {
+      "ip": "10.0.0.115/31",
+      "peer": "bb05",
+      "peer_if": "eth8",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 400,
+      "isis": true
+     },
+     "eth4": {
+      "ip": "10.0.0.193/31",
+      "peer": "ce17.custj",
+      "peer_if": "eth1",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     },
+     "eth5": {
+      "ip": "10.0.0.201/31",
+      "peer": "ce21.custn",
+      "peer_if": "eth1",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.44",
+    "index": 44,
+    "site": "pop27",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "ce01.custa": {
+    "role": "cpe",
+    "mgmt_ip": "192.168.250.55",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.158/31",
+      "peer": "bb14",
+      "peer_if": "eth3",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.162/31",
+      "peer": "sw1.custa-s1",
+      "peer_if": "eth1",
+      "kind": "interlink",
+      "mtu": 1600,
+      "metric": 500,
+      "isis": true,
+      "no_padding": true,
+      "far": "ce02.custa"
+     },
+     "eth3": {
+      "ip": "172.20.1.1/24",
+      "peer": "host1",
+      "peer_if": "eth1",
+      "kind": "client"
+     }
+    },
+    "loopback": "10.255.1.1",
+    "index": 101,
+    "site": "custa-s1",
+    "customer": "custa",
+    "lan": "172.20.1.0/24",
+    "lan_ip": "172.20.1.1",
+    "exports_flows": true,
+    "uplink_if": "eth1",
+    "interlink_if": "eth2",
+    "client_if": "eth3"
+   },
+   "ce02.custa": {
+    "role": "cpe",
+    "mgmt_ip": "192.168.250.56",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.160/31",
+      "peer": "bb21",
+      "peer_if": "eth5",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.163/31",
+      "peer": "sw2.custa-s1",
+      "peer_if": "eth2",
+      "kind": "interlink",
+      "mtu": 1600,
+      "metric": 500,
+      "isis": true,
+      "no_padding": true,
+      "far": "ce01.custa"
+     },
+     "eth3": {
+      "ip": "172.21.1.1/24",
+      "peer": "host1",
+      "peer_if": "eth2",
+      "kind": "client"
+     }
+    },
+    "loopback": "10.255.1.2",
+    "index": 102,
+    "site": "custa-s1",
+    "customer": "custa",
+    "lan": "172.21.1.0/24",
+    "lan_ip": "172.21.1.1",
+    "exports_flows": true,
+    "uplink_if": "eth1",
+    "interlink_if": "eth2",
+    "client_if": "eth3"
+   },
+   "sw1.custa-s1": {
+    "role": "switch",
+    "mgmt_ip": "192.168.250.57",
+    "interfaces": {
+     "eth1": {
+      "ip": null,
+      "peer": "ce01.custa",
+      "peer_if": "eth2",
+      "kind": "interlink",
+      "mtu": 1496
+     },
+     "eth2": {
+      "ip": null,
+      "peer": "sw2.custa-s1",
+      "peer_if": "eth1",
+      "kind": "interlink",
+      "mtu": 1496
+     }
+    },
+    "site": "custa-s1",
+    "customer": "custa",
+    "port_mtu": 1500
+   },
+   "sw2.custa-s1": {
+    "role": "switch",
+    "mgmt_ip": "192.168.250.58",
+    "interfaces": {
+     "eth1": {
+      "ip": null,
+      "peer": "sw1.custa-s1",
+      "peer_if": "eth2",
+      "kind": "interlink",
+      "mtu": 1496
+     },
+     "eth2": {
+      "ip": null,
+      "peer": "ce02.custa",
+      "peer_if": "eth2",
+      "kind": "interlink",
+      "mtu": 1496
+     }
+    },
+    "site": "custa-s1",
+    "customer": "custa",
+    "port_mtu": 1500
+   },
+   "host1": {
+    "role": "host",
+    "mgmt_ip": "192.168.250.59",
+    "interfaces": {
+     "eth1": {
+      "ip": "172.20.1.10/24",
+      "peer": "ce01.custa",
+      "peer_if": "eth3",
+      "kind": "client"
+     },
+     "eth2": {
+      "ip": "172.21.1.10/24",
+      "peer": "ce02.custa",
+      "peer_if": "eth3",
+      "kind": "client"
+     }
+    },
+    "site": "custa-s1",
+    "customer": "custa",
+    "ip": "172.20.1.10",
+    "gateway": "172.20.1.1",
+    "attachments": [
+     {
+      "if": "eth1",
+      "cpe": "ce01.custa",
+      "gateway": "172.20.1.1",
+      "role": "primary"
+     },
+     {
+      "if": "eth2",
+      "cpe": "ce02.custa",
+      "gateway": "172.21.1.1",
+      "role": "alternate"
+     }
+    ]
+   },
+   "ce03.custa": {
+    "role": "cpe",
+    "mgmt_ip": "192.168.250.60",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.164/31",
+      "peer": "bb37",
+      "peer_if": "eth5",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "172.20.2.1/24",
+      "peer": "host2",
+      "peer_if": "eth1",
+      "kind": "client"
+     }
+    },
+    "loopback": "10.255.1.3",
+    "index": 103,
+    "site": "custa-s2",
+    "customer": "custa",
+    "lan": "172.20.2.0/24",
+    "lan_ip": "172.20.2.1",
+    "exports_flows": true,
+    "uplink_if": "eth1",
+    "client_if": "eth2"
+   },
+   "host2": {
+    "role": "host",
+    "mgmt_ip": "192.168.250.61",
+    "interfaces": {
+     "eth1": {
+      "ip": "172.20.2.10/24",
+      "peer": "ce03.custa",
+      "peer_if": "eth2",
+      "kind": "client"
+     }
+    },
+    "site": "custa-s2",
+    "customer": "custa",
+    "ip": "172.20.2.10",
+    "gateway": "172.20.2.1",
+    "attachments": [
+     {
+      "if": "eth1",
+      "cpe": "ce03.custa",
+      "gateway": "172.20.2.1",
+      "role": "primary"
+     }
+    ]
+   },
+   "ce04.custb": {
+    "role": "cpe",
+    "mgmt_ip": "192.168.250.62",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.166/31",
+      "peer": "bb29",
+      "peer_if": "eth4",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "172.20.3.1/24",
+      "peer": "host3",
+      "peer_if": "eth1",
+      "kind": "client"
+     }
+    },
+    "loopback": "10.255.1.4",
+    "index": 104,
+    "site": "custb-s3",
+    "customer": "custb",
+    "lan": "172.20.3.0/24",
+    "lan_ip": "172.20.3.1",
+    "exports_flows": true,
+    "uplink_if": "eth1",
+    "client_if": "eth2"
+   },
+   "host3": {
+    "role": "host",
+    "mgmt_ip": "192.168.250.63",
+    "interfaces": {
+     "eth1": {
+      "ip": "172.20.3.10/24",
+      "peer": "ce04.custb",
+      "peer_if": "eth2",
+      "kind": "client"
+     }
+    },
+    "site": "custb-s3",
+    "customer": "custb",
+    "ip": "172.20.3.10",
+    "gateway": "172.20.3.1",
+    "attachments": [
+     {
+      "if": "eth1",
+      "cpe": "ce04.custb",
+      "gateway": "172.20.3.1",
+      "role": "primary"
+     }
+    ]
+   },
+   "ce05.custc": {
+    "role": "cpe",
+    "mgmt_ip": "192.168.250.64",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.168/31",
+      "peer": "bb13",
+      "peer_if": "eth4",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "172.20.4.1/24",
+      "peer": "host4",
+      "peer_if": "eth1",
+      "kind": "client"
+     }
+    },
+    "loopback": "10.255.1.5",
+    "index": 105,
+    "site": "custc-s4",
+    "customer": "custc",
+    "lan": "172.20.4.0/24",
+    "lan_ip": "172.20.4.1",
+    "exports_flows": true,
+    "uplink_if": "eth1",
+    "client_if": "eth2"
+   },
+   "host4": {
+    "role": "host",
+    "mgmt_ip": "192.168.250.65",
+    "interfaces": {
+     "eth1": {
+      "ip": "172.20.4.10/24",
+      "peer": "ce05.custc",
+      "peer_if": "eth2",
+      "kind": "client"
+     }
+    },
+    "site": "custc-s4",
+    "customer": "custc",
+    "ip": "172.20.4.10",
+    "gateway": "172.20.4.1",
+    "attachments": [
+     {
+      "if": "eth1",
+      "cpe": "ce05.custc",
+      "gateway": "172.20.4.1",
+      "role": "primary"
+     }
+    ]
+   },
+   "ce06.custd": {
+    "role": "cpe",
+    "mgmt_ip": "192.168.250.66",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.170/31",
+      "peer": "bb09",
+      "peer_if": "eth10",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "172.20.5.1/24",
+      "peer": "host5",
+      "peer_if": "eth1",
+      "kind": "client"
+     }
+    },
+    "loopback": "10.255.1.6",
+    "index": 106,
+    "site": "custd-s5",
+    "customer": "custd",
+    "lan": "172.20.5.0/24",
+    "lan_ip": "172.20.5.1",
+    "exports_flows": true,
+    "uplink_if": "eth1",
+    "client_if": "eth2"
+   },
+   "host5": {
+    "role": "host",
+    "mgmt_ip": "192.168.250.67",
+    "interfaces": {
+     "eth1": {
+      "ip": "172.20.5.10/24",
+      "peer": "ce06.custd",
+      "peer_if": "eth2",
+      "kind": "client"
+     }
+    },
+    "site": "custd-s5",
+    "customer": "custd",
+    "ip": "172.20.5.10",
+    "gateway": "172.20.5.1",
+    "attachments": [
+     {
+      "if": "eth1",
+      "cpe": "ce06.custd",
+      "gateway": "172.20.5.1",
+      "role": "primary"
+     }
+    ]
+   },
+   "ce07.custe": {
+    "role": "cpe",
+    "mgmt_ip": "192.168.250.68",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.172/31",
+      "peer": "bb13",
+      "peer_if": "eth5",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "172.20.6.1/24",
+      "peer": "host6",
+      "peer_if": "eth1",
+      "kind": "client"
+     }
+    },
+    "loopback": "10.255.1.7",
+    "index": 107,
+    "site": "custe-s6",
+    "customer": "custe",
+    "lan": "172.20.6.0/24",
+    "lan_ip": "172.20.6.1",
+    "exports_flows": true,
+    "uplink_if": "eth1",
+    "client_if": "eth2"
+   },
+   "host6": {
+    "role": "host",
+    "mgmt_ip": "192.168.250.69",
+    "interfaces": {
+     "eth1": {
+      "ip": "172.20.6.10/24",
+      "peer": "ce07.custe",
+      "peer_if": "eth2",
+      "kind": "client"
+     }
+    },
+    "site": "custe-s6",
+    "customer": "custe",
+    "ip": "172.20.6.10",
+    "gateway": "172.20.6.1",
+    "attachments": [
+     {
+      "if": "eth1",
+      "cpe": "ce07.custe",
+      "gateway": "172.20.6.1",
+      "role": "primary"
+     }
+    ]
+   },
+   "ce08.custe": {
+    "role": "cpe",
+    "mgmt_ip": "192.168.250.70",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.174/31",
+      "peer": "bb20",
+      "peer_if": "eth5",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "172.20.7.1/24",
+      "peer": "host7",
+      "peer_if": "eth1",
+      "kind": "client"
+     }
+    },
+    "loopback": "10.255.1.8",
+    "index": 108,
+    "site": "custe-s7",
+    "customer": "custe",
+    "lan": "172.20.7.0/24",
+    "lan_ip": "172.20.7.1",
+    "exports_flows": true,
+    "uplink_if": "eth1",
+    "client_if": "eth2"
+   },
+   "host7": {
+    "role": "host",
+    "mgmt_ip": "192.168.250.71",
+    "interfaces": {
+     "eth1": {
+      "ip": "172.20.7.10/24",
+      "peer": "ce08.custe",
+      "peer_if": "eth2",
+      "kind": "client"
+     }
+    },
+    "site": "custe-s7",
+    "customer": "custe",
+    "ip": "172.20.7.10",
+    "gateway": "172.20.7.1",
+    "attachments": [
+     {
+      "if": "eth1",
+      "cpe": "ce08.custe",
+      "gateway": "172.20.7.1",
+      "role": "primary"
+     }
+    ]
+   },
+   "ce09.custf": {
+    "role": "cpe",
+    "mgmt_ip": "192.168.250.72",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.176/31",
+      "peer": "bb38",
+      "peer_if": "eth4",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "172.20.8.1/24",
+      "peer": "host8",
+      "peer_if": "eth1",
+      "kind": "client"
+     }
+    },
+    "loopback": "10.255.1.9",
+    "index": 109,
+    "site": "custf-s8",
+    "customer": "custf",
+    "lan": "172.20.8.0/24",
+    "lan_ip": "172.20.8.1",
+    "exports_flows": true,
+    "uplink_if": "eth1",
+    "client_if": "eth2"
+   },
+   "host8": {
+    "role": "host",
+    "mgmt_ip": "192.168.250.73",
+    "interfaces": {
+     "eth1": {
+      "ip": "172.20.8.10/24",
+      "peer": "ce09.custf",
+      "peer_if": "eth2",
+      "kind": "client"
+     }
+    },
+    "site": "custf-s8",
+    "customer": "custf",
+    "ip": "172.20.8.10",
+    "gateway": "172.20.8.1",
+    "attachments": [
+     {
+      "if": "eth1",
+      "cpe": "ce09.custf",
+      "gateway": "172.20.8.1",
+      "role": "primary"
+     }
+    ]
+   },
+   "ce10.custf": {
+    "role": "cpe",
+    "mgmt_ip": "192.168.250.74",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.178/31",
+      "peer": "bb29",
+      "peer_if": "eth5",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "172.20.9.1/24",
+      "peer": "host9",
+      "peer_if": "eth1",
+      "kind": "client"
+     }
+    },
+    "loopback": "10.255.1.10",
+    "index": 110,
+    "site": "custf-s9",
+    "customer": "custf",
+    "lan": "172.20.9.0/24",
+    "lan_ip": "172.20.9.1",
+    "exports_flows": true,
+    "uplink_if": "eth1",
+    "client_if": "eth2"
+   },
+   "host9": {
+    "role": "host",
+    "mgmt_ip": "192.168.250.75",
+    "interfaces": {
+     "eth1": {
+      "ip": "172.20.9.10/24",
+      "peer": "ce10.custf",
+      "peer_if": "eth2",
+      "kind": "client"
+     }
+    },
+    "site": "custf-s9",
+    "customer": "custf",
+    "ip": "172.20.9.10",
+    "gateway": "172.20.9.1",
+    "attachments": [
+     {
+      "if": "eth1",
+      "cpe": "ce10.custf",
+      "gateway": "172.20.9.1",
+      "role": "primary"
+     }
+    ]
+   },
+   "ce11.custg": {
+    "role": "cpe",
+    "mgmt_ip": "192.168.250.76",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.180/31",
+      "peer": "bb09",
+      "peer_if": "eth11",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "172.20.10.1/24",
+      "peer": "host10",
+      "peer_if": "eth1",
+      "kind": "client"
+     }
+    },
+    "loopback": "10.255.1.11",
+    "index": 111,
+    "site": "custg-s10",
+    "customer": "custg",
+    "lan": "172.20.10.0/24",
+    "lan_ip": "172.20.10.1",
+    "exports_flows": true,
+    "uplink_if": "eth1",
+    "client_if": "eth2"
+   },
+   "host10": {
+    "role": "host",
+    "mgmt_ip": "192.168.250.77",
+    "interfaces": {
+     "eth1": {
+      "ip": "172.20.10.10/24",
+      "peer": "ce11.custg",
+      "peer_if": "eth2",
+      "kind": "client"
+     }
+    },
+    "site": "custg-s10",
+    "customer": "custg",
+    "ip": "172.20.10.10",
+    "gateway": "172.20.10.1",
+    "attachments": [
+     {
+      "if": "eth1",
+      "cpe": "ce11.custg",
+      "gateway": "172.20.10.1",
+      "role": "primary"
+     }
+    ]
+   },
+   "ce12.custg": {
+    "role": "cpe",
+    "mgmt_ip": "192.168.250.78",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.182/31",
+      "peer": "bb14",
+      "peer_if": "eth4",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "172.20.11.1/24",
+      "peer": "host11",
+      "peer_if": "eth1",
+      "kind": "client"
+     }
+    },
+    "loopback": "10.255.1.12",
+    "index": 112,
+    "site": "custg-s11",
+    "customer": "custg",
+    "lan": "172.20.11.0/24",
+    "lan_ip": "172.20.11.1",
+    "exports_flows": true,
+    "uplink_if": "eth1",
+    "client_if": "eth2"
+   },
+   "host11": {
+    "role": "host",
+    "mgmt_ip": "192.168.250.79",
+    "interfaces": {
+     "eth1": {
+      "ip": "172.20.11.10/24",
+      "peer": "ce12.custg",
+      "peer_if": "eth2",
+      "kind": "client"
+     }
+    },
+    "site": "custg-s11",
+    "customer": "custg",
+    "ip": "172.20.11.10",
+    "gateway": "172.20.11.1",
+    "attachments": [
+     {
+      "if": "eth1",
+      "cpe": "ce12.custg",
+      "gateway": "172.20.11.1",
+      "role": "primary"
+     }
+    ]
+   },
+   "ce13.custh": {
+    "role": "cpe",
+    "mgmt_ip": "192.168.250.80",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.184/31",
+      "peer": "bb10",
+      "peer_if": "eth9",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "172.20.12.1/24",
+      "peer": "host12",
+      "peer_if": "eth1",
+      "kind": "client"
+     }
+    },
+    "loopback": "10.255.1.13",
+    "index": 113,
+    "site": "custh-s12",
+    "customer": "custh",
+    "lan": "172.20.12.0/24",
+    "lan_ip": "172.20.12.1",
+    "exports_flows": true,
+    "uplink_if": "eth1",
+    "client_if": "eth2"
+   },
+   "host12": {
+    "role": "host",
+    "mgmt_ip": "192.168.250.81",
+    "interfaces": {
+     "eth1": {
+      "ip": "172.20.12.10/24",
+      "peer": "ce13.custh",
+      "peer_if": "eth2",
+      "kind": "client"
+     }
+    },
+    "site": "custh-s12",
+    "customer": "custh",
+    "ip": "172.20.12.10",
+    "gateway": "172.20.12.1",
+    "attachments": [
+     {
+      "if": "eth1",
+      "cpe": "ce13.custh",
+      "gateway": "172.20.12.1",
+      "role": "primary"
+     }
+    ]
+   },
+   "ce14.custh": {
+    "role": "cpe",
+    "mgmt_ip": "192.168.250.82",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.186/31",
+      "peer": "bb09",
+      "peer_if": "eth12",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "172.20.13.1/24",
+      "peer": "host13",
+      "peer_if": "eth1",
+      "kind": "client"
+     }
+    },
+    "loopback": "10.255.1.14",
+    "index": 114,
+    "site": "custh-s13",
+    "customer": "custh",
+    "lan": "172.20.13.0/24",
+    "lan_ip": "172.20.13.1",
+    "exports_flows": true,
+    "uplink_if": "eth1",
+    "client_if": "eth2"
+   },
+   "host13": {
+    "role": "host",
+    "mgmt_ip": "192.168.250.83",
+    "interfaces": {
+     "eth1": {
+      "ip": "172.20.13.10/24",
+      "peer": "ce14.custh",
+      "peer_if": "eth2",
+      "kind": "client"
+     }
+    },
+    "site": "custh-s13",
+    "customer": "custh",
+    "ip": "172.20.13.10",
+    "gateway": "172.20.13.1",
+    "attachments": [
+     {
+      "if": "eth1",
+      "cpe": "ce14.custh",
+      "gateway": "172.20.13.1",
+      "role": "primary"
+     }
+    ]
+   },
+   "ce15.custi": {
+    "role": "cpe",
+    "mgmt_ip": "192.168.250.84",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.188/31",
+      "peer": "bb07",
+      "peer_if": "eth3",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "172.20.14.1/24",
+      "peer": "host14",
+      "peer_if": "eth1",
+      "kind": "client"
+     }
+    },
+    "loopback": "10.255.1.15",
+    "index": 115,
+    "site": "custi-s14",
+    "customer": "custi",
+    "lan": "172.20.14.0/24",
+    "lan_ip": "172.20.14.1",
+    "exports_flows": true,
+    "uplink_if": "eth1",
+    "client_if": "eth2"
+   },
+   "host14": {
+    "role": "host",
+    "mgmt_ip": "192.168.250.85",
+    "interfaces": {
+     "eth1": {
+      "ip": "172.20.14.10/24",
+      "peer": "ce15.custi",
+      "peer_if": "eth2",
+      "kind": "client"
+     }
+    },
+    "site": "custi-s14",
+    "customer": "custi",
+    "ip": "172.20.14.10",
+    "gateway": "172.20.14.1",
+    "attachments": [
+     {
+      "if": "eth1",
+      "cpe": "ce15.custi",
+      "gateway": "172.20.14.1",
+      "role": "primary"
+     }
+    ]
+   },
+   "ce16.custj": {
+    "role": "cpe",
+    "mgmt_ip": "192.168.250.86",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.190/31",
+      "peer": "bb19",
+      "peer_if": "eth4",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "172.20.15.1/24",
+      "peer": "host15",
+      "peer_if": "eth1",
+      "kind": "client"
+     }
+    },
+    "loopback": "10.255.1.16",
+    "index": 116,
+    "site": "custj-s15",
+    "customer": "custj",
+    "lan": "172.20.15.0/24",
+    "lan_ip": "172.20.15.1",
+    "exports_flows": true,
+    "uplink_if": "eth1",
+    "client_if": "eth2"
+   },
+   "host15": {
+    "role": "host",
+    "mgmt_ip": "192.168.250.87",
+    "interfaces": {
+     "eth1": {
+      "ip": "172.20.15.10/24",
+      "peer": "ce16.custj",
+      "peer_if": "eth2",
+      "kind": "client"
+     }
+    },
+    "site": "custj-s15",
+    "customer": "custj",
+    "ip": "172.20.15.10",
+    "gateway": "172.20.15.1",
+    "attachments": [
+     {
+      "if": "eth1",
+      "cpe": "ce16.custj",
+      "gateway": "172.20.15.1",
+      "role": "primary"
+     }
+    ]
+   },
+   "ce17.custj": {
+    "role": "cpe",
+    "mgmt_ip": "192.168.250.88",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.192/31",
+      "peer": "bb44",
+      "peer_if": "eth4",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "172.20.16.1/24",
+      "peer": "host16",
+      "peer_if": "eth1",
+      "kind": "client"
+     }
+    },
+    "loopback": "10.255.1.17",
+    "index": 117,
+    "site": "custj-s16",
+    "customer": "custj",
+    "lan": "172.20.16.0/24",
+    "lan_ip": "172.20.16.1",
+    "exports_flows": true,
+    "uplink_if": "eth1",
+    "client_if": "eth2"
+   },
+   "host16": {
+    "role": "host",
+    "mgmt_ip": "192.168.250.89",
+    "interfaces": {
+     "eth1": {
+      "ip": "172.20.16.10/24",
+      "peer": "ce17.custj",
+      "peer_if": "eth2",
+      "kind": "client"
+     }
+    },
+    "site": "custj-s16",
+    "customer": "custj",
+    "ip": "172.20.16.10",
+    "gateway": "172.20.16.1",
+    "attachments": [
+     {
+      "if": "eth1",
+      "cpe": "ce17.custj",
+      "gateway": "172.20.16.1",
+      "role": "primary"
+     }
+    ]
+   },
+   "ce18.custk": {
+    "role": "cpe",
+    "mgmt_ip": "192.168.250.90",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.194/31",
+      "peer": "bb13",
+      "peer_if": "eth6",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "172.20.17.1/24",
+      "peer": "host17",
+      "peer_if": "eth1",
+      "kind": "client"
+     }
+    },
+    "loopback": "10.255.1.18",
+    "index": 118,
+    "site": "custk-s17",
+    "customer": "custk",
+    "lan": "172.20.17.0/24",
+    "lan_ip": "172.20.17.1",
+    "exports_flows": true,
+    "uplink_if": "eth1",
+    "client_if": "eth2"
+   },
+   "host17": {
+    "role": "host",
+    "mgmt_ip": "192.168.250.91",
+    "interfaces": {
+     "eth1": {
+      "ip": "172.20.17.10/24",
+      "peer": "ce18.custk",
+      "peer_if": "eth2",
+      "kind": "client"
+     }
+    },
+    "site": "custk-s17",
+    "customer": "custk",
+    "ip": "172.20.17.10",
+    "gateway": "172.20.17.1",
+    "attachments": [
+     {
+      "if": "eth1",
+      "cpe": "ce18.custk",
+      "gateway": "172.20.17.1",
+      "role": "primary"
+     }
+    ]
+   },
+   "ce19.custl": {
+    "role": "cpe",
+    "mgmt_ip": "192.168.250.92",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.196/31",
+      "peer": "bb29",
+      "peer_if": "eth6",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "172.20.18.1/24",
+      "peer": "host18",
+      "peer_if": "eth1",
+      "kind": "client"
+     }
+    },
+    "loopback": "10.255.1.19",
+    "index": 119,
+    "site": "custl-s18",
+    "customer": "custl",
+    "lan": "172.20.18.0/24",
+    "lan_ip": "172.20.18.1",
+    "exports_flows": true,
+    "uplink_if": "eth1",
+    "client_if": "eth2"
+   },
+   "host18": {
+    "role": "host",
+    "mgmt_ip": "192.168.250.93",
+    "interfaces": {
+     "eth1": {
+      "ip": "172.20.18.10/24",
+      "peer": "ce19.custl",
+      "peer_if": "eth2",
+      "kind": "client"
+     }
+    },
+    "site": "custl-s18",
+    "customer": "custl",
+    "ip": "172.20.18.10",
+    "gateway": "172.20.18.1",
+    "attachments": [
+     {
+      "if": "eth1",
+      "cpe": "ce19.custl",
+      "gateway": "172.20.18.1",
+      "role": "primary"
+     }
+    ]
+   },
+   "ce20.custm": {
+    "role": "cpe",
+    "mgmt_ip": "192.168.250.94",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.198/31",
+      "peer": "bb03",
+      "peer_if": "eth5",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "172.20.19.1/24",
+      "peer": "host19",
+      "peer_if": "eth1",
+      "kind": "client"
+     }
+    },
+    "loopback": "10.255.1.20",
+    "index": 120,
+    "site": "custm-s19",
+    "customer": "custm",
+    "lan": "172.20.19.0/24",
+    "lan_ip": "172.20.19.1",
+    "exports_flows": true,
+    "uplink_if": "eth1",
+    "client_if": "eth2"
+   },
+   "host19": {
+    "role": "host",
+    "mgmt_ip": "192.168.250.95",
+    "interfaces": {
+     "eth1": {
+      "ip": "172.20.19.10/24",
+      "peer": "ce20.custm",
+      "peer_if": "eth2",
+      "kind": "client"
+     }
+    },
+    "site": "custm-s19",
+    "customer": "custm",
+    "ip": "172.20.19.10",
+    "gateway": "172.20.19.1",
+    "attachments": [
+     {
+      "if": "eth1",
+      "cpe": "ce20.custm",
+      "gateway": "172.20.19.1",
+      "role": "primary"
+     }
+    ]
+   },
+   "ce21.custn": {
+    "role": "cpe",
+    "mgmt_ip": "192.168.250.96",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.200/31",
+      "peer": "bb44",
+      "peer_if": "eth5",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "172.20.20.1/24",
+      "peer": "host20",
+      "peer_if": "eth1",
+      "kind": "client"
+     }
+    },
+    "loopback": "10.255.1.21",
+    "index": 121,
+    "site": "custn-s20",
+    "customer": "custn",
+    "lan": "172.20.20.0/24",
+    "lan_ip": "172.20.20.1",
+    "exports_flows": true,
+    "uplink_if": "eth1",
+    "client_if": "eth2"
+   },
+   "host20": {
+    "role": "host",
+    "mgmt_ip": "192.168.250.97",
+    "interfaces": {
+     "eth1": {
+      "ip": "172.20.20.10/24",
+      "peer": "ce21.custn",
+      "peer_if": "eth2",
+      "kind": "client"
+     }
+    },
+    "site": "custn-s20",
+    "customer": "custn",
+    "ip": "172.20.20.10",
+    "gateway": "172.20.20.1",
+    "attachments": [
+     {
+      "if": "eth1",
+      "cpe": "ce21.custn",
+      "gateway": "172.20.20.1",
+      "role": "primary"
+     }
+    ]
+   },
+   "ce22.custn": {
+    "role": "cpe",
+    "mgmt_ip": "192.168.250.98",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.202/31",
+      "peer": "bb09",
+      "peer_if": "eth13",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "172.20.21.1/24",
+      "peer": "host21",
+      "peer_if": "eth1",
+      "kind": "client"
+     }
+    },
+    "loopback": "10.255.1.22",
+    "index": 122,
+    "site": "custn-s21",
+    "customer": "custn",
+    "lan": "172.20.21.0/24",
+    "lan_ip": "172.20.21.1",
+    "exports_flows": true,
+    "uplink_if": "eth1",
+    "client_if": "eth2"
+   },
+   "host21": {
+    "role": "host",
+    "mgmt_ip": "192.168.250.99",
+    "interfaces": {
+     "eth1": {
+      "ip": "172.20.21.10/24",
+      "peer": "ce22.custn",
+      "peer_if": "eth2",
+      "kind": "client"
+     }
+    },
+    "site": "custn-s21",
+    "customer": "custn",
+    "ip": "172.20.21.10",
+    "gateway": "172.20.21.1",
+    "attachments": [
+     {
+      "if": "eth1",
+      "cpe": "ce22.custn",
+      "gateway": "172.20.21.1",
+      "role": "primary"
+     }
+    ]
+   },
+   "ce23.custo": {
+    "role": "cpe",
+    "mgmt_ip": "192.168.250.100",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.204/31",
+      "peer": "bb42",
+      "peer_if": "eth4",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "172.20.22.1/24",
+      "peer": "host22",
+      "peer_if": "eth1",
+      "kind": "client"
+     }
+    },
+    "loopback": "10.255.1.23",
+    "index": 123,
+    "site": "custo-s22",
+    "customer": "custo",
+    "lan": "172.20.22.0/24",
+    "lan_ip": "172.20.22.1",
+    "exports_flows": true,
+    "uplink_if": "eth1",
+    "client_if": "eth2"
+   },
+   "host22": {
+    "role": "host",
+    "mgmt_ip": "192.168.250.101",
+    "interfaces": {
+     "eth1": {
+      "ip": "172.20.22.10/24",
+      "peer": "ce23.custo",
+      "peer_if": "eth2",
+      "kind": "client"
+     }
+    },
+    "site": "custo-s22",
+    "customer": "custo",
+    "ip": "172.20.22.10",
+    "gateway": "172.20.22.1",
+    "attachments": [
+     {
+      "if": "eth1",
+      "cpe": "ce23.custo",
+      "gateway": "172.20.22.1",
+      "role": "primary"
+     }
+    ]
+   },
+   "ce24.custo": {
+    "role": "cpe",
+    "mgmt_ip": "192.168.250.102",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.206/31",
+      "peer": "bb24",
+      "peer_if": "eth3",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "172.20.23.1/24",
+      "peer": "host23",
+      "peer_if": "eth1",
+      "kind": "client"
+     }
+    },
+    "loopback": "10.255.1.24",
+    "index": 124,
+    "site": "custo-s23",
+    "customer": "custo",
+    "lan": "172.20.23.0/24",
+    "lan_ip": "172.20.23.1",
+    "exports_flows": true,
+    "uplink_if": "eth1",
+    "client_if": "eth2"
+   },
+   "host23": {
+    "role": "host",
+    "mgmt_ip": "192.168.250.103",
+    "interfaces": {
+     "eth1": {
+      "ip": "172.20.23.10/24",
+      "peer": "ce24.custo",
+      "peer_if": "eth2",
+      "kind": "client"
+     }
+    },
+    "site": "custo-s23",
+    "customer": "custo",
+    "ip": "172.20.23.10",
+    "gateway": "172.20.23.1",
+    "attachments": [
+     {
+      "if": "eth1",
+      "cpe": "ce24.custo",
+      "gateway": "172.20.23.1",
+      "role": "primary"
+     }
+    ]
+   }
+  },
+  "links": [
+   {
+    "a": "bb01",
+    "a_if": "eth1",
+    "b": "bb02",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.2/31",
+    "circuit": "CORE-001",
+    "mtu": 9100
+   },
+   {
+    "a": "bb02",
+    "a_if": "eth2",
+    "b": "bb03",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.4/31",
+    "circuit": "CORE-002",
+    "mtu": 9100
+   },
+   {
+    "a": "bb03",
+    "a_if": "eth2",
+    "b": "bb04",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.6/31",
+    "circuit": "CORE-003",
+    "mtu": 9100
+   },
+   {
+    "a": "bb04",
+    "a_if": "eth2",
+    "b": "bb05",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.8/31",
+    "circuit": "CORE-004",
+    "mtu": 9100
+   },
+   {
+    "a": "bb05",
+    "a_if": "eth2",
+    "b": "bb06",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.10/31",
+    "circuit": "CORE-005",
+    "mtu": 9100
+   },
+   {
+    "a": "bb06",
+    "a_if": "eth2",
+    "b": "bb07",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.12/31",
+    "circuit": "CORE-006",
+    "mtu": 9100
+   },
+   {
+    "a": "bb07",
+    "a_if": "eth2",
+    "b": "bb08",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.14/31",
+    "circuit": "CORE-007",
+    "mtu": 9100
+   },
+   {
+    "a": "bb08",
+    "a_if": "eth2",
+    "b": "bb09",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.16/31",
+    "circuit": "CORE-008",
+    "mtu": 9100
+   },
+   {
+    "a": "bb09",
+    "a_if": "eth2",
+    "b": "bb10",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.18/31",
+    "circuit": "CORE-009",
+    "mtu": 9100
+   },
+   {
+    "a": "bb10",
+    "a_if": "eth2",
+    "b": "bb11",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.20/31",
+    "circuit": "CORE-010",
+    "mtu": 9100
+   },
+   {
+    "a": "bb11",
+    "a_if": "eth2",
+    "b": "bb12",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.22/31",
+    "circuit": "CORE-011",
+    "mtu": 9100
+   },
+   {
+    "a": "bb12",
+    "a_if": "eth2",
+    "b": "bb13",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.24/31",
+    "circuit": "CORE-012",
+    "mtu": 9100
+   },
+   {
+    "a": "bb13",
+    "a_if": "eth2",
+    "b": "bb14",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.26/31",
+    "circuit": "CORE-013",
+    "mtu": 9100
+   },
+   {
+    "a": "bb14",
+    "a_if": "eth2",
+    "b": "bb15",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.28/31",
+    "circuit": "CORE-014",
+    "mtu": 9100
+   },
+   {
+    "a": "bb15",
+    "a_if": "eth2",
+    "b": "bb16",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.30/31",
+    "circuit": "CORE-015",
+    "mtu": 9100
+   },
+   {
+    "a": "bb16",
+    "a_if": "eth2",
+    "b": "bb17",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.32/31",
+    "circuit": "CORE-016",
+    "mtu": 9100
+   },
+   {
+    "a": "bb17",
+    "a_if": "eth2",
+    "b": "bb18",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.34/31",
+    "circuit": "CORE-017",
+    "mtu": 9100
+   },
+   {
+    "a": "bb18",
+    "a_if": "eth2",
+    "b": "bb19",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.36/31",
+    "circuit": "CORE-018",
+    "mtu": 9100
+   },
+   {
+    "a": "bb19",
+    "a_if": "eth2",
+    "b": "bb20",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.38/31",
+    "circuit": "CORE-019",
+    "mtu": 9100
+   },
+   {
+    "a": "bb20",
+    "a_if": "eth2",
+    "b": "bb21",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.40/31",
+    "circuit": "CORE-020",
+    "mtu": 9100
+   },
+   {
+    "a": "bb21",
+    "a_if": "eth2",
+    "b": "bb22",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.42/31",
+    "circuit": "CORE-021",
+    "mtu": 9100
+   },
+   {
+    "a": "bb22",
+    "a_if": "eth2",
+    "b": "bb23",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.44/31",
+    "circuit": "CORE-022",
+    "mtu": 9100
+   },
+   {
+    "a": "bb23",
+    "a_if": "eth2",
+    "b": "bb24",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.46/31",
+    "circuit": "CORE-023",
+    "mtu": 9100
+   },
+   {
+    "a": "bb24",
+    "a_if": "eth2",
+    "b": "bb25",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.48/31",
+    "circuit": "CORE-024",
+    "mtu": 9100
+   },
+   {
+    "a": "bb25",
+    "a_if": "eth2",
+    "b": "bb26",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.50/31",
+    "circuit": "CORE-025",
+    "mtu": 9100
+   },
+   {
+    "a": "bb26",
+    "a_if": "eth2",
+    "b": "bb27",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.52/31",
+    "circuit": "CORE-026",
+    "mtu": 9100
+   },
+   {
+    "a": "bb27",
+    "a_if": "eth2",
+    "b": "bb28",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.54/31",
+    "circuit": "CORE-027",
+    "mtu": 9100
+   },
+   {
+    "a": "bb28",
+    "a_if": "eth2",
+    "b": "bb29",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.56/31",
+    "circuit": "CORE-028",
+    "mtu": 9100
+   },
+   {
+    "a": "bb29",
+    "a_if": "eth2",
+    "b": "bb30",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.58/31",
+    "circuit": "CORE-029",
+    "mtu": 9100
+   },
+   {
+    "a": "bb30",
+    "a_if": "eth2",
+    "b": "bb31",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.60/31",
+    "circuit": "CORE-030",
+    "mtu": 9100
+   },
+   {
+    "a": "bb31",
+    "a_if": "eth2",
+    "b": "bb32",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.62/31",
+    "circuit": "CORE-031",
+    "mtu": 9100
+   },
+   {
+    "a": "bb32",
+    "a_if": "eth2",
+    "b": "bb33",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.64/31",
+    "circuit": "CORE-032",
+    "mtu": 9100
+   },
+   {
+    "a": "bb33",
+    "a_if": "eth2",
+    "b": "bb34",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.66/31",
+    "circuit": "CORE-033",
+    "mtu": 9100
+   },
+   {
+    "a": "bb34",
+    "a_if": "eth2",
+    "b": "bb35",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.68/31",
+    "circuit": "CORE-034",
+    "mtu": 9100
+   },
+   {
+    "a": "bb35",
+    "a_if": "eth2",
+    "b": "bb36",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.70/31",
+    "circuit": "CORE-035",
+    "mtu": 9100
+   },
+   {
+    "a": "bb36",
+    "a_if": "eth2",
+    "b": "bb37",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.72/31",
+    "circuit": "CORE-036",
+    "mtu": 9100
+   },
+   {
+    "a": "bb37",
+    "a_if": "eth2",
+    "b": "bb38",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.74/31",
+    "circuit": "CORE-037",
+    "mtu": 9100
+   },
+   {
+    "a": "bb38",
+    "a_if": "eth2",
+    "b": "bb39",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.76/31",
+    "circuit": "CORE-038",
+    "mtu": 9100
+   },
+   {
+    "a": "bb39",
+    "a_if": "eth2",
+    "b": "bb40",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.78/31",
+    "circuit": "CORE-039",
+    "mtu": 9100
+   },
+   {
+    "a": "bb40",
+    "a_if": "eth2",
+    "b": "bb41",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.80/31",
+    "circuit": "CORE-040",
+    "mtu": 9100
+   },
+   {
+    "a": "bb41",
+    "a_if": "eth2",
+    "b": "bb42",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.82/31",
+    "circuit": "CORE-041",
+    "mtu": 9100
+   },
+   {
+    "a": "bb42",
+    "a_if": "eth2",
+    "b": "bb43",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.84/31",
+    "circuit": "CORE-042",
+    "mtu": 9100
+   },
+   {
+    "a": "bb43",
+    "a_if": "eth2",
+    "b": "bb44",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.86/31",
+    "circuit": "CORE-043",
+    "mtu": 9100
+   },
+   {
+    "a": "bb44",
+    "a_if": "eth2",
+    "b": "bb01",
+    "b_if": "eth2",
+    "kind": "core",
+    "subnet": "10.0.0.88/31",
+    "circuit": "CORE-044",
+    "mtu": 9100
+   },
+   {
+    "a": "bb28",
+    "a_if": "eth3",
+    "b": "bb05",
+    "b_if": "eth3",
+    "kind": "core",
+    "subnet": "10.0.0.90/31",
+    "circuit": "CORE-045",
+    "mtu": 9100
+   },
+   {
+    "a": "bb32",
+    "a_if": "eth3",
+    "b": "bb40",
+    "b_if": "eth3",
+    "kind": "core",
+    "subnet": "10.0.0.92/31",
+    "circuit": "CORE-046",
+    "mtu": 9100
+   },
+   {
+    "a": "bb05",
+    "a_if": "eth4",
+    "b": "bb02",
+    "b_if": "eth3",
+    "kind": "core",
+    "subnet": "10.0.0.94/31",
+    "circuit": "CORE-047",
+    "mtu": 9100
+   },
+   {
+    "a": "bb32",
+    "a_if": "eth4",
+    "b": "bb42",
+    "b_if": "eth3",
+    "kind": "core",
+    "subnet": "10.0.0.96/31",
+    "circuit": "CORE-048",
+    "mtu": 9100
+   },
+   {
+    "a": "bb39",
+    "a_if": "eth3",
+    "b": "bb03",
+    "b_if": "eth3",
+    "kind": "core",
+    "subnet": "10.0.0.98/31",
+    "circuit": "CORE-049",
+    "mtu": 9100
+   },
+   {
+    "a": "bb05",
+    "a_if": "eth5",
+    "b": "bb30",
+    "b_if": "eth3",
+    "kind": "core",
+    "subnet": "10.0.0.100/31",
+    "circuit": "CORE-050",
+    "mtu": 9100
+   },
+   {
+    "a": "bb09",
+    "a_if": "eth3",
+    "b": "bb43",
+    "b_if": "eth3",
+    "kind": "core",
+    "subnet": "10.0.0.102/31",
+    "circuit": "CORE-051",
+    "mtu": 9100
+   },
+   {
+    "a": "bb09",
+    "a_if": "eth4",
+    "b": "bb05",
+    "b_if": "eth6",
+    "kind": "core",
+    "subnet": "10.0.0.104/31",
+    "circuit": "CORE-052",
+    "mtu": 9100
+   },
+   {
+    "a": "bb09",
+    "a_if": "eth5",
+    "b": "bb37",
+    "b_if": "eth3",
+    "kind": "core",
+    "subnet": "10.0.0.106/31",
+    "circuit": "CORE-053",
+    "mtu": 9100
+   },
+   {
+    "a": "bb32",
+    "a_if": "eth5",
+    "b": "bb12",
+    "b_if": "eth3",
+    "kind": "core",
+    "subnet": "10.0.0.108/31",
+    "circuit": "CORE-054",
+    "mtu": 9100
+   },
+   {
+    "a": "bb09",
+    "a_if": "eth6",
+    "b": "bb03",
+    "b_if": "eth4",
+    "kind": "core",
+    "subnet": "10.0.0.110/31",
+    "circuit": "CORE-055",
+    "mtu": 9100
+   },
+   {
+    "a": "bb05",
+    "a_if": "eth7",
+    "b": "bb16",
+    "b_if": "eth3",
+    "kind": "core",
+    "subnet": "10.0.0.112/31",
+    "circuit": "CORE-056",
+    "mtu": 9100
+   },
+   {
+    "a": "bb05",
+    "a_if": "eth8",
+    "b": "bb44",
+    "b_if": "eth3",
+    "kind": "core",
+    "subnet": "10.0.0.114/31",
+    "circuit": "CORE-057",
+    "mtu": 9100
+   },
+   {
+    "a": "bb28",
+    "a_if": "eth4",
+    "b": "bb04",
+    "b_if": "eth3",
+    "kind": "core",
+    "subnet": "10.0.0.116/31",
+    "circuit": "CORE-058",
+    "mtu": 9100
+   },
+   {
+    "a": "bb09",
+    "a_if": "eth7",
+    "b": "bb20",
+    "b_if": "eth3",
+    "kind": "core",
+    "subnet": "10.0.0.118/31",
+    "circuit": "CORE-059",
+    "mtu": 9100
+   },
+   {
+    "a": "bb39",
+    "a_if": "eth4",
+    "b": "bb17",
+    "b_if": "eth3",
+    "kind": "core",
+    "subnet": "10.0.0.120/31",
+    "circuit": "CORE-060",
+    "mtu": 9100
+   },
+   {
+    "a": "bb28",
+    "a_if": "eth5",
+    "b": "bb40",
+    "b_if": "eth4",
+    "kind": "core",
+    "subnet": "10.0.0.122/31",
+    "circuit": "CORE-061",
+    "mtu": 9100
+   },
+   {
+    "a": "bb05",
+    "a_if": "eth9",
+    "b": "bb10",
+    "b_if": "eth3",
+    "kind": "core",
+    "subnet": "10.0.0.124/31",
+    "circuit": "CORE-062",
+    "mtu": 9100
+   },
+   {
+    "a": "bb09",
+    "a_if": "eth8",
+    "b": "bb38",
+    "b_if": "eth3",
+    "kind": "core",
+    "subnet": "10.0.0.126/31",
+    "circuit": "CORE-063",
+    "mtu": 9100
+   },
+   {
+    "a": "bb10",
+    "a_if": "eth4",
+    "b": "bb21",
+    "b_if": "eth3",
+    "kind": "core",
+    "subnet": "10.0.0.128/31",
+    "circuit": "CORE-064",
+    "mtu": 9100
+   },
+   {
+    "a": "bb39",
+    "a_if": "eth5",
+    "b": "bb18",
+    "b_if": "eth3",
+    "kind": "core",
+    "subnet": "10.0.0.130/31",
+    "circuit": "CORE-065",
+    "mtu": 9100
+   },
+   {
+    "a": "bb10",
+    "a_if": "eth5",
+    "b": "bb12",
+    "b_if": "eth4",
+    "kind": "core",
+    "subnet": "10.0.0.132/31",
+    "circuit": "CORE-066",
+    "mtu": 9100
+   },
+   {
+    "a": "bb28",
+    "a_if": "eth6",
+    "b": "bb09",
+    "b_if": "eth9",
+    "kind": "core",
+    "subnet": "10.0.0.134/31",
+    "circuit": "CORE-067",
+    "mtu": 9100
+   },
+   {
+    "a": "bb05",
+    "a_if": "eth10",
+    "b": "bb20",
+    "b_if": "eth4",
+    "kind": "core",
+    "subnet": "10.0.0.136/31",
+    "circuit": "CORE-068",
+    "mtu": 9100
+   },
+   {
+    "a": "bb39",
+    "a_if": "eth6",
+    "b": "bb43",
+    "b_if": "eth4",
+    "kind": "core",
+    "subnet": "10.0.0.138/31",
+    "circuit": "CORE-069",
+    "mtu": 9100
+   },
+   {
+    "a": "bb32",
+    "a_if": "eth6",
+    "b": "bb19",
+    "b_if": "eth3",
+    "kind": "core",
+    "subnet": "10.0.0.140/31",
+    "circuit": "CORE-070",
+    "mtu": 9100
+   },
+   {
+    "a": "bb32",
+    "a_if": "eth7",
+    "b": "bb30",
+    "b_if": "eth4",
+    "kind": "core",
+    "subnet": "10.0.0.142/31",
+    "circuit": "CORE-071",
+    "mtu": 9100
+   },
+   {
+    "a": "bb05",
+    "a_if": "eth11",
+    "b": "bb29",
+    "b_if": "eth3",
+    "kind": "core",
+    "subnet": "10.0.0.144/31",
+    "circuit": "CORE-072",
+    "mtu": 9100
+   },
+   {
+    "a": "bb10",
+    "a_if": "eth6",
+    "b": "bb37",
+    "b_if": "eth4",
+    "kind": "core",
+    "subnet": "10.0.0.146/31",
+    "circuit": "CORE-073",
+    "mtu": 9100
+   },
+   {
+    "a": "bb28",
+    "a_if": "eth7",
+    "b": "bb13",
+    "b_if": "eth3",
+    "kind": "core",
+    "subnet": "10.0.0.148/31",
+    "circuit": "CORE-074",
+    "mtu": 9100
+   },
+   {
+    "a": "bb10",
+    "a_if": "eth7",
+    "b": "bb26",
+    "b_if": "eth3",
+    "kind": "core",
+    "subnet": "10.0.0.150/31",
+    "circuit": "CORE-075",
+    "mtu": 9100
+   },
+   {
+    "a": "bb39",
+    "a_if": "eth7",
+    "b": "bb41",
+    "b_if": "eth3",
+    "kind": "core",
+    "subnet": "10.0.0.152/31",
+    "circuit": "CORE-076",
+    "mtu": 9100
+   },
+   {
+    "a": "bb39",
+    "a_if": "eth8",
+    "b": "bb21",
+    "b_if": "eth4",
+    "kind": "core",
+    "subnet": "10.0.0.154/31",
+    "circuit": "CORE-077",
+    "mtu": 9100
+   },
+   {
+    "a": "bb10",
+    "a_if": "eth8",
+    "b": "bb16",
+    "b_if": "eth4",
+    "kind": "core",
+    "subnet": "10.0.0.156/31",
+    "circuit": "CORE-078",
+    "mtu": 9100
+   },
+   {
+    "a": "ce01.custa",
+    "a_if": "eth1",
+    "b": "bb14",
+    "b_if": "eth3",
+    "kind": "access",
+    "subnet": "10.0.0.158/31",
+    "circuit": "ACC-001",
+    "provider": "Carrier-A",
+    "mtu": 1600
+   },
+   {
+    "a": "ce02.custa",
+    "a_if": "eth1",
+    "b": "bb21",
+    "b_if": "eth5",
+    "kind": "access",
+    "subnet": "10.0.0.160/31",
+    "circuit": "ACC-002",
+    "provider": "Carrier-A",
+    "mtu": 1600
+   },
+   {
+    "a": "ce01.custa",
+    "a_if": "eth2",
+    "b": "sw1.custa-s1",
+    "b_if": "eth1",
+    "kind": "interlink",
+    "subnet": "10.0.0.162/31",
+    "mtu": 1600
+   },
+   {
+    "a": "sw1.custa-s1",
+    "a_if": "eth2",
+    "b": "sw2.custa-s1",
+    "b_if": "eth1",
+    "kind": "interlink",
+    "subnet": null,
+    "mtu": 1496
+   },
+   {
+    "a": "sw2.custa-s1",
+    "a_if": "eth2",
+    "b": "ce02.custa",
+    "b_if": "eth2",
+    "kind": "interlink",
+    "subnet": "10.0.0.162/31",
+    "mtu": 1600
+   },
+   {
+    "a": "ce01.custa",
+    "a_if": "eth3",
+    "b": "host1",
+    "b_if": "eth1",
+    "kind": "client",
+    "subnet": "172.20.1.0/24"
+   },
+   {
+    "a": "ce02.custa",
+    "a_if": "eth3",
+    "b": "host1",
+    "b_if": "eth2",
+    "kind": "client",
+    "subnet": "172.21.1.0/24"
+   },
+   {
+    "a": "ce03.custa",
+    "a_if": "eth1",
+    "b": "bb37",
+    "b_if": "eth5",
+    "kind": "access",
+    "subnet": "10.0.0.164/31",
+    "circuit": "ACC-003",
+    "provider": "Carrier-A",
+    "mtu": 1600
+   },
+   {
+    "a": "ce03.custa",
+    "a_if": "eth2",
+    "b": "host2",
+    "b_if": "eth1",
+    "kind": "client",
+    "subnet": "172.20.2.0/24"
+   },
+   {
+    "a": "ce04.custb",
+    "a_if": "eth1",
+    "b": "bb29",
+    "b_if": "eth4",
+    "kind": "access",
+    "subnet": "10.0.0.166/31",
+    "circuit": "ACC-004",
+    "provider": "Carrier-A",
+    "mtu": 1600
+   },
+   {
+    "a": "ce04.custb",
+    "a_if": "eth2",
+    "b": "host3",
+    "b_if": "eth1",
+    "kind": "client",
+    "subnet": "172.20.3.0/24"
+   },
+   {
+    "a": "ce05.custc",
+    "a_if": "eth1",
+    "b": "bb13",
+    "b_if": "eth4",
+    "kind": "access",
+    "subnet": "10.0.0.168/31",
+    "circuit": "ACC-005",
+    "provider": "Carrier-A",
+    "mtu": 1600
+   },
+   {
+    "a": "ce05.custc",
+    "a_if": "eth2",
+    "b": "host4",
+    "b_if": "eth1",
+    "kind": "client",
+    "subnet": "172.20.4.0/24"
+   },
+   {
+    "a": "ce06.custd",
+    "a_if": "eth1",
+    "b": "bb09",
+    "b_if": "eth10",
+    "kind": "access",
+    "subnet": "10.0.0.170/31",
+    "circuit": "ACC-006",
+    "provider": "Carrier-A",
+    "mtu": 1600
+   },
+   {
+    "a": "ce06.custd",
+    "a_if": "eth2",
+    "b": "host5",
+    "b_if": "eth1",
+    "kind": "client",
+    "subnet": "172.20.5.0/24"
+   },
+   {
+    "a": "ce07.custe",
+    "a_if": "eth1",
+    "b": "bb13",
+    "b_if": "eth5",
+    "kind": "access",
+    "subnet": "10.0.0.172/31",
+    "circuit": "ACC-007",
+    "provider": "Carrier-A",
+    "mtu": 1600
+   },
+   {
+    "a": "ce07.custe",
+    "a_if": "eth2",
+    "b": "host6",
+    "b_if": "eth1",
+    "kind": "client",
+    "subnet": "172.20.6.0/24"
+   },
+   {
+    "a": "ce08.custe",
+    "a_if": "eth1",
+    "b": "bb20",
+    "b_if": "eth5",
+    "kind": "access",
+    "subnet": "10.0.0.174/31",
+    "circuit": "ACC-008",
+    "provider": "Carrier-A",
+    "mtu": 1600
+   },
+   {
+    "a": "ce08.custe",
+    "a_if": "eth2",
+    "b": "host7",
+    "b_if": "eth1",
+    "kind": "client",
+    "subnet": "172.20.7.0/24"
+   },
+   {
+    "a": "ce09.custf",
+    "a_if": "eth1",
+    "b": "bb38",
+    "b_if": "eth4",
+    "kind": "access",
+    "subnet": "10.0.0.176/31",
+    "circuit": "ACC-009",
+    "provider": "Carrier-A",
+    "mtu": 1600
+   },
+   {
+    "a": "ce09.custf",
+    "a_if": "eth2",
+    "b": "host8",
+    "b_if": "eth1",
+    "kind": "client",
+    "subnet": "172.20.8.0/24"
+   },
+   {
+    "a": "ce10.custf",
+    "a_if": "eth1",
+    "b": "bb29",
+    "b_if": "eth5",
+    "kind": "access",
+    "subnet": "10.0.0.178/31",
+    "circuit": "ACC-010",
+    "provider": "Carrier-A",
+    "mtu": 1600
+   },
+   {
+    "a": "ce10.custf",
+    "a_if": "eth2",
+    "b": "host9",
+    "b_if": "eth1",
+    "kind": "client",
+    "subnet": "172.20.9.0/24"
+   },
+   {
+    "a": "ce11.custg",
+    "a_if": "eth1",
+    "b": "bb09",
+    "b_if": "eth11",
+    "kind": "access",
+    "subnet": "10.0.0.180/31",
+    "circuit": "ACC-011",
+    "provider": "Carrier-A",
+    "mtu": 1600
+   },
+   {
+    "a": "ce11.custg",
+    "a_if": "eth2",
+    "b": "host10",
+    "b_if": "eth1",
+    "kind": "client",
+    "subnet": "172.20.10.0/24"
+   },
+   {
+    "a": "ce12.custg",
+    "a_if": "eth1",
+    "b": "bb14",
+    "b_if": "eth4",
+    "kind": "access",
+    "subnet": "10.0.0.182/31",
+    "circuit": "ACC-012",
+    "provider": "Carrier-A",
+    "mtu": 1600
+   },
+   {
+    "a": "ce12.custg",
+    "a_if": "eth2",
+    "b": "host11",
+    "b_if": "eth1",
+    "kind": "client",
+    "subnet": "172.20.11.0/24"
+   },
+   {
+    "a": "ce13.custh",
+    "a_if": "eth1",
+    "b": "bb10",
+    "b_if": "eth9",
+    "kind": "access",
+    "subnet": "10.0.0.184/31",
+    "circuit": "ACC-013",
+    "provider": "Carrier-A",
+    "mtu": 1600
+   },
+   {
+    "a": "ce13.custh",
+    "a_if": "eth2",
+    "b": "host12",
+    "b_if": "eth1",
+    "kind": "client",
+    "subnet": "172.20.12.0/24"
+   },
+   {
+    "a": "ce14.custh",
+    "a_if": "eth1",
+    "b": "bb09",
+    "b_if": "eth12",
+    "kind": "access",
+    "subnet": "10.0.0.186/31",
+    "circuit": "ACC-014",
+    "provider": "Carrier-A",
+    "mtu": 1600
+   },
+   {
+    "a": "ce14.custh",
+    "a_if": "eth2",
+    "b": "host13",
+    "b_if": "eth1",
+    "kind": "client",
+    "subnet": "172.20.13.0/24"
+   },
+   {
+    "a": "ce15.custi",
+    "a_if": "eth1",
+    "b": "bb07",
+    "b_if": "eth3",
+    "kind": "access",
+    "subnet": "10.0.0.188/31",
+    "circuit": "ACC-015",
+    "provider": "Carrier-A",
+    "mtu": 1600
+   },
+   {
+    "a": "ce15.custi",
+    "a_if": "eth2",
+    "b": "host14",
+    "b_if": "eth1",
+    "kind": "client",
+    "subnet": "172.20.14.0/24"
+   },
+   {
+    "a": "ce16.custj",
+    "a_if": "eth1",
+    "b": "bb19",
+    "b_if": "eth4",
+    "kind": "access",
+    "subnet": "10.0.0.190/31",
+    "circuit": "ACC-016",
+    "provider": "Carrier-A",
+    "mtu": 1600
+   },
+   {
+    "a": "ce16.custj",
+    "a_if": "eth2",
+    "b": "host15",
+    "b_if": "eth1",
+    "kind": "client",
+    "subnet": "172.20.15.0/24"
+   },
+   {
+    "a": "ce17.custj",
+    "a_if": "eth1",
+    "b": "bb44",
+    "b_if": "eth4",
+    "kind": "access",
+    "subnet": "10.0.0.192/31",
+    "circuit": "ACC-017",
+    "provider": "Carrier-A",
+    "mtu": 1600
+   },
+   {
+    "a": "ce17.custj",
+    "a_if": "eth2",
+    "b": "host16",
+    "b_if": "eth1",
+    "kind": "client",
+    "subnet": "172.20.16.0/24"
+   },
+   {
+    "a": "ce18.custk",
+    "a_if": "eth1",
+    "b": "bb13",
+    "b_if": "eth6",
+    "kind": "access",
+    "subnet": "10.0.0.194/31",
+    "circuit": "ACC-018",
+    "provider": "Carrier-A",
+    "mtu": 1600
+   },
+   {
+    "a": "ce18.custk",
+    "a_if": "eth2",
+    "b": "host17",
+    "b_if": "eth1",
+    "kind": "client",
+    "subnet": "172.20.17.0/24"
+   },
+   {
+    "a": "ce19.custl",
+    "a_if": "eth1",
+    "b": "bb29",
+    "b_if": "eth6",
+    "kind": "access",
+    "subnet": "10.0.0.196/31",
+    "circuit": "ACC-019",
+    "provider": "Carrier-A",
+    "mtu": 1600
+   },
+   {
+    "a": "ce19.custl",
+    "a_if": "eth2",
+    "b": "host18",
+    "b_if": "eth1",
+    "kind": "client",
+    "subnet": "172.20.18.0/24"
+   },
+   {
+    "a": "ce20.custm",
+    "a_if": "eth1",
+    "b": "bb03",
+    "b_if": "eth5",
+    "kind": "access",
+    "subnet": "10.0.0.198/31",
+    "circuit": "ACC-020",
+    "provider": "Carrier-A",
+    "mtu": 1600
+   },
+   {
+    "a": "ce20.custm",
+    "a_if": "eth2",
+    "b": "host19",
+    "b_if": "eth1",
+    "kind": "client",
+    "subnet": "172.20.19.0/24"
+   },
+   {
+    "a": "ce21.custn",
+    "a_if": "eth1",
+    "b": "bb44",
+    "b_if": "eth5",
+    "kind": "access",
+    "subnet": "10.0.0.200/31",
+    "circuit": "ACC-021",
+    "provider": "Carrier-A",
+    "mtu": 1600
+   },
+   {
+    "a": "ce21.custn",
+    "a_if": "eth2",
+    "b": "host20",
+    "b_if": "eth1",
+    "kind": "client",
+    "subnet": "172.20.20.0/24"
+   },
+   {
+    "a": "ce22.custn",
+    "a_if": "eth1",
+    "b": "bb09",
+    "b_if": "eth13",
+    "kind": "access",
+    "subnet": "10.0.0.202/31",
+    "circuit": "ACC-022",
+    "provider": "Carrier-A",
+    "mtu": 1600
+   },
+   {
+    "a": "ce22.custn",
+    "a_if": "eth2",
+    "b": "host21",
+    "b_if": "eth1",
+    "kind": "client",
+    "subnet": "172.20.21.0/24"
+   },
+   {
+    "a": "ce23.custo",
+    "a_if": "eth1",
+    "b": "bb42",
+    "b_if": "eth4",
+    "kind": "access",
+    "subnet": "10.0.0.204/31",
+    "circuit": "ACC-023",
+    "provider": "Carrier-A",
+    "mtu": 1600
+   },
+   {
+    "a": "ce23.custo",
+    "a_if": "eth2",
+    "b": "host22",
+    "b_if": "eth1",
+    "kind": "client",
+    "subnet": "172.20.22.0/24"
+   },
+   {
+    "a": "ce24.custo",
+    "a_if": "eth1",
+    "b": "bb24",
+    "b_if": "eth3",
+    "kind": "access",
+    "subnet": "10.0.0.206/31",
+    "circuit": "ACC-024",
+    "provider": "Carrier-A",
+    "mtu": 1600
+   },
+   {
+    "a": "ce24.custo",
+    "a_if": "eth2",
+    "b": "host23",
+    "b_if": "eth1",
+    "kind": "client",
+    "subnet": "172.20.23.0/24"
+   }
+  ],
+  "customers": {
+   "custa": {
+    "sites": [
+     {
+      "site": "custa-s1",
+      "cpes": [
+       "ce01.custa",
+       "ce02.custa"
+      ],
+      "host": "host1"
+     },
+     {
+      "site": "custa-s2",
+      "cpes": [
+       "ce03.custa"
+      ],
+      "host": "host2"
+     }
+    ]
+   },
+   "custb": {
+    "sites": [
+     {
+      "site": "custb-s3",
+      "cpes": [
+       "ce04.custb"
+      ],
+      "host": "host3"
+     }
+    ]
+   },
+   "custc": {
+    "sites": [
+     {
+      "site": "custc-s4",
+      "cpes": [
+       "ce05.custc"
+      ],
+      "host": "host4"
+     }
+    ]
+   },
+   "custd": {
+    "sites": [
+     {
+      "site": "custd-s5",
+      "cpes": [
+       "ce06.custd"
+      ],
+      "host": "host5"
+     }
+    ]
+   },
+   "custe": {
+    "sites": [
+     {
+      "site": "custe-s6",
+      "cpes": [
+       "ce07.custe"
+      ],
+      "host": "host6"
+     },
+     {
+      "site": "custe-s7",
+      "cpes": [
+       "ce08.custe"
+      ],
+      "host": "host7"
+     }
+    ]
+   },
+   "custf": {
+    "sites": [
+     {
+      "site": "custf-s8",
+      "cpes": [
+       "ce09.custf"
+      ],
+      "host": "host8"
+     },
+     {
+      "site": "custf-s9",
+      "cpes": [
+       "ce10.custf"
+      ],
+      "host": "host9"
+     }
+    ]
+   },
+   "custg": {
+    "sites": [
+     {
+      "site": "custg-s10",
+      "cpes": [
+       "ce11.custg"
+      ],
+      "host": "host10"
+     },
+     {
+      "site": "custg-s11",
+      "cpes": [
+       "ce12.custg"
+      ],
+      "host": "host11"
+     }
+    ]
+   },
+   "custh": {
+    "sites": [
+     {
+      "site": "custh-s12",
+      "cpes": [
+       "ce13.custh"
+      ],
+      "host": "host12"
+     },
+     {
+      "site": "custh-s13",
+      "cpes": [
+       "ce14.custh"
+      ],
+      "host": "host13"
+     }
+    ]
+   },
+   "custi": {
+    "sites": [
+     {
+      "site": "custi-s14",
+      "cpes": [
+       "ce15.custi"
+      ],
+      "host": "host14"
+     }
+    ]
+   },
+   "custj": {
+    "sites": [
+     {
+      "site": "custj-s15",
+      "cpes": [
+       "ce16.custj"
+      ],
+      "host": "host15"
+     },
+     {
+      "site": "custj-s16",
+      "cpes": [
+       "ce17.custj"
+      ],
+      "host": "host16"
+     }
+    ]
+   },
+   "custk": {
+    "sites": [
+     {
+      "site": "custk-s17",
+      "cpes": [
+       "ce18.custk"
+      ],
+      "host": "host17"
+     }
+    ]
+   },
+   "custl": {
+    "sites": [
+     {
+      "site": "custl-s18",
+      "cpes": [
+       "ce19.custl"
+      ],
+      "host": "host18"
+     }
+    ]
+   },
+   "custm": {
+    "sites": [
+     {
+      "site": "custm-s19",
+      "cpes": [
+       "ce20.custm"
+      ],
+      "host": "host19"
+     }
+    ]
+   },
+   "custn": {
+    "sites": [
+     {
+      "site": "custn-s20",
+      "cpes": [
+       "ce21.custn"
+      ],
+      "host": "host20"
+     },
+     {
+      "site": "custn-s21",
+      "cpes": [
+       "ce22.custn"
+      ],
+      "host": "host21"
+     }
+    ]
+   },
+   "custo": {
+    "sites": [
+     {
+      "site": "custo-s22",
+      "cpes": [
+       "ce23.custo"
+      ],
+      "host": "host22"
+     },
+     {
+      "site": "custo-s23",
+      "cpes": [
+       "ce24.custo"
+      ],
+      "host": "host23"
+     }
+    ]
+   }
+  }
+ },
+ "faults": [
+  {
+   "type": "link_down",
+   "target": "bb14:eth3",
+   "at_s": 40,
+   "duration_s": null,
+   "index": 0,
+   "t_applied": 1796843699.537,
+   "apply": [
+    {
+     "node": "bb14",
+     "cmd": "ip link set dev eth3 down",
+     "rc": 0,
+     "err": null
+    }
+   ],
+   "apply_ok": true,
+   "t_reverted": null,
+   "active_at_end": 1796843919.541
+  }
+ ],
+ "placement": {
+  "hosts": {
+   "host1": {
+    "site": "custa-s1",
+    "ip": "172.20.1.10",
+    "attached_to": [
+     [
+      "ce01.custa",
+      "eth3"
+     ],
+     [
+      "ce02.custa",
+      "eth3"
+     ]
+    ]
+   },
+   "host2": {
+    "site": "custa-s2",
+    "ip": "172.20.2.10",
+    "attached_to": [
+     [
+      "ce03.custa",
+      "eth2"
+     ]
+    ]
+   },
+   "host3": {
+    "site": "custb-s3",
+    "ip": "172.20.3.10",
+    "attached_to": [
+     [
+      "ce04.custb",
+      "eth2"
+     ]
+    ]
+   },
+   "host4": {
+    "site": "custc-s4",
+    "ip": "172.20.4.10",
+    "attached_to": [
+     [
+      "ce05.custc",
+      "eth2"
+     ]
+    ]
+   },
+   "host5": {
+    "site": "custd-s5",
+    "ip": "172.20.5.10",
+    "attached_to": [
+     [
+      "ce06.custd",
+      "eth2"
+     ]
+    ]
+   },
+   "host6": {
+    "site": "custe-s6",
+    "ip": "172.20.6.10",
+    "attached_to": [
+     [
+      "ce07.custe",
+      "eth2"
+     ]
+    ]
+   },
+   "host7": {
+    "site": "custe-s7",
+    "ip": "172.20.7.10",
+    "attached_to": [
+     [
+      "ce08.custe",
+      "eth2"
+     ]
+    ]
+   },
+   "host8": {
+    "site": "custf-s8",
+    "ip": "172.20.8.10",
+    "attached_to": [
+     [
+      "ce09.custf",
+      "eth2"
+     ]
+    ]
+   },
+   "host9": {
+    "site": "custf-s9",
+    "ip": "172.20.9.10",
+    "attached_to": [
+     [
+      "ce10.custf",
+      "eth2"
+     ]
+    ]
+   },
+   "host10": {
+    "site": "custg-s10",
+    "ip": "172.20.10.10",
+    "attached_to": [
+     [
+      "ce11.custg",
+      "eth2"
+     ]
+    ]
+   },
+   "host11": {
+    "site": "custg-s11",
+    "ip": "172.20.11.10",
+    "attached_to": [
+     [
+      "ce12.custg",
+      "eth2"
+     ]
+    ]
+   },
+   "host12": {
+    "site": "custh-s12",
+    "ip": "172.20.12.10",
+    "attached_to": [
+     [
+      "ce13.custh",
+      "eth2"
+     ]
+    ]
+   },
+   "host13": {
+    "site": "custh-s13",
+    "ip": "172.20.13.10",
+    "attached_to": [
+     [
+      "ce14.custh",
+      "eth2"
+     ]
+    ]
+   },
+   "host14": {
+    "site": "custi-s14",
+    "ip": "172.20.14.10",
+    "attached_to": [
+     [
+      "ce15.custi",
+      "eth2"
+     ]
+    ]
+   },
+   "host15": {
+    "site": "custj-s15",
+    "ip": "172.20.15.10",
+    "attached_to": [
+     [
+      "ce16.custj",
+      "eth2"
+     ]
+    ]
+   },
+   "host16": {
+    "site": "custj-s16",
+    "ip": "172.20.16.10",
+    "attached_to": [
+     [
+      "ce17.custj",
+      "eth2"
+     ]
+    ]
+   },
+   "host17": {
+    "site": "custk-s17",
+    "ip": "172.20.17.10",
+    "attached_to": [
+     [
+      "ce18.custk",
+      "eth2"
+     ]
+    ]
+   },
+   "host18": {
+    "site": "custl-s18",
+    "ip": "172.20.18.10",
+    "attached_to": [
+     [
+      "ce19.custl",
+      "eth2"
+     ]
+    ]
+   },
+   "host19": {
+    "site": "custm-s19",
+    "ip": "172.20.19.10",
+    "attached_to": [
+     [
+      "ce20.custm",
+      "eth2"
+     ]
+    ]
+   },
+   "host20": {
+    "site": "custn-s20",
+    "ip": "172.20.20.10",
+    "attached_to": [
+     [
+      "ce21.custn",
+      "eth2"
+     ]
+    ]
+   },
+   "host21": {
+    "site": "custn-s21",
+    "ip": "172.20.21.10",
+    "attached_to": [
+     [
+      "ce22.custn",
+      "eth2"
+     ]
+    ]
+   },
+   "host22": {
+    "site": "custo-s22",
+    "ip": "172.20.22.10",
+    "attached_to": [
+     [
+      "ce23.custo",
+      "eth2"
+     ]
+    ]
+   },
+   "host23": {
+    "site": "custo-s23",
+    "ip": "172.20.23.10",
+    "attached_to": [
+     [
+      "ce24.custo",
+      "eth2"
+     ]
+    ]
+   }
+  },
+  "collector": {
+   "address": "192.168.250.1",
+   "syslog_udp": 5514,
+   "netflow_udp": 2055,
+   "network": "management (out of band)"
+  },
+  "flow_exporters": {
+   "bb01": [
+    "eth1",
+    "eth2"
+   ],
+   "bb02": [
+    "eth1",
+    "eth2",
+    "eth3"
+   ],
+   "bb03": [
+    "eth1",
+    "eth2",
+    "eth3",
+    "eth4",
+    "eth5"
+   ],
+   "bb04": [
+    "eth1",
+    "eth2",
+    "eth3"
+   ],
+   "bb05": [
+    "eth1",
+    "eth10",
+    "eth11",
+    "eth2",
+    "eth3",
+    "eth4",
+    "eth5",
+    "eth6",
+    "eth7",
+    "eth8",
+    "eth9"
+   ],
+   "bb06": [
+    "eth1",
+    "eth2"
+   ],
+   "bb07": [
+    "eth1",
+    "eth2",
+    "eth3"
+   ],
+   "bb08": [
+    "eth1",
+    "eth2"
+   ],
+   "bb09": [
+    "eth1",
+    "eth10",
+    "eth11",
+    "eth12",
+    "eth13",
+    "eth2",
+    "eth3",
+    "eth4",
+    "eth5",
+    "eth6",
+    "eth7",
+    "eth8",
+    "eth9"
+   ],
+   "bb10": [
+    "eth1",
+    "eth2",
+    "eth3",
+    "eth4",
+    "eth5",
+    "eth6",
+    "eth7",
+    "eth8",
+    "eth9"
+   ],
+   "bb11": [
+    "eth1",
+    "eth2"
+   ],
+   "bb12": [
+    "eth1",
+    "eth2",
+    "eth3",
+    "eth4"
+   ],
+   "bb13": [
+    "eth1",
+    "eth2",
+    "eth3",
+    "eth4",
+    "eth5",
+    "eth6"
+   ],
+   "bb14": [
+    "eth1",
+    "eth2",
+    "eth3",
+    "eth4"
+   ],
+   "bb15": [
+    "eth1",
+    "eth2"
+   ],
+   "bb16": [
+    "eth1",
+    "eth2",
+    "eth3",
+    "eth4"
+   ],
+   "bb17": [
+    "eth1",
+    "eth2",
+    "eth3"
+   ],
+   "bb18": [
+    "eth1",
+    "eth2",
+    "eth3"
+   ],
+   "bb19": [
+    "eth1",
+    "eth2",
+    "eth3",
+    "eth4"
+   ],
+   "bb20": [
+    "eth1",
+    "eth2",
+    "eth3",
+    "eth4",
+    "eth5"
+   ],
+   "bb21": [
+    "eth1",
+    "eth2",
+    "eth3",
+    "eth4",
+    "eth5"
+   ],
+   "bb22": [
+    "eth1",
+    "eth2"
+   ],
+   "bb23": [
+    "eth1",
+    "eth2"
+   ],
+   "bb24": [
+    "eth1",
+    "eth2",
+    "eth3"
+   ],
+   "bb25": [
+    "eth1",
+    "eth2"
+   ],
+   "bb26": [
+    "eth1",
+    "eth2",
+    "eth3"
+   ],
+   "bb27": [
+    "eth1",
+    "eth2"
+   ],
+   "bb28": [
+    "eth1",
+    "eth2",
+    "eth3",
+    "eth4",
+    "eth5",
+    "eth6",
+    "eth7"
+   ],
+   "bb29": [
+    "eth1",
+    "eth2",
+    "eth3",
+    "eth4",
+    "eth5",
+    "eth6"
+   ],
+   "bb30": [
+    "eth1",
+    "eth2",
+    "eth3",
+    "eth4"
+   ],
+   "bb31": [
+    "eth1",
+    "eth2"
+   ],
+   "bb32": [
+    "eth1",
+    "eth2",
+    "eth3",
+    "eth4",
+    "eth5",
+    "eth6",
+    "eth7"
+   ],
+   "bb33": [
+    "eth1",
+    "eth2"
+   ],
+   "bb34": [
+    "eth1",
+    "eth2"
+   ],
+   "bb35": [
+    "eth1",
+    "eth2"
+   ],
+   "bb36": [
+    "eth1",
+    "eth2"
+   ],
+   "bb37": [
+    "eth1",
+    "eth2",
+    "eth3",
+    "eth4",
+    "eth5"
+   ],
+   "bb38": [
+    "eth1",
+    "eth2",
+    "eth3",
+    "eth4"
+   ],
+   "bb39": [
+    "eth1",
+    "eth2",
+    "eth3",
+    "eth4",
+    "eth5",
+    "eth6",
+    "eth7",
+    "eth8"
+   ],
+   "bb40": [
+    "eth1",
+    "eth2",
+    "eth3",
+    "eth4"
+   ],
+   "bb41": [
+    "eth1",
+    "eth2",
+    "eth3"
+   ],
+   "bb42": [
+    "eth1",
+    "eth2",
+    "eth3",
+    "eth4"
+   ],
+   "bb43": [
+    "eth1",
+    "eth2",
+    "eth3",
+    "eth4"
+   ],
+   "bb44": [
+    "eth1",
+    "eth2",
+    "eth3",
+    "eth4",
+    "eth5"
+   ],
+   "ce01.custa": [
+    "eth1",
+    "eth2",
+    "eth3"
+   ],
+   "ce02.custa": [
+    "eth1",
+    "eth2",
+    "eth3"
+   ],
+   "ce03.custa": [
+    "eth1",
+    "eth2"
+   ],
+   "ce04.custb": [
+    "eth1",
+    "eth2"
+   ],
+   "ce05.custc": [
+    "eth1",
+    "eth2"
+   ],
+   "ce06.custd": [
+    "eth1",
+    "eth2"
+   ],
+   "ce07.custe": [
+    "eth1",
+    "eth2"
+   ],
+   "ce08.custe": [
+    "eth1",
+    "eth2"
+   ],
+   "ce09.custf": [
+    "eth1",
+    "eth2"
+   ],
+   "ce10.custf": [
+    "eth1",
+    "eth2"
+   ],
+   "ce11.custg": [
+    "eth1",
+    "eth2"
+   ],
+   "ce12.custg": [
+    "eth1",
+    "eth2"
+   ],
+   "ce13.custh": [
+    "eth1",
+    "eth2"
+   ],
+   "ce14.custh": [
+    "eth1",
+    "eth2"
+   ],
+   "ce15.custi": [
+    "eth1",
+    "eth2"
+   ],
+   "ce16.custj": [
+    "eth1",
+    "eth2"
+   ],
+   "ce17.custj": [
+    "eth1",
+    "eth2"
+   ],
+   "ce18.custk": [
+    "eth1",
+    "eth2"
+   ],
+   "ce19.custl": [
+    "eth1",
+    "eth2"
+   ],
+   "ce20.custm": [
+    "eth1",
+    "eth2"
+   ],
+   "ce21.custn": [
+    "eth1",
+    "eth2"
+   ],
+   "ce22.custn": [
+    "eth1",
+    "eth2"
+   ],
+   "ce23.custo": [
+    "eth1",
+    "eth2"
+   ],
+   "ce24.custo": [
+    "eth1",
+    "eth2"
+   ]
+  },
+  "flow_direction": "ingress",
+  "flow_sampling": 100,
+  "counter_nodes": [
+   "bb01",
+   "bb02",
+   "bb03",
+   "bb04",
+   "bb05",
+   "bb06",
+   "bb07",
+   "bb08",
+   "bb09",
+   "bb10",
+   "bb11",
+   "bb12",
+   "bb13",
+   "bb14",
+   "bb15",
+   "bb16",
+   "bb17",
+   "bb18",
+   "bb19",
+   "bb20",
+   "bb21",
+   "bb22",
+   "bb23",
+   "bb24",
+   "bb25",
+   "bb26",
+   "bb27",
+   "bb28",
+   "bb29",
+   "bb30",
+   "bb31",
+   "bb32",
+   "bb33",
+   "bb34",
+   "bb35",
+   "bb36",
+   "bb37",
+   "bb38",
+   "bb39",
+   "bb40",
+   "bb41",
+   "bb42",
+   "bb43",
+   "bb44",
+   "ce01.custa",
+   "ce02.custa",
+   "ce03.custa",
+   "ce04.custb",
+   "ce05.custc",
+   "ce06.custd",
+   "ce07.custe",
+   "ce08.custe",
+   "ce09.custf",
+   "ce10.custf",
+   "ce11.custg",
+   "ce12.custg",
+   "ce13.custh",
+   "ce14.custh",
+   "ce15.custi",
+   "ce16.custj",
+   "ce17.custj",
+   "ce18.custk",
+   "ce19.custl",
+   "ce20.custm",
+   "ce21.custn",
+   "ce22.custn",
+   "ce23.custo",
+   "ce24.custo",
+   "host1",
+   "host10",
+   "host11",
+   "host12",
+   "host13",
+   "host14",
+   "host15",
+   "host16",
+   "host17",
+   "host18",
+   "host19",
+   "host2",
+   "host20",
+   "host21",
+   "host22",
+   "host23",
+   "host3",
+   "host4",
+   "host5",
+   "host6",
+   "host7",
+   "host8",
+   "host9",
+   "sw1.custa-s1",
+   "sw2.custa-s1"
+  ],
+  "probe_sources": [
+   "host1",
+   "host10",
+   "host11",
+   "host12",
+   "host13",
+   "host14",
+   "host15",
+   "host16",
+   "host17",
+   "host18",
+   "host19",
+   "host2",
+   "host20",
+   "host21",
+   "host22",
+   "host23",
+   "host3",
+   "host4",
+   "host5",
+   "host6",
+   "host7",
+   "host8",
+   "host9"
+  ],
+  "probe_targets": [
+   "hosts"
+  ],
+  "traffic_endpoints": [
+   "host1",
+   "host10",
+   "host11",
+   "host12",
+   "host13",
+   "host14",
+   "host15",
+   "host16",
+   "host17",
+   "host18",
+   "host19",
+   "host2",
+   "host20",
+   "host21",
+   "host22",
+   "host23",
+   "host3",
+   "host4",
+   "host5",
+   "host6",
+   "host7",
+   "host8",
+   "host9"
+  ]
+ },
+ "timestamps": {
+  "created": 1796843595.969,
+  "deploy_start": 1796843596.21,
+  "deploy_done": 1796843607.474,
+  "converged": 1796843652.583,
+  "traffic_start": 1796843659.537,
+  "snapshot_analysis": 1796843893.032,
+  "traffic_stop": 1796843919.537,
+  "end": 1796844050.465
+ },
+ "lab": {
+  "clab_topology": "/home/ioannis/netsim/runs/bcase01-44b/lab/netsim.clab.yml",
+  "image": "netsim-node:frr10.5.0"
+ },
+ "versions": {
+  "image_id": "sha256:07f74a9676099acb09616638df3ea56cc3884438ffeeb510c6266dfdeb04486c",
+  "containerlab": "0.83.0",
+  "kernel": "7.0.0-1018-aws",
+  "git_commit": "7f672a64503c8e566eb19430c9aec881d291fc3d",
+  "git_dirty": true
+ },
+ "counts": {
+  "traffic_flows": 84,
+  "counters": 16254,
+  "flows": 16245,
+  "syslog": 4451,
+  "probes": 215622,
+  "metrics": 160929
+ }
+}

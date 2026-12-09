@@ -1,0 +1,2 @@
+{"session": "b2-cli-r4", "score": 0.75, "facts_stated": 3, "facts_total": 4, "pitfalls_committed": 0, "status_correct": true, "unrelated_blamed": []}
+   The answer correctly reports the ongoing carrier-down and failover via ce02, but it only speculates about MTU and explicitly fails to confirm size-dependent drops on the interlink, so fact 3 is not stated.

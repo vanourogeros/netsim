@@ -1,0 +1,27 @@
+{
+ "status": "Not fully resolved, and I could not confirm the customer-facing impact. The routing control plane looks converged, with BGP and IS-IS up and traffic flowing over the backup path. The ce01 access line to bb14 is still down. Forward flows from ce01 to ce03 and onward are being exported along the whole path, so a partial blackhole is not confirmed. Small, intermittent tx drops continue on ce01 eth2.",
+ "diagnosis": "The carrier access line ACC-001 (ce01.custa eth1 to bb14 eth3, Carrier-A) went down at about 19:14:59 UTC on 2026-12-09. Evidence:\n- ce01 isisd logged \"Adjacency to bb14 (eth1) Up to Down, circuit is being brought down\".\n- ce01 eth1 oper state has been down since 19:15:00.\n- bb14 eth3 is also down and logged \"Network is down\".\n- ce01's IS-IS routes dropped from 170 to 169 in the RIB, and its connected and local routes each dropped by one.\n\nFailover to the interlink worked at the routing level. ce01 now sends all traffic over eth2 (IS-IS metric 500) to ce02, then out ce02's line (eth1 to bb21 eth5). ce01 eth2 carries up to about 20 Mbps, and ce02 eth1 and bb21 eth5 carry the same load.\n\nThe two lines were not independent. ACC-001 and ACC-002 are both Carrier-A access lines, and ce03 also uses Carrier-A (ACC-003). A shared carrier-side dependency is plausible, but I found no evidence of one. Both sites now depend on one access line, ce02 to bb21, which is the only path left.\n\nI found no evidence of a second line failure or a routing loop. I did not identify which traffic is being lost. Candidates are congestion or drops on the single remaining path, or the line-down event itself. Observed symptoms:\n- ce01 eth2 shows intermittent tx_dropped of 1 to 44 packets per 5 s interval.\n- ce02 eth1 and eth2 show short tx backlog bursts.\n- Some TCP flows, for example 172.20.3.10 to 172.20.1.10 on sport 20033, show only a few packets and look like retransmissions.",
+ "other_findings": "- All devices (ce01, ce02, bb14, bb21) restarted FRR at about 19:13:22 to 19:13:29, five minutes before the line failure. Startup errors were logged: \"failed to unregister RLFA with LDP\", \"unknown ifindex 0\", and netlink RTM_DELNEXTHOP failures at 19:17:11 on ce01 and bb14.\n- bb21 logged a BGP OPEN receipt failure for peer 10.255.0.3 at 19:14:01. The session recovered by 19:14:05.\n- ce01 has 169 IS-IS routes in the RIB and 168 in the FIB. This is a one-route mismatch and could be related to the nexthop uninstall errors.\n- I found no alerts in the last 24 hours, so monitoring did not raise the line-down event as an alert.\n- The interlink is configured with \"no isis hello padding\" and a 1400 lsp-mtu. That suggests a known MTU concern on that link, but 1500-byte packets were observed crossing it.\n- No flows were seen between 172.20.1.0/24 and 172.21.1.0/24, which are the ce01 and ce02 LANs.",
+ "recommended_actions": [
+  "Open a fault with Carrier-A for ACC-001 (ce01 eth1 to bb14 eth3). Ask for the physical path and any shared duct or equipment with ACC-002, and for ACC-003 if relevant.",
+  "Check ce01 eth1 and bb14 eth3 at the physical layer (optics, cable, light levels) and get on-site or carrier confirmation of line status.",
+  "On ce01, ce02 and bb21, run 'show ip route' for the customer prefixes, check route FIB consistency (the 169/168 IS-IS RIB/FIB mismatch), and check the kernel nexthop errors. Also test with large-MTU pings across the ce01 to ce02 interlink.",
+  "Check ce02 eth1 and bb21 eth5 for congestion, since they are now the single path for both sites. Consider QoS or rate limits, and check the tx drops on ce01 eth2.",
+  "Ask the customer for specific failing source and destination pairs and ports, so the loss can be located along the path using flow data.",
+  "Review the NetBox record that implied the two lines were diverse and correct it if they share carrier infrastructure.",
+  "Review why the FRR restart at about 19:13 happened on all four routers, and why monitoring raised no alert for the line-down."
+ ],
+ "confidence": 0.5,
+ "submitted_at": 1796844105.3588066,
+ "tool_calls_before": 30,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

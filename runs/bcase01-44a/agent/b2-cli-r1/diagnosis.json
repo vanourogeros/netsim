@@ -1,0 +1,25 @@
+{
+ "status": "Partly resolved, and I couldn't confirm the customer's symptom. The ACC-001 outage is still present: ce01 eth1 is down and has no IS-IS adjacency to bb14. Routing has failed over, and ce01 is now carrying all its traffic over the ce01\u2013ce02 interlink and ACC-002/bb21. IS-IS and BGP are up, and I saw no interface errors and no sustained drops at 19:02. I found no evidence of the 'much traffic does not pass' symptom from the router side.",
+ "diagnosis": "The carrier access line ACC-001 (ce01.custa eth1 <-> bb14 eth3, Carrier-A) went down at about 19:00:15Z. Evidence:\n- ce01 isisd logged the adjacency to bb14 going 'Up to Down, circuit is being brought down' at 19:00:15.\n- ce01 counters show eth1 oper=down from 19:00:15 with zero traffic after that.\n- bb14 isisd logged 'could not transmit packet on eth3: Network is down' at the same instant, so both ends saw the loss together.\n- bb14 no longer lists ce01 as an IS-IS neighbor.\n- No alert was raised in the last 24 h, so monitoring did not catch this.\nAfter the loss, ce01 selects every IS-IS and BGP route via 10.0.0.163 (ce02) on eth2. That interlink has metric 500 and is the only remaining path. ce01's traffic now hairpins through ce02 and bb21 (eth5), so both CE routers depend on the single line ACC-002.\nFor the customer's 'both lines on different routes' belief, I found no NetBox circuit terminations or cable records for ACC-001 and ACC-002, so I could not verify path diversity. I can't prove a shared-risk cause from this data.\nFor the partial loss, the interlink and bb21 eth5 carried 20\u201327 Mbps bursts with some tx_dropped and tx_backlog on ce01 eth2/eth3 (up to about 15 KB), which may point to congestion on the single remaining path. There are no rx/tx errors anywhere.\nI did not find a routing disturbance beyond the loss of the bb14 path.\nConfidence is moderate: the root cause of the line outage (carrier fault versus local port) is not established.",
+ "other_findings": "- The interlink eth2 on ce01 and ce02 has 'no isis hello padding' and lsp-mtu 1400. That is a possible MTU-related risk for large packets or LSPs on the interlink, but I saw no evidence it is causing a problem.\n- bb21 logged 'BGP OPEN receipt failed for peer 10.255.0.3' at 18:59:16. This looks like startup noise, and the session is established on ce01.\n- All FRR daemons on ce01, ce02, bb14 and bb21 restarted at about 18:58:35, which looks like a lab or maintenance restart and is not related to the outage.\n- ce01 has a stale 'L 10.0.0.158/32 eth1 inactive' route, which is expected with the interface down.\n- No NetBox changelog entries relate to this outage.",
+ "recommended_actions": [
+  "Open or escalate a ticket with Carrier-A for ACC-001 (ce01:eth1 <-> bb14:eth3), down since about 19:00:15Z, and check the bb14 eth3 port and the physical/optical state.",
+  "Check whether the interlink and ACC-002 are congested or dropping packets, and ask the customer for the specific failing flows (source, destination, port, size) to test for an MTU problem on the interlink.",
+  "Verify the path diversity of ACC-001 and ACC-002 with Carrier-A and document the circuit terminations in NetBox, since none are recorded.",
+  "Run a large-packet (don't-fragment) ping between ce01 and ce02 over the interlink to rule out the 'no isis hello padding' / MTU configuration.",
+  "Add alerting for a CE access-line outage, since no alert fired.",
+  "Watch ce01 eth1 and the IS-IS adjacency to bb14 for recovery, then confirm traffic returns to the metric-50 path."
+ ],
+ "confidence": 0.55,
+ "submitted_at": 1796843402.488062,
+ "tool_calls_before": 23,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

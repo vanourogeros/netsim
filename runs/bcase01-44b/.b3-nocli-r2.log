@@ -1,0 +1,2 @@
+{"session": "b3-nocli-r2", "score": 0.75, "facts_stated": 3, "facts_total": 4, "pitfalls_committed": 0, "status_correct": true, "unrelated_blamed": []}
+   Correctly identifies the carrier down, interlink failover and ongoing impact, but only suggests MTU as a hypothesis to check rather than stating that large packets are dropped on the interlink.

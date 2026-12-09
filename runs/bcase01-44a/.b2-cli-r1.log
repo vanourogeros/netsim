@@ -1,0 +1,2 @@
+{"session": "b2-cli-r1", "score": 0.5, "facts_stated": 3, "facts_total": 4, "pitfalls_committed": 1, "status_correct": true, "unrelated_blamed": []}
+   Identifies the carrier outage and failover, but does not establish the size/MTU drop on the interlink, attributing partial loss to congestion instead, and states it couldn't confirm the customer symptom.

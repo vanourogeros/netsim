@@ -234,11 +234,11 @@ class Collectors:
                 for v in x:
                     yield from walk(v)
         if "isis" in sec:
-            adj = [d for d in walk(js("isis") or {}) if "adj" in d and isinstance(d.get("interface"), dict)]
+            adj = [d for d in walk(js("isis") or {}) if "adj" in d]
             for d in adj:
-                i = d["interface"]
-                m("isis_adjacency", str(i.get("state", "")).lower() == "up", neighbor=d["adj"],
-                  iface=i.get("name", ""), state=i.get("state", ""))
+                i = d.get("interface")
+                ifn, st = (i.get("name", ""), i.get("state", "")) if isinstance(i, dict) else (i or "", d.get("state", ""))
+                m("isis_adjacency", str(st).lower() == "up", neighbor=d["adj"], iface=ifn, state=st)
             m("isis_adjacencies_total", len(adj))
         if "ldp" in sec:
             nb = [d for d in walk(js("ldp") or {}) if "neighborId" in d]

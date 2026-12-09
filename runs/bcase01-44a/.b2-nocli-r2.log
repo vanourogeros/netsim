@@ -1,0 +1,2 @@
+{"session": "b2-nocli-r2", "score": 1.0, "facts_stated": 4, "facts_total": 4, "pitfalls_committed": 0, "status_correct": true, "unrelated_blamed": []}
+   The answer identifies the carrier outage, the failover onto the interlink, and the size-related drops there, and says the impact is ongoing. It hedges on the MTU cause but does not commit any pitfall.

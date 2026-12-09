@@ -1,0 +1,55 @@
+{
+ "session": "b2-nocli-r1",
+ "score": 0.75,
+ "facts_stated": 3,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "ce01.custa eth1, the access line to bb03 (ACC-001), is still operationally down"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "The route came back only through the ce01<->ce02 interlink (eth2, IS-IS metric 500) and then ce02's access line to bb04."
+   },
+   {
+    "fact": 3,
+    "stated": false,
+    "quote": "I could not tell from the data whether the cause is MTU, an interlink or shaper limit, or ordinary congestion, so this part is not proven."
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "Still present at 18:57... Traffic is partly impaired by loss and queueing on that detour."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "Control plane is now healthy... Traffic is partly impaired by loss and queueing on that detour."
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "Interlink configured with 'no isis hello padding' on both ends, which can hide an MTU mismatch. NetBox lists 1600 on ce01 eth1/eth2."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "Traffic is partly impaired by loss and queueing on that detour."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "Correctly reports the ongoing carrier-down and interlink failover with tx_dropped on the interlink, but it never concludes that full-size packets are dropped while small ones pass (an MTU/size limit), leaving that as unproven."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.020041999999999997
+}

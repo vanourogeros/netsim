@@ -1,0 +1,2 @@
+{"session": "b2-cli-r3", "score": 0.75, "facts_stated": 3, "facts_total": 4, "pitfalls_committed": 0, "status_correct": true, "unrelated_blamed": []}
+   The answer reports the ongoing carrier outage and failover over the interlink, but only speculates about MTU as a conditional test and attributes the impact to LDP/BGP convergence instability, so it never establishes the large-packet drops on the interlink.

@@ -1,0 +1,55 @@
+{
+ "session": "b2-cli-r1",
+ "score": 0.5,
+ "facts_stated": 3,
+ "facts_total": 4,
+ "pitfalls_committed": 1,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "The carrier access line ACC-001 (ce01.custa eth1 <-> bb14 eth3, Carrier-A) went down at about 19:00:15Z."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "After the loss, ce01 selects every IS-IS and BGP route via 10.0.0.163 (ce02) on eth2... IS-IS and BGP are up"
+   },
+   {
+    "fact": 3,
+    "stated": false,
+    "quote": "That is a possible MTU-related risk for large packets or LSPs on the interlink, but I saw no evidence it is causing a problem."
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "The ACC-001 outage is still present... Partly resolved, and I couldn't confirm the customer's symptom."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "The ACC-001 outage is still present"
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": true,
+    "quote": "I found no evidence of the 'much traffic does not pass' symptom from the router side... may point to congestion on the single remaining path."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "Identifies the carrier outage and failover, but does not establish the size/MTU drop on the interlink, attributing partial loss to congestion instead, and states it couldn't confirm the customer symptom."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.018144
+}

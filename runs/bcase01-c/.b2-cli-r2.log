@@ -1,0 +1,2 @@
+{"session": "b2-cli-r2", "score": 0.0, "facts_stated": 2, "facts_total": 4, "pitfalls_committed": 3, "status_correct": false, "unrelated_blamed": []}
+   The answer identifies the carrier outage and the interlink failover but treats the impact as confined to the outage window, dismisses MTU as a cause, and never states that large packets are dropped or that impact is ongoing.

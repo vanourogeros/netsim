@@ -1,0 +1,27 @@
+{
+ "status": "The access line is still down. ce01.custa eth1 to bb14 has been down since 19:14:59Z and is still down at 19:18. Failover to the interlink via ce02 is carrying traffic, but I could not fully explain the customer's partial loss. The customer's problem is probably still present, at lower certainty.",
+ "diagnosis": "The carrier access line ACC-001 (ce01.custa eth1 <-> bb14 eth3, Carrier-A) failed at about 19:14:59Z. ce01 and bb14 both logged the IS-IS adjacency going down because the circuit was brought down. The ce01 eth1 counters show oper=down from 19:15:00 with no errors beforehand, which looks like a carrier or line-level loss of carrier. No alert fired. list_alerts returned nothing for the last 24 hours, so monitoring did not catch it. ce01 reconverged onto its backup path, the interlink eth2 to ce02.custa (IS-IS metric 500) and then out ce02's line to bb21. The LDP session to ce02 stayed up, the BGP sessions stayed up, and ce01 sees one IS-IS adjacency instead of two. Flows show traffic from 172.20.1.10 to 172.20.2.10 (ce03 site) passing through ce01 eth2, ce02, bb21, bb20/bb09, bb37 and ce03, and TCP data returning, so failover works at least in part. The partial loss is probably caused by a few things. The interlink and ce02's line now carry all of site 1's traffic. The interlink is tuned for backup use only: IS-IS hello padding is off and the metric is high. ce01 eth2 and ce02 show small bursts of tx_dropped and some tx_backlog. ce01 has one IS-IS route in the RIB that is not in the FIB (169 vs 168). Zebra on ce01 and bb14 also logged nexthop uninstall errors at 19:17:11Z. The customer assumed the two lines took different routes. In NetBox both access lines (ACC-001 and ACC-002) are Carrier-A, and both end on backbone routers (bb14 and bb21) in the same core, so shared carrier or core fate is possible. I did not prove this. I found no second fault in the core: no other IS-IS adjacency drops after 19:15 and no interface errors.",
+ "recommended_actions": [
+  "Open a ticket with Carrier-A for circuit ACC-001 (ce01:eth1 <-> bb14:eth3) and ask for the physical layer status, the fault cause and an ETA.",
+  "Check the bb14 eth3 and ce01 eth1 optics and cabling and the line state. Both ends show the circuit down with no errors, so this may be a loss of carrier.",
+  "On ce01, compare the FIB with the RIB and find the one IS-IS route that is not installed (169 vs 168). Review the zebra nexthop errors on ce01 and bb14 at 19:17Z.",
+  "Check MTU end to end on the interlink and on ce02's line, and run large-packet pings with the don't-fragment bit set between the two sites. The interlink has hello padding disabled, which can hide an MTU mismatch.",
+  "Check ce02 and ce01 eth2 queue drops and capacity now that all of site 1's traffic uses one line.",
+  "Ask Carrier-A whether ACC-001 and ACC-002 share a duct, a path or a core segment. Then correct the customer's route-diversity assumption.",
+  "Add an alert for access-line oper-down and IS-IS adjacency loss. No alert fired for this outage."
+ ],
+ "confidence": 0.5,
+ "other_findings": "There was a restart of the FRR daemons on every device at about 19:13, shortly before the failure, and all the BGP and IS-IS sessions re-established. The restart is probably a lab or maintenance artifact. ce02 logged a BGP OPEN collision with bb02 at 19:13:59, and the session recovered. Zebra logged repeated nexthop uninstall errors on ce01 and bb14 at 19:17Z. I found no evidence that ce02 eth3 (172.21.1.0/24) is carrying traffic, and no flows to or from that prefix.",
+ "submitted_at": 1796844108.1267893,
+ "tool_calls_before": 30,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

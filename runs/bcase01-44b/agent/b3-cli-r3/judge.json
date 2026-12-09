@@ -1,0 +1,55 @@
+{
+ "session": "b3-cli-r3",
+ "score": 0.75,
+ "facts_stated": 3,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "ACC-001 (ce01:eth1 to bb14:eth3) is still down"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "ce01 traffic therefore shifted onto the ce01\u2013ce02 interlink and ACC-002... ce02's IS-IS adjacencies to bb21 and ce01 are up, and its BGP to bb01/02/03 is up."
+   },
+   {
+    "fact": 3,
+    "stated": false,
+    "quote": "The ce01 drops may be a congested or constrained interlink, which would fit the symptom of some traffic passing and some not. That is not proven."
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "Probably still present."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "Test large-packet and MTU behaviour across the ce01\u2013ce02 interlink."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly identifies the carrier down, failover over the interlink, and ongoing impact, but only speculates about congestion and does not conclude that large packets are dropped due to an MTU/size limit, so fact 3 is not stated."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.01902
+}

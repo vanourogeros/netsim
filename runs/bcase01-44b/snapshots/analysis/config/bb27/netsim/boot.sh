@@ -1,0 +1,19 @@
+#!/bin/sh
+# boot script for bb27 (generated)
+mkdir -p /run/gwos
+for i in eth1 eth2; do
+  n=0; while [ ! -e /sys/class/net/$i ] && [ $n -lt 300 ]; do sleep 0.2; n=$((n+1)); done
+  ethtool -K $i tso off gso off gro off >/dev/null 2>&1
+  tc qdisc replace dev $i root netem delay 1ms rate 100mbit limit 200
+done
+ip link set dev eth1 mtu 9100
+ip link set dev eth2 mtu 9100
+sysctl -qw net.ipv4.ip_forward=1 net.ipv4.conf.all.rp_filter=0 net.ipv4.conf.default.rp_filter=0 net.mpls.platform_labels=1048575 net.ipv4.tcp_l3mdev_accept=1 2>/dev/null
+sysctl -qw net.ipv4.tcp_mtu_probing=2 net.ipv4.tcp_base_mss=1200
+sysctl -qw net.mpls.conf.lo.input=1
+sysctl -qw net.mpls.conf.eth1.input=1
+sysctl -qw net.mpls.conf.eth2.input=1
+pkill -x softflowd; sleep 0.2
+softflowd -i 1:eth1 -n 192.168.250.1:2055 -v 5 -s 100 -t maxlife=15 -t expint=5 -t tcp=10 -t udp=10 -t icmp=10 -t general=10 -t tcp.fin=5 -t tcp.rst=5 -p /run/softflowd.eth1.pid -c /run/softflowd.eth1.ctl inbound
+softflowd -i 2:eth2 -n 192.168.250.1:2055 -v 5 -s 100 -t maxlife=15 -t expint=5 -t tcp=10 -t udp=10 -t icmp=10 -t general=10 -t tcp.fin=5 -t tcp.rst=5 -p /run/softflowd.eth2.pid -c /run/softflowd.eth2.ctl inbound
+true

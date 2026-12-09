@@ -1,0 +1,55 @@
+{
+ "session": "b2-nocli-r3",
+ "score": 0.75,
+ "facts_stated": 3,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "the carrier access line ACC-001 (ce01.custa:eth1 <-> bb14:eth3) went down at 19:00:15Z"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "All ce01 traffic now runs through the ce01<->ce02 interlink (eth2, IS-IS metric 500) and out ce02:eth1 to bb21... the BGP sessions to bb01/02/03 stayed up."
+   },
+   {
+    "fact": 3,
+    "stated": false,
+    "quote": "a reduced MTU on the interlink or its underlay is a candidate cause for large packets being dropped while IS-IS hellos and BGP keepalives pass... I could not test the MTU with these tools."
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "Probably still present at 19:02Z"
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "The partial packet loss on the interlink fallback path is only suggested by the data, not proven."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer identifies the carrier loss and the interlink failover and says impact is still present, but it only offers the MTU limit as an unproven candidate rather than stating it as the finding, so fact 3 is not stated."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.019494
+}

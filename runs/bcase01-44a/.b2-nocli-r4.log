@@ -1,0 +1,2 @@
+{"session": "b2-nocli-r4", "score": 0.25, "facts_stated": 2, "facts_total": 4, "pitfalls_committed": 1, "status_correct": true, "unrelated_blamed": []}
+   The answer notes the carrier line is down and that traffic fails over to the interlink, but it dismisses an MTU problem, saying the interlink shows no errors and 1500-byte packets cross it. It gives the uplink as bb14 where ground truth says bb03, and it hedges that partial loss 'may still be present', so the ongoing status is only weakly stated.

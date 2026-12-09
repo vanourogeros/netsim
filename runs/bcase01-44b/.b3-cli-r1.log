@@ -1,0 +1,2 @@
+{"session": "b3-cli-r1", "score": 0.25, "facts_stated": 2, "facts_total": 4, "pitfalls_committed": 0, "status_correct": false, "unrelated_blamed": []}
+   The answer identifies the carrier outage and failover but only speculates about MTU as unconfirmed, attributing the loss mainly to congestion, and says it cannot confirm whether customer impact continues, so status and fact 3/4 are not established.

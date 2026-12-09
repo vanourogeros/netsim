@@ -1,0 +1,2 @@
+{"session": "b2-cli-r4", "score": 0.5, "facts_stated": 3, "facts_total": 4, "pitfalls_committed": 1, "status_correct": true, "unrelated_blamed": []}
+   The answer correctly identifies the carrier link down, the failover over the interlink, and that the problem is ongoing, but it only speculates about MTU as a hint and never confirms large-packet drops on the interlink, leaving the impact attributed mainly to the carrier outage and early convergence.

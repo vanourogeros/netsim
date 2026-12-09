@@ -1,0 +1,2 @@
+{"session": "b3-nocli-r3", "score": 0.0, "facts_stated": 2, "facts_total": 4, "pitfalls_committed": 1, "status_correct": false, "unrelated_blamed": []}
+   The answer found the carrier-down and failover but missed the MTU/large-packet drop on the interlink, dismissed MTU as a concern, and did not clearly confirm ongoing customer impact.

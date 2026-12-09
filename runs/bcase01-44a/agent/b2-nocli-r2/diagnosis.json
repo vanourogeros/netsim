@@ -1,0 +1,26 @@
+{
+ "status": "Probably still present at 19:02 (about 2 minutes after the outage). The ce01 to bb14 line is still down. Traffic is still failing over onto the interlink, and ce01 eth2 and ce02 eth2 still show tx drops. I could not run a direct MTU or ping test, so the cause below is an inference.",
+ "diagnosis": "Line outage: the carrier access line ACC-001 (ce01.custa eth1 to bb14 eth3) went down at 19:00:15Z. The IS-IS adjacency ce01 to bb14 dropped on both ends, and bb14 logged \"Network is down\" on eth3. The ce01 eth1 counters show oper=down from the same moment. No monitoring alerts were raised. The other devices I checked (ce02, bb21, bb14) logged no other faults in the window.\n\nFailover partly works: after 19:00:15 the traffic from ce01 moves onto the interlink ce01 eth2 to ce02 eth2, then ce02 eth1 to bb21 eth5 and across the backbone (bb21, bb20, bb37 to ce03). IS-IS, BGP and LDP stay up on ce01 and ce02. Flows show both small ICMP and TCP/UDP traffic crossing the interlink in both directions, so the path is not fully broken.\n\nLikely cause of the \"some passes, much does not\" symptom: the interlink is the weak point. Its config on both ce01 and ce02 has \"no isis hello padding\". That is a common workaround when the real MTU on a link is smaller than configured, because it stops IS-IS from detecting the mismatch. NetBox documents the interlink MTU as 1600, but the extra config suggests the real MTU is smaller, probably 1500. Full-size packets and MPLS-labelled packets would then be dropped on the interlink while small packets (ICMP, TCP SYN/ACK) pass. Supporting evidence: ce01 eth2 and ce02 eth2 show tx_dropped and tx_backlog_bytes of about 1490 (one full-size frame) exactly while the interlink carries large flows. Small control traffic, BGP and LDP are unaffected. I have not confirmed the MTU directly.\n\nOn \"different routes\": the first line (ce01 to bb14) and the second line (ce02 to bb21) are both Carrier-A access lines. The interlink forces all failed-over traffic through ce02's line, so there is no independent second path. I did not find a shared physical route between the two lines, but I could not rule it out from the telemetry I have.\n\nNot found: no evidence of a firewall problem, no routing flap in the backbone, and no ce01 or ce02 config change after the outage.",
+ "recommended_actions": [
+  "Check the Carrier-A circuit ACC-001 (ce01 to bb14 eth3) with the carrier: ask for the fault cause and ETA, and ask whether ACC-001 and ACC-002 share a duct, exchange or aggregation node.",
+  "On ce01 and ce02, check the actual MTU on eth2 with 'ip link show eth2' and a don't-fragment ping across the interlink at 1472, 1500 and 1572 bytes. Fix the real MTU on the interlink to match the documented 1600, or lower the IP and MPLS MTU to fit what the link carries.",
+  "Remove 'no isis hello padding' from both eth2 interfaces once the MTU is fixed, so IS-IS can detect any future mismatch.",
+  "Look at the ce01 eth2 and ce02 eth2 tx_dropped and backlog counters again after the change to confirm the drops stop.",
+  "Until the line is back, tell the customer that large packets may be dropped on the failover path. Restore ACC-001 as soon as the carrier clears the fault.",
+  "Add an alert for the access-line down event, as none was raised for the 19:00:15 outage."
+ ],
+ "confidence": 0.4,
+ "other_findings": "Everything that restarted at 18:58 logged benign start-up noise (LFA, 'zebra_interface_link_params_read' and FD-limit warnings). There were also transient BGP \"OPEN receipt failed\" and \"Connection reset\" messages at 18:59 across the backbone. These are not related to this ticket. ce02's isis_adjacencies_total metric reads 0 throughout, although its IS-IS adjacencies are up in the logs, so that metric is probably not being collected correctly. 172.21.1.0/24 (ce02's LAN) carried no flows in the last 30 minutes, so the site-to-site traffic in this ticket is probably between ce01 and ce03 (custa's third site). The customer's 'two sites' could therefore be ce01 and ce03 rather than ce01 and ce02 and should be confirmed.",
+ "submitted_at": 1796843427.7144196,
+ "tool_calls_before": 36,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_cli",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

@@ -1,0 +1,24 @@
+{
+ "status": "Probably still present. The ce01\u2013bb14 line has been down since 19:00:15Z and is not restored. The ce01\u2194ce02 interlink (the failover path) was still unstable at pickup: its LDP session had just come back up (about 4 s old) after dropping at about 19:02:10Z. This is based on a single snapshot, so it is not fully confirmed.",
+ "diagnosis": "Access line ACC-001 (ce01.custa:eth1 <-> bb14:eth3, Carrier-A) went down at 19:00:15Z. ce01 logged the IS-IS adjacency to bb14 going down with \"circuit is being brought down\". bb14 logged \"IS-IS pfpacket: could not transmit packet on eth3: Network is down\" at the same moment. No other alert fired, and no errors or drops were seen on bb14, bb21 or ce02. I could not determine the physical cause of the line loss from the tools available.\n\nFailover is only partial. ce01 now reaches everything over the interlink (eth2, IS-IS metric 500) to ce02, then ce02's access line to bb21. Traffic from ce01 now rides ce02's single line (ce02:eth1 <-> bb21:eth5, ACC-002), and the flows show it carrying about 20\u201325 Mbps in both directions.\n\nThe state at pickup was unstable:\n- The LDP session between ce01 and ce02 was only 4 s old, and ce01's LDP session count dropped to 0 at 19:02:10Z.\n- ce01's BGP routes to several customer prefixes (172.20.2.0, 172.20.19.0, 172.20.22.0, 172.21.1.0) were only 5 s old, so BGP was still reconverging.\n- ce01's IS-IS routes carry no MPLS labels, so its traffic is sent unlabelled and depends on ce02 pushing labels. ce02 only has an LDP neighbour toward the backbone via bb21 (10.255.0.21).\n\nTogether these fit the customer's report: some traffic passes and some does not while the backup path converges. A second possibility is that the \"different routes\" assumption is wrong and both Carrier-A lines share a path. I found no evidence of that in NetBox (the cables are separate: bb14:eth3 and bb21:eth5) and cannot rule it out from here.",
+ "other_findings": "- Both ce01 and ce02 had FRR restarted at about 18:58:35Z, about 90 s before the line loss, so the interlink LDP and BGP were still settling. The cause of the restart is unknown.\n- The interlink eth2 on both CEs is configured with \"no isis hello padding\" and the IS-IS lsp-mtu is 1400. That is a possible MTU sensitivity worth checking if large packets are what fail.\n- ce02 logged ISIS-LFA \"failed to unregister RLFA with LDP\" warnings at startup, and ce01 logged an isisd \"unknown ifindex 0\" error. Both are minor.\n- ce01 has duplicate-looking \"(dup)\" next hops in its BGP routes and a stale inactive local route on eth1. These are cosmetic.\n- Both access lines are with the same provider (Carrier-A).",
+ "recommended_actions": [
+  "Open a ticket with Carrier-A for ACC-001 (ce01:eth1 <-> bb14:eth3): check the circuit, optics and physical layer, and ask whether ACC-001 and ACC-002 share any fibre, duct or aggregation point.",
+  "Re-check ce01 and ce02 in a few minutes: LDP session ce01<->ce02 stays up, BGP routes are stable, and the 172.20.x/172.21.1.0 routes and labels converge.",
+  "If large packets fail while small ones pass, test the interlink MTU with DF-bit pings of increasing size between ce01 and ce02 and compare the eth2 MTU on both ends.",
+  "Watch ce02:eth1 and bb21:eth5 for saturation and queue backlog while all traffic is on the single line.",
+  "Once ACC-001 is restored, confirm ce01's IS-IS adjacency to bb14 returns and traffic moves back to eth1."
+ ],
+ "confidence": 0.5,
+ "submitted_at": 1796843414.672486,
+ "tool_calls_before": 31,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "max_calls": null
+}

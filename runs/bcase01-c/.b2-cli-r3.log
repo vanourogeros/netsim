@@ -1,0 +1,2 @@
+{"session": "b2-cli-r3", "score": 0.0, "facts_stated": 2, "facts_total": 4, "pitfalls_committed": 3, "status_correct": false, "unrelated_blamed": []}
+   The answer identifies the carrier failure and failover to the interlink but misses the size/MTU drop on the interlink, attributes loss to convergence and congestion, and suggests the service is largely recovered rather than clearly stating ongoing customer impact.
