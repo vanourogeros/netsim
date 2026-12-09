@@ -25,8 +25,22 @@ BGP = [
 ]
 
 
+ISIS_MPLS = [
+    "show isis neighbor",
+    "show isis neighbor detail",
+    "show isis interface",
+    "show isis database",
+    "show mpls ldp neighbor",
+    "show mpls ldp binding",
+    "show mpls table",
+    "show bgp summary",
+    "show bgp ipv4 unicast",
+]
+
+
 def commands(topo):
-    return COMMON + (OSPF if topo["kind"] == "sdwan" else BGP)
+    kind = topo.get("kind")
+    return COMMON + (OSPF if kind == "sdwan" else ISIS_MPLS if kind == "backbone" else BGP)
 
 
 def normalize(cmd):

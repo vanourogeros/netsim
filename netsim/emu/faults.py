@@ -26,8 +26,8 @@ TELEMETRY = {"telemetry_silence", "counters_freeze"}
 NOISE = {"log_noise"}               # background chatter, see background.py
 TYPES = NETWORK | TELEMETRY | NOISE
 STREAMS = ("counters", "flows", "syslog", "probes", "metrics")
-FRR_ROLES = ("spine", "leaf", "gateway")
-DAEMONS = ("bgpd", "ospfd", "zebra", "staticd")
+FRR_ROLES = ("spine", "leaf", "gateway", "backbone", "cpe")
+DAEMONS = ("bgpd", "ospfd", "isisd", "ldpd", "zebra", "staticd")
 # proto_drop: ingress filter on one interface for one kind of control packet
 # (u32 offsets assume a 20-byte IP header; OSPF packet type is the 2nd OSPF byte)
 PROTO_MATCH = {

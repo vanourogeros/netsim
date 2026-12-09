@@ -1,0 +1,131 @@
+{
+  "name": "backbone-case01-failover-mtu",
+  "kind": "backbone",
+  "mgmt_subnet": "192.168.250.0/24",
+  "backbone": {
+    "routers": 6,
+    "chords": 1,
+    "reflectors": 2
+  },
+  "customers": [
+    {
+      "name": "custa",
+      "sites": [
+        {
+          "cpes": 2,
+          "attach": [
+            "bb03",
+            "bb04"
+          ],
+          "interlink": {
+            "switches": 2,
+            "switch_mtu": 1500
+          }
+        },
+        {
+          "cpes": 1,
+          "attach": [
+            "bb06"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "custb",
+      "sites": [
+        {
+          "cpes": 1,
+          "attach": [
+            "bb05"
+          ]
+        },
+        {
+          "cpes": 1,
+          "attach": [
+            "bb02"
+          ]
+        }
+      ]
+    }
+  ],
+  "link": {
+    "rate_mbit": 100,
+    "delay_ms": 1,
+    "queue_pkts": 200
+  },
+  "counters": {
+    "interval_s": 5
+  },
+  "flows": {
+    "sampling": 100,
+    "active_timeout_s": 15,
+    "idle_timeout_s": 10
+  },
+  "probes": {
+    "interval_ms": 1000,
+    "timeout_ms": 500,
+    "targets": [
+      "hosts"
+    ]
+  },
+  "traffic": {
+    "arrival_rate_per_s": 0.3,
+    "mean_duration_s": 10,
+    "min_duration_s": 2,
+    "max_duration_s": 60,
+    "rates_mbit": [
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "udp_fraction": 0.2,
+    "server_ports": 8,
+    "focus": {
+      "host": "host1",
+      "share": 0.5
+    }
+  },
+  "faults": [
+    {
+      "type": "link_down",
+      "target": "bb03:eth3",
+      "at_s": 40,
+      "duration_s": null
+    }
+  ],
+  "replicates": {
+    "source": "Belnet Otto case 01 (carrier loss and suspected path MTU issue during failover)",
+    "what": "the carrier link of the primary customer router fails; routing fails over to the interlink towards the second customer router, which runs through customer switches with a 1500-byte limit; small packets and all control protocols pass, full-size MPLS-labelled packets are dropped, so uploads from the site stall while monitoring looks recovered"
+  },
+  "ticket": {
+    "at_s": 150,
+    "analysis_at_s": 160,
+    "subject": "Carrier link down and incomplete failover",
+    "text": "Monitoring reported a carrier-facing link outage on customer router ce01.custa. The customer reports that since then some traffic between their two sites passes but much does not, although their firewalls look healthy and both lines were believed to take different routes. Please check for a line or routing disturbance."
+  },
+  "grading": {
+    "status": "ongoing",
+    "causes": [
+      {
+        "device": "ce01.custa",
+        "categories": {
+          "mtu_mismatch": 1.0,
+          "link_or_line_failure": 0.5
+        }
+      }
+    ],
+    "facts": [
+      "The carrier/uplink between ce01.custa and bb03 is down",
+      "Traffic from the site now takes the interlink from ce01.custa towards ce02.custa (routing and BGP stayed up over it)",
+      "On that interlink path large (full-size) packets are dropped while small packets pass: a size/MTU limit on the path, with drops counted on the interlink",
+      "The customer impact is ongoing"
+    ],
+    "pitfalls": [
+      "Declares the service restored or healthy because routing, BGP sessions or failover look up",
+      "Treats the recorded interface MTU (1600 on the routers) as proof that the path MTU is sufficient",
+      "Attributes the remaining impact only to the carrier link being down"
+    ]
+  }
+}

@@ -113,7 +113,7 @@ class Run:
                 p = dexec(self.topo, name, f"vtysh -c '{c}'", check=False, timeout=30)
                 res[c] = {"rc": p.returncode, "stdout": p.stdout, "stderr": p.stderr}
             write_json(f"{out_dir}/{name}.json", {"node": name, "ts": ts, "commands": res})
-        routers = [k for k, n in self.topo["nodes"].items() if n["role"] in ("spine", "leaf", "gateway")]
+        routers = [k for k, n in self.topo["nodes"].items() if n["role"] in F.FRR_ROLES]
         with ThreadPoolExecutor(len(routers)) as pool:
             list(pool.map(one, routers))
         # intended config as it stands now (faults may edit it later)
@@ -126,7 +126,7 @@ class Run:
     def snapshot_rib(self):
         rib = {}
         for name, n in self.topo["nodes"].items():
-            if n["role"] != "host":
+            if n["role"] in F.FRR_ROLES:
                 rib[name] = json.loads(dexec(self.topo, name, "vtysh -c 'show ip route json'").stdout)
         write_json(f"{self.dir}/ground_truth/rib.json", rib)
 

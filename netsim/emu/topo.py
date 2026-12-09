@@ -36,9 +36,15 @@ class Builder:
                             "interfaces": {}, **kw}
         return self.nodes[name]
 
-    def link(self, a, a_if, a_ip, b, b_if, b_ip, kind, **extra):
+    def link(self, a, a_if, a_ip, b, b_if, b_ip, kind, a_mtu=None, b_mtu=None, **extra):
         self.nodes[a]["interfaces"][a_if] = {"ip": a_ip, "peer": b, "peer_if": b_if, "kind": kind}
         self.nodes[b]["interfaces"][b_if] = {"ip": b_ip, "peer": a, "peer_if": a_if, "kind": kind}
+        if a_mtu:
+            self.nodes[a]["interfaces"][a_if]["mtu"] = a_mtu
+        if b_mtu:
+            self.nodes[b]["interfaces"][b_if]["mtu"] = b_mtu
+        if a_mtu or b_mtu:
+            extra["mtu"] = max(a_mtu or MTU, b_mtu or MTU)
         ip = a_ip or b_ip
         self.links.append({"a": a, "a_if": a_if, "b": b, "b_if": b_if, "kind": kind,
                            "subnet": str(ipaddress.ip_interface(ip).network) if ip else None, **extra})
@@ -55,7 +61,7 @@ class Builder:
 
 
 def builder_module(kind):
-    if kind not in ("clos", "sdwan"):
+    if kind not in ("clos", "sdwan", "backbone"):
         raise ValueError(f"unknown topology kind {kind!r}")
     return importlib.import_module(f"netsim.emu.{kind}")
 
@@ -80,9 +86,9 @@ def boot_script(name, n, topo, sc, extra):
              "  n=0; while [ ! -e /sys/class/net/$i ] && [ $n -lt 300 ]; do sleep 0.2; n=$((n+1)); done",
              # no segmentation offload: counters and flow samples see real packets
              "  ethtool -K $i tso off gso off gro off >/dev/null 2>&1",
-             f"  ip link set dev $i mtu {MTU}",
              f"  tc qdisc replace dev $i root netem {netem}",
              "done"]
+    lines += [f"ip link set dev {i} mtu {n['interfaces'][i].get('mtu', MTU)}" for i in ifs]
     lines += extra
     if n.get("exports_flows"):
         f = sc["flows"]
@@ -133,7 +139,7 @@ def write_lab(topo, sc, lab_dir):
         "topology": {
             "defaults": {"kind": "linux", "image": IMAGE},
             "nodes": cnodes,
-            "links": [{"endpoints": [f"{l['a']}:{l['a_if']}", f"{l['b']}:{l['b_if']}"], "mtu": MTU}
+            "links": [{"endpoints": [f"{l['a']}:{l['a_if']}", f"{l['b']}:{l['b_if']}"], "mtu": l.get("mtu", MTU)}
                       for l in topo["links"]],
         },
     }

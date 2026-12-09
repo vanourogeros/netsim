@@ -1,0 +1,19 @@
+{
+  "name": "backbone-small",
+  "kind": "backbone",
+  "mgmt_subnet": "192.168.250.0/24",
+  "backbone": {"routers": 6, "chords": 1, "reflectors": 2},
+  "customers": [
+    {"name": "custa", "sites": [
+      {"cpes": 2, "attach": ["bb03", "bb04"], "interlink": {"switches": 2, "switch_mtu": 1500}},
+      {"cpes": 1, "attach": ["bb06"]}]},
+    {"name": "custb", "sites": [{"cpes": 1, "attach": ["bb05"]}, {"cpes": 1, "attach": ["bb02"]}]}
+  ],
+  "link": {"rate_mbit": 100, "delay_ms": 1, "queue_pkts": 200},
+  "counters": {"interval_s": 5},
+  "flows": {"sampling": 100, "active_timeout_s": 15, "idle_timeout_s": 10},
+  "probes": {"interval_ms": 1000, "timeout_ms": 500, "targets": ["hosts"]},
+  "traffic": {"arrival_rate_per_s": 0.3, "mean_duration_s": 10, "min_duration_s": 2, "max_duration_s": 60,
+              "rates_mbit": [1, 2, 5, 10, 20], "udp_fraction": 0.2, "server_ports": 8},
+  "faults": []
+}

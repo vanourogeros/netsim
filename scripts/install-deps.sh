@@ -15,3 +15,7 @@ fi
 
 sudo docker version --format 'docker {{.Server.Version}}'
 containerlab version | grep -i version
+
+# kernel modules the labs need: GRE tunnels (sdwan) and MPLS forwarding (backbone)
+for m in ip_gre mpls_router mpls_iptunnel mpls_gso; do sudo modprobe "$m"; done
+printf 'ip_gre\nmpls_router\nmpls_iptunnel\nmpls_gso\n' | sudo tee /etc/modules-load.d/netsim.conf >/dev/null
