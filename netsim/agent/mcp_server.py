@@ -118,6 +118,48 @@ BELNET_NETBOX = [
      _schema({"filters": {"type": "object"}, "limit": {"type": "integer"}})),
 ]
 
+def _open(props, required=()):
+    return {"type": "object", "properties": props, "required": list(required), "additionalProperties": True}
+
+
+_ZIDS = {"type": "array", "items": {"type": "string"}}
+_ZCOMMON = {"hostids": _ZIDS, "filter": {"type": "object", "description": "exact match on fields"},
+            "search": {"type": "object", "description": "substring match on fields"}, "limit": {"type": "integer"}}
+_ZNOTE = " Zabbix API semantics: rows are returned with ids, clocks, codes and values as strings."
+ZABBIX_TOOLS = [
+    ("zabbix_host_get", "Monitored hosts (the operator's routers)." + _ZNOTE, _open(_ZCOMMON)),
+    ("zabbix_item_get", "Items of hosts with last value: interface status (1 up, 2 down), bits in/out, discards, "
+     "errors, BGP peer state (6 established, 1 idle), IS-IS and LDP counts, ICMP ping, uptime." + _ZNOTE,
+     _open(dict(_ZCOMMON, itemids=_ZIDS))),
+    ("zabbix_history_get", "History of items between time_from and time_till (epoch seconds)." + _ZNOTE,
+     _open({"itemids": _ZIDS, "time_from": {"type": "integer"}, "time_till": {"type": "integer"},
+            "sortorder": {"type": "string"}, "limit": {"type": "integer"}}, ["itemids"])),
+    ("zabbix_trigger_get", "Triggers (link down, BGP peer down, host unavailable); value 1 = in problem state." + _ZNOTE,
+     _open(dict(_ZCOMMON, triggerids=_ZIDS, only_true={"type": "boolean"}))),
+    ("zabbix_event_get", "Trigger events: value 1 = problem opened, 0 = recovered; r_eventid links a problem to its "
+     "recovery." + _ZNOTE,
+     _open({"time_from": {"type": "integer"}, "time_till": {"type": "integer"}, "hostids": _ZIDS, "objectids": _ZIDS,
+            "eventids": _ZIDS, "value": {"type": "integer"}, "sortorder": {"type": "string"}, "limit": {"type": "integer"}})),
+    ("zabbix_problem_get", "Currently unresolved problems." + _ZNOTE, _open({"hostids": _ZIDS, "limit": {"type": "integer"}})),
+]
+SQL_TOOLS = [
+    ("netfabric_sql_show_all_tables", "Tables of the log store (ClickHouse, database default).", _schema()),
+    ("netfabric_sql_show_table_infos", "Columns and meaning of log tables.",
+     _schema({"tables": {"type": "array", "items": {"type": "string"}}})),
+    ("netfabric_sql_execute_sql_command", "Run one read-only ClickHouse SELECT on the log store: la_logs (device, "
+     "timestamp UTC, message, event_type_id, fields), la_event_types (label, pattern), la_logs_hourly (bucket, "
+     "device, event_type_id, logs_count). Joins need GLOBAL. Large results are refused: aggregate or add LIMIT.",
+     _schema({"command": {"type": "string"}}, ["command"])),
+]
+DEVICE_TOOLS = [
+    ("device_find_device_commands", "Read-only show commands that may be run on a router.", _schema()),
+    ("device_run_device_command", "Run one allowed read-only show command on a Backbone or CPE router, now.",
+     _schema({"device": DEV, "command": {"type": "string"}}, ["device", "command"])),
+]
+ALIASES = {"netfabric_sql_show_all_tables": "sql_show_all_tables", "netfabric_sql_show_table_infos": "sql_show_table_infos",
+           "netfabric_sql_execute_sql_command": "sql_execute", "device_find_device_commands": "list_vtysh_commands",
+           "device_run_device_command": "run_vtysh_command"}
+
 FREEFORM_SUBMIT = (
     "submit_diagnosis", "Submit the final diagnosis (once), in your own words.",
     _schema({
@@ -145,10 +187,11 @@ class Server:
         if "netbox" in prof:       # the source of truth replaces the built-in inventory tools
             self.tools = [t for t in self.tools if t[0] not in
                           ("list_devices", "get_hosts_by_ip", "get_device_interfaces", "get_isp_lines")] + [NETBOX_TOOL]
-        if "belnet" in prof:       # inventory through the four NetBox operations Otto has
-            self.tools = [t for t in self.tools if t[0] not in
-                          ("list_devices", "get_hosts_by_ip", "get_device_interfaces", "get_isp_lines",
-                           "netbox_get")] + BELNET_NETBOX
+        if "belnet" in prof:       # NetBox, Zabbix, log SQL and device commands, as Otto has there
+            keep = {"get_ticket", "get_current_time", "submit_diagnosis"}
+            self.tools = [t for t in self.tools if t[0] in keep] + BELNET_NETBOX + ZABBIX_TOOLS + SQL_TOOLS
+            if "no_cli" not in prof:
+                self.tools += DEVICE_TOOLS
         if "freeform" in prof:
             self.tools = [FREEFORM_SUBMIT if t[0] == "submit_diagnosis" else t for t in self.tools]
         self.session = session or time.strftime("s%Y%m%dT%H%M%SZ", time.gmtime())
@@ -166,6 +209,12 @@ class Server:
             elif self.max_calls and self.n >= self.max_calls:
                 raise ToolError(f"investigation budget of {self.max_calls} tool calls is used up; "
                                 "call submit_diagnosis now with what you have")
+            elif name not in {t_[0] for t_ in self.tools}:
+                raise ToolError(f"unknown tool {name!r}")
+            elif name.startswith("zabbix_"):
+                result = self.run.zabbix(name[len("zabbix_"):], args)
+            elif name in ALIASES:
+                result = getattr(self.run, ALIASES[name])(**args)
             elif name in {t_[0] for t_ in self.tools}:
                 result = getattr(self.run, name)(**args)
             else:

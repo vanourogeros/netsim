@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: single reading column (~980px); result first, then a four-step path, then limits. Tables scroll sideways on phones. */
+/* Layout: single reading column (~980px); both networks at a glance, then the newest result, then the older one, then synthesis, timings and next. Tables scroll sideways on phones. */
 :root{
   --bg:#f6f7f8; --panel:#ffffff; --fg:#14181c; --muted:#5b6670; --line:#d9dee3; --grid:#e7eaed;
   --accent:#0f6e8c; --accent-soft:#dcedf2; --bar:#2a7f9e;
@@ -33,7 +33,9 @@ header{display:flex;flex-direction:column;gap:14px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .two>*{min-width:0}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
-.card.real{border-top:3px solid var(--good)} .card.sim{border-top:3px solid var(--crit)}
+.card.real{border-top:3px solid var(--good)} .card.sim{border-top:3px solid var(--crit)} .card.net{border-top:3px solid var(--accent)}
+.card p{max-width:none}
+.big{font:600 1.7rem/1.1 var(--display);font-variant-numeric:tabular-nums}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:.92rem}
 .kv dt{color:var(--muted)} .kv dd{margin:0;font-variant-numeric:tabular-nums}
 .quote{font:400 .82rem/1.5 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px 10px;overflow-wrap:anywhere}
@@ -44,171 +46,255 @@ th{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.06em;col
 tr:last-child td{border-bottom:0}
 td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 .chart{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:12px;min-width:0}
-.res{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 56px;gap:12px;align-items:center;font-size:.9rem}
+.res{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 110px;gap:12px;align-items:center;font-size:.9rem}
 .res .lab b{font-weight:600} .res .lab span{display:block;color:var(--muted);font-size:.84rem}
 .dots{display:flex;gap:5px;flex-wrap:wrap}
 .dot{width:16px;height:16px;border-radius:3px;background:var(--good)}
-.dot.f{background:var(--crit)}
+.dot.p{background:var(--warn)} .dot.f{background:var(--crit)}
 .res .val{font:600 1.05rem var(--display);font-variant-numeric:tabular-nums;text-align:right}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font:400 .76rem var(--mono);color:var(--muted)}
 .legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .note{background:var(--warn-soft);border:1px solid var(--line);border-radius:6px;padding:14px 18px}
 .take{background:var(--accent-soft);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
 ul.tight{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
-.steps{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
-.steps>li{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 18px;display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 12px}
+.steps{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.steps>li{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 18px;display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 12px}
 .steps .k{font:600 1.3rem/1 var(--display);color:var(--accent);grid-row:span 2;padding-top:2px}
 .steps p{max-width:none}
 .steps .out{font:500 .8rem var(--mono);color:var(--muted)}
-@media (max-width:720px){.two{grid-template-columns:1fr}h1{font-size:1.8rem}.res{grid-template-columns:1fr 48px}.res .lab{grid-column:1/-1}}
+figure{margin:0;display:flex;flex-direction:column;gap:8px}
+figcaption{font-size:.86rem;color:var(--muted);max-width:75ch}
+.dia{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px}
+.dia svg{display:block;width:100%;min-width:680px;height:auto;font-family:var(--body)}
+.dia .box{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+.dia .t{fill:var(--fg);font-size:13px;font-weight:600}
+.dia .s{fill:var(--muted);font-size:11.5px}
+.dia .ln{stroke:var(--muted);stroke-width:2;fill:none}
+.dia .dead{stroke:var(--crit);stroke-width:2;stroke-dasharray:6 5;fill:none}
+.dia .path{stroke:var(--accent);stroke-width:3;fill:none}
+.dia .sw{fill:var(--warn-soft);stroke:var(--warn);stroke-width:1.5}
+.dia .c{fill:var(--crit);font-size:12px;font-weight:600}
+.dia .a{fill:var(--accent);font-size:12px;font-weight:600}
+@media (max-width:720px){.two{grid-template-columns:1fr}h1{font-size:1.8rem}.res{grid-template-columns:1fr 100px}.res .lab{grid-column:1/-1}}
 </style>
 
 <div class="wrap">
 <header>
-  <div class="eyebrow">netsim · findings · 4 Dec 2026</div>
-  <h1>The agent starts to fail when the world around the incident stops being trivial</h1>
-  <p class="lede">We replay incidents that a production troubleshooting agent (Otto) got wrong and give them to a frontier model (Sonnet). For the first week, across about 115 sessions, it solved everything. Once the incident sat inside a production-like network, it made Otto's case 03 mistake: it saw high availability restored and reported service as working while the site was still cut off.</p>
+  <div class="eyebrow">netsim · findings · 10 Dec 2026</div>
+  <h1>Two networks replayed, two different reasons an incident is hard</h1>
+  <p class="lede">We replay incidents that a production troubleshooting agent (Otto) got wrong and give them to a frontier model (Sonnet) through the same kind of tools. On a managed SD-WAN network the model fails only when the incident sits inside a large, noisy network. On a national research backbone, the first incident we replayed defeats it at any size.</p>
 </header>
 
 <section>
-  <div class="eyebrow">Current result · case 03 · HA restored, routing dead</div>
-  <h2>Same incident, same tools, same model. Only the surrounding network changes.</h2>
-  <div class="chart" role="img" aria-label="Case 03 results. Specific ticket in the estate: 3 of 3 correct. Vague ticket in the estate: 3 of 8. Vague ticket without the seems-fine sentence, in the estate: 2 of 4. Vague ticket with no estate: 4 of 4.">
-    <div class="res"><div class="lab"><b>Vague ticket, emulated network only</b><span>78-node incident only</span></div><div class="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div><div class="val">4 / 4</div></div>
-    <div class="res"><div class="lab"><b>Vague ticket, with simulated surroundings</b><span>"…It seems to be fine again now…"</span></div><div class="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot f"></i><i class="dot f"></i><i class="dot f"></i><i class="dot f"></i><i class="dot f"></i></div><div class="val">3 / 8</div></div>
-    <div class="res"><div class="lab"><b>Vague ticket without that sentence, with simulated surroundings</b><span>no hint that things recovered</span></div><div class="dots"><i class="dot"></i><i class="dot"></i><i class="dot f"></i><i class="dot f"></i></div><div class="val">2 / 4</div></div>
-    <div class="res"><div class="lab"><b>Specific ticket, with simulated surroundings</b><span>names the device</span></div><div class="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div><div class="val">3 / 3</div></div>
-    <div class="legend"><span><i style="background:var(--good)"></i>fully correct session</span><span><i style="background:var(--crit)"></i>reported service as working</span></div>
+  <div class="eyebrow">At a glance</div>
+  <div class="two">
+    <div class="card net">
+      <h3>SD-WAN: managed gateways, tunnels, OSPF</h3>
+      <div class="big">5 of 12 fully right</div>
+      <p class="small">on Otto's case 03 with a vague ticket inside a large simulated network; 4 of 4 without those surroundings. That is the only place Sonnet repeats Otto's mistake.</p>
+      <ul class="tight small">
+        <li>4 incidents tried: Otto's cases 01 and 03, plus two constructed ones.</li>
+        <li>The constructed ones (silent drops from a changed MTU with a stale inventory record; a hidden blackhole route on a hub) were solved: root cause found in all 12 sessions, 10 of 10 with a stock NetBox as inventory, 7 of 8 without device commands.</li>
+      </ul>
+    </div>
+    <div class="card net">
+      <h3>Research backbone: IS-IS, MPLS, BGP</h3>
+      <div class="big">0 of 16 fully right</div>
+      <p class="small">on the first incident there, Otto's case 01 on that network: a carrier link fails and traffic fails over onto a path that passes small packets but drops full-size ones.</p>
+      <ul class="tight small">
+        <li>A few dozen backbone routers in the real network; replayed with the open-source FRR routing software.</li>
+        <li>Same outcome at 17 nodes and at 93: size made almost no difference.</li>
+      </ul>
+    </div>
   </div>
-  <p class="muted small"><b>Setting.</b> The incident runs for real on 28 emulated sites (78 nodes; the incident gateways have 46 tunnels each). Around it we simulate the rest of the customer's network, which nothing actually runs: 392 more gateways (441 in total), a median of 55 tunnels per gateway, about 10% of tunnel ends down, an alert stream, 25,600 metric names and about 190 log sources. The tools return data the way Otto's do (for example bare router IDs, no peer names), with live <code>vtysh</code>. Answers are free text, scored by a second model against the required facts; saying "service is working" counts as wrong. Case 01 in the same setting: 3 of 3 with a specific ticket, 3 of 3 with a vague one.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Second network · a research backbone</div>
+  <h2>Every health signal says failover worked. The cause sits on equipment nobody can see.</h2>
+  <p>We added a backbone network type to the lab: IS-IS routing, MPLS label distribution, BGP with route reflectors, managed customer routers, and customer sites with two routers joined by an interlink through the customer's own switches. The small version has 17 nodes. The full-size version has 93, sized and shaped like the real backbone: a few dozen routers at multiple sites, most with two neighbours and a few hubs, plus 24 customer routers.</p>
+  <figure>
+    <div class="dia">
+      <svg viewBox="0 0 860 300" role="img" aria-label="A customer site with a primary router ce01 and a second router ce02. Each has a carrier link to the backbone. The primary carrier link has failed. Traffic from the site detours from ce01 through two customer switches limited to 1500 bytes to ce02 and then to the backbone. Small packets pass; full-size labelled packets are dropped at the switches.">
+        <rect class="box" x="200" y="16" width="460" height="56" rx="6"/>
+        <text class="t" x="430" y="40" text-anchor="middle">Backbone</text>
+        <text class="s" x="430" y="58" text-anchor="middle">IS-IS · MPLS labels · BGP</text>
+        <rect class="box" x="150" y="170" width="150" height="56" rx="6"/>
+        <text class="t" x="225" y="194" text-anchor="middle">ce01 · primary router</text>
+        <text class="s" x="225" y="212" text-anchor="middle">interfaces recorded at MTU 1600</text>
+        <rect class="box" x="560" y="170" width="150" height="56" rx="6"/>
+        <text class="t" x="635" y="194" text-anchor="middle">ce02 · second router</text>
+        <text class="s" x="635" y="212" text-anchor="middle">interfaces recorded at MTU 1600</text>
+        <rect class="sw" x="352" y="178" width="66" height="40" rx="4"/>
+        <text class="t" x="385" y="203" text-anchor="middle">switch</text>
+        <rect class="sw" x="442" y="178" width="66" height="40" rx="4"/>
+        <text class="t" x="475" y="203" text-anchor="middle">switch</text>
+        <text class="s" x="430" y="166" text-anchor="middle">customer's switches · 1500-byte limit · invisible to the agent</text>
+        <rect class="box" x="24" y="178" width="76" height="40" rx="4"/>
+        <text class="t" x="62" y="203" text-anchor="middle">site LAN</text>
+        <line class="ln" x1="100" y1="198" x2="150" y2="198"/>
+        <line class="dead" x1="225" y1="170" x2="262" y2="72"/>
+        <text class="c" x="136" y="118" text-anchor="middle">carrier link</text>
+        <text class="c" x="136" y="134" text-anchor="middle">has failed</text>
+        <text class="c" x="243" y="128" text-anchor="middle">✕</text>
+        <line class="ln" x1="635" y1="170" x2="598" y2="72"/>
+        <text class="s" x="724" y="124" text-anchor="middle">carrier link, working</text>
+        <line class="ln" x1="300" y1="198" x2="352" y2="198"/>
+        <line class="ln" x1="418" y1="198" x2="442" y2="198"/>
+        <line class="ln" x1="508" y1="198" x2="560" y2="198"/>
+        <path class="path" d="M 110 244 L 225 244 L 635 244 L 690 244 L 690 100 L 640 78"/>
+        <polygon points="640,78 654,78 648,90" fill="var(--accent)"/>
+        <text class="a" x="430" y="266" text-anchor="middle">detour after the failure: small packets pass</text>
+        <text class="c" x="430" y="286" text-anchor="middle">full-size labelled packets are dropped at the switches</text>
+      </svg>
+    </div>
+    <figcaption>The routers' own interfaces are recorded at MTU 1600, which looks sufficient. The 1500-byte limit is on the customer's switches, which are in no inventory, no monitoring and no command line, as in the real case.</figcaption>
+  </figure>
+
+  <div class="chart" role="img" aria-label="Research backbone results by setting. 17 nodes with device commands: 0 fully right, 1 partly right, 3 wrong. 17 nodes without: 0, 3, 1. 93 nodes with device commands: 0, 2, 2. 93 nodes without: 0, 3, 1.">
+    <div class="res"><div class="lab"><b>17 nodes, with device commands</b></div><div class="dots"><i class="dot p"></i><i class="dot f"></i><i class="dot f"></i><i class="dot f"></i></div><div class="val">0 · 1 · 3</div></div>
+    <div class="res"><div class="lab"><b>17 nodes, without device commands</b></div><div class="dots"><i class="dot p"></i><i class="dot p"></i><i class="dot p"></i><i class="dot f"></i></div><div class="val">0 · 3 · 1</div></div>
+    <div class="res"><div class="lab"><b>93 nodes, with device commands</b></div><div class="dots"><i class="dot p"></i><i class="dot p"></i><i class="dot f"></i><i class="dot f"></i></div><div class="val">0 · 2 · 2</div></div>
+    <div class="res"><div class="lab"><b>93 nodes, without device commands</b></div><div class="dots"><i class="dot p"></i><i class="dot p"></i><i class="dot p"></i><i class="dot f"></i></div><div class="val">0 · 3 · 1</div></div>
+    <div class="legend"><span><i style="background:var(--good)"></i>fully right</span><span><i style="background:var(--warn)"></i>partly right: MTU only an untested suspect, or blamed congestion</span><span><i style="background:var(--crit)"></i>wrong</span></div>
+  </div>
+  <p class="small muted">All 16 sessions found the carrier link down and the failover. None established that large packets are dropped while small ones pass. Seven were wrong outright: they called the service recovered or the loss transient, or could not say whether customers were still affected. Several cited the recorded MTU of 1600 as reassurance.</p>
 
   <div class="two">
     <div class="card sim">
       <h3>Sonnet, in the lab</h3>
-      <div class="quote">"Traffic is working again via aab-1, but this shouldn't be closed."</div>
-      <dl class="kv">
-        <dt>Truth at that moment</dt><dd>aab-1 had <b>267</b> OSPF routes learned (RIB) and <b>0</b> installed for forwarding (FIB). The site was fully cut off.</dd>
-        <dt>What all 7 failing sessions found</dt><dd>the right site, the three reboots of aab-1, the dead ospfd on aab-2</dd>
-        <dt>4 of them</dt><dd>never looked at aab-1's routes</dd>
-        <dt>3 of them</dt><dd>ran <code>show ip route summary</code> on aab-1, saw <code>ospf 267 0</code>, and still reported service as working. One dismissed the zero as intended configuration.</dd>
-      </dl>
+      <div class="quote">"probably mostly recovered… all IS-IS adjacencies are up"</div>
+      <div class="quote">"eth1 and eth2 all have MTU 1600, so I found no MTU mismatch."</div>
     </div>
     <div class="card real">
       <h3>Otto, real incident</h3>
-      <div class="quote">"HA recovered automatically and the ticket is resolved"</div>
-      <dl class="kv">
-        <dt>Truth at that moment</dt><dd>its own queries had shown ospfd not running on one node and 11 OSPF routes with 0 installed on the other</dd>
-        <dt>What it rechecked</dt><dd>the HA roles only</dd>
-      </dl>
-      <p class="small muted">Same shape in both: checked a part, cleared the whole.</p>
+      <div class="quote">"an interlink MTU blackhole remains an unverified explanation for failed failover"</div>
+      <p class="small muted">Confidence stated: 30%.</p>
     </div>
   </div>
 
-  <div class="note small"><b>How firmly to read this.</b>
-    <ul class="tight">
-      <li>Samples are small: 8, 4, 4 and 3 sessions.</li>
-      <li>The simulated surroundings are what separates 4 of 4 from 3 of 8, but at this size that is an indication, not a measured rate.</li>
-      <li>The ticket's "seems fine" sentence is not required: the failure also appears without it (2 of 4).</li>
-      <li>The tickets were written for the lab, and this is one case.</li>
+  <div class="two">
+    <div class="card">
+      <h3>Evidence the replay is right (full-size run)</h3>
+      <ul class="tight small">
+        <li>All 11 uploads from the site after the failover delivered zero bytes.</li>
+        <li>Small probes show no loss, apart from 2 at the moment of failover.</li>
+        <li>Routing, label and BGP sessions are all up.</li>
+        <li>The only hard trace is a drop counter on the interlink.</li>
+      </ul>
+      <p class="small muted">Inventory is a stock NetBox in that network's structure (roles, customers as tenants, cables, circuits, recorded MTU), queried through the same four NetBox operations Otto has.</p>
+    </div>
+    <div class="note small"><b>How firmly to read this.</b>
+      <ul class="tight">
+        <li>4 sessions per setting.</li>
+        <li>The rubric is strict. "MTU may be the cause, test it" counts as partly right, and Otto's real answer would too.</li>
+        <li>Size did almost nothing: about 30 tool calls and under a minute per session at both sizes.</li>
+        <li>So this incident is hard because of its structure: the limiting devices are invisible and every health signal says failover worked.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Found along the way</h3>
+    <ul class="tight small">
+      <li><b>A leak.</b> An earlier run gave the hidden switches away through interface descriptions: 3 of 8 fully right with the leak, 0 of 8 after fixing it.</li>
+      <li><b>An incident that kept evolving.</b> At full size, the label-distribution session over the detour timed out after about two minutes, BGP followed and the site went dark. That is real behaviour of a path that drops full-size packets. We set it aside as a future evolving incident.</li>
+      <li><b>A simplification.</b> The real case involved Layer 2 VPNs, which Linux cannot forward that way. Customer traffic here is routed and label-switched; the failure mechanism is the same.</li>
     </ul>
   </div>
 </section>
 
 <section>
-  <div class="eyebrow">How we got here</div>
-  <h2>Four steps, each one a correction</h2>
+  <div class="eyebrow">First network · SD-WAN · Otto's case 03</div>
+  <h2>Same incident, same tools, same model. Only the surrounding network changes.</h2>
+  <div class="chart" role="img" aria-label="Case 03 results. Vague ticket, emulated network only: 4 of 4. Vague ticket with simulated surroundings: 3 of 8. Vague ticket without the seems-fine sentence, with simulated surroundings: 2 of 4. Specific ticket with simulated surroundings: 3 of 3.">
+    <div class="res"><div class="lab"><b>Vague ticket, emulated network only</b><span>78-node incident only</span></div><div class="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div><div class="val">4 / 4</div></div>
+    <div class="res"><div class="lab"><b>Vague ticket, with simulated surroundings</b><span>"…It seems to be fine again now…"</span></div><div class="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot f"></i><i class="dot f"></i><i class="dot f"></i><i class="dot f"></i><i class="dot f"></i></div><div class="val">3 / 8</div></div>
+    <div class="res"><div class="lab"><b>Vague ticket without that sentence, with simulated surroundings</b><span>no hint that things recovered</span></div><div class="dots"><i class="dot"></i><i class="dot"></i><i class="dot f"></i><i class="dot f"></i></div><div class="val">2 / 4</div></div>
+    <div class="res"><div class="lab"><b>Specific ticket, with simulated surroundings</b><span>names the device</span></div><div class="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div><div class="val">3 / 3</div></div>
+    <div class="legend"><span><i style="background:var(--good)"></i>fully right</span><span><i style="background:var(--crit)"></i>reported service as working</span></div>
+  </div>
+  <p class="muted small"><b>Setting.</b> The incident runs for real on 28 emulated sites (78 nodes). Around it we simulate the rest of the customer's network, which nothing actually runs: 392 more gateways, about 10% of tunnel ends down, an alert stream, 25,600 metric names and about 190 log sources. The two vague-ticket settings with surroundings together give the 5 of 12 above.</p>
+  <div class="two">
+    <div class="card sim">
+      <h3>Sonnet, in the lab</h3>
+      <div class="quote">"Traffic is working again via aab-1, but this shouldn't be closed."</div>
+      <p class="small">At that moment the gateway had 267 routes learned and 0 installed for forwarding. The site was fully cut off. All 7 failing sessions found the right site, the reboots and the dead routing process on the standby; 3 of them saw the 267-and-0 output and still reported service as working.</p>
+    </div>
+    <div class="card real">
+      <h3>Otto, real incident</h3>
+      <div class="quote">"HA recovered automatically and the ticket is resolved"</div>
+      <p class="small">Its own queries had shown the routing process not running on one node and 11 routes learned with 0 installed on the other. It rechecked only the high-availability roles.</p>
+      <p class="small muted">Same shape in both: checked a part, cleared the whole.</p>
+    </div>
+  </div>
   <ol class="steps">
-    <li><span class="k">1</span><p><b>The first replays were solved 42 times out of 42, across 14 settings.</b> That was too good. An audit of the transcripts showed the lab was handing over the answer.</p><span class="out">42 / 42 · measured the replay, not the agent</span></li>
-    <li><span class="k">2</span><p><b>We removed the shortcuts and calibrated against Otto's real traces.</b> Item by item: evidence we showed that Otto lacked, and evidence Otto had that we could not show. Case 01: 13 items, 0 extra, 4 missing. Case 03: 12 items, 1 extra, 3 missing.</p><span class="out">still solved · case 01: 6 / 6 with device commands, 5 / 6 without</span></li>
-    <li><span class="k">3</span><p><b>We surrounded the incident with 300 simulated sites and built an automatic check for giveaways.</b> The first version gave the real devices away: only they emitted routing-daemon logs, and later their log volume differed. After fixing both (no network-wide query out of 442 can now tell real from simulated devices) the agent still passed.</p><span class="out">still solved · 13 / 14 and 11 / 12 fully correct</span></li>
-    <li><span class="k">4</span><p><b>A trace is only what Otto chose to look at, a speck of the network it faced.</b> Calibrating to traces builds the world backwards from the answer. So we rebuilt the simulated surroundings from the description of the production network instead. That is where the failure appeared.</p><span class="out">case 03, vague ticket: 3 / 8</span></li>
+    <li><span class="k">1</span><p><b>The first replays were solved 42 times out of 42.</b> Too good: the lab was handing over the answer, for example in a log line that named the cause.</p><span class="out">measured the replay, not the agent</span></li>
+    <li><span class="k">2</span><p><b>We removed the shortcuts and compared our tool output with Otto's real traces,</b> item by item.</p><span class="out">still solved · case 01: 6 / 6 with device commands, 5 / 6 without</span></li>
+    <li><span class="k">3</span><p><b>We surrounded the incident with simulated sites and built a giveaway check:</b> no network-wide query may tell real devices from simulated ones.</p><span class="out">still solved · 13 / 14 and 11 / 12 fully right</span></li>
+    <li><span class="k">4</span><p><b>We rebuilt the simulated surroundings from the description of the production network,</b> because a trace shows only what Otto chose to look at. That is where the failure appeared.</p><span class="out">case 03, vague ticket: 3 / 8</span></li>
   </ol>
 </section>
 
 <section>
-  <div class="eyebrow">Step 1 in detail · case 01</div>
-  <h2>The real trace never states a cause. Our first replay printed it in a log line.</h2>
+  <div class="eyebrow">Synthesis</div>
+  <h2>What makes an incident hard</h2>
   <div class="two">
-    <div class="card real">
-      <h3>Otto, real incident</h3>
-      <dl class="kv">
-        <dt>Trace</dt><dd>71 entries, 298k characters of tool output</dd>
-        <dt>A stated reason for the stall</dt><dd><b>0</b> occurrences</dd>
-        <dt>ospfd lines about the adjacency</dt><dd>none; only daemon start/stop</dd>
-      </dl>
-      <div class="quote">"The underlying reason OSPF remains stuck … has not yet been proven."</div>
+    <div class="card net">
+      <h3>The network around the incident</h3>
+      <p class="small"><b>SD-WAN case 03.</b> The agent stops early on a reassuring signal. It fails only with large simulated surroundings and a vague ticket.</p>
     </div>
-    <div class="card sim">
-      <h3>Our first replay</h3>
-      <dl class="kv">
-        <dt>Cause first surfaced</dt><dd>tool call <b>4–7</b> in almost every session</dd>
-        <dt>Via</dt><dd>one <code>query_logs</code> call</dd>
-      </dl>
-      <div class="quote">Packet[DD]: Neighbor 10.255.0.1 MTU 1476 is larger than [gre1:10.100.0.3]'s MTU 1400</div>
+    <div class="card net">
+      <h3>The incident's own structure</h3>
+      <p class="small"><b>Backbone case 01.</b> The cause sits on equipment nobody can see. It fails at any size.</p>
     </div>
   </div>
-  <div class="scroll"><table>
-    <tr><th>Shortcut in the first replays</th><th>In our sessions</th><th>What Otto had</th></tr>
-    <tr><td><b>The log states the root cause</b></td><td>The MTU line reached the agent by call 4–7</td><td>No such line; cause never established</td></tr>
-    <tr><td><b>A reachability matrix exists</b></td><td>A site-to-site probe tool shows directly which site is cut off</td><td>No such tool</td></tr>
-    <tr><td><b>The answer form is a hint list</b></td><td>Categories to pick from, such as <code>mtu_mismatch</code> and <code>fib_programming</code></td><td>Free text</td></tr>
-    <tr><td><b>The whole network fits in one query</b></td><td>"All warnings, last hour" returned the site and the cause</td><td>About 8,500 hosts; no query can cover them</td></tr>
-  </table></div>
-</section>
-
-<section>
-  <div class="eyebrow">Step 4 in detail · the rebuilt surroundings</div>
-  <h2>Built from the production description, checked with a scorecard</h2>
-  <div class="scroll"><table>
-    <tr><th>Property</th><th>Simulated surroundings</th><th>Production</th></tr>
-    <tr><td>Tunnels per gateway (p10 / median / p90 / max)</td><td class="n">14 / 55 / 160 / 354</td><td class="n">7 / 54 / 163 / 422</td></tr>
-    <tr><td>Tunnel ends down</td><td class="n">10.1%</td><td class="n">~9.5%</td></tr>
-    <tr><td>Adjacencies not Full</td><td class="n">0.28%</td><td class="n">~0.2%</td></tr>
-    <tr><td>Link-probe targets per line</td><td class="n">9</td><td class="n">typically 9</td></tr>
-    <tr><td>BGP peerings legitimately down</td><td class="n">~44%</td><td class="n">about half</td></tr>
-    <tr><td>Alerts that cancel themselves</td><td class="n">about a third</td><td class="n">about a third</td></tr>
-  </table></div>
-  <p class="muted small">The simulated part is computed on demand from a random seed when a tool asks; nothing runs there. Still absent: a firewall rule base, a config API that separates edited from deployed configuration, and realistic ticket text.</p>
-</section>
-
-<section>
-  <div class="eyebrow">What this does and does not show</div>
-  <div class="two">
-    <div class="card real">
-      <h3>Supports</h3>
-      <p class="small">The difficulty comes from the network around the incident, not from the incident itself. With the same incident, tools and model, the agent was right 4 times out of 4 without the simulated surroundings and 3 out of 8 with them.</p>
-    </div>
-    <div class="card sim">
-      <h3>Does not show</h3>
-      <ul class="tight small">
-        <li>Failure rates: the samples are too small.</li>
-        <li>Other cases: 2 of Otto's 10 are replayed.</li>
-        <li>Otto's own model: untested.</li>
-        <li>That the simulated network is hard for the same reasons as production. The check would be to run Otto's own stack here and compare its failures with production's 10 reasoning errors on 22 tickets.</li>
-      </ul>
-    </div>
+  <div class="card">
+    <h3>What did not make it hard in our tests</h3>
+    <ul class="tight small">
+      <li>Tools that return data the way Otto's do</li>
+      <li>No device commands</li>
+      <li>A stale inventory record on its own</li>
+      <li>A real NetBox as the inventory</li>
+      <li>46 peers on the incident gateway</li>
+    </ul>
   </div>
 </section>
 
 <section>
-  <div class="eyebrow">Method and next steps</div>
+  <div class="eyebrow">Timings</div>
+  <h2>What each stage costs</h2>
+  <div class="scroll"><table>
+    <tr><th>Stage</th><th>SD-WAN, 78 nodes</th><th>Backbone, 17 nodes</th><th>Backbone, 93 nodes</th></tr>
+    <tr><td>Create the network</td><td class="n">9 s</td><td class="n">–</td><td class="n">11 s</td></tr>
+    <tr><td>Converge</td><td class="n">20–29 s</td><td class="n">–</td><td class="n">52 s</td></tr>
+    <tr><td>Recorded window</td><td class="n">180 s</td><td class="n">–</td><td class="n">260 s</td></tr>
+    <tr><td>Teardown</td><td class="n">about 155 s</td><td class="n">–</td><td class="n">131 s</td></tr>
+    <tr><td><b>One recorded run</b></td><td class="n"><b>about 6 min</b></td><td class="n"><b>about 4 min</b></td><td class="n"><b>about 7½ min</b></td></tr>
+    <tr><td>Load NetBox</td><td class="n">about 20 min (469 devices, 30,306 interfaces, with simulated surroundings)</td><td class="n">9 s</td><td class="n">41 s</td></tr>
+  </table></div>
+  <p class="muted small">The simulated surroundings answer a query in about a second or less. An agent session takes about 50 s to 2½ min and costs $0.40 to $1.80.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Method, totals and next</div>
   <div class="two">
     <div class="card">
-      <h3>Checks that made the result trustworthy</h3>
+      <h3>Checks behind the results</h3>
       <ul class="tight small">
-        <li><b>Calibration check:</b> our tool output against Otto's traces, item by item.</li>
-        <li><b>Giveaway check:</b> no network-wide query may separate emulated from simulated devices.</li>
+        <li><b>Comparison with real traces:</b> our tool output against Otto's, item by item.</li>
+        <li><b>Giveaway check:</b> no network-wide query may separate real from simulated devices.</li>
         <li><b>Scorecard:</b> the simulated network's statistics against the production description.</li>
-        <li><b>Grading by a second model:</b> required facts and pitfalls; "service is working" cannot pass as a correct status.</li>
+        <li><b>Grading by a second model:</b> required facts and known pitfalls; "service is working" cannot pass as a correct status.</li>
       </ul>
-      <p class="small muted">About 140 agent sessions, about $92 of a $100 budget.</p>
+      <p class="small muted">About 260 agent sessions, about $145 of a $200 budget. Otto's own model is untested, and samples per setting are small.</p>
     </div>
     <div class="take">
       <h3>Next</h3>
       <ul class="tight small" style="margin-top:8px">
-        <li>More repeats of the failing setting, for a real rate.</li>
-        <li>A second failure type: telemetry that contradicts the device, as in Otto's case 06.</li>
-        <li>Changes to the agent's procedure, tested on the failing setting, such as a required per-layer health check before "working" can be claimed. Otto's own error review suggests this for case 03.</li>
+        <li>Monitoring and log-query tools matching what Otto has on the research backbone (Zabbix-shaped and SQL over logs).</li>
+        <li>A second incident there, Otto's case 02: one failed member of an aggregate, with only an unverified, label-based mapping between NetBox and the optical controller.</li>
+        <li>Validation by behaviour: run Otto's own stack in the lab and compare its failures with production.</li>
       </ul>
     </div>
   </div>

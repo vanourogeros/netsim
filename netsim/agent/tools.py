@@ -81,6 +81,8 @@ class Run:
          no_probes  no site-to-site reachability probes (production has none)
          freeform   the diagnosis is free text (no category list to pick from)
          prod    = otto + no_probes + freeform
+         belnet  the research backbone's tool surface: NetBox (four operations), Zabbix-shaped
+                 monitoring, a SQL log store on ClickHouse, and device commands; nothing else
          netbox  inventory comes from a real NetBox (netbox_get) instead of the built-in
                  inventory tools; it holds the recorded state, which faults never update
     """
@@ -657,6 +659,48 @@ class Run:
             return _slim(self._nb().get("/api/core/object-changes/", **params))
         except RuntimeError as e:
             raise ToolError(str(e)[:400])
+
+    # ---- Zabbix-shaped monitoring and SQL log store (research backbone tool surface)
+    def _zbx(self):
+        if "zabbix" not in self._cache:
+            from .zabbix import Zabbix
+            nodes = self.topo["nodes"]
+            self._cache["zabbix"] = Zabbix(self, lambda dev, ifn: nodes[nodes[dev]["interfaces"][ifn]["peer"]]["role"]
+                                           in HIDDEN_ROLES)
+        return self._cache["zabbix"]
+
+    def zabbix(self, op, args):
+        a = dict(args or {})
+        a.update(a.pop("extra_params", None) or {})
+        for k in ("output", "raw_json", "sortfield", "selectHosts", "selectItems", "selectTags"):
+            a.pop(k, None)
+        fn = getattr(self._zbx(), op, None)
+        if fn is None:
+            raise ToolError(f"unknown Zabbix operation {op!r}")
+        return fn(**a)
+
+    def _ch(self):
+        if "ch" not in self._cache:
+            from . import logsql
+            nodes = self.topo["nodes"]
+            self._cache["ch"] = logsql.load(self.dir, self.now, lambda d: d in nodes and nodes[d]["role"] in ROUTER_ROLES)
+        return self._cache["ch"]
+
+    def sql_execute(self, command):
+        from . import logsql
+        res = logsql.execute(self._ch(), command)
+        if "error" in res:
+            raise ToolError(res["error"])
+        return res
+
+    def sql_show_all_tables(self):
+        self._ch()
+        return {"default": ["la_event_types", "la_logs", "la_logs_hourly"]}
+
+    def sql_show_table_infos(self, tables=None):
+        from . import logsql
+        self._ch()
+        return {t: logsql.TABLE_INFO[t] for t in (tables or logsql.TABLE_INFO) if t in logsql.TABLE_INFO}
 
     def list_vtysh_commands(self):
         return {"commands": V.commands(self.topo),
