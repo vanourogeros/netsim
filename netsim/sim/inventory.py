@@ -119,7 +119,7 @@ def build(topo, seed):
             iface(name, f"port{p}", "1000base-t", None)
     # exchange equipment
     for i in range(TARGET["ix"]):
-        s = sites[i % 4]
+        s = sites[i % min(4, len(sites))]
         name = f"ix{i + 1:02d}.{s}"
         dev(name, "IX", s, "MX480")
         for p in range(1, rng.choice((46, 62, 62, 76, 85))):

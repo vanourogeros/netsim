@@ -299,7 +299,7 @@
   "faults": [
     {
       "type": "link_down",
-      "target": "bb14:eth3",
+      "target": "bb14:eth9",
       "at_s": 40,
       "duration_s": null
     }
@@ -309,8 +309,8 @@
     "what": "the carrier link of the primary customer router fails; routing fails over to the interlink towards the second customer router, which runs through customer switches with a 1500-byte limit; small packets and all control protocols pass, full-size MPLS-labelled packets are dropped, so uploads from the site stall while monitoring looks recovered"
   },
   "ticket": {
-    "at_s": 220,
-    "analysis_at_s": 230,
+    "at_s": 150,
+    "analysis_at_s": 160,
     "subject": "Carrier link down and incomplete failover",
     "text": "Monitoring reported a carrier-facing link outage on customer router ce01.custa. The customer reports that since then some traffic between their two sites passes but much does not, although their firewalls look healthy and both lines were believed to take different routes. Please check for a line or routing disturbance."
   },

@@ -44,7 +44,7 @@ def build(sc):
     b = Builder(sc)
     bb = sc["backbone"]
     n = bb["routers"]
-    rng = random.Random(f"backbone-{sc.get('name')}")
+    rng = random.Random(f"backbone-{bb.get('seed', 1)}")   # not the scenario name: variants keep the same wiring
     names = [f"bb{i:02d}" for i in range(1, n + 1)]
     sizes = bb.get("site_sizes") or [2] * ((n + 1) // 2)
     site_of = [f"pop{k + 1:02d}" for k, sz in enumerate(sizes) for _ in range(sz)][:n]

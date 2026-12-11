@@ -92,7 +92,7 @@
       "faults": [
         {
           "type": "link_down",
-          "target": "bb03:eth4",
+          "target": "bb03:eth3",
           "at_s": 15
         }
       ],
@@ -129,7 +129,7 @@
       "faults": [
         {
           "type": "if_mtu",
-          "target": "bb06:eth3",
+          "target": "bb06:eth4",
           "at_s": 15,
           "params": {
             "mtu": 1400
