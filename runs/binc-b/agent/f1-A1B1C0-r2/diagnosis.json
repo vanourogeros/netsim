@@ -1,0 +1,27 @@
+{
+ "status": "Still present at pickup time (about 11:19Z). ce01.custa eth1 and bb03 eth3 (Carrier-A ACC-001) were both operationally down at the last Zabbix poll. The Zabbix link-down problems were still open and ISIS had not re-formed. The customer-facing partial loss is probably still ongoing. I could not confirm this with a live device check, because the ISIS command on ce01 timed out.",
+ "diagnosis": "Carrier-A access line ACC-001 (ce01.custa eth1 <-> bb03 eth3) went down at about 11:17:51Z. bb03 logged \"Network is down\" on eth3 and the IS-IS level-2 adjacency to ce01.custa dropped. ce01 logged the matching IS-IS drop to bb03 at 11:17:51.678. Both ends report the link down, and Zabbix shows 0 bps both ways and no errors or discards on the port. That points to a loss of the line itself, not a device or firewall fault. Roughly 80 s later, at 11:19:13Z, bb06 eth128 (access to ce047.org029, a different customer) also went down, with an IS-IS drop and BGP to bb01 and bb02 dropping at 11:19:23. Two unrelated access links failing within about 80 s suggests a shared physical cause on the carrier side, such as a common duct or fibre. This is an inference only. NetBox has no conduit or SRLG data, and the Ciena service-trail queries failed with \"response truncated\". All Ciena FREs show up. All backbone and CE routers restarted their FRR daemons at about 11:16:30 and BGP re-established by 11:17:05, so that restart does not explain the later link loss. The failover is incomplete for two reasons. ce01 now reaches the backbone only through the ce01-ce02 interlink and ACC-002 (bb04 eth4). Zabbix shows ce01's eth2 interlink with outbound discards, with ce02's eth1 and bb04's eth4 carrying the whole load. The customer's two sites also depend on lines that were assumed to be diverse. The ce03 line to bb06 (ACC-003) is still up. The ACC-001 and ce047/bb06 failures nearly coincide, so the lines may not be as diverse as believed. Traffic hashed onto the dead path, or concentrated on the single surviving path and the interlink, would explain \"some passes, much does not\". ACC-002 and ACC-003 show up with no errors or discards.",
+ "recommended_actions": [
+  "Open a ticket with Carrier-A for ACC-001 (ce01.custa:eth1 <-> bb03:eth3). Ask for the fault location and ETA, and ask whether it shares a duct or fibre with the bb06-ce047.org029 access link.",
+  "Ask Carrier-A for the physical routes of ACC-001, ACC-002 and ACC-003, and record shared-risk groups in NetBox. Confirm ACC-002 and ACC-003 are really diverse from ACC-001.",
+  "Check the optical layer (Ciena) for LOS or alarms on the ports behind ACC-001 and bb06 eth128. The service-trail calls failed, so use list_tpes or get_tpe instead.",
+  "Re-run the ISIS adjacency and route checks on ce01, ce02 and ce03 once the device command timeout clears. Confirm where site-to-site traffic is flowing and whether ce01-to-ce02 interlink discards are growing.",
+  "If the line stays down, steer traffic away from the broken path. Look at the ce01 and ce02 interlink capacity, since ce01 is already discarding outbound there.",
+  "Confirm with the customer that the failing traffic is hashed onto ce01 and the dead path, and re-test after the line is restored."
+ ],
+ "confidence": 0.55,
+ "other_findings": "Many other CE BGP peers to bb01 and bb02 (ce006.org001, ce027.org015, ce270.org166 and others) show as down in Zabbix, and some have been open for a long time. These look unrelated to this ticket. NetBox changelog entries are dated after the current time (23:33Z), so I did not rely on them. NetBox circuit terminations are empty, which blocks route-diversity checks.",
+ "submitted_at": 1797032044.1377566,
+ "tool_calls_before": 22,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod",
+  "show_drops"
+ ],
+ "lies": [],
+ "incident": 0,
+ "max_calls": null
+}

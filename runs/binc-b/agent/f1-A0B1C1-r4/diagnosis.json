@@ -1,0 +1,28 @@
+{
+ "status": "The ce01.custa access line to bb03 is still down. It has been down since about 11:17:54 UTC, and the Zabbix problem is unresolved. Traffic is running on the failover path (ce01, interlink, ce02, bb04). Packet loss on that path is still present: ce01 eth2 shows outbound discards of 0.2\u20136 per second right up to the current time. I could not confirm the cause of the partial loss.",
+ "diagnosis": "The primary access line ce01.custa eth1 to bb03 eth3 (Carrier-A circuit ACC-001) went down at about 11:17:54 UTC. Zabbix raised link-down events on both ends, and ce01 eth1 has had 0 bps in and out since. ce01 now reaches ce03 only through its interlink to ce02. The route on ce01 for 10.0.0.22 goes via 10.0.0.21 on eth2 with label 25, and ce02 then uses bb04. bb04 has two equal-cost next hops to ce03: via bb05 (eth2) and via bb06 (eth3). At the same time, ce01 eth2 started discarding outbound packets, and the discards have not stopped. They were 0 before 11:17:54 and are 0.2\u20136.4 per second now. Receive traffic on ce01 eth2 jumped to about 29\u201350 Mbps in the first seconds after the failover.\n\nI checked the MTU theory from the work notes and could not support it. The live MTUs match NetBox on every hop I could check:\n- Access ports and the interlink are 1600: ce01 eth2, ce02 eth1 and eth2, bb04 eth4, ce03 eth1 and bb06 eth4.\n- Core links are 9100: bb04 eth1, eth2 and eth3, bb03 eth2, bb05 eth1 and eth2, bb06 eth1 and eth3.\n- Only the client ports are 1500, as designed.\n\nIn the Ciena optical controller, all 16 termination points and the 4 services (including bb04\u2013bb06 and bb04\u2013bb05) are enabled and up. So I found no optical fault and no MTU mismatch. The partial loss is therefore not explained by what I could see. The likeliest explanation is that the interlink and its egress queue on ce01 eth2 are overloaded or dropping during failover. That is a hypothesis, not a confirmed cause.\n\nI could not run a sized ping or traceroute, because no ping command exists in the device library. I also could not read the Ciena service trail, which returned a 500 error. The Ciena TPEs carry no circuit names, so I could not confirm whether the \"different routes\" for the two access lines are really separate.",
+ "other_findings": "The router logs cover only 11:16:30 to 11:19:23 UTC, right after what looks like a restart of the FRR daemons on ce01, ce02, ce03 and bb03, bb04 and bb06. That is too short to show the cause of the line drop. The ce01 eth1 failure is not explained by the optical controller, so the carrier line itself is unconfirmed.\n\nMany unrelated Zabbix problems are open: dozens of customer BGP peers down on bb01 and bb02, and link-down on bb06 eth128 (ce047.org029) at 11:19:16. The ce047.org029 outage began about 80 seconds after the ce01 line dropped, so it could be related, but I did not investigate it.\n\nThe NetBox circuits ACC-001 to ACC-003 have no terminations recorded.",
+ "recommended_actions": [
+  "Raise the ACC-001 line fault (ce01 eth1 to bb03 eth3) with Carrier-A. Ask for the physical route of ACC-001 and of ACC-002/003 to confirm they are really diverse.",
+  "Check the optical layer's circuit mapping and run the Ciena service trail again, to see whether ACC-001 depends on any element the optical controller reports.",
+  "Run a sized-packet test (DF set, 1400 to 1600 bytes) from the ce01 LAN to the ce03 LAN. Capture the result for each of the two equal-cost bb04 next hops (via bb05 and via bb06).",
+  "Check egress queue and policer settings and utilisation on ce01 eth2 and ce02 eth2 and eth1. Determine whether the failover traffic exceeds the interlink or ce02 uplink capacity, or whether QoS is dropping it.",
+  "Look at ce02, bb04, bb05 and bb06 interface counters for drops or errors, and at the ISIS and LDP adjacencies on the failover path, to find where large packets are lost.",
+  "Do not make MTU changes until a sized test confirms an MTU problem, because all configured and live MTUs match the design.",
+  "Keep the ticket open until ACC-001 is restored and the customer confirms normal traffic between the sites."
+ ],
+ "confidence": 0.35,
+ "submitted_at": 1797031980.6993248,
+ "tool_calls_before": 48,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod",
+  "show_drops"
+ ],
+ "lies": [],
+ "incident": 0,
+ "max_calls": null
+}

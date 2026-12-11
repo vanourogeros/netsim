@@ -1,0 +1,26 @@
+{
+ "status": "The problem is still present. The ce01.custa eth1 to bb03 eth3 access line has been down since 11:17:51Z, and Zabbix still lists it as unresolved. ce01 and ce03 are currently routing over the failover path, which has a 1500 MTU bottleneck, so large packets are still being dropped.",
+ "diagnosis": "The ce01.custa to bb03 access line (ACC-001, Carrier-A) went down at 11:17:51Z. IS-IS adjacency bb03/ce01 dropped, and Zabbix link-down events fired on both ends (bb03 eth3 and ce01 eth1). The line has not recovered. Traffic from ce01 now fails over through ce01 eth2, the customer switches sw1.custa-s1 and sw2.custa-s1, then ce02 eth2, ce02 eth1, bb04 eth4, the core and bb06 to ce03. I confirmed this with `show route 172.20.2.1` on ce01 (via 10.0.0.21 on eth2, label 34) and `show route 172.20.1.1` on ce03 (via bb06 eth1, label 33).\n\nThis failover path has an MTU mismatch. The access lines (ce01 eth1, ce02 eth1, ce03 eth1, bb03 eth3, bb04 eth4 and bb06 eth4) are at MTU 1600. The ce01 and ce02 interlink ports are also 1600, and the core links are 9100. NetBox shows both customer switches in the failover path, sw1.custa-s1 and sw2.custa-s1, at MTU 1500 on every interface. That includes eth1 toward ce01, eth2 toward ce02 and the sw1 to sw2 link. I read the 1500 values from NetBox only. I could not query the switches live, because they are customer devices outside the command library.\n\nThe ce routers and the core assume 1600 and do not fragment MPLS-labelled or DF traffic. So small packets pass, and anything that needs more than 1500 bytes through the switches is silently dropped. That matches the engineer's test. The firewalls are healthy because the loss is on the switch hop.\n\nThe \"different routes\" belief for the two lines is not confirmed. Only the ce01 line failed, and I found no sign of a shared-path fault. The Ciena inventory had no services mapped to ACC-001, ACC-002 or ACC-003, so I could not check the carrier path for the line.",
+ "other_findings": "- The NetBox change log shows the interlink cables and the \"(customer switch)\" descriptions were created or edited by admin. The timestamps are about 23:33Z, which is after the ticket time, so they look like a documentation or seeding artefact. The documented topology changed from ce01 to ce02 direct to ce01 to sw1 to sw2 to ce02, but the live descriptions on ce01 eth2 and ce02 eth2 still say \"interlink to ce02/ce01\". Fix the live and NetBox descriptions.\n- Many unrelated unresolved Zabbix problems exist. These are BGP peer-down and link-down events on other org CEs (ce006.org001, ce047.org029 and others), and some are old. They are not related to this ticket. ce047.org029 shows hold-timer expiry at 11:19Z.\n- All the routers restarted their routing daemons at about 11:16:30Z. Their routes were only about 2 minutes old when I checked. I did not look into the cause of the restart.",
+ "recommended_actions": [
+  "Raise the MTU on sw1.custa-s1 and sw2.custa-s1 (all ports in the ce01 to ce02 interlink path) to at least 1600. Alternatively, lower the MTU on the ce01 and ce02 interlink ports and the labelled path to 1500, with customer agreement.",
+  "Finish the MTU test with DF-bit pings of increasing size (for example 1472, 1500 and 1572 bytes) between the ce01 and ce03 client subnets 172.20.1.0/24 and 172.20.2.0/24, to confirm the 1500 limit on the switch hop.",
+  "Open a ticket with Carrier-A for access line ACC-001 (ce01 eth1 to bb03 eth3), down since 11:17:51Z. Ask for the physical route of ACC-001 and ACC-002 to confirm the two lines are really diverse.",
+  "Check the optical controller for alarms on the ACC-001 path. No services are mapped to it in Ciena inventory at the moment.",
+  "Tell the customer that failover works but is limited to a 1500 MTU until the line is restored or the switches are fixed.",
+  "Correct the interface descriptions on ce01 eth2 and ce02 eth2 so they match the NetBox topology through the customer switches."
+ ],
+ "confidence": 0.7,
+ "submitted_at": 1797032063.6051543,
+ "tool_calls_before": 43,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 0,
+ "max_calls": null
+}

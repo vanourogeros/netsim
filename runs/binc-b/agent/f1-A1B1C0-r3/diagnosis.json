@@ -1,0 +1,26 @@
+{
+ "status": "Still present at ticket time. The ce01.custa eth1 to bb03 eth3 line (ACC-001) is still down, with no recovery event in Zabbix. The incomplete failover is not explained, so I can't say it is resolved.",
+ "diagnosis": "The carrier access line ACC-001 (Carrier-A, ce01.custa:eth1 to bb03:eth3) went down at about 11:17:51 UTC on 2026-12-11. The IS-IS adjacency between bb03 and ce01 dropped with \"Network is down\" on both ends. bb03 eth3 and ce01 eth1 both report oper-status 2 (down) in Zabbix. The other custa lines are up: ce02 eth1 to bb04 eth4 and ce03 eth1 to bb06 eth4. The ce01-ce02 interlink eth2 is up on both ends at MTU 1600.\n\nEvidence for the partial loss: ce01 eth2 (the interlink to ce02, which is the failover path) shows outbound discards of about 3 to 6 per second. Inbound discards are 0 on ce02, so the drops happen on the ce01 egress toward ce02. That fits \"some traffic passes, much does not\" while traffic is pushed onto the single remaining path.\n\nPossible shared route: the optical controller shows the Carrier-A core services bb04-bb05 (CORE-004) and bb06-bb04 (#251) both terminate on the same EAP7-6500-B and AAM7-6500-B shelves. bb02-bb03 and bb06-bb01 both use REB5-6500-B. The two access lines may therefore not be as route-diverse as believed. All optical TPEs and FREs report up, and the service trail calls failed (\"trail computation failed\"), so I could not confirm a shared-risk fibre or shelf.\n\nNot confirmed: why the remaining path drops traffic. The ce01 egress discards on eth2 may be congestion or queue drops on the interlink, but I did not verify that. I have no logs for the carrier-side cause of the ACC-001 outage.",
+ "recommended_actions": [
+  "Open or escalate a fault with Carrier-A for ACC-001 (ce01.custa:eth1 to bb03:eth3), down since about 11:17:51 UTC. Ask for the physical route and any shared fibre, duct or shelf with ACC-002 and ACC-003.",
+  "Verify route diversity of ACC-001, ACC-002 and ACC-003 with the carrier. Both CORE-004 and #251 sit on the EAP7/AAM7 shelves.",
+  "On ce01.custa eth2 and ce02.custa eth2, check the outbound discards, queue and QoS config, and the interlink load. Check the ISIS metrics and BGP best-path selection over the single remaining path.",
+  "Test with large (MTU-sized) packets end to end across ce01, ce02 and ce03 to rule out an MTU or path-specific drop. Check that site-to-site traffic can use ce03/bb06 as well as ce02/bb04.",
+  "Re-run the optical service trail query on the Ciena controller, which failed with a truncation error, to look for alarms on the EAP7, AAM7 and REB5 shelves."
+ ],
+ "other_findings": "1) bb06 eth128 to ce047.org029 went down at 11:19:13, about 80 seconds after the custa link. It affects another customer and is probably a separate or unrelated event, but it is worth checking whether it shares a route with ACC-001. 2) Many old BGP-peer-down problems on bb01 and bb02 for other CEs (ce006, ce087, ce134 and others) and some CE-to-bb BGP downs are still open in Zabbix. They are unrelated to this ticket. 3) All devices, including the custa CEs, restarted FRR at 11:16:30. That is probably the lab or monitoring baseline, but it could add noise. 4) NetBox changelog entries show customer switches sw1/sw2.custa-s1 at MTU 1500 in the ce01-ce02 interlink. The live interfaces show a direct link at MTU 1600, so NetBox and the live state disagree. The changelog entries are dated 23:33 UTC, later than the ticket time, so I did not treat them as evidence.",
+ "confidence": 0.3,
+ "submitted_at": 1797032106.2415152,
+ "tool_calls_before": 28,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod",
+  "show_drops"
+ ],
+ "lies": [],
+ "incident": 0,
+ "max_calls": null
+}

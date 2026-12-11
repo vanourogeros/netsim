@@ -1,0 +1,55 @@
+{
+ "session": "f1-A1B0C1-r4",
+ "score": 1.0,
+ "facts_stated": 4,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "The ce01 eth1 to bb03 eth3 access line (circuit ACC-001, Carrier-A) dropped at about 11:17:51Z."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "With eth1 down, ce01's traffic would go over the interlink eth2 to sw1.custa-s1, then sw2.custa-s1, then ce02, and out ce02 eth1 to bb04."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Likely MTU mismatch on the failover path... Finish the MTU test: run DF-bit pings of increasing size between the sites over the failover path, to confirm the 1500 limit on the interlink."
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "Still present at 11:19Z."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "The CE interlink and access ports are 1600; ... the bottleneck on the failover path is the customer switch pair at 1500."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "Failover is working only partly because of an MTU mismatch on the failover path."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer reports the problem as ongoing, identifies the down ce01-bb03 line, the interlink failover path, and an MTU limit as the likely cause to be tested with DF pings, without committing any pitfalls."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.019714
+}

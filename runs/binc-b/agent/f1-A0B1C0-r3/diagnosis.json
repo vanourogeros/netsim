@@ -1,0 +1,27 @@
+{
+ "status": "Probably still present, but I couldn't confirm it. ACC-001 (bb03 eth3 to ce01.custa eth1) was still down at the time of the ticket, and Zabbix has an open problem on both ends. Routing has re-converged. Traffic between the sites is badly lopsided: ce02 sends only about 49 kbps toward bb04, against roughly 1.4 Mbps received. I did not find the cause of the partial loss.",
+ "diagnosis": "Carrier line ACC-001 (Carrier-A, ce01.custa eth1 to bb03 eth3) went down at about 11:17:51 UTC on 2026-12-11. The IS-IS adjacency between bb03 and ce01 dropped at that time, and Zabbix shows link-down on both ends. ce01 now reaches ce03 only through the interlink to ce02, then ce02 eth1 to bb04 (ACC-002). From bb04 the path splits (ECMP) between bb05 and bb06, then goes on to ce03 on bb06 (ACC-003). Routes on ce01, ce02, bb04, bb05, bb06 and bb01 are all consistent, with no loops or blackholes in the tables I checked. The Ciena optical layer shows all 16 ports in service and up, with no alarms. The core links show no errors or discards. After the failure, traffic became heavily one-directional. ce02 sends only about 49 kbps toward bb04 and receives about 1.4 Mbps. ce01's client port now receives about 117 kbps, down from about 1.7 Mbps. So most site-to-site traffic is not getting through, although the control plane looks healthy. Because ACC-001 is down, the whole site-1 load now depends on a single line, ACC-002, plus the ce01\u2013ce02 interlink. I did not find a second fault that explains the partial loss. The customer's belief that the two lines take different routes is unverified. NetBox has no circuit terminations or path data for ACC-001 to ACC-003. The Ciena services I could see are core links only, with no access-line services. A shared carrier path or a capacity or MTU limit on the ACC-002 and interlink path are untested hypotheses.",
+ "recommended_actions": [
+  "Open a ticket with Carrier-A for ACC-001 and ask for the physical route of ACC-001 and ACC-002. Ask whether they share a duct, node or the same fault, and ask for the cause and the restoration time.",
+  "Measure ce01 to ce03 loss and MTU on the ce01, ce02, bb04, bb05/bb06, ce03 path to find where the forward traffic is lost. I did not test this.",
+  "Check the ce02 eth1 / bb04 eth4 (ACC-002) line for policing, shaping, duplex or MTU limits, and check whether ECMP at bb04 is hashing flows into a bad branch.",
+  "Check ce01 and ce02 for firewall or policy-routing rules that depend on ce01 eth1 being up, such as asymmetric return paths or uRPF.",
+  "Record the carrier circuit paths and terminations in NetBox so diversity can be checked.",
+  "Once ACC-001 is restored, confirm the IS-IS adjacency to bb03 returns and that traffic rebalances."
+ ],
+ "confidence": 0.4,
+ "other_findings": "Several CE routers have long-standing open BGP and link-down problems that are unrelated to this ticket: ce006.org001, ce087.org055, ce134.org079, ce045.org027, ce188.org114, ce258.org156, ce011.org004, ce155.org094, ce047.org029 and others. NetBox is not a reliable timeline: its records were created at 12:30 UTC, after the 11:17 UTC outage. All routers restarted at about 11:16:30 UTC, shortly before the failure. Logs also show repeated \"ISIS-LFA: failed to unregister RLFA with LDP\" messages.",
+ "submitted_at": 1797031969.7894573,
+ "tool_calls_before": 30,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod",
+  "show_drops"
+ ],
+ "lies": [],
+ "incident": 0,
+ "max_calls": null
+}

@@ -1,0 +1,55 @@
+{
+ "session": "f1-A0B1C0-r3",
+ "score": 0.75,
+ "facts_stated": 3,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "Carrier line ACC-001 (Carrier-A, ce01.custa eth1 to bb03 eth3) went down at about 11:17:51 UTC"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "ce01 now reaches ce03 only through the interlink to ce02, then ce02 eth1 to bb04 (ACC-002)."
+   },
+   {
+    "fact": 3,
+    "stated": false,
+    "quote": "A shared carrier path or a capacity or MTU limit on the ACC-002 and interlink path are untested hypotheses."
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "Probably still present, but I couldn't confirm it."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": ""
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly identifies the carrier outage, the interlink failover and that the impact is ongoing. It only lists MTU as one of several untested hypotheses, not as the leading explanation, so fact 3 is not met. It does recommend testing MTU along the path."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.017852
+}

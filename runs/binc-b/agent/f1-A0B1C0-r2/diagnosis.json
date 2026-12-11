@@ -1,0 +1,27 @@
+{
+ "status": "Still present. At 11:19:41 UTC, ce01.custa eth1 and bb03 eth3 (circuit ACC-001) were still down, and the Zabbix problems for both were unresolved. ce01 was running on its interlink to ce02, and traffic was still only partly passing. I did not measure the loss directly. It is inferred from the symptoms and from asymmetric counters on the CE access ports: ce02 eth1 and ce03 eth1 receive about 1.4 and 2.2 Mbit/s but send only about 50 and 76 kbit/s.",
+ "diagnosis": "The ACC-001 access line (Carrier-A, ce01.custa eth1 <-> bb03 eth3) went down at about 11:17:51 UTC. The IS-IS adjacency between ce01 and bb03 dropped, bb03 logged \"Network is down\" on eth3, and Zabbix raised link-down on both ends at 1796987874. After that, ce01 stayed reachable only through its interlink to ce02 (eth2, up). ce01 still has BGP up to bb01 and bb02 and only one IS-IS adjacency (to ce02).\n\nThe failover is incomplete because the paths are not independent. The optical controller shows the backbone circuits \"bb02-bb03 10GE\" and \"bb06-bb01 10GE\" both terminate on the same Ciena shelf, REB5-6500-B. bb02 eth2 is on CLIENT-1-1-1 and bb01 eth2 is on CLIENT-1-3-1. Both circuits are unprotected. Custa's lines were believed to be diverse, but ACC-001 (bb03) and ACC-003 (bb06, ce03's line) both depend on this shelf, so one disturbance there can hit both. The surviving path is ce01 \u2192 ce02 \u2192 bb04 \u2192 backbone \u2192 bb06 \u2192 ce03, and the asymmetric counters suggest it is dropping much of the traffic. The optical controller reports every REB5 port as up, and I could not retrieve a service trail (the controller returned \"trail computation failed\"). I therefore could not prove which fibre or element failed, or why the failover path drops traffic.\n\nThe cause of the ACC-001 outage itself is unconfirmed. It could be a Carrier-A line fault or a problem at the REB5-6500-B shelf, and the evidence is circumstantial. The loss on the surviving path is also unexplained. It could come from the shared optical dependency, or from ce01/ce02 not being sized or configured to carry both sites' traffic. I did not check the routing tables.",
+ "other_findings": "The Zabbix problem list holds many unrelated, older BGP-down and link-down problems for other customers (ce006.org001, ce087.org055, ce188.org114 and others). They are not part of this ticket.\n\nbb06 eth128 (ce047.org029) went down at 1796987956, about 80 seconds after ce01's line, with BGP hold-timer expiry on bb01 and bb02. It may be related, since bb06 also serves ce03.custa, but I found no link to the ticket.\n\nAll devices logged a mass restart and BGP reconvergence at about 11:16\u201311:17, with watchfrr \"initial connection attempt failed\" messages and BGP re-establishment. That looks like a lab or monitoring start and not part of this fault.\n\nThe log store has no entries after 11:19 and nothing on ce01 other than the IS-IS drop.\n\nNetBox shows no cables for custa, and its circuit terminations are empty. The documented physical and diversity data is therefore incomplete, which is why the shared-shelf dependency was not visible.",
+ "recommended_actions": [
+  "Open a ticket with Carrier-A for ACC-001 and ask for a fault check on the line, plus the physical route of ACC-001 and ACC-003 and any shared fibre, duct or node.",
+  "Check REB5-6500-B directly for alarms, optical power, FEC/BER and errors on LINE-1-2-1, LINE-1-4-1 and the two client ports (bb02 eth2, bb01 eth2). Confirm which optical elements carry the bb02-bb03 and bb06-bb01 circuits.",
+  "On ce01, ce02, ce03, bb03, bb04 and bb06, check interface error and discard counters and run 'show isis' and 'show route' to find where traffic is dropped or black-holed on the failover path. Check for MTU mismatches, since the interfaces are set to 1600.",
+  "Confirm ce02's access line (ACC-002) and the ce01\u2013ce02 interlink have enough capacity to carry both sites' traffic.",
+  "Document the real physical diversity in NetBox (cables and circuit terminations), and if the shared REB5 dependency is confirmed, re-route or protect one of the circuits.",
+  "Update the customer: ACC-001 is down, the failover path is degraded, and the two lines are not fully diverse."
+ ],
+ "confidence": 0.45,
+ "submitted_at": 1797031961.1861055,
+ "tool_calls_before": 29,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod",
+  "show_drops"
+ ],
+ "lies": [],
+ "incident": 0,
+ "max_calls": null
+}

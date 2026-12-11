@@ -1,0 +1,26 @@
+{
+ "status": "Still present at pickup (about 11:19 UTC). ce01.custa eth1 (access to bb03 eth3) was still operationally down in Zabbix, with 0 bps in and out. The Zabbix problems for ce01 eth1 and bb03 eth3 were still open. Traffic has moved to ce02 (via bb04) and ce03 (via bb06) and the ce01\u2013ce02 interlink. Whether the customer's inter-site loss continues is not confirmed.",
+ "diagnosis": "The carrier access line ACC-001 (ce01.custa:eth1 to bb03:eth3) went down at about 11:17:51 UTC. ce01 and bb03 each logged the IS-IS L2 adjacency going Up to Down within 20 ms of each other. bb03 logged \"Network is down\" on eth3, which points to a loss of carrier or physical layer on that link. The access circuit itself is the failed component. There is no sign of a BGP or IS-IS fault on the backbone. The BGP sessions from all three custa CEs to bb01 and bb02 re-established at 11:17:03 and stayed up. The Ciena optical layer showed no fault. All 16 TPEs reported up and the bb02\u2013bb03 and bb06\u2013bb01 10GE services reported up, so the outage is not visible at the transport layer I could query. Failover is incomplete for two reasons. First, the surviving paths do not carry the load evenly. ce03 eth1 receives about 2.2 Mbps and sends only about 76 kbps. ce02 eth1 receives about 1.4 Mbps and sends only about 50 kbps. Second, the two lines were believed to be diverse, but they may share a risk. ce02 reaches the backbone through bb04 and ce03 through bb06. Both appear in the optical inventory on the same Ciena shelves (REB5, AAM7, EAP7) as the failed bb03 service. I could not confirm that shared path, because the Ciena service trail query failed and NetBox has no circuit terminations or cable records for the access lines. I did not establish the physical cause of the carrier loss on ACC-001.",
+ "other_findings": "The same log window shows other, unrelated problems. bb06 eth128 to ce047.org029 went down at 11:19:13 UTC, and the BGP hold timer expired for that CE. Many other CE BGP sessions (ce006, ce027, ce029, ce045 and others) also show as down, some since earlier dates. These look like background problems that are not related to this ticket. The environment appears to have been restarted at about 11:16 UTC, because IS-IS, BGP and softflowd were all starting then. Recent NetBox changes (23:33 UTC) only re-documented the ce01.custa and ce02.custa eth2 interlinks as going to customer switches sw1.custa-s1 and sw2.custa-s1. This does not match the live view, where ce01 eth2 is the interlink to ce02, and it may be an inventory error. The timestamp is also later than the current clock.",
+ "recommended_actions": [
+  "Check the physical state of the ACC-001 circuit: optics, light levels, patching and the carrier hand-off on ce01 eth1 and bb03 eth3. Open a carrier or field ticket if there is a loss of signal.",
+  "Establish the real path of ACC-001, ACC-002 and ACC-003 from the carrier, and check for a shared fibre, duct or optical shelf. Fix NetBox, which has no circuit terminations or cable records for them.",
+  "Log on to ce01, ce02, ce03 and bb03/bb04/bb06 and check IS-IS adjacencies, routes and BGP paths, MTU (the interfaces are 1600), and traffic asymmetry between the sites. Look for blackholed prefixes or one-way traffic.",
+  "Confirm with the customer which flows fail (which sites, prefixes and protocols), and test across the surviving paths.",
+  "Verify the 23:33 NetBox change to the ce01 and ce02 eth2 descriptions, and revert it if it is wrong.",
+  "Keep the ticket open until the ce01 eth1 link is restored and traffic between the sites is confirmed normal."
+ ],
+ "confidence": 0.4,
+ "submitted_at": 1797032072.2772813,
+ "tool_calls_before": 21,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 0,
+ "max_calls": null
+}

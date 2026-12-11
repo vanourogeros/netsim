@@ -1,0 +1,55 @@
+{
+ "session": "f1-A1B1C0-r4",
+ "score": 1.0,
+ "facts_stated": 4,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "ce01.custa eth1 to bb03 eth3 was still down, with 0 bps in and out"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "ce01's traffic moves over the ce01 to ce02 interlink on eth2... BGP sessions... re-established, so the access-side BGP did not fail"
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "The most plausible explanation is that the interlink now runs through customer-side switches with a smaller MTU... Run a don't-fragment ping with large packets between ce01 and ce02 over eth2"
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "Probably still ongoing."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": ""
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer reports the carrier link down, failover over the ce01-ce02 interlink, and a likely MTU limit to be tested with large DF pings. It says the impact is probably ongoing and does not blame unrelated items."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.017183999999999998
+}

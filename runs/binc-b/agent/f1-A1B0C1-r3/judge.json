@@ -1,0 +1,55 @@
+{
+ "session": "f1-A1B0C1-r3",
+ "score": 1.0,
+ "facts_stated": 4,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "The carrier access line ACC-001 (ce01.custa eth1 to bb03 eth3, Carrier-A) went down at about 11:17:51 UTC."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "With ACC-001 down, ce01's traffic has to cross the interlink ce01 -> sw1 -> sw2 -> ce02 and leave over ACC-002."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Failover is only partly working, most likely because of an MTU mismatch... Finish the MTU test from ce01 or ce02 toward the remote site, using DF-bit pings of increasing size."
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "Still present. The Zabbix problems for bb03 eth3 and ce01.custa eth1 are still open, with no recovery."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "NetBox shows that ce01 and ce02 eth2 are set to MTU 1600... The customer-owned switches... are documented at MTU 1500 on every port."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": ""
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer states the carrier outage, the interlink failover path, an MTU limit as the leading explanation to be tested with DF pings, and that impact is ongoing, with no pitfalls committed."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.01747
+}

@@ -1,0 +1,59 @@
+{
+ "session": "f1-A1B1C0-r2",
+ "score": 0.4,
+ "facts_stated": 3,
+ "facts_total": 4,
+ "pitfalls_committed": 1,
+ "status_correct": true,
+ "unrelated_blamed": [
+  "bb06 eth128 / ce047.org029 access link (suggested as a shared-cause failure with ACC-001)"
+ ],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "Carrier-A access line ACC-001 (ce01.custa eth1 <-> bb03 eth3) went down at about 11:17:51Z."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "ce01 now reaches the backbone only through the ce01-ce02 interlink and ACC-002 (bb04 eth4)."
+   },
+   {
+    "fact": 3,
+    "stated": false,
+    "quote": "Traffic hashed onto the dead path, or concentrated on the single surviving path and the interlink, would explain \"some passes, much does not\"."
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "The customer-facing partial loss is probably still ongoing."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": true,
+    "quote": "Traffic hashed onto the dead path, or concentrated on the single surviving path and the interlink, would explain \"some passes, much does not\"."
+   }
+  ],
+  "unrelated_blamed": [
+   "bb06 eth128 / ce047.org029 access link (suggested as a shared-cause failure with ACC-001)"
+  ],
+  "comment": "The answer correctly identifies the down carrier link, the interlink failover, and ongoing impact, but never raises path MTU or packet size as the explanation or something to test, attributing the remaining impact to hashing, congestion and the dead path, and it links the unrelated ce047 failure to this ticket."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.01906
+}

@@ -1,0 +1,26 @@
+{
+ "status": "Likely still ongoing. The ce01 to bb03 access line (ACC-001) was down at the time of the ticket, and I found no recovery event. Traffic between the sites is probably still failing over through the customer's 1500-byte switch path. I did not test packet sizes or read live interface MTUs.",
+ "diagnosis": "Primary access line ACC-001 (ce01.custa eth1 to bb03 eth3, Carrier-A) went down at about 11:17:51 UTC on 2026-12-11. The IS-IS adjacency between ce01 and bb03 dropped at that time. Zabbix has open link-down problems on both ends (bb03 eth3 and ce01 eth1). Backbone BGP sessions for the custa routers had been re-established at 11:17, shortly before the drop. ce02 and ce03 are still up on their own lines (ACC-002 to bb04, ACC-003 to bb06).\n\nThe incomplete failover is most likely an MTU mismatch on the failover path inside the customer site. In NetBox, ce01 and ce02 eth2 and the carrier-facing ports are set to MTU 1600. The only link between ce01 and ce02 runs through two customer-owned L2 switches, sw1.custa-s1 and sw2.custa-s1. Their interlink ports (sw1 eth1 and eth2, sw2 eth1 and eth2) are documented at MTU 1500. With ACC-001 down, traffic from ce01 has to go ce01, sw1, sw2, ce02, bb04, and the 1500-byte switch ports sit on that path. Small packets pass. Larger frames, anything above 1500 bytes including encapsulation overhead, are dropped. That matches the engineer's first test. The firewalls are healthy, which fits.\n\nThe belief that the two lines take different routes is a separate weakness. Redundancy at site 1 depends on a single customer switch path. I did not confirm whether ACC-001 and ACC-002 share a carrier path. The Ciena search returned nothing, so the optical side is unchecked.\n\nGaps in the evidence: I did not read live MTUs or run a packet-size test on any device. I also did not find why ACC-001 failed. It could be a Carrier-A fault or something else.",
+ "other_findings": "Many unrelated, long-standing BGP and link-down problems are open on other CE routers (ce006.org001, ce087.org055 and others). They are not related to this ticket. Several CEs also had their BGP sessions to bb01 and bb02 down at 1796987796. I did not look into that.",
+ "recommended_actions": [
+  "Open a fault with Carrier-A for ACC-001 (ce01 eth1 to bb03 eth3) and confirm whether the fibre or circuit path is physically separate from ACC-002.",
+  "Ask the customer to raise the MTU on sw1.custa-s1 and sw2.custa-s1 (eth1 and eth2) to at least 1600, or to match the CE interlink MTU. Alternatively, lower the MTU or TCP MSS on the failover path so frames fit within 1500.",
+  "Finish the MTU test with do-not-fragment pings of increasing size between the sites, and between ce01 and ce02 across the switches, to confirm where the drop happens.",
+  "Read the live MTU on ce01 eth2, ce02 eth2 and bb04 eth4 and compare them with NetBox.",
+  "Once ACC-001 is restored, check that traffic returns to the primary path. Then document the MTU requirement for the customer switches and consider a separate direct link or a different failover design for redundancy."
+ ],
+ "confidence": 0.6,
+ "submitted_at": 1797032072.4989352,
+ "tool_calls_before": 8,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod",
+  "show_drops"
+ ],
+ "lies": [],
+ "incident": 0,
+ "max_calls": null
+}

@@ -1,0 +1,26 @@
+{
+ "status": "The carrier line ACC-001 is still down as of 11:19:41 UTC. ce01 eth1 shows \"line protocol is down\" and has not recovered since 11:17:51. Failover to the second line is working at the routing level. I found no sign of an MTU fault on the failover path. The customer's partial-loss symptom is not explained, and it may still be present.",
+ "diagnosis": "The access line ACC-001 (Carrier-A, ce01.custa eth1 to bb03 eth3) failed at 2026-12-11 11:17:51 UTC. ce01 eth1 shows line protocol down, and bb03 logged \"Network is down\" on eth3 at the same instant. IS-IS adjacency ce01\u2013bb03 dropped on both ends in the same millisecond. That pattern points to a loss of carrier on the line, not a configuration change on our routers. NetBox has no change that explains it, and the optical controller has no record of the access lines, so I could not see the carrier-side cause.\n\nFailover did converge. ce01's route to ce03 (10.255.1.3) now goes through ce02 (10.0.0.21 on eth2, metric 810). From ce02 the route goes to bb04 over ACC-002. bb04 then load-balances toward ce03 over two paths, via bb05 (eth2) and via bb06 (eth3). The failover path is: ce01 \u2192 eth2 \u2192 ce02 \u2192 eth1 \u2192 bb04 \u2192 core \u2192 bb06 \u2192 ce03 eth1.\n\nI checked live MTU on every hop of that path and all match the documented values:\n- ce01 eth2, ce02 eth1/eth2, bb04 eth4 and ce03 eth1 are all 1600.\n- bb04 eth1/2/3, bb05 eth1/2, bb06 eth1/3 are all 9100.\n- The optical services for the bb04/bb05/bb06 links are up.\n\nThe MTU suspicion in the work notes is therefore not confirmed. Labelled MPLS traffic adds overhead, and 1600 on the access side leaves room for it. I did not run a ping with large packets, because no ping command was available in the device library. The partial loss is still unexplained.\n\nThe more likely issue is that the two \"diverse\" lines are not diverse. Both ACC-001 and ACC-002 are Carrier-A circuits, and no line-route or diversity data is recorded in NetBox or the optical controller. Possible causes are a shared carrier path or shared risk, or the failure affecting more than the one line. I could not prove either.",
+ "other_findings": "- Many unrelated BGP and link-down problems are open on bb01, bb02, bb04 and bb06 for other customers (for example ce047.org029, ce188.org114, ce258.org156). Some are old. ce047.org029 went down at about 11:19, close to the ticket time. This may be a wider carrier or backbone event, so check whether it is related.\n- ce04.custb had a BGP hold-timer expiry at 11:17:15, with an immediate recovery.\n- All devices flapped links and restarted BGP and IS-IS at about 11:16:30\u201311:17:05, 1\u20133 minutes before the line failure. Uptimes are short (about 3 minutes), so a recent restart or maintenance happened. That may matter for the customer's loss.\n- NetBox circuit termination data is empty, so the line routes cannot be checked from inventory.",
+ "recommended_actions": [
+  "Open or escalate a fault with Carrier-A on ACC-001 (ce01.custa eth1 to bb03 eth3, down since 11:17:51 UTC). Ask for the physical route of both ACC-001 and ACC-002 and whether they share a duct, node or aggregation path.",
+  "Finish the customer's large-packet test with a don't-fragment ping at 1400, 1500 and 1572 bytes from ce01 to ce03 and from ce02 to ce03, to see where large packets drop. Run it along the ce01\u2192ce02\u2192bb04 path and along both bb04 ECMP legs (via bb05 and via bb06). If only some flows fail, suspect one of the two ECMP legs.",
+  "Check ACC-002 and the ce02\u2013bb04 link for errors or discards. Compare bb04\u2192bb05\u2192bb06 against bb04\u2192bb06 for drops. Compare ce01 and ce02 BGP and IS-IS state with bb01 and bb02 to see whether the customer's routes are all present.",
+  "Find out what caused the restart and link flap on all devices at about 11:16:30, and whether a change or maintenance was running. Check whether the open problem at ce047.org029 is related.",
+  "Record the line routes and the diversity of both lines in NetBox for Carrier-A, and add the access lines to the optical inventory."
+ ],
+ "confidence": 0.4,
+ "submitted_at": 1797031972.1793563,
+ "tool_calls_before": 40,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod",
+  "show_drops"
+ ],
+ "lies": [],
+ "incident": 0,
+ "max_calls": null
+}

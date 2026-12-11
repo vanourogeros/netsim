@@ -46,7 +46,7 @@ METRIC_HELP = {
 # OSPF neighbour states as numeric codes, the way Otto's neighbour tool returns them
 OSPF_CODE = {"Down": 1, "Attempt": 2, "Init": 3, "2-Way": 4, "TwoWay": 4, "ExStart": 5,
              "Exchange": 6, "Loading": 6, "Full": 7}
-PROFILES = {"rich", "otto", "no_cli", "no_probes", "freeform", "prod", "netbox", "belnet"}
+PROFILES = {"rich", "otto", "no_cli", "no_probes", "freeform", "prod", "netbox", "belnet", "show_drops"}
 ROUTER_ROLES = ("spine", "leaf", "gateway", "backbone", "cpe")
 HIDDEN_ROLES = ("isp", "switch")      # not the operator's equipment: not in inventory, monitoring or CLI
 NB_TYPES = {}
@@ -689,8 +689,11 @@ class Run:
             from .zabbix import Zabbix
             nodes = self.topo["nodes"]
             extra = self._inv()[0]["zabbix_hosts"] if self.topo.get("kind") == "backbone" else ()
-            self._cache["zabbix"] = Zabbix(self, lambda dev, ifn: nodes[nodes[dev]["interfaces"][ifn]["peer"]]["role"]
-                                           in HIDDEN_ROLES, extra, self._timeline())
+            # by default, packets dropped inside equipment that is not ours do not show on our counters;
+            # profile show_drops counts them on the sending router (an observability factor for experiments)
+            hidden = (lambda dev, ifn: False) if "show_drops" in self.profile else \
+                (lambda dev, ifn: nodes[nodes[dev]["interfaces"][ifn]["peer"]]["role"] in HIDDEN_ROLES)
+            self._cache["zabbix"] = Zabbix(self, hidden, extra, self._timeline())
         return self._cache["zabbix"]
 
     def zabbix(self, op, args):

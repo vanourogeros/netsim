@@ -1,0 +1,26 @@
+{
+ "status": "Still present at ticket time (11:19). ce01.custa eth1 and bb03 eth3 (ACC-001, Carrier-A) were still operationally down (Zabbix status 2, 0 bps), and the Zabbix problems for it were unresolved. ce01's traffic is now carried over the ce01\u2013ce02 interlink, which is dropping packets. The reason for the partial loss is not confirmed.",
+ "diagnosis": "Access line ACC-001 (Carrier-A, ce01.custa:eth1 <-> bb03:eth3) went down at about 11:17:51 UTC on 2026-12-11. bb03 logged \"Network is down\" on eth3 and the IS-IS adjacency between bb03 and ce01 dropped on both ends at 11:17:51. Zabbix link-down events on both ends follow at 1796987874. This is a carrier or line fault, not a customer firewall or routing-config problem. Before it, all custa BGP sessions to bb01 and bb02 and the IS-IS adjacencies were up, after a network-wide BGP/IS-IS restart at about 11:16\u201311:17.\n\nce02 (eth1 to bb04, ACC-002) and ce03 (eth1 to bb06, ACC-003) are still up. The ce01\u2013ce02 interlink and the \"client to client\" ports are also up. So ce01 now reaches the backbone only via ce02 over the interlink. That interlink shows outbound discards on ce01 eth2 (about 3\u20136 per interval) and strongly asymmetric traffic. ce02 eth1 and ce03 eth1 each receive about 1.4\u20132.2 Mbps but send only about 50\u201376 kbps. That fits a partial blackhole or oversubscription of the surviving path, which would explain \"some traffic passes, much does not\".\n\nThe customer believes the lines are diverse, but I could not confirm that. The Ciena inventory has no services or TPEs for the access lines, and NetBox circuit terminations are empty. A second, unrelated access link, bb06 eth128 (ce047.org029), also dropped at 11:19:13. bb06 is the carrier-A termination of ACC-003. This hints at a wider Carrier-A or transport disturbance that may also be hitting the \"diverse\" line. The shared-path theory is a hypothesis only.",
+ "recommended_actions": [
+  "Open or escalate a fault with Carrier-A for ACC-001 (ce01.custa eth1 <-> bb03 eth3), down since 11:17:51 UTC. Ask for the physical route of ACC-001, ACC-002 and ACC-003 and whether they share a duct, fibre or transport node, and ask whether the bb06 eth128 outage at 11:19 is related.",
+  "Check the optical level (light levels, LOS) on ce01 eth1 and bb03 eth3, and any Ciena alarms on the 6500 shelves. Ciena currently has no service records for the access lines.",
+  "On ce01, ce02 and ce03, check the BGP/IS-IS routes between the two sites, the interlink eth2 discards, and the effective path with a traceroute between the sites. Look for a blackhole or asymmetry caused by routes still pointing at the down line, or by the interlink being oversubscribed.",
+  "Consider temporarily shifting traffic or adjusting metrics so site-to-site traffic uses the healthy ce02 and ce03 lines, and re-check outbound traffic on ce02/ce03 eth1 (it is much lower than inbound).",
+  "Correct NetBox: circuit terminations and carrier path/diversity data for the custa circuits are missing."
+ ],
+ "other_findings": "Many org0xx CE routers have long-standing unresolved BGP-down and link-down problems (for example ce006.org001, ce087.org055, ce188.org114, ce258.org156). They predate this ticket and are unrelated to custa. ce047.org029 (bb06 eth128) went down at 11:19:13, after the custa failure, and may be related. A network-wide BGP/IS-IS flap and restart at about 11:16\u201311:17 is also visible, and bb02 had an unrelated hold-timer expiry with ce04.custb at 11:17:15. Neither is the cause of this ticket. I did not run live router commands, and I did not find a confirmed root cause for the partial traffic loss.",
+ "confidence": 0.5,
+ "submitted_at": 1797032046.318771,
+ "tool_calls_before": 23,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod",
+  "show_drops"
+ ],
+ "lies": [],
+ "incident": 0,
+ "max_calls": null
+}

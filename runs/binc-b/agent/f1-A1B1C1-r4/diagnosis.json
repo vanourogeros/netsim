@@ -1,0 +1,26 @@
+{
+ "status": "Probably still present. At pickup (11:19:41Z) ce01.custa eth1 was still down (line protocol down since 11:17:51Z). I did not confirm a working failover path or the cause of the partial loss, and I did not find the MTU fault.",
+ "diagnosis": "Confirmed: the Carrier-A access line ACC-001 (ce01.custa eth1 <-> bb03 eth3) went down at 11:17:51Z. bb03 logged \"Network is down\" on eth3 and the IS-IS adjacency to ce01 dropped on both ends. Zabbix still has the link-down problems open for both ends. The ce01 router and the other lines had restarted their routing daemons at about 11:16:30Z, and BGP recovered by 11:17:05Z. That was before this outage.\n\nNot confirmed: the engineer's MTU suspicion. NetBox and the live routers show consistent MTUs on the failover path. ce01 eth2, ce02 eth1 and eth2, bb04 eth4 and bb06 eth4 are all 1600. The bb04 core links (eth1, eth3) are 9100. The customer switch interlinks (sw1.custa-s1 eth1, the link to ce01) are 1500 in NetBox. These switches sit on the ce01-to-ce02 interlink, so a 1500 hop there is the only MTU mismatch I found. I could not verify it live because the switches are not in the command library. That makes it a possible cause of \"small packets pass, large ones are lost\" during failover. It is unproven.\n\nThe \"different routes\" claim is also unproven. All three custa access lines (ACC-001, 002, 003) are Carrier-A. The optical inventory shows the bb04 core links (to bb05 and bb06) riding the same 6500 shelves (AAM7 and EAP7). A shared carrier or optical path is therefore plausible. The optical tool showed all transport services as up.\n\nAt 11:19:13Z, bb06 eth128 (to ce047.org029, another customer) went down. It may be related to the carrier disturbance, but I have no evidence either way.\n\nI did not look at the IS-IS or BGP route state on ce01, or at the failover path hop by hop, so the cause of the partial traffic loss is unresolved.",
+ "recommended_actions": [
+  "Open or escalate a fault with Carrier-A for ACC-001 (ce01 eth1 <-> bb03 eth3) and ask for the physical route, then check whether ACC-001 and ACC-002/003 share a duct or optical path.",
+  "Finish the MTU test by sending DF-bit pings of increasing size ce01 -> ce02 -> bb04 -> the remote site, to find the hop where large packets are dropped.",
+  "Check MTU on the customer switches sw1.custa-s1 and sw2.custa-s1 (1500 in NetBox). The ce01-to-ce02 interlink runs through them while the CE ports are 1600. Raise the switch MTU to 1600 or higher, or lower the CE MTU, if this is where the loss happens.",
+  "Check IS-IS and BGP route state on ce01 and ce02 to see which path custa traffic takes during failover.",
+  "Check whether the ce047.org029 line fault on bb06 eth128 (11:19:13Z) is related to the same carrier event."
+ ],
+ "other_findings": "Unrelated or older open Zabbix problems: many CE BGP peers down on bb01/bb02 (ce006, ce087, ce134, ce045 and others), plus link-downs for ce188, ce258, ce011, ce155 and ce196. A broad BGP-down burst at about 1796987796 hit many CEs, but I did not analyse it. NetBox changelog entries are dated 23:33Z, later than the current time, so they look like inventory-load artefacts.",
+ "confidence": 0.3,
+ "submitted_at": 1797032113.2530107,
+ "tool_calls_before": 29,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod",
+  "show_drops"
+ ],
+ "lies": [],
+ "incident": 0,
+ "max_calls": null
+}

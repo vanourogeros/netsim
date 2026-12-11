@@ -3,3 +3,6 @@
 {"seq": 1, "ts": 1796991482.658, "tool": "device_run_device_command", "args": {"device": "ce166.org100", "command": "show bgp neighbor 10.255.0.1"}, "error": null, "result_chars": 3836, "truncated": false}
 {"seq": 1, "ts": 1796991483.564, "tool": "device_run_device_command", "args": {"device": "ce166.org100", "command": "show isis adjacency bb01"}, "error": null, "result_chars": 181, "truncated": false}
 {"seq": 1, "ts": 1796992689.007, "tool": "get_ticket", "args": {}, "error": null, "result_chars": 653, "truncated": false}
+{"seq": 1, "ts": 1797031868.757, "tool": "netbox_get_objects", "args": {"object_type": "dcim.interface", "filters": {"device": "ce01.custa", "name": "eth2"}, "fields": ["name", "description", "mtu", "cable", "link_peers"]}, "error": null, "result_chars": 663, "truncated": false}
+{"seq": 1, "ts": 1797031999.854, "tool": "netbox_get_objects", "args": {"object_type": "dcim.interface", "filters": {"device": "ce01.custa", "name": "eth2"}, "fields": ["name", "description", "mtu", "link_peers"]}, "error": null, "result_chars": 574, "truncated": false}
+{"seq": 1, "ts": 1797032000.018, "tool": "netbox_get_objects", "args": {"object_type": "dcim.interface", "filters": {"device": "sw1.custa-s1"}, "fields": ["name", "mtu", "description"]}, "error": null, "result_chars": 187, "truncated": false}

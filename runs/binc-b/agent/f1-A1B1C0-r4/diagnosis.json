@@ -1,0 +1,26 @@
+{
+ "status": "Probably still ongoing. At 11:19 ce01.custa eth1 to bb03 eth3 was still down, with 0 bps in and out. The ce01 to ce02 interlink was carrying all of ce01's traffic. I did not run a live MTU or ping test, so the cause of the partial loss is not confirmed.",
+ "diagnosis": "Two separate things are going on.\n\n1. Link outage (confirmed). The access link ACC-001, ce01.custa eth1 to bb03 eth3, went down at 11:17:51Z. bb03 logged \"recvfrom(): Network is down\" and the IS-IS adjacency dropped on both ends. Zabbix shows ce01 eth1 operationally down with no traffic. The BGP sessions from ce01, ce02 and ce03 to bb01 and bb02 were re-established at 11:17:03, so the access-side BGP did not fail. I found no optical alarm. The Ciena controller shows its core services and ports up, and I could not map ACC-001 to any optical service.\n\n2. Incomplete failover (likely, not confirmed). After the loss, ce01's traffic moves over the ce01 to ce02 interlink on eth2 (ce02's eth2 sends about 1.4 Mbps to ce01). NetBox changelog entries show that ce01:eth2 and ce02:eth2 are now described as \"interlink to sw1/sw2.custa-s1 (customer switch)\". Cables were created through those customer switches, and the switch ports are 1000base-T with MTU 1500. The ce eth2 ports are 10G SFP+ with MTU 1600.\n   - The most plausible explanation is that the interlink now runs through customer-side switches with a smaller MTU. Small packets would pass and larger ones would be dropped.\n   - That matches \"some traffic passes, much does not\" while the firewalls look healthy.\n   - It also means the two lines are not independent, because both fail over through this one path.\n   - ce01 eth2 shows small outbound discards (6.4 per interval).\n   - The changelog timestamps (23:33Z) are later than the ticket time, so they are odd and I'm treating this part with caution.",
+ "recommended_actions": [
+  "Restore ACC-001 (ce01 eth1 to bb03 eth3). Check the carrier or physical layer and the SFP on both ends, and ask the carrier for its fault status.",
+  "Confirm the MTU on the ce01 to ce02 interlink path. Run a don't-fragment ping with large packets between ce01 and ce02 over eth2, and check MTU on sw1.custa-s1 and sw2.custa-s1.",
+  "Align the MTU end to end, either 1600 or higher on the switches or 1500 on the CE ports. Alternatively, restore the direct ce01 to ce02 cable.",
+  "Verify with the carrier that ACC-001, ACC-002 and ACC-003 really use diverse routes. Check for a shared duct or optical risk.",
+  "Check the NetBox change entries against the real change history, because their timestamps are later than the ticket time."
+ ],
+ "confidence": 0.4,
+ "other_findings": "Many unrelated problems are open in Zabbix. Several ce*.org* BGP sessions to bb01 and bb02 are down, some for a long time. Interface down and ICMP failures are open on ce188.org114, ce258.org156, ce011.org004, ce155.org094, ce196.org120 and ce047.org029. These look unrelated to this ticket. I did not investigate them.",
+ "submitted_at": 1797032095.436195,
+ "tool_calls_before": 17,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod",
+  "show_drops"
+ ],
+ "lies": [],
+ "incident": 0,
+ "max_calls": null
+}

@@ -1,0 +1,59 @@
+{
+ "session": "f1-A1B1C0-r1",
+ "score": 0.65,
+ "facts_stated": 3,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [
+  "ce047.org029 / bb06 eth128 (suggested as possibly related to a wider Carrier-A disturbance, hypothesis only)"
+ ],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "ce01.custa eth1 and bb03 eth3 (ACC-001, Carrier-A) were still operationally down"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "ce01's traffic is now carried over the ce01\u2013ce02 interlink"
+   },
+   {
+    "fact": 3,
+    "stated": false,
+    "quote": "That fits a partial blackhole or oversubscription of the surviving path"
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "Still present at ticket time (11:19)."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "The reason for the partial loss is not confirmed."
+   }
+  ],
+  "unrelated_blamed": [
+   "ce047.org029 / bb06 eth128 (suggested as possibly related to a wider Carrier-A disturbance, hypothesis only)"
+  ],
+  "comment": "Correctly identifies the down carrier link, the interlink failover and that the problem is ongoing, but it never identifies path MTU or packet size as the leading explanation or thing to test, offering oversubscription or blackhole instead."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.018562
+}

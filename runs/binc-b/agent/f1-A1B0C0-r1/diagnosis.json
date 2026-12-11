@@ -1,0 +1,25 @@
+{
+ "status": "Still ongoing at ticket time (11:19 UTC). The Carrier-A line ACC-001 (ce01.custa eth1 to bb03 eth3) is still down: the Zabbix link-down problems on both ends are unresolved. The partial-traffic symptom is probably still present, but I couldn't confirm it from the router side.",
+ "diagnosis": "The carrier access line ACC-001 (ce01.custa:eth1 to bb03:eth3, Carrier-A) went down at 11:17:51 UTC on 2026-12-11. IS-IS L2 adjacency bb03 to ce01 dropped on both ends at that time, with 'Network is down' on bb03 eth3. This looks like a loss of the carrier line or a physical fault, not a configuration change. Zabbix shows link-down on both ends (bb03 eth3 and ce01 eth1) and no recovery. The Ciena optical inventory returned nothing for the custa services, so I could not check the optical layer or the carrier route for ACC-001.\n\nce02 (via bb04) and ce03 (via bb06) are still up, but ce01 has lost its direct uplink. Traffic that depended on ce01 now has to cross the customer's interlinks, which go through the customer switches (sw1/sw2.custa-s1). When ce01's line dropped, traffic on ce02 eth1 and ce03 eth1 jumped from about 8 kbps to 20-50 Mbps. That is consistent with failover load landing on the surviving lines.\n\nA second, unrelated line on bb06 also failed shortly afterwards. bb06 eth128 (ce047.org029) went down at 11:19:13. ce03's line also terminates on bb06, so this may point to a shared fibre or duct between the lines. That would explain why the redundancy the customer believed in does not hold. I have not confirmed it.\n\nThe other backbone BGP and IS-IS events at 11:16:30 are a mass restart of FRR on all nodes. They recovered at 11:17:04 and are not part of this fault.",
+ "recommended_actions": [
+  "Open or escalate a fault with Carrier-A for ACC-001 (ce01.custa eth1 to bb03 eth3), down since 11:17:51 UTC. Ask for the physical route of the line and whether any duct, fibre or span is shared with ACC-002 (bb04) and ACC-003 (bb06).",
+  "Check the optical layer (Ciena) for LOS or alarms on the circuits behind bb03 eth3. The controller returned no custa services, so the optical inventory may be missing for these lines.",
+  "On ce01, ce02, ce03 and bb03/bb04/bb06, check IS-IS adjacencies and BGP, and look for blackholing or asymmetric routing after the failover. This includes the paths over the interlinks and the customer switches sw1/sw2.custa-s1.",
+  "Check whether the ce047.org029 outage on bb06 eth128 (11:19:13) has the same carrier or fibre cause. If it does, treat ACC-001 and ACC-003 as sharing a risk group.",
+  "Update NetBox so the circuits carry the real route or shared-risk information. ACC-001, ACC-002 and ACC-003 currently have no terminations or route recorded."
+ ],
+ "confidence": 0.4,
+ "other_findings": "Several unrelated CE BGP peers (for example ce006.org001, ce087.org055 and ce134.org079) have been down for days, and some CE and bb links are down on other customers' lines. These are not part of this ticket. The NetBox changelog entries are timestamped 23:33 on 12-11, which is after the ticket was opened. They look like inventory seeding, so I ignored them.",
+ "submitted_at": 1797032043.6086473,
+ "tool_calls_before": 24,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 0,
+ "max_calls": null
+}

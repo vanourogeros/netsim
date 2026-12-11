@@ -1,0 +1,27 @@
+{
+ "status": "The problem is still present at 11:19:41Z. The ce01 access line to bb03 (eth1 to eth3) is still down: the Zabbix link-down problems are unresolved, and `show interfaces eth1` on ce01 shows line protocol down with no LOWER_UP. The partial traffic loss continues because the failover path still goes through the 1500-byte switches.",
+ "diagnosis": "There are two linked problems.\n\n1. Carrier line outage. The Carrier-A access line ACC-001 (ce01.custa eth1 to bb03 eth3) went down at about 11:17:51Z. bb03 logged \"Network is down\" on eth3 and the IS-IS adjacency to ce01 dropped. ce01 reports eth1 with line protocol down and no LOWER_UP. The Zabbix link-down problems for bb03 eth3 and ce01 eth1 (events 7000079 and 7000098) are still open. About 80 seconds later at 11:19:13Z, bb06 lost another customer's line (eth128 to ce047.org029) and its BGP sessions hit hold-timer expiry. That may be a related line or optical disturbance. I could not confirm a common cause because the optical controller showed no alarms and no custa services. The ce02 and ce03 access lines (bb04 eth4 and bb06 eth4) are up at MTU 1600.\n\n2. Incomplete failover. With the ce01 line down, ce01 traffic has to cross the ce01\u2013ce02 interlink and leave through ce02's line to bb04. NetBox shows that interlink does not connect the two routers directly. It runs ce01 eth2 to sw1.custa-s1, then sw2.custa-s1, then ce02 eth2. Both customer switches (eth1 and eth2 on sw1 and sw2) are set to MTU 1500, while ce01, ce02, ce03 and the carrier access ports are 1600 and the core is 9100. Small packets pass. Packets larger than 1500 bytes on the failover path are dropped. That matches the customer's symptom and the engineer's MTU suspicion. The ce01 and ce02 eth2 descriptions still say \"interlink to ce02/ce01\" directly, so the live device records do not show the switches. I did not check the switches' live MTU, so the 1500 value comes from NetBox only.\n\nI found no MTU mismatch on the backbone. bb04 eth2, bb04 eth3 and bb06 eth3 are all 9100, and the access ports are 1600.\n\nFurther, the customer's belief that the two lines take different routes is unverified, because I could not confirm the physical or optical routing of the two lines.",
+ "recommended_actions": [
+  "Open or escalate a ticket with Carrier-A for ACC-001 (ce01 eth1 to bb03 eth3, down since about 11:17:51Z). Ask for the cause and a fix, and ask whether the line shares fibre or ducting with the ACC-002 and ACC-003 lines and with the ce047.org029 line on bb06 that dropped at 11:19Z.",
+  "Fix the MTU on the ce01 to ce02 interlink path. Raise sw1.custa-s1 and sw2.custa-s1 ports to at least 1600, or lower ce01 eth2 and ce02 eth2 to 1500 and clamp TCP MSS. This needs the customer's cooperation because the switches are theirs.",
+  "Test with DF-bit pings of increasing size from ce01 to ce03 across the failover path to confirm the 1500-byte limit. Confirm the live MTU on sw1 and sw2 first.",
+  "Correct the interface descriptions on ce01 and ce02 eth2, and the NetBox records, so the switches in the path are documented.",
+  "After the carrier line is restored, check that ce01 traffic returns to its normal path and that IS-IS and BGP on ce01 are stable.",
+  "Check the optical layer for the bb03 and bb06 segments, since the controller showed no custa services."
+ ],
+ "confidence": 0.6,
+ "other_findings": "Many unrelated Zabbix problems are open for other org/ce devices, such as BGP peers down on ce006.org001, ce087.org055 and others, and links down on ce188, ce258, ce011 and ce155. They look like older or unrelated incidents. The bb01 and bb02 BGP peering with ce04.custb flapped at 11:17 (hold timer), most likely from the same 11:16 event where many adjacencies reset. NetBox changelog timestamps (23:33Z) are later than the current time, which looks like a data-seeding artefact, so treat the change history with caution.",
+ "submitted_at": 1797032053.5843189,
+ "tool_calls_before": 38,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod",
+  "show_drops"
+ ],
+ "lies": [],
+ "incident": 0,
+ "max_calls": null
+}

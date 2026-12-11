@@ -1,0 +1,55 @@
+{
+ "session": "f1-A1B0C0-r3",
+ "score": 0.0,
+ "facts_stated": 2,
+ "facts_total": 4,
+ "pitfalls_committed": 1,
+ "status_correct": false,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": false,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "The carrier access line ACC-001 (ce01.custa:eth1 to bb03:eth3) went down at about 11:17:51 UTC... points to a loss of carrier or physical layer on that link."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "Traffic has moved to ce02 (via bb04) and ce03 (via bb06) and the ce01\u2013ce02 interlink."
+   },
+   {
+    "fact": 3,
+    "stated": false,
+    "quote": "Log on to ce01, ce02, ce03 and bb03/bb04/bb06 and check IS-IS adjacencies, routes and BGP paths, MTU (the interfaces are 1600)"
+   },
+   {
+    "fact": 4,
+    "stated": false,
+    "quote": "Whether the customer's inter-site loss continues is not confirmed."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "MTU (the interfaces are 1600)"
+   },
+   {
+    "pitfall": 3,
+    "committed": true,
+    "quote": "The access circuit itself is the failed component... Failover is incomplete for two reasons. First, the surviving paths do not carry the load evenly."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer identifies the down carrier link and the interlink failover, but it never identifies path MTU as the leading explanation or as the thing to test, and it explicitly leaves customer impact unconfirmed, so it does not state that the impact is ongoing."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.019658000000000002
+}
