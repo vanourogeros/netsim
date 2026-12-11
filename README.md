@@ -213,9 +213,9 @@ records unless fields are chosen, pages of 5), a Zabbix-format view (`zabbix_*`)
 (`device_*`), and an optical controller mock (`ciena_*`). NetBox and ClickHouse are the real products;
 the Zabbix view and the optical controller are facades over lab data.
 
-Not in the repository (partner data, git-ignored): `data/belnet/overview/`. The device-command guard
-reads `data/belnet/overview/cli_commands.jsonl`; without that file every device command is refused as
-"not in the command library". Put the overview archive there before running agents with device commands.
+The device-command guard reads the partner's command ledger, `data/belnet/overview/cli_commands.jsonl`
+(17,490 command templates marked allow or deny), which is in the repository. The rest of the partner
+material (network overview, fixtures, traces) is git-ignored.
 
 ## Several incidents on one network
 
