@@ -128,7 +128,7 @@ if "--netbox" in sys.argv:
         rows = r.get("results", [])
         check("inventory holds the backbone port with the same far end", len(rows) == 1 and c["netbox"] in rows[0]["description"],
               f"{c['pe']} {c['pe_if']}: {rows}")
-        r = run.netbox_get_objects("ipam.ip-address", {"address": c["loopback"] + "/32"}, fields=["address", "assigned_object"])
+        r = run.netbox_get_objects("ipam.ipaddress", {"address": c["loopback"] + "/32"}, fields=["address", "assigned_object"])
         check("inventory holds the customer router's loopback address", r.get("count", 0) == 1, c["netbox"])
 
 print(f"{os.path.basename(d)}: {len(tl.cpes)} record-only routers, {len(seen)} events visible at the analysis time "
