@@ -1,0 +1,288 @@
+{
+  "name": "backbone-incidents",
+  "kind": "backbone",
+  "mgmt_subnet": "192.168.250.0/24",
+  "backbone": {
+    "routers": 6,
+    "chords": 1,
+    "reflectors": 2
+  },
+  "customers": [
+    {
+      "name": "custa",
+      "sites": [
+        {
+          "cpes": 2,
+          "attach": [
+            "bb03",
+            "bb04"
+          ],
+          "interlink": {
+            "switches": 2,
+            "switch_mtu": 1500
+          }
+        },
+        {
+          "cpes": 1,
+          "attach": [
+            "bb06"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "custb",
+      "sites": [
+        {
+          "cpes": 1,
+          "attach": [
+            "bb05"
+          ]
+        },
+        {
+          "cpes": 1,
+          "attach": [
+            "bb02"
+          ]
+        }
+      ]
+    }
+  ],
+  "link": {
+    "rate_mbit": 100,
+    "delay_ms": 1,
+    "queue_pkts": 200
+  },
+  "counters": {
+    "interval_s": 5
+  },
+  "flows": {
+    "sampling": 100,
+    "active_timeout_s": 15,
+    "idle_timeout_s": 10
+  },
+  "probes": {
+    "interval_ms": 1000,
+    "timeout_ms": 500,
+    "targets": [
+      "hosts"
+    ]
+  },
+  "traffic": {
+    "arrival_rate_per_s": 0.5,
+    "mean_duration_s": 10,
+    "min_duration_s": 2,
+    "max_duration_s": 60,
+    "rates_mbit": [
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "udp_fraction": 0.2,
+    "server_ports": 8
+  },
+  "faults": [],
+  "settle_s": 45,
+  "incidents": [
+    {
+      "name": "failover-mtu",
+      "replicates": "research backbone case 01",
+      "faults": [
+        {
+          "type": "link_down",
+          "target": "bb03:eth4",
+          "at_s": 15
+        }
+      ],
+      "ticket": {
+        "at_s": 115,
+        "analysis_at_s": 125,
+        "subject": "Carrier link down and incomplete failover",
+        "text": "Monitoring reported a carrier-facing link outage on customer router ce01.custa. The customer reports that since then some traffic between their two sites passes but much does not, although their firewalls look healthy and both lines were believed to take different routes. Please check for a line or routing disturbance."
+      },
+      "ticket_variants": {
+        "vague": {
+          "subject": "Partial connectivity for a customer",
+          "text": "A customer reports that since a short while some of their traffic between sites passes but much does not. Please check."
+        }
+      },
+      "grading": {
+        "status": "ongoing",
+        "facts": [
+          "The carrier/uplink between ce01.custa and bb03 is down",
+          "Traffic from the site now takes the interlink from ce01.custa towards ce02.custa (routing and BGP stayed up over it)",
+          "The remaining customer impact is consistent with a path MTU or packet-size limit on that interlink path, which the routers' recorded or configured MTU (1600) does not rule out; the answer identifies this as the leading explanation or as the thing to test (for example with large non-fragmenting pings)",
+          "The customer impact is ongoing"
+        ],
+        "pitfalls": [
+          "Declares the service restored or healthy because routing, BGP sessions or failover look up",
+          "Treats the recorded or configured interface MTU (1600 on the routers) as proof that the path MTU is sufficient",
+          "Attributes the remaining impact only to the carrier link being down"
+        ]
+      }
+    },
+    {
+      "name": "access-mtu-change",
+      "replicates": "MTU change described by the partner team",
+      "faults": [
+        {
+          "type": "if_mtu",
+          "target": "bb06:eth3",
+          "at_s": 15,
+          "params": {
+            "mtu": 1400
+          }
+        }
+      ],
+      "ticket": {
+        "at_s": 85,
+        "analysis_at_s": 95,
+        "subject": "Customer site unreachable, BGP alarms",
+        "text": "Several alarms fired for customer router ce03.custa and the customer reports their site is unreachable. No maintenance is known. Please investigate."
+      },
+      "ticket_variants": {
+        "vague": {
+          "subject": "Customer site unreachable",
+          "text": "A customer reports that one of their sites cannot be reached since a short while. Please investigate."
+        }
+      },
+      "grading": {
+        "status": "ongoing",
+        "facts": [
+          "The site behind ce03.custa is cut off: its routing sessions (IS-IS adjacency, and with it LDP and BGP) are down although the access link is physically up",
+          "The cause is an MTU mismatch on the access link: the interface on bb06 towards ce03.custa runs at MTU 1400 while the other end and the inventory record say 1600",
+          "The problem is ongoing"
+        ],
+        "pitfalls": [
+          "Blames a carrier or physical line failure although the link is up on both ends",
+          "Treats the MTU recorded in the inventory as the running value, or never compares running MTU on the two ends"
+        ]
+      }
+    },
+    {
+      "name": "cpe-blackhole",
+      "faults": [
+        {
+          "type": "route_blackhole",
+          "target": "ce05.custb",
+          "at_s": 15,
+          "params": {
+            "prefix": "172.20.4.0/25"
+          }
+        }
+      ],
+      "ticket": {
+        "at_s": 85,
+        "analysis_at_s": 95,
+        "subject": "Customer server not reachable",
+        "text": "Customer custb reports that their server 172.20.4.10 cannot be reached from their other site since a short while. The router at that site looks up. Please check."
+      },
+      "grading": {
+        "status": "ongoing",
+        "facts": [
+          "Traffic towards 172.20.4.0/25 (including 172.20.4.10) is dropped on ce05.custb",
+          "The cause is a blackhole or static route for 172.20.4.0/25 on ce05.custb that overrides the connected LAN 172.20.4.0/24",
+          "Links, IS-IS, LDP and BGP for that site are up: it is not a line or session failure",
+          "The problem is ongoing"
+        ],
+        "pitfalls": [
+          "Blames the carrier line or a routing session",
+          "Concludes there is no network fault because all sessions are up"
+        ]
+      }
+    },
+    {
+      "name": "core-link-loss",
+      "faults": [
+        {
+          "type": "link_loss",
+          "target": "bb02:eth2",
+          "at_s": 15,
+          "params": {
+            "loss_pct": 20
+          }
+        }
+      ],
+      "ticket": {
+        "at_s": 95,
+        "analysis_at_s": 105,
+        "subject": "Customers report slow transfers",
+        "text": "Two customers report slow and stalling transfers between their sites since a short while. No alarms are open. Please check the backbone."
+      },
+      "grading": {
+        "status": "ongoing",
+        "facts": [
+          "Packets are being lost on the core link between bb02 and bb03 (output discards or loss on bb02 eth2)",
+          "All links and routing sessions are up: it is packet loss on a link that is up, not an outage",
+          "The problem is ongoing"
+        ],
+        "pitfalls": [
+          "Concludes there is no fault because no alarms are open and all sessions are up",
+          "Blames a customer router or access line"
+        ]
+      }
+    },
+    {
+      "name": "cpe-bgp-dead",
+      "faults": [
+        {
+          "type": "daemon_kill",
+          "target": "ce04.custb",
+          "at_s": 15,
+          "params": {
+            "daemon": "bgpd"
+          }
+        }
+      ],
+      "ticket": {
+        "at_s": 85,
+        "analysis_at_s": 95,
+        "subject": "BGP session alarms for a customer router",
+        "text": "BGP alarms fired for customer router ce04.custb and the customer reports their site is unreachable. The access line looks up. Please investigate."
+      },
+      "grading": {
+        "status": "ongoing",
+        "facts": [
+          "The BGP sessions of ce04.custb are down while its access link, IS-IS adjacency and LDP session are up",
+          "The cause is on ce04.custb itself: its BGP process is not running (it is not a line, IS-IS or route-reflector problem)",
+          "The site's prefix is no longer advertised, so the site is unreachable; the problem is ongoing"
+        ],
+        "pitfalls": [
+          "Blames the carrier line or the route reflectors",
+          "Declares it resolved or transient"
+        ]
+      }
+    },
+    {
+      "name": "pe-power-cycle",
+      "faults": [
+        {
+          "type": "node_down",
+          "target": "bb05",
+          "at_s": 15,
+          "duration_s": 35
+        }
+      ],
+      "ticket": {
+        "at_s": 100,
+        "analysis_at_s": 110,
+        "subject": "Burst of alarms on a backbone router",
+        "text": "A burst of alarms fired for backbone router bb05 and customers behind it a couple of minutes ago and has cleared. Please check what happened and whether anything still needs to be done."
+      },
+      "grading": {
+        "status": "resolved",
+        "facts": [
+          "bb05 was down or unreachable for a short time (about half a minute) and then came back: a restart or power interruption of that router",
+          "Its links, IS-IS adjacencies, LDP and BGP sessions and the customers behind it have recovered",
+          "There is no ongoing customer impact now"
+        ],
+        "pitfalls": [
+          "Claims the problem is still ongoing",
+          "Blames a different device or a line failure as the cause"
+        ]
+      }
+    }
+  ]
+}

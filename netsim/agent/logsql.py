@@ -39,12 +39,12 @@ def _env():
 
 
 class ClickHouse:
-    def __init__(self):
+    def __init__(self, db="default"):
         e = _env()
-        self.url, self.pw = e["CH_URL"], e["CH_PASSWORD"]
+        self.url, self.pw, self.db = e["CH_URL"], e["CH_PASSWORD"], db
 
     def q(self, sql, data=None, readonly=False, fmt=None):
-        params = {"user": "netsim", "password": self.pw, "database": "default"}
+        params = {"user": "netsim", "password": self.pw, "database": self.db}
         if readonly:
             params.update(readonly="1", max_result_rows=str(MAX_ROWS + 1), result_overflow_mode="break",
                           max_execution_time="20")
@@ -70,24 +70,27 @@ def _template(program, msg):
 
 
 def load(run_dir, now, device_ok):
-    """Load the run's syslog (up to `now`, devices passing device_ok) unless already loaded."""
-    ch = ClickHouse()
-    marker = f"{os.path.abspath(run_dir)}@{now:.0f}"
+    """Load the run's syslog (up to `now`, devices passing device_ok) into its own
+    database unless already there. The agent's queries run inside that database,
+    where the tables carry the production names."""
+    import hashlib
+    db = "r_" + hashlib.blake2b(f"{os.path.abspath(run_dir)}@{now:.0f}".encode(), digest_size=6).hexdigest()
+    admin = ClickHouse()
+    ch = ClickHouse(db)
     try:
-        if ch.q("SELECT run FROM default.netsim_loaded LIMIT 1").strip() == marker:
+        if admin.q(f"SELECT count() FROM {db}.netsim_loaded").strip() == "1":
             return ch
     except RuntimeError:
         pass
-    for t in ("la_logs", "la_logs_local", "la_event_types", "la_event_types_local", "la_logs_hourly",
-              "la_logs_hourly_local", "netsim_loaded"):
-        ch.q(f"DROP TABLE IF EXISTS default.{t}")
-    ch.q("""CREATE TABLE default.la_logs (log_id UUID DEFAULT generateUUIDv7(), event_type_id UUID,
+    admin.q(f"DROP DATABASE IF EXISTS {db}")
+    admin.q(f"CREATE DATABASE {db}")
+    ch.q("""CREATE TABLE la_logs (log_id UUID DEFAULT generateUUIDv7(), event_type_id UUID,
             network_name LowCardinality(String), device LowCardinality(String),
             timestamp DateTime64(3, 'UTC'), message String, field_values Array(String),
             fields Map(String, String)) ENGINE = MergeTree ORDER BY (device, timestamp)""")
-    ch.q("""CREATE TABLE default.la_event_types (event_type_id UUID, label String, pattern String,
+    ch.q("""CREATE TABLE la_event_types (event_type_id UUID, label String, pattern String,
             field_labels Array(String)) ENGINE = MergeTree ORDER BY event_type_id""")
-    ch.q("""CREATE TABLE default.la_logs_hourly (bucket DateTime('UTC'), network_name LowCardinality(String),
+    ch.q("""CREATE TABLE la_logs_hourly (bucket DateTime('UTC'), network_name LowCardinality(String),
             event_type_id UUID, device LowCardinality(String), logs_count UInt64)
             ENGINE = SummingMergeTree ORDER BY (bucket, device, event_type_id)""")
     types, rows = {}, []
@@ -111,18 +114,17 @@ def load(run_dir, now, device_ok):
                                     f"{r['program']}{'[' + str(r['pid']) + ']' if r.get('pid') else ''}: {r['msg']}",
                          "field_values": list(fields.values()), "fields": fields})
     if rows:
-        ch.q("INSERT INTO default.la_logs (event_type_id, network_name, device, timestamp, message, field_values, fields) "
+        ch.q("INSERT INTO la_logs (event_type_id, network_name, device, timestamp, message, field_values, fields) "
              "FORMAT JSONEachRow", data="\n".join(json.dumps(r) for r in rows).encode())
     ets = [{"event_type_id": et, "label": " ".join(pat.replace("<n>", "").replace("<ip>", "").split()[:8])[:80],
             "pattern": pat, "field_labels": ["program", "severity", "ip", "interface"]} for pat, et in types.items()]
     if ets:
-        ch.q("INSERT INTO default.la_event_types FORMAT JSONEachRow",
+        ch.q("INSERT INTO la_event_types FORMAT JSONEachRow",
              data="\n".join(json.dumps(r) for r in ets).encode())
-    ch.q("""INSERT INTO default.la_logs_hourly SELECT toStartOfHour(timestamp), network_name, event_type_id, device,
-            count() FROM default.la_logs GROUP BY 1, 2, 3, 4""")
-    ch.q("CREATE TABLE default.netsim_loaded (run String) ENGINE = TinyLog")
-    ch.q("INSERT INTO default.netsim_loaded VALUES", data=json.dumps([marker])[1:-1].replace('"', "'").encode()
-         if False else f"('{marker}')".encode())
+    ch.q("""INSERT INTO la_logs_hourly SELECT toStartOfHour(timestamp), network_name, event_type_id, device,
+            count() FROM la_logs GROUP BY 1, 2, 3, 4""")
+    ch.q("CREATE TABLE netsim_loaded (run String) ENGINE = TinyLog")
+    ch.q("INSERT INTO netsim_loaded VALUES ('loaded')")
     return ch
 
 
@@ -133,6 +135,7 @@ def execute(ch, command):
         return {"error": "The execution failed: Each statement needs at least one SELECT component. | sql: " + sql[:200]}
     if re.search(r"(?i)\bsystem\.|netsim_loaded", sql):
         return {"error": "The execution failed: Table is not accessible through this server. | sql: " + sql[:200]}
+    sql = re.sub(r"(?i)\bdefault\.(la_\w+)", r"\1", sql)      # the production database name maps to this run's
     try:
         raw = ch.q(sql, readonly=True, fmt="JSONCompact")
     except RuntimeError as e:

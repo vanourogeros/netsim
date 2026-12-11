@@ -53,8 +53,11 @@ def judge(run_dir, session, rubric, model="sonnet"):
     sdir = f"{run_dir}/agent/{session}"
     diag = json.load(open(f"{sdir}/diagnosis.json"))
     answer = open(f"{sdir}/final_answer.md").read() if os.path.exists(f"{sdir}/final_answer.md") else ""
+    inc = diag.get("incident")
     bg = [f"- {f['type']} on {f['target']}" + (" (look-alike of the incident)" if f.get("decoy") else "")
-          for f in gt["faults"] if f.get("background") and f["type"] != "log_noise"]
+          + (" (an earlier, already resolved incident)" if inc is not None and f.get("incident") not in (None, inc) else "")
+          for f in gt["faults"] if f["type"] != "log_noise" and
+          (f.get("background") or (inc is not None and f.get("incident") not in (None, inc) and f.get("incident", 99) < inc))]
     num = lambda xs: "\n".join(f"{i}. {x}" for i, x in enumerate(xs, 1)) or "(none)"
     prompt = PROMPT.format(status=rubric["status"], facts=num(rubric.get("facts", [])),
                            pitfalls=num(rubric.get("pitfalls", [])), background="\n".join(bg) or "(none)",
@@ -85,15 +88,18 @@ def judge(run_dir, session, rubric, model="sonnet"):
 def main():
     argv = sys.argv[1:]
     opt = {}
-    for flag in ("--rubric", "--model"):
+    for flag in ("--rubric", "--model"):  # noqa
         if flag in argv:
             i = argv.index(flag)
             opt[flag] = argv[i + 1]
             del argv[i:i + 2]
     run_dir, sessions = argv[0], argv[1:]
     gt = json.load(open(f"{run_dir}/ground_truth.json"))
-    rubric = (json.load(open(opt["--rubric"])) if "--rubric" in opt else gt["scenario"])["grading"]
+    rubric = (json.load(open(opt["--rubric"])) if "--rubric" in opt else gt["scenario"]).get("grading")
     for s in sessions:
+        inc = json.load(open(f"{run_dir}/agent/{s}/diagnosis.json")).get("incident")
+        if inc is not None and "--rubric" not in opt:      # a run with several incidents: this session's one
+            rubric = gt["incidents"][inc]["grading"]
         r = judge(run_dir, s, rubric, opt.get("--model", "sonnet"))
         print(json.dumps({k: r[k] for k in ("session", "score", "facts_stated", "facts_total",
                                               "pitfalls_committed", "status_correct", "unrelated_blamed")}))

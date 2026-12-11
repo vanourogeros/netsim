@@ -35,6 +35,7 @@ ISIS_MPLS = [
     "show mpls table",
     "show bgp summary",
     "show bgp ipv4 unicast",
+    "show bgp neighbors",
 ]
 
 

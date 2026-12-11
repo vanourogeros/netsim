@@ -21,19 +21,49 @@ BGP = {1.0: "6", 0.0: "1"}
 
 
 class Zabbix:
-    def __init__(self, run, hidden_peer):
+    def __init__(self, run, hidden_peer, extra_hosts=()):
         self.run, self.now = run, run.now
+        self.extra = list(extra_hosts)
         self.hidden_peer = hidden_peer            # (device, ifname) -> True if the far end is not ours
         nodes = run.topo["nodes"]
         self.hosts = {}
+        # the technical host name is not the inventory name; the visible name usually is
+        self.display, self.disabled, self.node_of = {}, {}, {}
         for k, name in enumerate(sorted(n for n, v in nodes.items() if v["role"] in ("backbone", "cpe", "gateway",
                                                                                         "spine", "leaf")), 1):
-            self.hosts[str(10300 + k)] = name
+            tech = f"{name}.mgmt.net.example" if run.topo.get("kind") == "backbone" else name
+            self.hosts[str(10300 + k)] = tech
+            self.display[tech] = name
+            self.node_of[tech] = name
         self.hostid = {v: k for k, v in self.hosts.items()}
         self.items, self.series = {}, {}
         self._build()
         self.triggers, self.events = {}, []
+        self._simulated()
         self._events()
+
+    def _simulated(self):
+        """Monitored hosts that are records only: healthy, apart from a long-standing
+        backlog (a few unreachable or with their BGP session idle for days)."""
+        import random
+        rng = random.Random(f"zabbix-{len(self.extra)}")
+        for k, h in enumerate(self.extra, 1):
+            hid = str(20000 + k)
+            self.hosts[hid] = h["host"]
+            self.hostid[h["host"]] = hid
+            self.display[h["host"]] = h["name"]
+            self.disabled[hid] = not h["enabled"]
+            age = rng.uniform(2, 60) * 86400
+            u = rng.random()
+            ping = [(self.now - age, 0)] if u < 0.02 else [(self.now - 30, 1)]
+            bgp = [(self.now - age, 1)] if 0.02 <= u < 0.09 else [(self.now - 30, 6)]
+            pid = self._add(h["host"], "icmpping", "ICMP ping", "", ping)
+            self.meta[pid] = ("ping", h["host"], None, "ICMP ping", "ping")
+            sid = self._add(h["host"], "net.if.status[ifOperStatus.1]", f"Interface eth1(access to {h['pe']}): Operational status",
+                            "", [(self.now - 30, 1)])
+            self.meta[sid] = ("link", h["host"], "eth1", f"Interface eth1(access to {h['pe']})", "access")
+            bid = self._add(h["host"], "bgp.peer.state[10.255.0.1]", "BGP peer 10.255.0.1 (route reflector): state", "", bgp)
+            self.meta[bid] = ("bgp", h["host"], "10.255.0.1", "BGP peer 10.255.0.1 (route reflector)", "bgp")
 
     # ---------------------------------------------------------------- build
     def _add(self, host, key, name, units, pts, vt="3"):
@@ -64,13 +94,14 @@ class Zabbix:
             elif r["name"] in ("isis_adjacencies_total", "ldp_sessions_total"):
                 bym[(r["node"], r["name"])].append((r["ts"], r["value"]))
         self.meta = {}
-        for host in self.hosts.values():
-            n = nodes[host]
+        for host in list(self.hosts.values()):
+            node = self.node_of[host]
+            n = nodes[node]
             for ifn, i in sorted(n["interfaces"].items()):
                 if i["kind"] == "tunnel" or not ifn.startswith("eth"):
                     continue
                 idx = ifn[3:]
-                rs = by.get((host, ifn), [])
+                rs = by.get((node, ifn), [])
                 far = i.get("far", i["peer"])
                 label = f"Interface {ifn}({i['kind']} to {far if not nodes[i['peer']]['role'] == 'host' else 'client'})"
                 st = [(r["ts"], 1 if r["oper"] == "up" else 2) for r in rs]
@@ -80,7 +111,7 @@ class Zabbix:
                                              for a, b in zip(rs, rs[1:])]
                 self._add(host, f"net.if.in[ifHCInOctets.{idx}]", f"{label}: Bits received", "bps", rate("rx_bytes", 8))
                 self._add(host, f"net.if.out[ifHCOutOctets.{idx}]", f"{label}: Bits sent", "bps", rate("tx_bytes", 8))
-                hide = self.hidden_peer(host, ifn)      # drops inside equipment that is not ours are not ours to count
+                hide = self.hidden_peer(node, ifn)      # drops inside equipment that is not ours are not ours to count
                 outd = [(t, 0.0) for t, _ in rate("tx_dropped")] if hide else \
                     [(t, round(v + w, 2)) for (t, v), (_, w) in zip(rate("tx_dropped"), rate("tx_discards"))]
                 self._add(host, f"net.if.in.discards[ifInDiscards.{idx}]", f"{label}: Inbound packets discarded", "",
@@ -92,7 +123,7 @@ class Zabbix:
                 self._add(host, f"net.if.out.errors[ifOutErrors.{idx}]", f"{label}: Outbound packets with errors", "",
                           rate("tx_errors"), "0")
             for key, pts in sorted(bym.items(), key=lambda x: str(x[0])):
-                if key[0] != host:
+                if key[0] != node:
                     continue
                 if key[1] == "bgp":
                     iid = self._add(host, f"bgp.peer.state[{key[2]}]", f"BGP peer {key[2]} ({key[3]}): state", "",
@@ -101,7 +132,7 @@ class Zabbix:
                 else:
                     self._add(host, "isis.adjacency.count" if "isis" in key[1] else "ldp.session.count",
                               "IS-IS adjacencies up" if "isis" in key[1] else "LDP sessions operational", "", pts)
-            ts = sorted(set(round(t) for t in seen[host]))
+            ts = sorted(set(round(t) for t in seen[node]))
             ping = []
             for a, b in zip(ts, ts[1:]):
                 ping.append((a, 1))
@@ -111,7 +142,7 @@ class Zabbix:
                 ping.append((ts[-1], 1))
             pid = self._add(host, "icmpping", "ICMP ping", "", ping)
             self.meta[pid] = ("ping", host, None, "ICMP ping", "ping")
-            up = [(i["points"][-1]) for i in self.run._uptime_series(host, self.now - 1, self.now, True)]
+            up = [(i["points"][-1]) for i in self.run._uptime_series(node, self.now - 1, self.now, True)]
             self._add(host, "system.uptime", "System uptime", "uptime",
                       [(self.now, up[0][1])] if up and up[0] else [])
 
@@ -163,8 +194,8 @@ class Zabbix:
 
     def host_get(self, hostids=None, filter=None, search=None, limit=None, **_):
         ids = self._ids(hostids)
-        rows = [{"hostid": h, "host": n, "name": n, "status": "0", "maintenance_status": "0", "maintenanceid": "0",
-                 "description": self.run.topo["nodes"][n]["role"], "flags": "0", "proxyid": "0"}
+        rows = [{"hostid": h, "host": n, "name": self.display.get(n, n), "status": "1" if self.disabled.get(h) else "0",
+                 "maintenance_status": "0", "maintenanceid": "0", "description": "", "flags": "0", "proxyid": "0"}
                 for h, n in self.hosts.items() if ids is None or h in ids]
         rows = [r for r in rows if self._match(r, filter, search)]
         return rows[:int(limit or 100)]

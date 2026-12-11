@@ -18,6 +18,8 @@ for path in sorted(glob.glob("scenarios/*.json")):
     sc = json.load(open(path))
     try:
         topo = T.build(sc)
+        from netsim.emu.run import expand_incidents
+        expand_incidents(sc)
         faults = sc.get("faults", []) + B.generate(sc, topo, 1)
         F.validate(faults, topo)
         T.write_lab(topo, sc, tempfile.mkdtemp())

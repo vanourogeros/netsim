@@ -157,7 +157,15 @@ class Run:
             self.inj.start(self.traffic.t0)
             self.phase("running")
             t_an = self.gt.get("analysis_at_s")
-            if t_an is not None and (self.gt["duration_s"] is None or t_an < self.gt["duration_s"]):
+            if self.gt.get("incidents"):
+                # one snapshot per incident, at the moment its ticket is picked up
+                for inc in self.gt["incidents"]:
+                    if self.stop.wait(max(0, self.traffic.t0 + inc["analysis_at_s"] - time.time())):
+                        break
+                    self.snapshot(f"incident-{inc['index']}")
+                rest = self.traffic.t0 + self.gt["duration_s"] - time.time()
+                self.stop.wait(max(0, rest))
+            elif t_an is not None and (self.gt["duration_s"] is None or t_an < self.gt["duration_s"]):
                 if not self.stop.wait(max(0, self.traffic.t0 + t_an - time.time())):
                     self.snapshot("analysis")
                 rest = None if self.gt["duration_s"] is None else self.traffic.t0 + self.gt["duration_s"] - time.time()
@@ -219,6 +227,32 @@ def abort(run_dir):
         pass
 
 
+def expand_incidents(sc):
+    """Lay the scenario's incidents end to end on one timeline and merge their
+    faults into sc["faults"]. Each incident's faults are reverted when it ends,
+    and the network gets a settle gap before the next one."""
+    out, t = [], sc.get("incidents_start_s", 30)
+    faults = list(sc.get("faults", []))
+    for k, inc in enumerate(sc.get("incidents", [])):
+        an = inc["ticket"].get("analysis_at_s", inc["ticket"]["at_s"])
+        length = inc.get("length_s", an + 15)
+        idx = []
+        for f in inc["faults"]:
+            f = dict(f, at_s=t + f["at_s"], incident=k)
+            end = t + length
+            f["duration_s"] = min(f["duration_s"], end - f["at_s"]) if f.get("duration_s") else end - f["at_s"]
+            idx.append(len(faults))
+            faults.append(f)
+        out.append({"index": k, "name": inc["name"], "t_start_s": t, "analysis_at_s": t + an, "t_end_s": t + length,
+                    "ticket": dict(inc["ticket"], at_s=t + inc["ticket"]["at_s"], analysis_at_s=t + an),
+                    "ticket_variants": inc.get("ticket_variants", {}), "grading": inc["grading"],
+                    "replicates": inc.get("replicates"), "fault_indexes": idx})
+        t += length + inc.get("settle_s", sc.get("settle_s", 45))
+    if out:
+        sc["faults"] = faults
+    return out
+
+
 def prepare(scenario_path, seed, duration, run_id=None):
     """Create runs/<id>/ with ground truth and lab files. Returns run dir."""
     with open(scenario_path) as f:
@@ -231,6 +265,9 @@ def prepare(scenario_path, seed, duration, run_id=None):
     os.makedirs(f"{run_dir}/lab")
     os.makedirs(f"{run_dir}/ground_truth")
     topo = T.build(sc)
+    incidents = expand_incidents(sc)
+    if incidents:
+        duration = incidents[-1]["t_end_s"] + 20
     from .background import generate as gen_background
     faults = list(sc.get("faults", [])) + gen_background(sc, topo, seed)
     F.validate(faults, topo)
@@ -249,6 +286,8 @@ def prepare(scenario_path, seed, duration, run_id=None):
     gt = {
         "run_id": run_id, "backend": "emulation", "status": "running", "error": None,
         "seed": seed, "duration_s": duration,
+        # several incidents on one network: each has its own window, ticket, rubric and snapshot
+        "incidents": incidents,
         # when the troubleshooting agent looks at the network (seconds after traffic
         # start): telemetry is cut off here and vtysh output is captured here
         "analysis_at_s": (sc.get("ticket") or {}).get("analysis_at_s", (sc.get("ticket") or {}).get("at_s")),

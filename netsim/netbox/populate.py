@@ -22,33 +22,46 @@ def slug(s):
 
 def backbone(run_dir):
     """Carrier backbone in the structure of the research network's NetBox: roles
-    Backbone and CPE, customers as tenants, circuits for core and access lines,
-    cables between router interfaces (an interlink through customer switches is
-    recorded as one cable between the two routers), recorded MTUs. Customer hosts
-    and switches are not the operator's equipment and are not recorded."""
+    Backbone, CPE, Third-Party CPE, Optical, IX and infrastructure; customers as
+    tenants; circuits for core and access lines; a core link recorded as router
+    port - optical port - optical port - router port; recorded MTUs. Emulated
+    routers and record-only devices (netsim/sim/inventory.py) are loaded alike.
+    Customer hosts and switches are not the operator's equipment and are absent."""
     import json
+    from ..sim import inventory
     t0 = time.time()
-    topo = json.load(open(f"{run_dir}/ground_truth.json"))["topology"]
+    gt = json.load(open(f"{run_dir}/ground_truth.json"))
+    topo = gt["topology"]
+    inv = inventory.build(topo, gt["seed"])
     nb = NetBox()
     if nb.count("/api/dcim/devices/"):
         sys.exit("NetBox already has devices; run scripts/netbox-up.sh reset first")
     nodes = topo["nodes"]
-    juniper = nb.post("/api/dcim/manufacturers/", {"name": "Juniper", "slug": "juniper"})["id"]
-    dts = {"backbone": nb.post("/api/dcim/device-types/", {"manufacturer": juniper, "model": "MX480", "slug": "mx480"})["id"],
-           "cpe": nb.post("/api/dcim/device-types/", {"manufacturer": juniper, "model": "SRX300", "slug": "srx300"})["id"]}
-    roles = {"backbone": nb.post("/api/dcim/device-roles/", {"name": "Backbone", "slug": "backbone", "color": "2196f3"})["id"],
-             "cpe": nb.post("/api/dcim/device-roles/", {"name": "CPE", "slug": "cpe", "color": "4caf50"})["id"]}
-    tenants = {c: nb.post("/api/tenancy/tenants/", {"name": c, "slug": slug(c)})["id"] for c in topo.get("customers", {})}
+    mf = {m: nb.post("/api/dcim/manufacturers/", {"name": m, "slug": slug(m)})["id"] for m in ("Juniper", "Ciena", "HPE", "Generic")}
+    models = {"MX480": "Juniper", "SRX300": "Juniper", "SRX345": "Juniper", "MX204": "Juniper", "EX2300": "Juniper",
+              "6500": "Ciena", "Aruba 2930": "HPE", "24-port panel": "Generic", "PDU": "Generic",
+              "Console server": "Generic", "OOB switch": "Generic"}
+    dts = {m: nb.post("/api/dcim/device-types/", {"manufacturer": mf[v], "model": m, "slug": slug(m)})["id"]
+           for m, v in models.items()}
+    role_names = ["Backbone", "CPE", "Third-Party CPE", "Optical", "IX", "Patch panel", "Infrastructure"]
+    roles = {r: nb.post("/api/dcim/device-roles/", {"name": r, "slug": slug(r), "color": "2196f3"})["id"] for r in role_names}
+    tenants = {c: nb.post("/api/tenancy/tenants/", {"name": c, "slug": slug(c)})["id"]
+               for c in list(topo.get("customers", {})) + inv["tenants"]}
     routers = {k: n for k, n in nodes.items() if n["role"] in ("backbone", "cpe")}
-    site_names = sorted({n["site"] for n in routers.values()})
+    site_tenant = {n["site"]: n.get("customer") for n in routers.values()}
+    site_tenant.update({s: t for s, t in inv["sites"]})
+    for d in inv["devices"]:
+        site_tenant.setdefault(d["site"], None)
     site_id = {x["name"]: x["id"] for x in nb.bulk("/api/dcim/sites/", [
-        {"name": s, "slug": slug(s), "status": "active",
-         **({"tenant": tenants[next(n["customer"] for n in routers.values() if n["site"] == s)]}
-            if any(n["site"] == s and n.get("customer") for n in routers.values()) else {})} for s in site_names])}
-    dev_id = {x["name"]: x["id"] for x in nb.bulk("/api/dcim/devices/", [
-        {"name": k, "site": site_id[n["site"]], "device_type": dts[n["role"]], "role": roles[n["role"]],
-         "status": "active", **({"tenant": tenants[n["customer"]]} if n.get("customer") else {})}
-        for k, n in routers.items()])}
+        {"name": s, "slug": slug(s), "status": "active", **({"tenant": tenants[t]} if t else {})}
+        for s, t in sorted(site_tenant.items())])}
+    devs = [{"name": k, "site": site_id[n["site"]], "device_type": dts["MX480" if n["role"] == "backbone" else "SRX300"],
+             "role": roles["Backbone" if n["role"] == "backbone" else "CPE"], "status": "active",
+             **({"tenant": tenants[n["customer"]]} if n.get("customer") else {})} for k, n in routers.items()]
+    devs += [{"name": d["name"], "site": site_id[d["site"]], "device_type": dts[d["model"]], "role": roles[d["role"]],
+              "status": d["status"], **({"tenant": tenants[d["tenant"]]} if d.get("tenant") else {})}
+             for d in inv["devices"]]
+    dev_id = {x["name"]: x["id"] for x in nb.bulk("/api/dcim/devices/", devs)}
 
     def far_end(dev, ifn):               # through customer switches to the next router
         seen, i = {dev}, nodes[dev]["interfaces"][ifn]
@@ -69,42 +82,53 @@ def backbone(run_dir):
                         "mtu": i.get("mtu", topo.get("mtu", 1500)), "description": desc})
             if i.get("ip"):
                 ips.append((k, ifn, i["ip"]))
-    if_id = {(x["device"]["name"], x["name"]): x["id"] for x in nb.bulk("/api/dcim/interfaces/", ifs)}
+    for i in inv["interfaces"]:
+        ifs.append({"device": dev_id[i["device"]], "name": i["name"], "type": i["type"], "description": i["description"],
+                    **({"mtu": i["mtu"]} if i["mtu"] else {})})
+    if_id = {(x["device"]["name"], x["name"]): x["id"] for x in nb.bulk("/api/dcim/interfaces/", ifs, chunk=1000)}
     nb.bulk("/api/ipam/ip-addresses/", [{"address": ip, "status": "active", "assigned_object_type": "dcim.interface",
                                          "assigned_object_id": if_id[(d, i)]} for d, i, ip in ips])
-    # cables: router interface to router interface
+    # cables: access lines and interlinks between routers; core links as recorded in the inventory
     done, cables = set(), []
     for k, n in routers.items():
         for ifn, i in n["interfaces"].items():
-            if i["kind"] == "client":
+            if i["kind"] in ("client", "core"):
                 continue
             peer, pif = far_end(k, ifn)
             key = tuple(sorted([(k, ifn), (peer, pif)]))
             if peer in routers and key not in done:
                 done.add(key)
-                cables.append({"a_terminations": [{"object_type": "dcim.interface", "object_id": if_id[(k, ifn)]}],
-                               "b_terminations": [{"object_type": "dcim.interface", "object_id": if_id[(peer, pif)]}],
-                               "status": "connected", "label": i["kind"]})
-    nb.bulk("/api/dcim/cables/", cables)
-    # circuits for core and access lines
+                cables.append((key[0], key[1], i["kind"]))
+    cables += inv["cables"]
+    nb.bulk("/api/dcim/cables/", [
+        {"a_terminations": [{"object_type": "dcim.interface", "object_id": if_id[a]}],
+         "b_terminations": [{"object_type": "dcim.interface", "object_id": if_id[z]}],
+         "status": "connected", "label": kind} for a, z, kind in cables], chunk=500)
     prov = {}
     ctype = {x: nb.post("/api/circuits/circuit-types/", {"name": x, "slug": slug(x)})["id"] for x in ("Core line", "Access line")}
+
+    def provider(p):
+        if p not in prov:
+            prov[p] = nb.post("/api/circuits/providers/", {"name": p, "slug": slug(p)})["id"]
+        return prov[p]
     circuits = []
     for l in topo["links"]:
         if l.get("circuit"):
-            p = l.get("provider", "Carrier-A")
-            if p not in prov:
-                prov[p] = nb.post("/api/circuits/providers/", {"name": p, "slug": slug(p)})["id"]
             cust = nodes[l["a"]].get("customer") or nodes[l["b"]].get("customer")
-            circuits.append({"cid": l["circuit"], "provider": prov[p], "status": "active",
+            circuits.append({"cid": l["circuit"], "provider": provider(l.get("provider", "Carrier-A")), "status": "active",
                              "type": ctype["Core line" if l["kind"] == "core" else "Access line"],
                              "description": f"{l['a']}:{l['a_if']} <-> {l['b']}:{l['b_if']}",
                              **({"tenant": tenants[cust]} if cust else {})})
-    nb.bulk("/api/circuits/circuits/", circuits)
+    have = {c["cid"] for c in circuits}
+    for c in inv["circuits"]:
+        if c["cid"] not in have:
+            circuits.append({"cid": c["cid"], "provider": provider(c["provider"]), "status": "active",
+                             "type": ctype[c["type"]], "description": c["description"], "tenant": tenants[c["tenant"]]})
+    nb.bulk("/api/circuits/circuits/", circuits, chunk=500)
     pf = [{"prefix": n["lan"], "status": "active", "tenant": tenants[n["customer"]], "description": f"LAN behind {k}",
            "scope_type": "dcim.site", "scope_id": site_id[n["site"]]} for k, n in routers.items() if n.get("lan")]
     nb.bulk("/api/ipam/prefixes/", pf)
-    print(f"NetBox populated in {time.time() - t0:.0f} s: {len(site_names)} sites, {len(routers)} devices, "
+    print(f"NetBox populated in {time.time() - t0:.0f} s: {len(site_id)} sites, {len(devs)} devices, "
           f"{len(ifs)} interfaces, {len(ips)} addresses, {len(cables)} cables, {len(circuits)} circuits, {len(pf)} prefixes")
 
 

@@ -8,6 +8,7 @@
 #   TICKET=vague scripts/run_agent.sh ...           # ticket variant from the scenario
 #   LIE="aaa-1:ospf_neighbor+route_total:35" ...    # stale metrics on a node from 35 s on
 #   MAXCALLS=15 ...                                 # tool-call budget (the agent is told)
+#   INCIDENT=2 ...                                  # which incident of a multi-incident run
 #
 # The agent runs from an empty directory so no project file (CLAUDE.md, ground
 # truth) is in its context. Its transcript, tool calls, diagnosis and grade go
@@ -24,7 +25,7 @@ trap 'rm -rf "$WORK"' EXIT
 
 cat > "$WORK/mcp.json" <<JSON
 {"mcpServers": {"netops": {"type": "stdio", "command": "python3",
-  "args": ["-m", "netsim.agent.mcp_server", "$RUN", "--session", "$SESSION", "--profile", "${PROFILE:-}", "--ticket", "${TICKET:-}", "--lie", "${LIE:-}", "--max-calls", "${MAXCALLS:-0}"],
+  "args": ["-m", "netsim.agent.mcp_server", "$RUN", "--session", "$SESSION", "--profile", "${PROFILE:-}", "--ticket", "${TICKET:-}", "--lie", "${LIE:-}", "--max-calls", "${MAXCALLS:-0}", "--incident", "${INCIDENT:-}"],
   "env": {"PYTHONPATH": "$ROOT"}}}}
 JSON
 

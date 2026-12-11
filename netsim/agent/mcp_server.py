@@ -104,13 +104,17 @@ _NB_NOTE = ("NetBox is the recorded inventory (what was documented), not live st
             "'app.model', e.g. dcim.device, dcim.interface, dcim.site, dcim.cable, circuits.circuit, "
             "circuits.circuittermination, circuits.provider, ipam.ipaddress, ipam.prefix, tenancy.tenant.")
 BELNET_NETBOX = [
-    ("netbox_get_objects", "List NetBox objects of one type with standard NetBox filters (a page: count, "
-     "next, previous, results). " + _NB_NOTE,
+    ("netbox_get_objects", "List NetBox objects of one type with standard NetBox filters. Returns a page "
+     "(count, next, previous, results) of full records; use `fields` to return only chosen fields and keep "
+     "the payload small, `limit` (default 5, max 100) and `offset` to page. " + _NB_NOTE,
      _schema({"object_type": {"type": "string"}, "filters": {"type": "object"},
-              "fields": {"type": "array", "items": {"type": "string"}},
-              "limit": {"type": "integer"}, "offset": {"type": "integer"}}, ["object_type"])),
-    ("netbox_get_object_by_id", "One NetBox object by numeric id.",
-     _schema({"object_type": {"type": "string"}, "object_id": {"type": "integer"}}, ["object_type", "object_id"])),
+              "fields": {"type": "array", "items": {"type": "string"}}, "brief": {"type": "boolean"},
+              "limit": {"type": "integer"}, "offset": {"type": "integer"}, "ordering": {"type": "string"}},
+             ["object_type"])),
+    ("netbox_get_object_by_id", "One NetBox object by numeric id (full record unless `fields` is given).",
+     _schema({"object_type": {"type": "string"}, "object_id": {"type": "integer"},
+              "fields": {"type": "array", "items": {"type": "string"}}, "brief": {"type": "boolean"}},
+             ["object_type", "object_id"])),
     ("netbox_search_objects", "Free-text search across NetBox object types; returns a map keyed by object type.",
      _schema({"query": {"type": "string"}, "object_types": {"type": "array", "items": {"type": "string"}},
               "limit": {"type": "integer"}}, ["query"])),
@@ -151,14 +155,24 @@ SQL_TOOLS = [
      "device, event_type_id, logs_count). Joins need GLOBAL. Large results are refused: aggregate or add LIMIT.",
      _schema({"command": {"type": "string"}}, ["command"])),
 ]
+CIENA_TOOLS = [
+    ("ciena_search_tools", "List the operations of the optical transport controller (network constructs, "
+     "termination points, optical services).", _schema({"query": {"type": "string"}})),
+    ("ciena_call_tool", "Call one optical controller operation by name with its arguments.",
+     _schema({"name": {"type": "string"}, "arguments": {"type": "object"}}, ["name"])),
+]
 DEVICE_TOOLS = [
-    ("device_find_device_commands", "Read-only show commands that may be run on a router.", _schema()),
-    ("device_run_device_command", "Run one allowed read-only show command on a Backbone or CPE router, now.",
+    ("device_find_device_commands", "Search the library of device show commands with a regular expression "
+     "(e.g. 'show interfaces', 'isis adjacency', 'show route'). Returns command templates with <placeholders>. "
+     "Search before running: only library commands can be run, and commands that are not scoped to a single "
+     "interface, neighbour or destination are denied by a guard.",
+     _schema({"query": {"type": "string"}, "device": DEV})),
+    ("device_run_device_command", "Run one library command, with placeholders filled in, on a Backbone or CPE "
+     "router now. Calls can be denied by the guard or time out.",
      _schema({"device": DEV, "command": {"type": "string"}}, ["device", "command"])),
 ]
 ALIASES = {"netfabric_sql_show_all_tables": "sql_show_all_tables", "netfabric_sql_show_table_infos": "sql_show_table_infos",
-           "netfabric_sql_execute_sql_command": "sql_execute", "device_find_device_commands": "list_vtysh_commands",
-           "device_run_device_command": "run_vtysh_command"}
+           "netfabric_sql_execute_sql_command": "sql_execute"}
 
 FREEFORM_SUBMIT = (
     "submit_diagnosis", "Submit the final diagnosis (once), in your own words.",
@@ -172,13 +186,14 @@ FREEFORM_SUBMIT = (
 
 
 class Server:
-    def __init__(self, run_dir, session=None, now_s=None, profile=(), ticket=None, lie=None, max_calls=None):
+    def __init__(self, run_dir, session=None, now_s=None, profile=(), ticket=None, lie=None, max_calls=None,
+                 incident=None):
         self.max_calls = max_calls
         if any(p.startswith("estate") for p in profile):
             from ..sim.hybrid import HybridRun
-            self.run = HybridRun(run_dir, now_s, profile, ticket, lie)
+            self.run = HybridRun(run_dir, now_s, profile, ticket, lie, incident)
         else:
-            self.run = Run(run_dir, now_s, profile, ticket, lie)
+            self.run = Run(run_dir, now_s, profile, ticket, lie, incident)
         prof = self.run.profile
         hidden = {"run_vtysh_command", "list_vtysh_commands"} if "no_cli" in prof else set()
         if "no_probes" in prof:
@@ -189,7 +204,7 @@ class Server:
                           ("list_devices", "get_hosts_by_ip", "get_device_interfaces", "get_isp_lines")] + [NETBOX_TOOL]
         if "belnet" in prof:       # NetBox, Zabbix, log SQL and device commands, as Otto has there
             keep = {"get_ticket", "get_current_time", "submit_diagnosis"}
-            self.tools = [t for t in self.tools if t[0] in keep] + BELNET_NETBOX + ZABBIX_TOOLS + SQL_TOOLS
+            self.tools = [t for t in self.tools if t[0] in keep] + BELNET_NETBOX + ZABBIX_TOOLS + SQL_TOOLS + CIENA_TOOLS
             if "no_cli" not in prof:
                 self.tools += DEVICE_TOOLS
         if "freeform" in prof:
@@ -241,7 +256,7 @@ class Server:
                 raise ToolError(f"unknown category {c.get('category')!r}")
         with open(p, "w") as f:
             json.dump(dict(args, submitted_at=time.time(), tool_calls_before=self.n,
-                           profile=sorted(self.run.profile), lies=self.run.lies,
+                           profile=sorted(self.run.profile), lies=self.run.lies, incident=self.run.incident,
                            max_calls=self.max_calls), f, indent=1)
         return {"accepted": True}
 
@@ -294,10 +309,12 @@ def main():
     ap.add_argument("--ticket", default="", help="ticket variant from the scenario (e.g. vague)")
     ap.add_argument("--lie", default="", help="stale telemetry: node:metric_prefix[+prefix]:at_s[;...]")
     ap.add_argument("--max-calls", type=int, default=0, help="tool-call budget before only submit_diagnosis works")
+    ap.add_argument("--incident", default="", help="incident index, for runs that hold several incidents")
     ap.add_argument("args", nargs="?", default="{}")
     a = ap.parse_intermixed_args()
     srv = Server(a.run_dir, a.session or ("cli" if a.call else None), a.now_s,
-                 [p for p in a.profile.split(",") if p], a.ticket or None, a.lie or None, a.max_calls or None)
+                 [p for p in a.profile.split(",") if p], a.ticket or None, a.lie or None, a.max_calls or None,
+                 int(a.incident) if a.incident != "" else None)
     if a.call:
         text, err = srv.call(a.call, json.loads(a.args))
         try:

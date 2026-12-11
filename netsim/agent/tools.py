@@ -87,7 +87,8 @@ class Run:
                  inventory tools; it holds the recorded state, which faults never update
     """
 
-    def __init__(self, run_dir, now_s=None, profile=(), ticket=None, lie=None):
+    def __init__(self, run_dir, now_s=None, profile=(), ticket=None, lie=None, incident=None):
+        self.incident = None if incident is None else int(incident)
         # lie: "node:metric_prefix[+metric_prefix...]:at_s[;...]" - from at_s (seconds after
         # traffic start) the node keeps reporting the last values it had for those metrics
         self.lies = []
@@ -106,7 +107,11 @@ class Run:
             gt = json.load(f)
         self.topo, self.sc = gt["topology"], gt["scenario"]
         self.t0 = gt["timestamps"]["traffic_start"]
-        an = now_s if now_s is not None else gt.get("analysis_at_s")
+        inc = gt["incidents"][self.incident] if self.incident is not None else None
+        if inc:                       # this incident's ticket, rubric and moment of analysis
+            self.sc = dict(self.sc, ticket=inc["ticket"], ticket_variants=inc.get("ticket_variants", {}),
+                           grading=inc["grading"])
+        an = now_s if now_s is not None else (inc["analysis_at_s"] if inc else gt.get("analysis_at_s"))
         if an is None:
             raise ToolError("run has no analysis time; pass now_s")
         self.now = self.t0 + an
@@ -123,7 +128,8 @@ class Run:
             if var is None:
                 raise ToolError(f"scenario has no ticket variant {ticket!r}")
             self.ticket = dict(self.ticket, **var)
-        snap = f"{run_dir}/snapshots/analysis"
+        self.snap_label = "analysis" if self.incident is None else f"incident-{self.incident}"
+        snap = f"{run_dir}/snapshots/{self.snap_label}"
         self.snap = {}
         if os.path.isdir(snap):
             for fn in os.listdir(snap):
@@ -333,7 +339,7 @@ class Run:
     def get_device_config(self, device):
         """Intended configuration as held centrally (not necessarily what runs)."""
         n = self._device(device, ROUTER_ROLES)
-        snap = f"{self.dir}/snapshots/analysis/config/{device}"       # as of analysis time
+        snap = f"{self.dir}/snapshots/{self.snap_label}/config/{device}"       # as of analysis time
         base = snap if os.path.isdir(snap) else f"{self.dir}/lab/config/{device}"
         out = {"device": device}
         for rel, key in (("frr/frr.conf", "frr_conf"), ("netsim/keepalived.conf", "vrrp_conf")):
@@ -622,21 +628,33 @@ class Run:
                             "ipam.ipaddress, ipam.prefix, tenancy.tenant")
         return NB_TYPES[object_type]
 
-    def netbox_get_objects(self, object_type, filters=None, fields=None, limit=None, offset=None):
+    def netbox_get_objects(self, object_type, filters=None, fields=None, brief=None, limit=None,
+                           offset=None, ordering=None):
+        """As the community NetBox MCP server: a page (count, next, previous, results) of
+        full records unless `fields` picks some; default 5 per page, at most 100."""
         params = dict(filters or {})
-        params["limit"] = min(int(limit or 50), 200)
+        params["limit"] = max(1, min(int(limit or 5), 100))
         if offset:
             params["offset"] = int(offset)
         if fields:
             params["fields"] = ",".join(fields) if isinstance(fields, list) else fields
+        if brief:
+            params["brief"] = "1"
+        if ordering:
+            params["ordering"] = ordering if isinstance(ordering, str) else ",".join(ordering)
         try:
-            return _slim(self._nb().get(self._nb_path(object_type), **params))
+            return self._nb().get(self._nb_path(object_type), **params)
         except RuntimeError as e:
             raise ToolError(str(e)[:400])
 
-    def netbox_get_object_by_id(self, object_type, object_id):
+    def netbox_get_object_by_id(self, object_type, object_id, fields=None, brief=None):
+        params = {}
+        if fields:
+            params["fields"] = ",".join(fields) if isinstance(fields, list) else fields
+        if brief:
+            params["brief"] = "1"
         try:
-            return _slim(self._nb().get(f"{self._nb_path(object_type)}{int(object_id)}/"))
+            return self._nb().get(f"{self._nb_path(object_type)}{int(object_id)}/", **params)
         except RuntimeError as e:
             raise ToolError(str(e)[:400])
 
@@ -665,8 +683,9 @@ class Run:
         if "zabbix" not in self._cache:
             from .zabbix import Zabbix
             nodes = self.topo["nodes"]
+            extra = self._inv()[0]["zabbix_hosts"] if self.topo.get("kind") == "backbone" else ()
             self._cache["zabbix"] = Zabbix(self, lambda dev, ifn: nodes[nodes[dev]["interfaces"][ifn]["peer"]]["role"]
-                                           in HIDDEN_ROLES)
+                                           in HIDDEN_ROLES, extra)
         return self._cache["zabbix"]
 
     def zabbix(self, op, args):
@@ -701,6 +720,59 @@ class Run:
         from . import logsql
         self._ch()
         return {t: logsql.TABLE_INFO[t] for t in (tables or logsql.TABLE_INFO) if t in logsql.TABLE_INFO}
+
+    def _inv(self):
+        if "inv" not in self._cache:
+            from ..sim import inventory
+            import json as _j
+            seed = _j.load(open(f"{self.dir}/ground_truth.json"))["seed"]
+            self._cache["inv"] = (inventory.build(self.topo, seed), seed)
+        return self._cache["inv"]
+
+    def _ciena(self):
+        if "ciena" not in self._cache:
+            from .ciena import Ciena
+            inv, seed = self._inv()
+            cnt, _ = self._stream("counters")
+            last = {}
+            for r in cnt:
+                last[(r["node"], r["if"])] = r["oper"]
+            self._cache["ciena"] = Ciena(self.topo, inv, seed, {k for k, v in last.items() if v == "down"})
+        return self._cache["ciena"]
+
+    def ciena_search_tools(self, query=None):
+        return self._ciena().search_tools(query)
+
+    def ciena_call_tool(self, name, arguments=None):
+        return self._ciena().call(name, arguments)
+
+    def device_find_device_commands(self, query=None, device=None):
+        from . import devcli
+        res = devcli.find(query)
+        if "error" in res:
+            raise ToolError(res["error"])
+        return res
+
+    def device_run_device_command(self, device, command):
+        from . import devcli
+        if "no_cli" in self.profile:
+            raise ToolError("no live device access in this environment")
+        n = self.topo["nodes"].get(device)
+        if n is None or n["role"] in HIDDEN_ROLES or n["role"] not in ROUTER_ROLES:
+            raise ToolError(f"no CLI access to {device!r} (CLI is limited to Backbone and CPE routers)")
+        safety, reason = devcli.verdict(command)
+        if safety == "unknown":
+            raise ToolError("command not in the command library; use device_find_device_commands")
+        if safety == "deny":
+            raise ToolError(f"command denied by the guard: {reason}")
+        s = self.snap.get(device)
+        if s is None:
+            raise ToolError("timeout waiting for device response")
+        up = self._uptime_series(device, self.now - 1, self.now, True)
+        out = devcli.answer(command, s, up[0]["points"][-1][1] if up and up[0]["points"] else 0)
+        if out is None:
+            raise ToolError("timeout waiting for device response")
+        return {"device": device, "command": command, "time": iso(s["ts"]), "output": out}
 
     def list_vtysh_commands(self):
         return {"commands": V.commands(self.topo),

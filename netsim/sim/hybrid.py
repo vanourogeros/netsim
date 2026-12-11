@@ -24,9 +24,9 @@ def _steady(pts):
 
 
 class HybridRun(Run):
-    def __init__(self, run_dir, now_s=None, profile=(), ticket=None, lie=None):
+    def __init__(self, run_dir, now_s=None, profile=(), ticket=None, lie=None, incident=None):
         est = next((p for p in profile if p.startswith("estate")), "estate")
-        super().__init__(run_dir, now_s, [p for p in profile if not p.startswith("estate")], ticket, lie)
+        super().__init__(run_dir, now_s, [p for p in profile if not p.startswith("estate")], ticket, lie, incident)
         self.estate_sites = int(est.split(":")[1]) if ":" in est else 250
         n = int(est.split(":")[1]) if ":" in est else 250
         gt = json.load(open(f"{run_dir}/ground_truth.json"))

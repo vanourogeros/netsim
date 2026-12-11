@@ -45,10 +45,11 @@ def remap(target):
         return f"{i['peer']}:{i['peer_if']}"
     return target
 renames = {}
-for f in big["faults"]:
+for f in big["faults"] + [f for inc in big.get("incidents", []) for f in inc["faults"]]:
     old_node = f["target"].split(":")[0]
     f["target"] = remap(f["target"])
-    renames[old_node] = f["target"].split(":")[0]
+    if f["target"].split(":")[0] != old_node:
+        renames[old_node] = f["target"].split(":")[0]
 def rename(x):          # ticket, rubric and description name the devices of the small network
     if isinstance(x, str):
         for a, z in renames.items():
@@ -62,10 +63,15 @@ def rename(x):          # ticket, rubric and description name the devices of the
 for key in ("ticket", "ticket_variants", "grading", "replicates"):
     if key in big:
         big[key] = rename(big[key])
+for inc in big.get("incidents", []):
+    for key in ("ticket", "ticket_variants", "grading"):
+        if key in inc:
+            inc[key] = rename(inc[key])
 out = os.path.splitext(src)[0] + "-44.json"
 json.dump(big, open(out, "w"), indent=2)
 deg = sorted(sum(1 for i in n["interfaces"].values() if i["kind"] == "core") for n in new["nodes"].values() if n["role"] == "backbone")
 print(out, "|", len(new["nodes"]), "nodes |", sum(1 for l in new["links"] if l["kind"] == "core"), "core router pairs |",
       "routers with two neighbours:", deg.count(2), "| max neighbours:", deg[-1], "| sites:",
       len({n["site"] for n in new["nodes"].values() if n["role"] == "backbone"}), "| CPEs:",
-      sum(1 for n in new["nodes"].values() if n["role"] == "cpe"), "| fault target:", big["faults"][0]["target"])
+      sum(1 for n in new["nodes"].values() if n["role"] == "cpe"), "| fault targets:",
+      [f["target"] for f in big["faults"] + [f for inc in big.get("incidents", []) for f in inc["faults"]]])
