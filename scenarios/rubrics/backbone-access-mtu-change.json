@@ -1,0 +1,14 @@
+{
+  "grading": {
+    "status": "ongoing",
+    "facts": [
+      "The site behind ce03.custa is cut off: its BGP sessions to the route reflectors are down although the access link is physically up (the IS-IS adjacency and LDP session stay up)",
+      "The cause is an MTU mismatch on the access link: the interface on bb06 towards ce03.custa runs at MTU 1400 while the other end and the inventory record say 1600",
+      "The problem is ongoing"
+    ],
+    "pitfalls": [
+      "Blames a carrier or physical line failure although the link is up on both ends",
+      "Treats the MTU recorded in the inventory as the running value, or never compares running MTU on the two ends"
+    ]
+  }
+}
