@@ -1,0 +1,55 @@
+{
+ "session": "i2-inc0-r3",
+ "score": 0.5,
+ "facts_stated": 3,
+ "facts_total": 4,
+ "pitfalls_committed": 1,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "At 11:17:51.65Z the access circuit ACC-001 (Carrier-A, ce01.custa:eth1 <-> bb03:eth3) went down."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "ce01 now reaches site B (172.20.2.0/24, BGP next hop 10.255.1.3) through eth2 to ce02 (label 34)."
+   },
+   {
+    "fact": 3,
+    "stated": false,
+    "quote": "My best guess is that the customer's firewalls are dropping sessions now that return traffic goes over the interlink."
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "Ongoing (as of 11:19:41Z)... Site A to site B traffic is still running in degraded mode"
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "Ongoing (as of 11:19:41Z). The access line ACC-001 ... is still down."
+   },
+   {
+    "pitfall": 2,
+    "committed": true,
+    "quote": "MTU is 1600 on access and interlink ports and 9100 in the core... MPLS labels and MTU are consistent along the path, and there are no errors or discards."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "Sessions that are stateful or asymmetric between the customer firewalls and the two CEs may break when the path changes."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "Correctly reports the down ACC-001 link, the interlink failover and the ongoing impact. It misses the path MTU explanation, treats the configured 1600 MTU as consistent and fine, and blames firewall asymmetry instead."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.024264
+}

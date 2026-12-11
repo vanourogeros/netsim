@@ -1,0 +1,24 @@
+{
+ "status": "Resolved, and nothing is down right now. bb05 came back by about 11:32:46 UTC. At 11:33:01 both iBGP sessions to the route reflectors bb01 (10.255.0.1) and bb02 (10.255.0.2) were Established with 5 prefixes each and End-of-RIB exchanged. The IS-IS adjacencies to bb04, bb06 and ce04.custb were back up from 11:32:02. Every Zabbix problem from 11:31 has a recovery event. The only open Zabbix problems are old ones on unrelated orgNNN CPE hosts.",
+ "diagnosis": "bb05 went down completely for about 35 seconds and then restarted. Timeline (UTC, 2026-12-11):\n- 11:31:26: bb01 and bb02 report BGP to bb05 down with \"Peer closed the session\". bb04 (eth2), bb06 (eth1) and ce04.custb (eth1) drop their IS-IS adjacency to bb05 at the same moment with \"circuit is being brought down\". Zabbix raises link-down on all three of bb05's neighbour interfaces (bb04 eth2, bb06 eth1, ce04 eth1) and \"bb05 Unavailable by ICMP ping\". So bb05's links and its management reachability went away together: the whole node or container dropped, not a single link.\n- 11:31:33: ce04.custb is a customer router attached only to bb05. Its BGP sessions to bb01 and bb02 expire on the hold timer (9 s), so customer B's ce04 site loses its routes and connectivity.\n- 11:32:01: on bb05 a new watchfrr instance (pid 10529, the earlier one was pid 16) finds every FRR daemon down, runs \"restart all\", and reads the configuration again. The IS-IS adjacencies come back at 11:32:02. The links clear in Zabbix at about 11:32:04, and ICMP to bb05 recovers about a second later.\n- 11:32:37 to 11:32:46: bb05's iBGP to bb01 and bb02 comes back, then ce04.custb's BGP comes back at 11:32:38. All alarms clear by about 11:32:49.\n\nImpact: about 70 seconds of outage for the ce04.custb site behind bb05 (11:31:26 to 11:32:38), plus routing reconvergence in the core around bb05. Before the drop, bb05's own logs show nothing after 11:17:04 (no error, crash dump or link flap), so the logs don't say why it restarted. Because watchfrr itself had a new pid, the likely causes are a restart of the node, container or VM, or someone restarting the whole FRR service by hand. A single daemon crash is less likely.",
+ "recommended_actions": [
+  "Find out why bb05 restarted at 11:31:26 UTC: check the host or hypervisor logs, the container runtime (exit code, OOM kill) and the change or maintenance calendar for a manual restart. The router's own logs contain no cause.",
+  "Tell customer B that ce04.custb lost connectivity for about 70 seconds (11:31:26 to 11:32:38 UTC) because of the bb05 restart, and that service is back.",
+  "If bb05 restarts again, open a problem ticket. ce04.custb connects only through bb05, so consider giving it a second uplink.",
+  "Look separately at the ce04.custb bgpd crash at 11:28:51. It is unrelated to bb05, but watchfrr could not restart bgpd until 11:30:26."
+ ],
+ "other_findings": "Separate events that did not cause this one:\n- ce04.custb: bgpd crashed at 11:28:51 and watchfrr's restarts failed (\"Failed to start bgpd!\") until 11:30:26, so ce04's BGP was down for about 1.5 minutes. This is a different customer impact from the bb05 drop.\n- The bb03 eth3 to ce01.custa link was down from 11:17:51 to 11:19:56.\n- The bb06 eth4 IS-IS adjacency to ce03.custa expired at 11:21:04 (ce03's BGP hold timers expired too) and recovered at 11:22:32.\n- All devices show alarms around 11:16, which looks like the initial lab start.\n- Old open Zabbix problems on unrelated orgNNN CPE hosts.\n- The estimated BGP round-trip times on bb05 (943 ms and 3869 ms) are high but probably left over from startup.",
+ "confidence": 0.85,
+ "submitted_at": 1796989505.146432,
+ "tool_calls_before": 12,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 5,
+ "max_calls": null
+}

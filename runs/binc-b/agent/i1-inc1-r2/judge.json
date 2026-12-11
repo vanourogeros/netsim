@@ -1,0 +1,45 @@
+{
+ "session": "i1-inc1-r2",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "ce03.custa's iBGP sessions to both route reflectors, bb01 (10.255.0.1) and bb02 (10.255.0.2), are stuck in Connect... link up, IS-IS adjacency up, LDP up, ping OK"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "On the live router, bb06 eth4 runs at MTU 1400. ce03 eth1 runs at 1600, and NetBox also records 1600 for bb06 eth4"
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Still ongoing as of 11:22:16 UTC."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "The basic link checks are fine: link up, IS-IS adjacency up, LDP up, ping OK"
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "On the live router, bb06 eth4 runs at MTU 1400... NetBox also records 1600 for bb06 eth4, so the live setting differs from the documented one"
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly finds the ongoing BGP outage with the link physically up, and pins it on the bb06 eth4 MTU of 1400 versus 1600 by comparing running values on both ends against the inventory, with no pitfalls committed."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.017986
+}

@@ -1,0 +1,25 @@
+{
+ "status": "Resolved, no ongoing customer impact. bb05 is back up: its uptime was about 61 s at 11:33:01. Its IS-IS adjacencies to bb04, bb06 and ce04.custb came back at 11:32:02. iBGP to bb01 came up at 11:32:37 and to bb02 at 11:32:45, and End-of-RIB was received from both. ce04.custb's BGP sessions to bb01 and bb02 re-established at 11:32:38. All alarms from the burst have recovery events. None of the problems still open in Zabbix are linked to bb05.",
+ "diagnosis": "bb05 restarted unexpectedly at about 11:31:26 UTC on 2026-12-11 and was down for about 35 s. Evidence:\n- 11:31:26.784: bb01 and bb02 logged \"neighbor 10.255.0.5(bb05) Down Peer closed the session\".\n- 11:31:26.9: bb04 eth2, bb06 eth1 and ce04.custb eth1 all dropped their IS-IS adjacency to bb05 (\"circuit is being brought down\") at the same moment, and Zabbix raised Link down on these three links.\n- 11:31:30: Zabbix raised \"bb05 Unavailable by ICMP ping\".\n- 11:31:33: ce04.custb, which is single-homed behind bb05, saw its BGP sessions to bb01 and bb02 expire on hold timer.\n- 11:32:01: bb05 came back with new process IDs (watchfrr 10529 \"starting\", \"restart all\"; bgpd 10548), and its uptime counter reset (61 s at 11:33:01). This means the whole node restarted, not just the routing daemons.\n- bb05 logged nothing in the run-up to the restart, so it was abrupt (crash, power loss or forced restart), not a graceful shutdown. The NetBox change log shows no change to explain it.\nEverything had reconverged by 11:32:45. Only bb05 itself and ce04.custb, the customer behind it, lost service, for about 70 s in total.",
+ "other_findings": "- Separately, a few minutes earlier, ce04.custb's own bgpd crashed at 11:28:51 (\"bgpd state -> down : read returned EOF\"). watchfrr failed to restart it at 11:28:57 and 11:29:57, and it only came back at 11:30:27 (pid 9148). That caused the earlier ce04.custb BGP-down alarms from 11:28:54 to 11:30:29 and is worth checking with the CPE owner.\n- ce236.org142 had a short access-link flap on bb04 eth203 at about 11:25:35, which recovered within about 20 s.\n- The 11:16:34 events across the whole network were a common startup event for all nodes, not related to this ticket.\n- Many long-standing open problems are unrelated: CE BGP peers down and access links down for ce188, ce258, ce011, ce155, ce196 and others. After the 11:16 event some CEs (ce027, ce270, ce006, ce045, ce087, ce260, ce058, ce057, ce254, ce029, ce134) still show their BGP sessions to bb01 and bb02 as down.",
+ "recommended_actions": [
+  "Find out why bb05 restarted: check the host or hypervisor console, crash dumps and power or PSU logs, since FRR logged nothing before it went down.",
+  "Watch bb05 for repeat restarts (uptime, ICMP). If it happens again, plan hardware or software remediation and consider dual-homing ce04.custb.",
+  "Tell the customer behind ce04.custb about two short outages: about 11:28:51\u201311:30:29 (their own bgpd crash) and about 11:31:26\u201311:32:38 (the bb05 restart).",
+  "Open a separate follow-up on ce04.custb's bgpd crash and the failed watchfrr restarts.",
+  "No immediate fix is needed for this ticket; the service has recovered."
+ ],
+ "confidence": 0.85,
+ "submitted_at": 1796992450.0694876,
+ "tool_calls_before": 11,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 5,
+ "max_calls": null
+}

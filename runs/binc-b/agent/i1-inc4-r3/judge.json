@@ -1,0 +1,45 @@
+{
+ "session": "i1-inc4-r3",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "bb01 and bb02 both logged 'neighbor 10.255.1.4 Down Peer closed the session'... The underlay is fine: eth1 to bb05 is up with no errors or discards, IS-IS has 1 adjacency, LDP has 1 session"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "The BGP daemon (bgpd) on customer router ce04.custb (10.255.1.4) crashed ... and has not come back... This is a software/process fault on the CE, not a circuit or backbone problem."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "With no BGP, the customer's prefixes are not advertised to the route reflectors and the CE has no BGP routes, so the site is unreachable... It's still down now."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "This is a software fault on the router, not a line or backbone problem."
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "Ongoing. At 11:30:11 'show bgp neighbor 10.255.0.1' on ce04.custb returns 'bgpd is not running'."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly finds that bgpd is not running on ce04.custb while the underlay is healthy, says the site is unreachable and the problem is ongoing, and blames neither the line nor the route reflectors."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.017936
+}

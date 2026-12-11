@@ -1,0 +1,45 @@
+{
+ "session": "i2-inc3-r1",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "Packets are being dropped on the way out of bb02 eth2, the 10G core link from bb02 to bb03."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "eth2 is up/up, no input or output errors on either end... No alarm fired because there is no trigger on discards. The link and IS-IS/BGP stay up."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Still happening. In the latest sample (11:27:34 UTC) bb02 eth2 was dropping about 222 outbound packets per second."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "No alarm fired because there is no trigger on discards."
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "ce047.org029 (11:19\u201311:21) and ce236.org142 (11:25\u201311:26) had short access flaps and recovered. They are not related to this ticket."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly places ongoing egress packet loss on bb02 eth2 toward bb03 on a link that is up, and lists decoys only as unrelated side findings."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.018119999999999997
+}

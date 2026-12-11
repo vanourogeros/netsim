@@ -1,0 +1,338 @@
+{
+ "name": "netsim",
+ "mgmt": {
+  "network": "netsim-mgmt",
+  "ipv4-subnet": "192.168.250.0/24"
+ },
+ "topology": {
+  "defaults": {
+   "kind": "linux",
+   "image": "netsim-node:frr10.5.0"
+  },
+  "nodes": {
+   "bb01": {
+    "mgmt-ipv4": "192.168.250.11",
+    "env": {
+     "NODE_ROLE": "backbone",
+     "SYSLOG_TARGET": "192.168.250.1:5514"
+    },
+    "binds": [
+     "/home/ioannis/netsim/runs/bcal-proto1/lab/config/bb01/netsim:/etc/gwos",
+     "/home/ioannis/netsim/runs/bcal-proto1/lab/config/bb01/frr:/etc/frr"
+    ]
+   },
+   "bb02": {
+    "mgmt-ipv4": "192.168.250.12",
+    "env": {
+     "NODE_ROLE": "backbone",
+     "SYSLOG_TARGET": "192.168.250.1:5514"
+    },
+    "binds": [
+     "/home/ioannis/netsim/runs/bcal-proto1/lab/config/bb02/netsim:/etc/gwos",
+     "/home/ioannis/netsim/runs/bcal-proto1/lab/config/bb02/frr:/etc/frr"
+    ]
+   },
+   "bb03": {
+    "mgmt-ipv4": "192.168.250.13",
+    "env": {
+     "NODE_ROLE": "backbone",
+     "SYSLOG_TARGET": "192.168.250.1:5514"
+    },
+    "binds": [
+     "/home/ioannis/netsim/runs/bcal-proto1/lab/config/bb03/netsim:/etc/gwos",
+     "/home/ioannis/netsim/runs/bcal-proto1/lab/config/bb03/frr:/etc/frr"
+    ]
+   },
+   "bb04": {
+    "mgmt-ipv4": "192.168.250.14",
+    "env": {
+     "NODE_ROLE": "backbone",
+     "SYSLOG_TARGET": "192.168.250.1:5514"
+    },
+    "binds": [
+     "/home/ioannis/netsim/runs/bcal-proto1/lab/config/bb04/netsim:/etc/gwos",
+     "/home/ioannis/netsim/runs/bcal-proto1/lab/config/bb04/frr:/etc/frr"
+    ]
+   },
+   "bb05": {
+    "mgmt-ipv4": "192.168.250.15",
+    "env": {
+     "NODE_ROLE": "backbone",
+     "SYSLOG_TARGET": "192.168.250.1:5514"
+    },
+    "binds": [
+     "/home/ioannis/netsim/runs/bcal-proto1/lab/config/bb05/netsim:/etc/gwos",
+     "/home/ioannis/netsim/runs/bcal-proto1/lab/config/bb05/frr:/etc/frr"
+    ]
+   },
+   "bb06": {
+    "mgmt-ipv4": "192.168.250.16",
+    "env": {
+     "NODE_ROLE": "backbone",
+     "SYSLOG_TARGET": "192.168.250.1:5514"
+    },
+    "binds": [
+     "/home/ioannis/netsim/runs/bcal-proto1/lab/config/bb06/netsim:/etc/gwos",
+     "/home/ioannis/netsim/runs/bcal-proto1/lab/config/bb06/frr:/etc/frr"
+    ]
+   },
+   "ce01.custa": {
+    "mgmt-ipv4": "192.168.250.17",
+    "env": {
+     "NODE_ROLE": "cpe",
+     "SYSLOG_TARGET": "192.168.250.1:5514"
+    },
+    "binds": [
+     "/home/ioannis/netsim/runs/bcal-proto1/lab/config/ce01.custa/netsim:/etc/gwos",
+     "/home/ioannis/netsim/runs/bcal-proto1/lab/config/ce01.custa/frr:/etc/frr"
+    ]
+   },
+   "ce02.custa": {
+    "mgmt-ipv4": "192.168.250.18",
+    "env": {
+     "NODE_ROLE": "cpe",
+     "SYSLOG_TARGET": "192.168.250.1:5514"
+    },
+    "binds": [
+     "/home/ioannis/netsim/runs/bcal-proto1/lab/config/ce02.custa/netsim:/etc/gwos",
+     "/home/ioannis/netsim/runs/bcal-proto1/lab/config/ce02.custa/frr:/etc/frr"
+    ]
+   },
+   "sw1.custa-s1": {
+    "mgmt-ipv4": "192.168.250.19",
+    "env": {
+     "NODE_ROLE": "switch",
+     "SYSLOG_TARGET": "192.168.250.1:5514"
+    },
+    "binds": [
+     "/home/ioannis/netsim/runs/bcal-proto1/lab/config/sw1.custa-s1/netsim:/etc/gwos"
+    ]
+   },
+   "sw2.custa-s1": {
+    "mgmt-ipv4": "192.168.250.20",
+    "env": {
+     "NODE_ROLE": "switch",
+     "SYSLOG_TARGET": "192.168.250.1:5514"
+    },
+    "binds": [
+     "/home/ioannis/netsim/runs/bcal-proto1/lab/config/sw2.custa-s1/netsim:/etc/gwos"
+    ]
+   },
+   "host1": {
+    "mgmt-ipv4": "192.168.250.21",
+    "env": {
+     "NODE_ROLE": "host",
+     "SYSLOG_TARGET": "192.168.250.1:5514"
+    },
+    "binds": [
+     "/home/ioannis/netsim/runs/bcal-proto1/lab/config/host1/netsim:/etc/gwos"
+    ]
+   },
+   "ce03.custa": {
+    "mgmt-ipv4": "192.168.250.22",
+    "env": {
+     "NODE_ROLE": "cpe",
+     "SYSLOG_TARGET": "192.168.250.1:5514"
+    },
+    "binds": [
+     "/home/ioannis/netsim/runs/bcal-proto1/lab/config/ce03.custa/netsim:/etc/gwos",
+     "/home/ioannis/netsim/runs/bcal-proto1/lab/config/ce03.custa/frr:/etc/frr"
+    ]
+   },
+   "host2": {
+    "mgmt-ipv4": "192.168.250.23",
+    "env": {
+     "NODE_ROLE": "host",
+     "SYSLOG_TARGET": "192.168.250.1:5514"
+    },
+    "binds": [
+     "/home/ioannis/netsim/runs/bcal-proto1/lab/config/host2/netsim:/etc/gwos"
+    ]
+   },
+   "ce04.custb": {
+    "mgmt-ipv4": "192.168.250.24",
+    "env": {
+     "NODE_ROLE": "cpe",
+     "SYSLOG_TARGET": "192.168.250.1:5514"
+    },
+    "binds": [
+     "/home/ioannis/netsim/runs/bcal-proto1/lab/config/ce04.custb/netsim:/etc/gwos",
+     "/home/ioannis/netsim/runs/bcal-proto1/lab/config/ce04.custb/frr:/etc/frr"
+    ]
+   },
+   "host3": {
+    "mgmt-ipv4": "192.168.250.25",
+    "env": {
+     "NODE_ROLE": "host",
+     "SYSLOG_TARGET": "192.168.250.1:5514"
+    },
+    "binds": [
+     "/home/ioannis/netsim/runs/bcal-proto1/lab/config/host3/netsim:/etc/gwos"
+    ]
+   },
+   "ce05.custb": {
+    "mgmt-ipv4": "192.168.250.26",
+    "env": {
+     "NODE_ROLE": "cpe",
+     "SYSLOG_TARGET": "192.168.250.1:5514"
+    },
+    "binds": [
+     "/home/ioannis/netsim/runs/bcal-proto1/lab/config/ce05.custb/netsim:/etc/gwos",
+     "/home/ioannis/netsim/runs/bcal-proto1/lab/config/ce05.custb/frr:/etc/frr"
+    ]
+   },
+   "host4": {
+    "mgmt-ipv4": "192.168.250.27",
+    "env": {
+     "NODE_ROLE": "host",
+     "SYSLOG_TARGET": "192.168.250.1:5514"
+    },
+    "binds": [
+     "/home/ioannis/netsim/runs/bcal-proto1/lab/config/host4/netsim:/etc/gwos"
+    ]
+   }
+  },
+  "links": [
+   {
+    "endpoints": [
+     "bb01:eth1",
+     "bb02:eth1"
+    ],
+    "mtu": 9100
+   },
+   {
+    "endpoints": [
+     "bb02:eth2",
+     "bb03:eth1"
+    ],
+    "mtu": 9100
+   },
+   {
+    "endpoints": [
+     "bb03:eth2",
+     "bb04:eth1"
+    ],
+    "mtu": 9100
+   },
+   {
+    "endpoints": [
+     "bb04:eth2",
+     "bb05:eth1"
+    ],
+    "mtu": 9100
+   },
+   {
+    "endpoints": [
+     "bb05:eth2",
+     "bb06:eth1"
+    ],
+    "mtu": 9100
+   },
+   {
+    "endpoints": [
+     "bb06:eth2",
+     "bb01:eth2"
+    ],
+    "mtu": 9100
+   },
+   {
+    "endpoints": [
+     "bb06:eth3",
+     "bb04:eth3"
+    ],
+    "mtu": 9100
+   },
+   {
+    "endpoints": [
+     "ce01.custa:eth1",
+     "bb03:eth3"
+    ],
+    "mtu": 1600
+   },
+   {
+    "endpoints": [
+     "ce02.custa:eth1",
+     "bb04:eth4"
+    ],
+    "mtu": 1600
+   },
+   {
+    "endpoints": [
+     "ce01.custa:eth2",
+     "sw1.custa-s1:eth1"
+    ],
+    "mtu": 1600
+   },
+   {
+    "endpoints": [
+     "sw1.custa-s1:eth2",
+     "sw2.custa-s1:eth1"
+    ],
+    "mtu": 1496
+   },
+   {
+    "endpoints": [
+     "sw2.custa-s1:eth2",
+     "ce02.custa:eth2"
+    ],
+    "mtu": 1600
+   },
+   {
+    "endpoints": [
+     "ce01.custa:eth3",
+     "host1:eth1"
+    ],
+    "mtu": 1500
+   },
+   {
+    "endpoints": [
+     "ce02.custa:eth3",
+     "host1:eth2"
+    ],
+    "mtu": 1500
+   },
+   {
+    "endpoints": [
+     "ce03.custa:eth1",
+     "bb06:eth4"
+    ],
+    "mtu": 1600
+   },
+   {
+    "endpoints": [
+     "ce03.custa:eth2",
+     "host2:eth1"
+    ],
+    "mtu": 1500
+   },
+   {
+    "endpoints": [
+     "ce04.custb:eth1",
+     "bb05:eth3"
+    ],
+    "mtu": 1600
+   },
+   {
+    "endpoints": [
+     "ce04.custb:eth2",
+     "host3:eth1"
+    ],
+    "mtu": 1500
+   },
+   {
+    "endpoints": [
+     "ce05.custb:eth1",
+     "bb02:eth3"
+    ],
+    "mtu": 1600
+   },
+   {
+    "endpoints": [
+     "ce05.custb:eth2",
+     "host4:eth1"
+    ],
+    "mtu": 1500
+   }
+  ]
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "status": "Still ongoing. The last sample (11:27:34, just before the clock froze) shows 222 discards/s on bb02 eth2 egress, up from 53/s on the previous poll. Discards have been non-zero on every sample since 11:26:09.",
+ "diagnosis": "Packets are being dropped as they leave bb02 on eth2, the core link from bb02 to bb03 (10.0.0.4/31). Drops started at about 11:26:09 UTC, about 80 s before the ticket opened. The discard rate is 1\u201312/s in quiet periods and 170\u2013250/s during transfer bursts (249/s at 11:26:24 and 222/s at the last sample). This is the only interface in the backbone or on any CE with non-zero discards. Error counters are 0 everywhere, the link is up/up (10G, MTU 9100), and IS-IS and BGP are stable. Traffic on the link is only about 1\u20138 Mbit/s outbound, against 10G, so this is not real congestion. It points to a rate limit, shaper or induced loss on bb02 eth2 egress. Random drops under load cause TCP retransmits and backoff, which matches \"slow and stalling transfers\" for customers whose traffic crosses bb02\u2192bb03 (likely custA and custB flows, since bb03 serves ce01.custa). The reverse direction bb03\u2192bb02 carries up to about 21 Mbit/s without loss. No open Zabbix alarm covers this, because no trigger exists for discards.",
+ "other_findings": "At 11:21:04\u201311:22:32, ce03.custa's link to bb06 eth4 flapped: the IS-IS adjacency hold timer expired and ce03's iBGP sessions to bb01 and bb02 dropped (hold timer expired). Everything recovered at 11:22:43 and it is not the ongoing cause. The open Zabbix problems for other CEs (ICMP unavailable, BGP to RR down) are old and unrelated. All routers restarted around 11:16:31.",
+ "recommended_actions": [
+  "On bb02, inspect the egress queueing/shaping/policer and any netem settings on eth2 (e.g. tc qdisc/class stats) and remove any unintended rate limit or loss",
+  "Check bb02 eth2 and the bb03 eth1 path for physical/virtual link problems, and recent change records for bb02",
+  "As a workaround, raise the IS-IS metric on bb02 eth2 so traffic avoids the lossy link until it is fixed",
+  "Add a Zabbix trigger for sustained interface discards so this is alarmed in future",
+  "Confirm with the customers once discards go back to 0"
+ ],
+ "confidence": 0.75,
+ "submitted_at": 1796989454.0805614,
+ "tool_calls_before": 22,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 3,
+ "max_calls": null
+}

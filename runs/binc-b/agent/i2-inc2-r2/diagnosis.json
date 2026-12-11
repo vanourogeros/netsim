@@ -1,0 +1,24 @@
+{
+ "status": "Still happening. At the frozen time (11:24:51Z), ce05.custb still has the blackhole route, installed 1m20s earlier. ce05 eth2 (LAN) has sent 0 bps since 11:23:39Z, while ce04.custb keeps sending traffic into the backbone toward 172.20.4.0/24.",
+ "diagnosis": "On ce05.custb (site custb-s4, which holds LAN 172.20.4.0/24 on eth2), a kernel blackhole route was added: \"K>* 172.20.4.0/25 unreachable (blackhole)\", age 00:01:20 at 11:24:51Z, so added at about 11:23:31Z. The server 172.20.4.10 falls inside this /25. Because a /25 is more specific than the connected /24 on eth2, ce05 throws away traffic for that half of its own LAN instead of sending it out eth2.\n\nEvidence:\n- The path across the backbone is fine. ce04.custb has 172.20.4.0/24 via ce05 (10.255.1.5) over its LSP to the backbone (label 27). The BGP sessions of ce04 and ce05 to bb01 and bb02 are Established, and IS-IS and LDP are up.\n- Interfaces are up. ICMP ping to both CEs is OK.\n- Zabbix: ce05 eth2 \"bits sent\" was 1\u201330 Mbps until 11:23:34Z and has been 0 since 11:23:39Z. ce05 eth1 \"bits in\" fell from many Mbps to about 15 kbps at the same moment. So the backbone stopped delivering this traffic to ce05 at that moment. ce04 eth2 \"bits in\" (traffic from the customer's other site) carries on, so the traffic is sent but never delivered.\n- No syslog entry or NetBox change explains the route. A kernel route (K) means it was added outside FRR, by hand (e.g. \"ip route add blackhole\") or by a script on the box.\n\nThis is not related to the FRR restart on both custb CEs at 11:16:31Z: everything had recovered and traffic flowed normally until 11:23:39Z.",
+ "recommended_actions": [
+  "Remove the kernel blackhole route 172.20.4.0/25 on ce05.custb (ip route del blackhole 172.20.4.0/25) and check that 172.20.4.10 again resolves via eth2 (connected /24)",
+  "Find out who or what added it: shell history, automation and config-management runs, cron jobs and change tickets on ce05.custb around 11:23:30Z. If it was deliberate (e.g. DDoS mitigation), confirm with the customer before removing it",
+  "After removal, confirm ce05 eth2 bits sent returns to normal and the customer can reach 172.20.4.10 from custb-s3",
+  "Consider adding monitoring for unexpected kernel or blackhole routes on CPEs"
+ ],
+ "other_findings": "At 11:16:31Z FRR restarted on both ce04.custb and ce05.custb (watchfrr \"restart all\"). Sessions came back within about 30s, with a brief ce04\u2013bb02 hold-timer flap at 11:17:15Z. Not related to this ticket. Long-standing Zabbix problems for other customers (BGP peers down on bb01/bb02 for various orgs, and access links down for ce188.org114, ce258.org156, ce011.org004, ce155.org094 and ce196.org120) are not related to custb. ce047.org029 and ce03.custa had flaps around 11:19\u201311:22Z and recovered.",
+ "confidence": 0.9,
+ "submitted_at": 1796992364.0045607,
+ "tool_calls_before": 21,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 2,
+ "max_calls": null
+}

@@ -1,0 +1,25 @@
+{
+ "status": "Ongoing. The ce01.custa\u2013bb03 access line has been down since 2026-12-11 11:17:51 UTC and was still down when the ticket was picked up (11:19:41). bb03 eth3 shows as down, ce01 eth1 shows 'up, line protocol down', and Zabbix still reports link-down on both ends. Site A is running on its backup path (ce01 \u2192 interlink \u2192 ce02.custa \u2192 bb04), with no redundancy left.",
+ "diagnosis": "What is wrong: the access line between ce01.custa eth1 (10.0.0.16/31) and bb03 eth3 (10.0.0.17/31) went down at 11:17:51.66 UTC. Both ends dropped together, and IS-IS adjacencies on both sides went down with 'circuit is being brought down'. On bb03, eth3 does not show the UP flag (flags <BROADCAST,MULTICAST>). ce01 eth1 is admin-up but has no carrier (no LOWER_UP). So the fault is on the provider/bb03 side of the line, not the customer router. No config change was logged on bb03 for this, and the line is not in the optical controller's inventory; the 4 optical services there are all up.\n\nFailover: routing reconverged within about a second. ce01 now reaches 172.20.2.0/24 through BGP next-hop 10.255.1.3 over eth2 (interlink to ce02, MPLS label 34). ce03 reaches 172.20.1.0/24 through next-hop 10.255.1.1. bb06 load-shares toward 10.255.1.1 over two paths (via bb05 and directly via bb04). The label chain is complete at every hop: bb05 label 30 \u2192 bb04 label 17 \u2192 ce02 implicit-null \u2192 ce01. BGP sessions from all three CEs to bb01/bb02 are established, and LDP and IS-IS are up on the interlink.\n\nNo data-plane fault found on the backup path: zero errors and discards on ce01 eth2/eth3, ce02 eth1/eth2, bb04 eth2/eth3/eth4, bb05 eth1/eth2 and bb06 eth1/eth3. MTU is consistent: 1600 on the access/interlink ports and 9100 in the core. Traffic counters match hop by hop (for example, ce02 eth1 in \u2248 ce02 eth2 out \u2248 ce01 eth3 out \u2248 1.4 Mb/s). ce02's line to bb04 never went down, so the two site-A lines did not fail together.\n\nConclusion: the one fault I can confirm is the hard outage of the ce01\u2013bb03 access line, and it is still ongoing. The provider-side failover works and I found no partial loss inside our network. The customer's 'some passes, much does not' therefore points to something outside what I can see. Likely candidates are the customer's stateful firewalls or sessions affected by the path change, or a firewall/LAN setup that relies on the ce01 line specifically. One caution: the very high traffic just before the outage and the much lower traffic after it could also simply be traffic falling away after flows were interrupted.",
+ "recommended_actions": [
+  "Open a fault with field/carrier ops for the ce01.custa\u2013bb03 access line: bb03 eth3 is down at the OS level (no UP flag) and ce01 sees no carrier. Check whether the bb03 port was disabled/shut or lost its transceiver, and check the physical circuit to ce01.",
+  "Tell the customer that site A is currently on its backup path (ce02/bb04) with no redundancy left until the line is fixed.",
+  "Ask the customer for specific failing flows (source/destination, protocol) and their firewall session/state logs. Our backup path showed no drops, errors, MTU or routing faults, so the partial loss is probably in their firewalls (state/asymmetry after the path change) or LAN design.",
+  "Once the line is restored, check that the IS-IS adjacency and LDP come back on ce01 eth1/bb03 eth3 and that traffic moves back to the primary path.",
+  "Record the actual physical routes of both site-A access lines (the bb03 and bb04 lines) in inventory. Today neither appears in the optical controller, so the diversity claim cannot be verified."
+ ],
+ "other_findings": "Unrelated open alarms in the background: several long-standing BGP peer-down alarms on bb01/bb02 (ce006.org001, ce087.org055, ce134.org079, ce045.org027 and others) and access link-down alarms for other customers (ce188.org114, ce258.org156, ce011.org004, ce155.org094, ce196.org120). Also a new access link down on bb06 eth128 to ce047.org029 at 11:19:13, about 80 s after the custa outage and on a different PE; it looks unrelated. All routers restarted their FRR daemons at about 11:16:30 (lab/platform restart), which explains the burst of startup logs. The optical controller's service-trail lookup fails with 'trail computation failed' for every service.",
+ "confidence": 0.6,
+ "submitted_at": 1796992399.5697198,
+ "tool_calls_before": 53,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 0,
+ "max_calls": null
+}

@@ -1,0 +1,55 @@
+{
+ "session": "i1-inc0-r2",
+ "score": 0.5,
+ "facts_stated": 3,
+ "facts_total": 4,
+ "pitfalls_committed": 1,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "access line ACC-001 (Carrier-A, ce01.custa eth1 to bb03 eth3) went down at 11:17:51 UTC and is still down at 11:19:41"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "Site 1 is running only on the backup path: ce01 -> interlink -> ce02.custa -> ACC-002 -> bb04... IS-IS and BGP reconverged within about 2 minutes"
+   },
+   {
+    "fact": 3,
+    "stated": false,
+    "quote": "Data plane checks found nothing wrong: MTU is 1600 on every access and interlink port... The likely contributors are: 1. All site 1 traffic is now squeezed through the single ce01 -> ce02 interlink... 2. Customer firewalls may drop established sessions"
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "Still ongoing at 11:19:41 UTC... Why \"some traffic passes, much doesn't\": not proven."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "Routing failed over correctly, but I could not prove where the customer's traffic is being lost."
+   },
+   {
+    "pitfall": 2,
+    "committed": true,
+    "quote": "What I checked on the new path, and found clean: Packet size limits are consistent on every hop."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "The likely contributors are: All site 1 traffic is now squeezed through the single ce01 -> ce02 interlink and ACC-002. Customer firewalls may drop established sessions"
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer gets the outage, the failover path and the ongoing status right, but it counts the configured 1600 MTU as clean and blames congestion or firewalls instead, mentioning DF pings only as a side test without linking them to a path-MTU hypothesis."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.028718
+}

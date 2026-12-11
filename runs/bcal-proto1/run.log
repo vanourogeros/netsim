@@ -1,0 +1,19 @@
+2026-12-11T12:18:52 phase: network
+2026-12-11T12:18:52 phase: deploy
+2026-12-11T12:18:54 phase: configure
+2026-12-11T12:18:57 phase: converge
+2026-12-11T12:19:29 phase: running
+2026-12-11T12:19:59 fault 0 link_down bb06:eth4 applied: [{'node': 'bb06', 'cmd': 'ip link set dev eth4 down', 'rc': 0, 'err': None}]
+2026-12-11T12:20:59 fault 0 link_down bb06:eth4 reverted: [{'node': 'bb06', 'cmd': 'ip link set dev eth4 up; [ -f /etc/gwos/routes.sh ] && sh /etc/gwos/routes.sh >/dev/null 2>&1; true', 'rc': 0, 'err': None}]
+2026-12-11T12:21:59 fault 1 link_down bb06:eth4 applied: [{'node': 'bb06', 'cmd': 'ip link set dev eth4 down', 'rc': 0, 'err': None}]
+2026-12-11T12:22:03 fault 1 link_down bb06:eth4 reverted: [{'node': 'bb06', 'cmd': 'ip link set dev eth4 up; [ -f /etc/gwos/routes.sh ] && sh /etc/gwos/routes.sh >/dev/null 2>&1; true', 'rc': 0, 'err': None}]
+2026-12-11T12:22:59 fault 2 link_down bb06:eth4 applied: [{'node': 'bb06', 'cmd': 'ip link set dev eth4 down', 'rc': 0, 'err': None}]
+2026-12-11T12:23:19 fault 2 link_down bb06:eth4 reverted: [{'node': 'bb06', 'cmd': 'ip link set dev eth4 up; [ -f /etc/gwos/routes.sh ] && sh /etc/gwos/routes.sh >/dev/null 2>&1; true', 'rc': 0, 'err': None}]
+2026-12-11T12:24:19 fault 3 node_down ce04.custb applied: [{'node': 'ce04.custb', 'cmd': 'netsim-power off', 'rc': 0, 'err': None}]
+2026-12-11T12:25:21 fault 3 node_down ce04.custb reverted: [{'node': 'ce04.custb', 'cmd': 'netsim-power on', 'rc': 0, 'err': None}]
+2026-12-11T12:26:29 fault 4 link_down bb06:eth4 applied: [{'node': 'bb06', 'cmd': 'ip link set dev eth4 down', 'rc': 0, 'err': None}]
+2026-12-11T12:26:41 fault 4 link_down bb06:eth4 reverted: [{'node': 'bb06', 'cmd': 'ip link set dev eth4 up; [ -f /etc/gwos/routes.sh ] && sh /etc/gwos/routes.sh >/dev/null 2>&1; true', 'rc': 0, 'err': None}]
+2026-12-11T12:27:39 fault 5 link_down bb06:eth4 applied: [{'node': 'bb06', 'cmd': 'ip link set dev eth4 down', 'rc': 0, 'err': None}]
+2026-12-11T12:29:09 fault 5 link_down bb06:eth4 reverted: [{'node': 'bb06', 'cmd': 'ip link set dev eth4 up; [ -f /etc/gwos/routes.sh ] && sh /etc/gwos/routes.sh >/dev/null 2>&1; true', 'rc': 0, 'err': None}]
+2026-12-11T12:29:49 phase: stopping
+2026-12-11T12:30:13 phase: done

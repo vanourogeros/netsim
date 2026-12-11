@@ -195,3 +195,70 @@ troubleshooting agent is given, and when). They are compositions of the general 
 |---|---|---|---|
 | `sdwan-case01-ha-exstart` | 01 Four Peers, Two Pairs | `runs/case01-d` | staged tunnel-MTU change; after a power outage the active gateway's adjacencies stick in ExStart/Exchange while its standby and the peer standbys have none; the site is unreachable |
 | `sdwan-case03-ha-restored-routing-dead` | 03 HA Restored, Routing Dead | `runs/case03-b` | three primary reboots with failover and failback; at the end HA looks healthy but ospfd is dead on the secondary and the primary has 21 OSPF routes in the RIB, 0 in the FIB; the site is cut off |
+
+## Research backbone and the production tool surface
+
+Topology kind `backbone` (IS-IS, LDP, iBGP with route reflectors, customer routers, customer
+switches the operator cannot see). `scenarios/backbone-small.json` is 17 nodes;
+`scripts/make_backbone.py <scenario>` writes a 44-router variant.
+
+    scripts/netbox-up.sh reset                      # stock NetBox on 127.0.0.1:8085
+    scripts/clickhouse-up.sh                        # ClickHouse on 127.0.0.1:8123 (log store)
+    python3 -m netsim.netbox.populate runs/<id>     # emulated routers plus record-only inventory (about 5 min)
+    PROFILE=prod,belnet scripts/run_agent.sh runs/<id> sonnet <session-name>
+
+Profile `belnet` gives the agent only: the ticket, NetBox (community MCP server behaviour: full
+records unless fields are chosen, pages of 5), a Zabbix-format view (`zabbix_*`), logs by SQL
+(`netfabric_sql_*`), device commands that are searched and then run behind an allow/deny guard
+(`device_*`), and an optical controller mock (`ciena_*`). NetBox and ClickHouse are the real products;
+the Zabbix view and the optical controller are facades over lab data.
+
+Not in the repository (partner data, git-ignored): `data/belnet/overview/`. The device-command guard
+reads `data/belnet/overview/cli_commands.jsonl`; without that file every device command is refused as
+"not in the command library". Put the overview archive there before running agents with device commands.
+
+## Several incidents on one network
+
+A scenario may carry `incidents`: a list of faults with their own ticket and grading rubric. They run
+back to back on one lab; each gets a time window, a snapshot of device state when its ticket is picked
+up, and a recovery gap. `scenarios/backbone-incidents.json` holds six (17.5 min of lab time).
+
+    ./lab up --scenario scenarios/backbone-incidents.json --wait --run-id <id>
+    scripts/incident_report.py runs/<id>            # per incident: faults applied and reverted, recovery
+    PROFILE=prod,belnet INCIDENT=2 scripts/run_agent.sh runs/<id> sonnet <session-name>
+    PROFILE=prod,belnet INCIDENT=0 TICKET=hint scripts/run_agent.sh runs/<id> sonnet <session-name>
+
+Agent sessions replay from the run's files; the lab is only needed to record. `runs/binc-b` is a
+recorded six-incident run with its sessions.
+
+## Record-only surroundings and the shared timeline
+
+Around a backbone run the inventory holds several hundred devices that are not running
+(`netsim/sim/inventory.py`). For the managed customer routers among them, one seeded list of events
+(`netsim/sim/timeline.py`: line outages, flaps, restarts, BGP resets, line errors, long-standing
+backlog) drives every tool answer: monitoring on both ends of the line, the reflectors' BGP sessions,
+log lines, device command output. Protocols are not simulated; sessions follow the line by rules whose
+delays are measured on the emulation:
+
+    ./lab up --scenario scenarios/calibration/backbone-protocol-delays.json --duration 620 --wait --run-id <id>
+    scripts/calibrate_protocols.py runs/<id> --write       # netsim/sim/protocol_delays.json
+    scripts/check_sim_consistency.py runs/<id> --incident 5 --netbox   # do the tools tell one story?
+
+Rates are scenario settings under `sim` (`events_per_hour`, `flappers`, `flap_gap_s`). The events of a
+run are written to `runs/<id>/ground_truth/sim_timeline.json` and given to the judge as background.
+
+## Writing your own incident
+
+1. Copy an incident from `scenarios/backbone-incidents.json` (or a whole scenario file).
+2. Set `faults`: type, target (`node` or `node:interface`), `at_s`, optional `duration_s` and `params`.
+   The fault types are in the table under "Faults"; `python3 tests/check_offline.py` validates targets.
+   Interface names depend on the topology: print them with
+   `python3 -c "import json;from netsim.emu import topo as T;[print(k,v['interfaces'].keys()) for k,v in T.build(json.load(open('scenarios/backbone-small.json')))['nodes'].items()]"`.
+3. Write the `ticket` (`subject`, `text`, `at_s` when it is raised, `analysis_at_s` when the agent picks
+   it up) and optional `ticket_variants`. Tickets are plain text; nothing generates them.
+4. Write `grading`: `status` (`ongoing` or `resolved`), `facts` the answer must state, `pitfalls` it must
+   not commit. Check the facts against the recorded state before trusting scores
+   (`runs/<id>/snapshots/incident-N/`): one of the first six rubrics was wrong.
+5. Record, check, run agents, judge:
+   `./lab up ... --wait`, `scripts/incident_report.py`, `scripts/run_agent.sh` (judges automatically),
+   `scripts/timing_report.py runs/<id>` for time and cost.

@@ -1,0 +1,24 @@
+{
+ "status": "Still ongoing. At 11:30:11 ce04.custb answers \"bgpd is not running\" and bb01 shows neighbor 10.255.1.4 in state Active (last reset 00:01:21, \"Peer closed the session\"). watchfrr's restart attempts at 11:28:56 and 11:29:57 both failed (\"Failed to start bgpd!\").",
+ "diagnosis": "The BGP daemon (bgpd) on CE router ce04.custb crashed and cannot be restarted. The access line and underlay are fine: eth1 to bb05 is up with no errors or discards, IS-IS has 1 adjacency, LDP has 1 session, and ICMP ping works. At 11:28:51.671Z watchfrr logged \"bgpd state -> down : read returned EOF\". zebra then disconnected the bgp/vnc clients and removed the 4 BGP routes from the RIB. At the same moment bb01 and bb02 both logged neighbor 10.255.1.4 (ce04.custb) \"Down Peer closed the session\". watchfrr's restarts (11:28:56, 11:29:57) fail with \"Cannot stop bgpd: pid 35 not running\" / \"Failed to start bgpd!\". With no iBGP sessions to the route reflectors bb01/bb02, the customer prefixes are not advertised and the CE has no BGP routes, so the site is unreachable even though the line is up. eth2 (LAN side) bits sent dropped to 0, which fits. Zabbix still shows the BGP peers as established (value 6) because the item last updated at 11:28:49, just before the crash, so the current BGP-down state is not showing as an open problem in Zabbix.",
+ "other_findings": "Earlier, at about 11:16:33, both ce04.custb and ce05.custb restarted (softflowd started, BGP sessions to bb01/bb02 came back up at 11:17:03). The Zabbix BGP-down alarms 7000132-7000139 from that event recovered within 30 s. At 11:17:15 ce04's session to bb02 hit Hold Timer Expired once and recovered within 1 s. ce05.custb (same customer) has no bgpd crash. Separately, ce047.org029 had an IS-IS/BGP flap via bb06 at 11:19-11:21; it recovered and is not related. Monitoring gap: the BGP peer state items on ce04 stopped updating when bgpd died, so the outage is hidden in Zabbix.",
+ "recommended_actions": [
+  "On ce04.custb, find out why bgpd fails to start: check the FRR logs and core dump, the config syntax (frr.conf/bgpd), leftover pid/socket files, and memory/disk. Then restart FRR/bgpd manually, or restart the whole FRR service if needed.",
+  "If bgpd keeps crashing, escalate to the FRR/vendor with the core dump and consider rolling back any recent config or software change. If ce05.custb provides redundancy, check whether traffic can fail over to it.",
+  "Once bgpd is back, check the sessions to bb01 and bb02 (10.255.0.1/.2) are Established and the customer prefixes are advertised and received, then confirm with the customer that the site is reachable.",
+  "Fix monitoring so a stale BGP peer state item (or the bgpd process being down) raises an alarm instead of keeping the last value."
+ ],
+ "confidence": 0.92,
+ "submitted_at": 1796992422.0872967,
+ "tool_calls_before": 12,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 4,
+ "max_calls": null
+}

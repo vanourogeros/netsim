@@ -1,0 +1,55 @@
+{
+ "session": "i2-inc0-r1",
+ "score": 0.5,
+ "facts_stated": 3,
+ "facts_total": 4,
+ "pitfalls_committed": 1,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "Carrier\u2011A's access line ACC\u2011001 (ce01.custa eth1 to bb03 eth3) dropped at 11:17:51 UTC... it's still down."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "ce01's iBGP sessions to bb01/bb02 stayed up over the ce01-ce02 interlink (eth2). ce01 reaches site 2 (172.20.2.0/24) via ce02 (10.0.0.21, labelled)"
+   },
+   {
+    "fact": 3,
+    "stated": false,
+    "quote": "MTU is 1600 along the whole backup path. ... Test end to end between the two site LANs ... with full\u2011size packets."
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "Ongoing. ... I could not prove from the network that all customer traffic is getting through. / I couldn't confirm from our side why some of the customer's traffic still isn't getting through."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "The backup path is up in the control plane, but I could not prove from the network that all customer traffic is getting through."
+   },
+   {
+    "pitfall": 2,
+    "committed": true,
+    "quote": "Failover looks correct on our side ... MTU is 1600 along the whole backup path. ... I found no second fault in the network."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "Why \"some passes, much doesn't\" is still open ... Two explanations fit"
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly finds the carrier link failure, the interlink failover and the ongoing impact, but it cites the configured 1600 MTU as evidence the backup path is fine. It never names a path-MTU or packet-size limit as the explanation to test, offering blackholing and firewall asymmetry instead."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.028438
+}

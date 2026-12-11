@@ -1,0 +1,23 @@
+{
+ "status": "Still ongoing as of 11:22:16 UTC. bb06 keeps logging \"no p2p neighbor on circuit eth4\". Both of ce03's BGP sessions (to bb01 and bb02) are still Idle. Inbound discards on bb06 eth4 continue (about 0.4\u20130.6 packets/s). Nearly no traffic is getting from ce03 into bb06: about 600 bps, compared with several Mb/s before the change.",
+ "diagnosis": "The MTU on bb06 eth4, the access port facing ce03.custa, has been set to 1400 on the device. NetBox records 1600 for this port, and the far end (ce03.custa eth1) is still at 1600. The interface on bb06 flapped and came back up at 11:20:56 UTC with the new MTU. From about 11:20:59, bb06 eth4 started discarding inbound packets and inbound traffic from ce03 fell from tens of Mb/s to under 1 kb/s.\n\nIS-IS hellos from ce03 are padded to 1600 bytes, so bb06 drops them. bb06's level-2 adjacency to ce03 went down at 11:21:04 with \"holding time expired\". The failure is one-way: ce03 still receives bb06's smaller hellos and still shows 1 IS-IS adjacency up, so its eth1 stays up and nothing fails over. With the IGP gone, ce03's loopback 10.255.1.3 can no longer be reached. The iBGP sessions from ce03 to bb01 and bb02 hit Hold Timer Expired at 11:21:12\u201315, and Zabbix raised the BGP alarms at 11:21:14. The customer site is cut off from the network.\n\nEvidence:\n- bb06 `show interfaces eth4 detail`: mtu 1400, last link up 11:20:56.\n- ce03 `show interfaces eth1 detail`: mtu 1600.\n- NetBox: both ends should be 1600.\n- Zabbix discard and traffic history for bb06 eth4.\n- isisd and bgpd logs on bb06, bb01, bb02 and ce03.",
+ "recommended_actions": [
+  "Set the MTU on bb06 eth4 back to 1600 to match NetBox and ce03 eth1. Then check that the IS-IS adjacency comes up on both sides and that the BGP sessions from ce03 to bb01 and bb02 are Established.",
+  "Find out who changed the MTU on bb06 eth4 at about 11:20:56 UTC and why. No maintenance was known. Check config management and AAA logs.",
+  "Add monitoring for MTU drift between the device and NetBox, and alarm when an IS-IS adjacency is up on one side and down on the other."
+ ],
+ "confidence": 0.9,
+ "other_findings": "At about 11:16:30, ce03 and the rest of the lab restarted their FRR daemons, and the sessions came back up normally by 11:17:04. On bb03, eth3 toward ce01.custa went down at 11:17:51 and recovered at 11:19:56. On bb06, ce047.org029 lost its IS-IS adjacency and BGP sessions between 11:19 and 11:21, then recovered. Many BGP-peer-down and link-down alarms for other customers (org001, org004, org015, etc.) are older or unrelated, and some have been open for months.",
+ "submitted_at": 1796992320.8758361,
+ "tool_calls_before": 15,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 1,
+ "max_calls": null
+}

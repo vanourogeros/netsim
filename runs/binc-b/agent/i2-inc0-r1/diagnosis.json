@@ -1,0 +1,26 @@
+{
+ "status": "Ongoing. ACC-001 (ce01.custa eth1 <-> bb03 eth3) is still down: both ends report oper-down, and the Zabbix link-down problems 7000079 and 7000098 have no recovery event. Site 1 now depends on the single remaining line, ACC-002 via ce02.custa and bb04. The backup path is up in the control plane, but I could not prove from the network that all customer traffic is getting through.",
+ "diagnosis": "The carrier access line ACC-001 (Carrier-A, ce01.custa:eth1 <-> bb03:eth3) went down at 2026-12-11 11:17:51 UTC. bb03 isisd logged \"recvfrom(): Network is down\" and the IS-IS adjacency between ce01 and bb03 dropped on both sides. Zabbix raised link down on bb03 eth3 and ce01 eth1 at 11:17:54. Both ends see loss of link at the same moment and nothing was changed on our side, so this looks like a fault in the carrier's line. It has not recovered.\n\nFailover in the control plane is complete and consistent:\n- ce01's iBGP sessions to bb01/bb02 stayed up over the ce01-ce02 interlink (eth2).\n- ce01 reaches site 2 (172.20.2.0/24) via ce02 (10.0.0.21, labelled) -> bb04 (eth4) -> core -> ce03.\n- ce03 and every backbone router I checked (bb01, bb03, bb04, bb06) now resolve 172.20.1.0/24 via ce01's loopback 10.255.1.1 with valid LDP labels.\n- MTU is 1600 end to end on the backup access path (ce01 eth2, ce02 eth1/eth2, bb04 eth4).\n- There are no errors or discards on any custa or core interface.\n- The optical services on the core (CORE-004 bb04-bb05 and EAP7/AAM7 #251 bb04-bb06) are in service with all ports up.\n\nI found no second fault in the network to explain \"some traffic passes but much does not\". Two explanations fit the evidence:\n1. Partial blackholing on the backup path that our counters can't show.\n2. Customer-side stateful firewalls dropping existing sessions after the reroute: these sessions were pinned to the ce01/bb03 path, and traffic now enters and leaves site 1 through ce02 as well.\n\nI could not run ping or traceroute (not in the command library) to confirm either.\n\nThe 5-second throughput counters are noisy and don't tie up cleanly. The most suggestive pattern: from about 11:19:00, ce03 sends several Mbps toward site 1 while ce01 eth3 delivers only a few kbps into site 1. This needs end-to-end testing to confirm.",
+ "other_findings": "- The \"different routes\" assumption is unverified. All three custa access lines (ACC-001/002/003) come from the same provider, Carrier-A, and NetBox has no route-diversity or SRLG data for them.\n- In the optical layer, bb04's two core uplinks (eth2 to bb05, CORE-004; eth3 to bb06, EAP7/AAM7 #251) both run between the same two 6500 shelves, AAM7-6500-B and EAP7-6500-B. That is a shared-risk point for ECMP from bb04, though it is healthy now.\n- `get_service_trail` failed with \"response truncated\", so the fibre-level paths couldn't be checked.\n- Unrelated open alarms: several other customers' CE BGP sessions and access links are down (ce047.org029 since 11:19:13, plus older ones such as ce188.org114, ce258.org156, ce011.org004 and ce155.org094).\n- All routers restarted their FRR daemons at 11:16:30 (lab or maintenance start).",
+ "recommended_actions": [
+  "Open a fault ticket with Carrier-A for ACC-001 (ce01.custa eth1 <-> bb03 eth3), down since 11:17:51 UTC with loss of link at both ends, and ask for an estimated repair time.",
+  "Ask Carrier-A for the physical routing of ACC-001 and ACC-002 to confirm whether they really are diverse (shared duct or POP), and record SRLG/diversity data in NetBox.",
+  "Run end-to-end tests between 172.20.1.0/24 and 172.20.2.0/24 with full-size packets (ping/traceroute from ce01 or ce03, or from the customer firewalls) to confirm or rule out partial loss on the backup path ce01 -> ce02 -> bb04 -> core -> bb06 -> ce03.",
+  "Ask the customer to check their firewalls for asymmetric-routing or state drops at site 1, since site-1 traffic now passes through ce02/ACC-002. Clearing stale sessions or allowing asymmetric flows may restore the affected traffic.",
+  "Once ACC-001 is repaired, check that the IS-IS adjacency between ce01 and bb03 returns, then close Zabbix events 7000079 and 7000098.",
+  "Separately, review the optical shared risk on bb04's two core uplinks (both on AAM7-6500-B / EAP7-6500-B)."
+ ],
+ "confidence": 0.55,
+ "submitted_at": 1796992393.9320977,
+ "tool_calls_before": 45,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 0,
+ "max_calls": null
+}

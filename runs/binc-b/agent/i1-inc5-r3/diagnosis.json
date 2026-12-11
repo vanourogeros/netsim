@@ -1,0 +1,25 @@
+{
+ "status": "Resolved, no customer impact now. bb05 came back at about 11:32:01 UTC. Its uptime was 61 s at 11:33:01. IS-IS adjacencies to bb04, bb06 and ce04.custb were back up by 11:32:02. iBGP to bb01 came up at 11:32:37 and to bb02 at 11:32:45, with End-of-RIB exchanged. All Zabbix events from the burst have recovery events, and there are no active triggers on bb01\u2013bb06 or ce01\u2013ce05.",
+ "diagnosis": "bb05 rebooted or restarted as a whole box without warning at 11:31:26 UTC. bb05 logged nothing before it went down.\n\n- At 11:31:26 all three neighbours (bb04 eth2, bb06 eth1, ce04.custb eth1) saw their links to bb05 drop at the same moment (\"circuit is being brought down\"). bb01 and bb02 logged \"Peer closed the session\" for 10.255.0.5.\n- Zabbix fired at 11:31:29\u201334: three link-down alarms, bb05 unavailable by ICMP, iBGP peer down on bb01/bb02/bb05, and ce04.custb BGP to both route reflectors down.\n- At 11:32:01 a new watchfrr instance (pid 10529, earlier one was pid 16) started all FRR daemons with new PIDs, and softflowd restarted. The System uptime item reads 61 s at 11:33:01. Both point to a restart of the whole box or container, not a single daemon crash.\n- Total outage was about 35 s for the links and IS-IS, and about 70\u201380 s for BGP.\n- Customer impact: ce04.custb (customer B) connects only through bb05 (access link bb05 eth3 to ce04 eth1), so that site lost service for about 70 s. Core traffic re-routed around bb05 through bb04 and bb06.\n- The cause of the restart can't be seen in the logs. There was no graceful shutdown message and no matching NetBox change.",
+ "recommended_actions": [
+  "Nothing urgent: the service has recovered.",
+  "Find out why bb05 restarted: check the host or hypervisor (container restart, OOM kill, power, or someone doing manual work) and whether a change or maintenance was planned. If it was planned, record it so this burst can be closed as expected.",
+  "Keep watching bb05 uptime and ce04.custb BGP for repeat restarts over the next hours.",
+  "Tell customer B (ce04.custb) there was a service break of about 70 s at 11:31:26\u201311:32:39 UTC. ce04 connects to the network only through bb05, so consider adding a second uplink.",
+  "Separately, look at the ce04.custb bgpd crash at 11:28:51. watchfrr failed to restart bgpd until 11:30:27."
+ ],
+ "other_findings": "- At about 11:16:30 FRR started up across the whole lab on all routers (looks like the environment starting up). It caused the first round of BGP alarms at 11:16:34\u201311:17:04, which are not related to this event.\n- bb03 eth3 to ce01.custa link flapped from 11:17:51 to 11:19:56.\n- bb06 to ce03.custa IS-IS adjacency was lost from 11:21:04 to 11:22:32, with ce03 BGP hold-timer expiries.\n- ce04.custb bgpd crashed at 11:28:51 (\"read returned EOF\"). watchfrr's restarts failed (\"Failed to start bgpd!\") until 11:30:27. ce04 also had BGP hold-timer expiries toward bb02.\n- About 20 older open problems on other CE routers are stale and not related: BGP to RR 10.255.0.1 down and ICMP-unavailable alarms, dating from October/November.",
+ "confidence": 0.85,
+ "submitted_at": 1796989516.179687,
+ "tool_calls_before": 12,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 5,
+ "max_calls": null
+}

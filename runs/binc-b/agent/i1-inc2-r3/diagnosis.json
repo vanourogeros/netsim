@@ -1,0 +1,24 @@
+{
+ "status": "Still ongoing. At ticket time (11:24:51Z) the blackhole route is still installed (age 00:01:20). The ce05.custb eth2 counters show no outbound traffic for the last ~75 s, and nothing shows it being removed.",
+ "diagnosis": "On ce05.custb (custb-s4), a kernel blackhole route for 172.20.4.0/25 (\"K>* 172.20.4.0/25 unreachable (blackhole)\") was installed at about 11:23:31Z. It is more specific than the connected LAN route 172.20.4.0/24 on eth2, so traffic for hosts .0 to .127, including the server 172.20.4.10, is dropped on the CPE instead of being sent to the LAN. Addresses in the upper half are not affected: 172.20.4.200 still resolves to the connected eth2 route.\n\nEvidence:\n- `show route 172.20.4.10` on ce05.custb returns the blackhole with age 00:01:20.\n- Zabbix eth2 \"bits sent\" was 3 to 30 Mbps of customer traffic until about 11:23:30, then dropped to about 0. Inbound fell to ~3 kbps of background traffic.\n- The rest of the path is healthy. eth2 is up/up. The eth1 uplink to bb02 is up with no errors. BGP to bb01 and bb02 is Established, and there is 1 IS-IS adjacency and 1 LDP session.\n- ce04.custb, the other site, has a correct BGP/MPLS route for 172.20.4.0/24 via 10.255.1.5.\n\nThe route is a kernel (K) route, not an FRR-configured one, so it was most likely added by hand or by a script on the host (for example `ip route add blackhole 172.20.4.0/25`). There is no matching syslog line and no NetBox change. This is why the router looks up while the server can't be reached.",
+ "recommended_actions": [
+  "Remove the kernel blackhole route 172.20.4.0/25 on ce05.custb (e.g. `ip route del blackhole 172.20.4.0/25`) and confirm 172.20.4.10 resolves to the connected route on eth2",
+  "Find out who or what installed it at ~11:23:31Z (shell history, automation or scripts on the CPE, DDoS/RTBH tooling) and stop it from being added again",
+  "Check from ce04.custb's LAN that 172.20.4.10 is reachable and that eth2 outbound traffic on ce05.custb comes back",
+  "Consider monitoring for unexpected kernel or blackhole routes that overlap customer LAN prefixes"
+ ],
+ "other_findings": "- ce05.custb's routing daemons (FRR) restarted at 11:16:31Z, and the eth2 link flapped at the same time. Everything came back by 11:17:04, and traffic flowed normally until 11:23:30, so this is not the cause.\n- Other unrelated churn: ce04.custb lost its BGP session to bb02 (hold timer) at 11:17:15 and it came back within a second. The ce01.custa to bb03 IS-IS link flapped at 11:17:51 and came back at 11:19:56. ce03.custa lost IS-IS and BGP from 11:21 to 11:22:43, then recovered.\n- There are many older open Zabbix problems for other orgs (route-reflector BGP down, ICMP unavailable) that are unrelated.\n- `show arp` on ce05.custb timed out twice.",
+ "confidence": 0.9,
+ "submitted_at": 1796989436.720247,
+ "tool_calls_before": 24,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 2,
+ "max_calls": null
+}

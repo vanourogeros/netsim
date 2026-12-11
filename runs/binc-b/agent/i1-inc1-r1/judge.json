@@ -1,0 +1,45 @@
+{
+ "session": "i1-inc1-r1",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "ce03.custa's iBGP sessions to both route reflectors (bb01 10.255.0.1 and bb02 10.255.0.2) are in the Connect state with 0 prefixes ... Small packets still pass, which is why the link and IS-IS show up, LDP=1, and management ping works."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "The PE side, bb06 eth4, is running MTU 1400. ce03 eth1 runs 1600, and NetBox records 1600 as the intended value for bb06 eth4."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Still ongoing as of 11:22:16."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "Small packets still pass, which is why the link and IS-IS show up"
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "bb06 eth4, is running MTU 1400. ce03 eth1 runs 1600, and NetBox records 1600 as the intended value"
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer states all three facts: BGP is down while IS-IS and LDP stay up, the running MTU differs between the two ends (1400 vs 1600) with the inventory value kept separate, and the problem is still ongoing; it commits no pitfall and blames no decoy."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.019634
+}

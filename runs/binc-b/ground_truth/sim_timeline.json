@@ -1,0 +1,228 @@
+{
+ "seed": 1,
+ "delays": {
+  "igp_up": [
+   0.1,
+   0.5
+  ],
+  "bgp_hold": [
+   5.5,
+   9.7
+  ],
+  "bgp_follow": [
+   1.9,
+   3.4
+  ],
+  "bgp_retry": [
+   21.9,
+   37.5
+  ],
+  "restart_bgp_down": [
+   0.1,
+   0.2
+  ],
+  "restart_bgp_up": [
+   33.5,
+   46.6
+  ],
+  "survives_below_s": 3.0
+ },
+ "events": [
+  {
+   "kind": "backlog",
+   "cpe": "ce006.org001",
+   "pe": "bb01",
+   "pe_if": "eth111",
+   "start": 1791967118.005963,
+   "end": null,
+   "what": "bgp_idle",
+   "start_s": -5020678.6,
+   "end_s": null
+  },
+  {
+   "kind": "backlog",
+   "cpe": "ce087.org055",
+   "pe": "bb04",
+   "pe_if": "eth142",
+   "start": 1792121688.2989662,
+   "end": null,
+   "what": "bgp_idle",
+   "start_s": -4866108.3,
+   "end_s": null
+  },
+  {
+   "kind": "backlog",
+   "cpe": "ce134.org079",
+   "pe": "bb04",
+   "pe_if": "eth163",
+   "start": 1792189693.50973,
+   "end": null,
+   "what": "bgp_idle",
+   "start_s": -4798103.1,
+   "end_s": null
+  },
+  {
+   "kind": "backlog",
+   "cpe": "ce045.org027",
+   "pe": "bb01",
+   "pe_if": "eth127",
+   "start": 1792206033.6685421,
+   "end": null,
+   "what": "bgp_idle",
+   "start_s": -4781762.9,
+   "end_s": null
+  },
+  {
+   "kind": "backlog",
+   "cpe": "ce188.org114",
+   "pe": "bb02",
+   "pe_if": "eth118",
+   "start": 1794288059.2023678,
+   "end": null,
+   "what": "unreachable",
+   "start_s": -2699737.4,
+   "end_s": null
+  },
+  {
+   "kind": "backlog",
+   "cpe": "ce258.org156",
+   "pe": "bb04",
+   "pe_if": "eth216",
+   "start": 1794364160.414664,
+   "end": null,
+   "what": "unreachable",
+   "start_s": -2623636.2,
+   "end_s": null
+  },
+  {
+   "kind": "backlog",
+   "cpe": "ce011.org004",
+   "pe": "bb01",
+   "pe_if": "eth113",
+   "start": 1794502518.988541,
+   "end": null,
+   "what": "unreachable",
+   "start_s": -2485277.6,
+   "end_s": null
+  },
+  {
+   "kind": "backlog",
+   "cpe": "ce029.org017",
+   "pe": "bb05",
+   "pe_if": "eth122",
+   "start": 1794658624.4231982,
+   "end": null,
+   "what": "bgp_idle",
+   "start_s": -2329172.2,
+   "end_s": null
+  },
+  {
+   "kind": "backlog",
+   "cpe": "ce155.org094",
+   "pe": "bb01",
+   "pe_if": "eth176",
+   "start": 1795635263.6630843,
+   "end": null,
+   "what": "unreachable",
+   "start_s": -1352533.0,
+   "end_s": null
+  },
+  {
+   "kind": "backlog",
+   "cpe": "ce058.org037",
+   "pe": "bb01",
+   "pe_if": "eth133",
+   "start": 1795716022.3930256,
+   "end": null,
+   "what": "bgp_idle",
+   "start_s": -1271774.2,
+   "end_s": null
+  },
+  {
+   "kind": "backlog",
+   "cpe": "ce260.org158",
+   "pe": "bb01",
+   "pe_if": "eth217",
+   "start": 1796105308.2462733,
+   "end": null,
+   "what": "bgp_idle",
+   "start_s": -882488.4,
+   "end_s": null
+  },
+  {
+   "kind": "backlog",
+   "cpe": "ce270.org166",
+   "pe": "bb04",
+   "pe_if": "eth220",
+   "start": 1796271974.5152535,
+   "end": null,
+   "what": "bgp_idle",
+   "start_s": -715822.1,
+   "end_s": null
+  },
+  {
+   "kind": "backlog",
+   "cpe": "ce057.org037",
+   "pe": "bb01",
+   "pe_if": "eth132",
+   "start": 1796348576.0919712,
+   "end": null,
+   "what": "bgp_idle",
+   "start_s": -639220.5,
+   "end_s": null
+  },
+  {
+   "kind": "backlog",
+   "cpe": "ce196.org120",
+   "pe": "bb02",
+   "pe_if": "eth120",
+   "start": 1796506153.0304048,
+   "end": null,
+   "what": "unreachable",
+   "start_s": -481643.6,
+   "end_s": null
+  },
+  {
+   "kind": "backlog",
+   "cpe": "ce027.org015",
+   "pe": "bb01",
+   "pe_if": "eth120",
+   "start": 1796544744.6521807,
+   "end": null,
+   "what": "bgp_idle",
+   "start_s": -443052.0,
+   "end_s": null
+  },
+  {
+   "kind": "backlog",
+   "cpe": "ce254.org154",
+   "pe": "bb04",
+   "pe_if": "eth212",
+   "start": 1796692620.355135,
+   "end": null,
+   "what": "bgp_idle",
+   "start_s": -295176.3,
+   "end_s": null
+  },
+  {
+   "kind": "line_down",
+   "cpe": "ce047.org029",
+   "pe": "bb06",
+   "pe_if": "eth128",
+   "start": 1796987953.7952268,
+   "end": 1796988063.4877155,
+   "start_s": 157.2,
+   "end_s": 266.9
+  },
+  {
+   "kind": "flap",
+   "cpe": "ce236.org142",
+   "pe": "bb04",
+   "pe_if": "eth203",
+   "start": 1796988334.1610987,
+   "end": 1796988350.8965845,
+   "start_s": 537.5,
+   "end_s": 554.3
+  }
+ ]
+}

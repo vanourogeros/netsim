@@ -1,0 +1,25 @@
+{
+ "status": "Still ongoing. Access line ACC-001 (ce01.custa eth1 <-> bb03 eth3) is still down at 11:19:41. Both Zabbix problems are open (bb03 eth3 Link down, ce01.custa eth1 Link down, both since 11:17:54), and the live CLI shows bb03 eth3 down and ce01 eth1 with line protocol down. Site 1 has no redundancy until the line is restored. The failover path itself looks healthy: routing converged, MTUs are consistent, and there are no errors or discards.",
+ "diagnosis": "Root event: at 2026-12-11 11:17:51.65 UTC the access line ACC-001 (Carrier-A, ce01.custa:eth1 <-> bb03:eth3) went down. bb03 logged \"eth3 ... Network is down\" first, and the IS-IS adjacency ce01.custa<->bb03 dropped at 11:17:51.66. bb03 eth3 now shows as down with no UP flag. ce01 eth1 is admin-up but line protocol is down. That points to the line or the bb03-side port, not to ce01. Nothing else happened in the logs in that window, and the optical controller only manages core trails, not access lines.\n\nFailover worked as designed. ce01 now reaches site 2 over the interlink eth2 -> ce02.custa -> ACC-002 -> bb04 -> (ECMP via bb05 or directly) -> bb06 -> ACC-003 -> ce03.custa:\n- ce01: 172.20.2.0/24 via BGP next-hop 10.255.1.3, resolved over eth2 with label 34.\n- ce03: 172.20.1.0/24 via 10.255.1.1, over eth1.\n- ce02, bb04, bb05 and bb06 all have the expected IS-IS/LDP paths.\n- Routing converged about 1 s after the cut.\n\nThe MTU theory is not supported. Live MTUs on every hop of the failover path match the NetBox records: 1600 on ce01 eth2, ce02 eth2/eth1, bb04 eth4 and bb06 eth4, and 9100 on the core links bb04 eth2/eth3, bb05 eth1/eth2 and bb06 eth1/eth3. That leaves room for a customer 1500-byte frame plus MPLS labels. Zabbix shows 0 in/out errors and 0 discards on all these interfaces. After the cut, the per-hop traffic counters show site-1 LAN traffic (ce01 eth3 in) carried over ce01 eth2 -> ce02 eth1 -> bb04 eth4 -> bb04 eth2 -> bb05 at matching rates. The two Carrier-A lines did not fail together: ACC-002 and ACC-003 stayed up the whole time.\n\nThe reported partial loss and the failed large-packet test cannot be reproduced from provider telemetry. Possible causes are on the customer side, such as firewall state or MSS/PMTU handling when the path changed, or a test run during the convergence seconds. This needs the test to be repeated with DF set and a recorded size, source and destination.",
+ "recommended_actions": [
+  "Open a fault with Carrier-A for ACC-001 (ce01.custa eth1 <-> bb03 eth3, down since 11:17:51 UTC). Also check bb03 eth3 locally (optics, port state), because the bb03 side reports the port down without the UP flag.",
+  "Keep the customer on the failover path through ce02/ACC-002, which is converged and error-free. Tell the customer that redundancy for site 1 is lost until ACC-001 is restored.",
+  "Finish the MTU test properly: ping with DF set from the ce01 LAN to the ce03 LAN at 1472/1500/1572 bytes and record the results. Provider MTU is 1600 at the edge and 9100 in the core, so any loss at 1500 bytes or below would point to the customer firewalls (MSS clamping, PMTUD/ICMP filtering, or state lost after the path change).",
+  "Ask the customer for affected flows (source/destination/ports) and timestamps so they can be matched against interface counters. Provider telemetry shows no drops.",
+  "Once ACC-001 is back, confirm IS-IS/BGP reconverge onto ce01 eth1. Review with Carrier-A whether ACC-001 and ACC-002 are physically diverse, since the customer believes they are."
+ ],
+ "other_findings": "There are many unrelated older open problems for other tenants: several orgNNN CEs with BGP sessions to bb01/bb02 down and access links down. At 11:19:13 ce047.org029 lost its access link on bb06 eth128, which is unrelated to custa. All lab routers restarted their FRR daemons at about 11:16:30. The bb04<->bb05 core link runs over a Carrier-A transport line (CORE-004, Ciena 6500 AAM7-6500-B <-> EAP7-6500-B). It is up, with no errors.",
+ "confidence": 0.6,
+ "submitted_at": 1796992785.1485343,
+ "tool_calls_before": 52,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 0,
+ "max_calls": null
+}

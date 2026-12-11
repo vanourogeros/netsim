@@ -1,0 +1,23 @@
+{
+ "status": "Still happening at ticket time (11:24:51Z). The blackhole route is still installed on ce05.custb, and ce05 eth2 (the LAN facing the server) has sent about 0 bps since 11:23:39, while ce04.custb keeps sending 0.6\u20131.8 Mbps toward the core.",
+ "diagnosis": "ce05.custb (site custb-s4, the CPE in front of server 172.20.4.10) has a kernel blackhole route, 172.20.4.0/25 \"unreachable (blackhole)\". It appeared about 1m20s before 11:24:51, so around 11:23:30Z. Because /25 is more specific than the connected 172.20.4.0/24 on eth2, every packet for 172.20.4.0\u2013127 (including .10) is dropped on ce05 instead of being sent to the LAN. 172.20.4.200 still resolves to the connected /24, which confirms the blackhole only covers the lower half.\n\nEvidence:\n- The control plane is healthy end to end. ce04.custb has 172.20.4.0/24 via BGP next-hop 10.255.1.5 with an MPLS label through bb05. bb02 has the route toward ce05 on eth3. ce05 has the return route to 172.20.3.0/24. BGP, IS-IS and LDP are up, and all interfaces are up with no errors or discards.\n- Zabbix data plane: until about 11:23:34, ce05 eth1 received traffic and eth2 sent it on (up to about 20\u201330 Mbps). From 11:23:39, eth1 receives only about 10\u201330 kbps and eth2 sends about 0 bps, while ce04 eth1 keeps sending traffic toward the core.\n- The route type is K (kernel), so it was added outside the FRR/BGP config, most likely by hand or by a script. No syslog entries or NetBox changes match it; the NetBox changes in that window are only inventory seeding.",
+ "recommended_actions": [
+  "Remove the kernel blackhole route 172.20.4.0/25 on ce05.custb (e.g. `ip route del blackhole 172.20.4.0/25`), then check that ce05 eth2 is sending traffic again and the customer can reach 172.20.4.10.",
+  "Find out who or what added the route around 11:23:30Z (shell history, automation or DDoS-mitigation scripts on ce05) so it doesn't come back.",
+  "Add monitoring or a config-compliance check for unexpected kernel or blackhole routes on CPEs."
+ ],
+ "other_findings": "- The lab or routers restarted at about 11:16:33Z. After that, the BGP session between ce04.custb and bb02 dropped once with Hold Timer Expired (11:17:15) and came back within a second.\n- The bb02\u2013ce03.custa BGP session flapped at 11:21:15\u201311:22:43 (Hold Timer Expired). That is customer custa and unrelated to this ticket.\n- The open Zabbix problems are for other orgs: several ceXXX hosts with ICMP down or route-reflector peer 10.255.0.1 down. None are related to custb.\n- The `show arp interface eth2` command on ce05 timed out.",
+ "confidence": 0.9,
+ "submitted_at": 1796989436.7994092,
+ "tool_calls_before": 33,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 2,
+ "max_calls": null
+}

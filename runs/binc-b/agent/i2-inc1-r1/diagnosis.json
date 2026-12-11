@@ -1,0 +1,24 @@
+{
+ "status": "Ongoing. At 11:22:16 bb06 eth4 still has MTU 1400. bb06 has logged \"no p2p neighbor on circuit eth4\" every ~9 s through 11:22:15. Zabbix still shows both of ce03.custa's BGP sessions (to bb01 and bb02) in state 1 (idle), with the problems open since 11:21:14.",
+ "diagnosis": "The MTU on bb06 eth4 (the PE side of access line ACC-003 to ce03.custa) is wrong. The router reports mtu 1400. NetBox says it should be 1600, and the CE side (ce03.custa eth1) is running at 1600. The link went down and up again at 11:20:56 (bb06 eth4 \"Link ups: 4, last 11:20:56\"), which is when the MTU change most likely took effect. NetBox has no change record for it, so the change was undocumented or unplanned.\n\nWhat happened next:\n- ce03 pads its IS-IS hellos up to its 1600-byte MTU. bb06 can't accept frames that large on a 1400-byte interface, so it drops them. Zabbix shows about 0.4\u20130.6 inbound discards per second on bb06 eth4.\n- At 11:21:04 bb06 dropped the IS-IS adjacency to ce03.custa on eth4 (\"holding time expired\"). Since then it has logged \"no p2p neighbor on circuit eth4\" every ~9 s.\n- Without IS-IS, ce03 has no route to the loopbacks of route reflectors bb01 and bb02. At 11:21:12 ce03 tore down both iBGP sessions (10.255.0.1 and 10.255.0.2) on Hold Timer Expired. bb01 and bb02 did the same toward 10.255.1.3 at 11:21:15.\n- The customer's LAN routes were withdrawn, so the site is unreachable.\n\nThe physical link is fine: both ends are oper up, there are no errors, and ICMP ping to ce03 still works because small packets get through. Earlier, at 11:16\u201311:17, every router restarted and ce03's BGP sessions came back normally at 11:17:03, so this outage began at about 11:21.",
+ "recommended_actions": [
+  "Set the MTU on bb06 eth4 back to 1600 (the NetBox intended value, matching ce03.custa eth1)",
+  "Then confirm the IS-IS adjacency between bb06 eth4 and ce03 comes back, and that ce03's BGP sessions to bb01 and bb02 re-establish and its LAN prefix is advertised again",
+  "Find out who or what changed the MTU at about 11:20:56 without a NetBox record, and audit the other bb06 interfaces for config drift",
+  "Consider an MTU-mismatch alarm: compare live interface MTU to NetBox, and treat a CE-side IS-IS adjacency count that disagrees with the PE side as suspect"
+ ],
+ "other_findings": "- Zabbix still reports 1 IS-IS adjacency on ce03 even though bb06 has dropped its side, so that adjacency is probably one-sided or stale. Don't read it as healthy.\n- ce047.org029 on bb06 eth128 lost IS-IS and BGP between 11:19:13 and 11:21:06, then recovered. It's separate from this ticket.\n- ce01.custa on bb03 eth3 lost its IS-IS adjacency at 11:17:51 and recovered at 11:19:56.\n- ce04.custb's BGP session to bb02 hit a hold-timer expiry at 11:17:15 and came straight back.\n- Everything also restarted at 11:16:30 (FRR restarted everywhere).\n- The `show isis interface eth4` command on bb06 timed out.",
+ "confidence": 0.85,
+ "submitted_at": 1796992319.7658937,
+ "tool_calls_before": 18,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 1,
+ "max_calls": null
+}

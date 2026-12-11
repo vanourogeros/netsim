@@ -1,0 +1,25 @@
+{
+ "status": "Ongoing. At 11:19:41 UTC bb03:eth3 is still down (no UP flag) and ce01.custa:eth1 has no carrier. Zabbix problems 7000079 and 7000098 are still open. Customer traffic is on the backup path ce01 \u2192 ce02 \u2192 bb04, and client throughput at site 1 is still about 1 Mbps, against 30\u201350 Mbps before the failure.",
+ "diagnosis": "The primary access line ACC-001 (ce01.custa:eth1 \u2194 bb03:eth3) went down at 2026-12-11 11:17:51.65 UTC. IS-IS adjacencies on both sides dropped with \"circuit is being brought down\", and Zabbix raised link-down events on both ends.\n\nThe live interface state points to our PE, not the carrier. bb03:eth3 shows flags <BROADCAST,MULTICAST> with no UP flag, which means the interface is disabled on bb03 itself. ce01:eth1 is still UP but has lost carrier (no LOWER_UP), which is what you would see when the far end is shut. So this does not look like a carrier fiber or line fault.\n\nRouting failover worked as designed. ce01 now reaches 172.20.2.0/24 through eth2 \u2192 ce02 (10.0.0.21) \u2192 ACC-002 \u2192 bb04. bb04 load-shares that traffic over eth2 (to bb05, optical service CORE-004) and eth3 (to bb06, optical service EAP7/AAM7 #251), then to bb06 \u2192 ce03. Both directions have valid BGP/LDP next hops and labels.\n\nThe MTU theory is not supported by what I can see. Every hop on the backup path has MTU 1600 on access links and the interlink, and 9100 on core links. NetBox matches the live state. Client ports are 1500, so labelled 1500-byte packets fit. Error and discard counters on every interface along the path are 0. The optical services and ports on AAM7/EAP7 are up, but the controller does not expose frame-size settings, so the carrier/optical layer cannot be fully ruled out.\n\nThere is a real impact after the failover. Client traffic on ce01:eth3 fell from 30\u201350 Mbps (11:17:24\u201311:17:54) to about 0.05\u20131.7 Mbps afterwards. Nothing on the routers explains that drop, and I could not run a ping with a set packet size (no ping or traceroute commands are available).\n\nNote on \"different routes\": both access lines are Carrier-A. Both of bb04's core uplinks also go through the same optical shelf pair (AAM7-6500-B to EAP7-6500-B), so the backup path is less diverse than assumed.",
+ "recommended_actions": [
+  "Check why bb03:eth3 (toward ce01.custa, ACC-001) is administratively down: look for a change, maintenance or automation run around 11:17:51 UTC, and bring the interface back up if no work is planned. This restores the primary path.",
+  "If the interface is up on our side but the line still has no light, open a fault ticket with Carrier-A for ACC-001.",
+  "Finish the MTU test across the backup path: ping with don't-fragment set and sizes from 1400 up to 1600 from ce01/ce02 to ce03 and 172.20.2.1. Run it once over bb04 eth2 (via bb05) and once over eth3 (via bb06), because bb04 load-shares across both.",
+  "Ask Carrier-A to confirm the maximum frame size on ACC-002, and check the jumbo frame / max-frame settings of optical services CORE-004 and EAP7/AAM7 #251. The routers do not show these.",
+  "Review how diverse the two lines really are: both access lines are Carrier-A, and both of bb04's core uplinks use the AAM7/EAP7 optical shelves. Get the carrier's route information for ACC-001 and ACC-002."
+ ],
+ "other_findings": "Unrelated open alarms: ce047.org029's access link on bb06 (eth128) went down at 11:19:13 and its BGP sessions dropped. Several other CE BGP sessions and access links (org001, org004, org015, org114 and others) have long-standing problems. The ce04.custb\u2194bb02 BGP session flapped once at 11:17:15 (hold timer expired) and recovered. All routers had FRR restarted at about 11:16:30 (watchfrr restart all).",
+ "confidence": 0.6,
+ "submitted_at": 1796992769.8609686,
+ "tool_calls_before": 54,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 0,
+ "max_calls": null
+}

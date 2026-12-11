@@ -1,0 +1,45 @@
+{
+ "session": "i2-inc1-r2",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "bb06 dropped its IS-IS adjacency to ce03 (\"holding time expired\")... its BGP sessions to bb01 and bb02 timed out... The customer site is cut off from the network. ... bb06 eth4 bounced and came back up with MTU 1400"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "ce03.custa is cut off because the MTU on bb06's port facing it (eth4) is set to 1400. NetBox says it should be 1600, and ce03's side (eth1) is still at 1600."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "The problem is still going on."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "bb06 eth4 bounced and came back up with MTU 1400"
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "`show interfaces eth4 detail` on bb06 shows MTU 1400... The same command for eth1 on ce03 shows MTU 1600. NetBox records 1600 on both ends."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer finds the MTU mismatch on bb06 eth4 by checking the running MTU on both ends against NetBox, explains the resulting IS-IS and BGP loss on a link that is up, correctly says the problem is ongoing, and lists the decoy events only as side findings."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.020378
+}

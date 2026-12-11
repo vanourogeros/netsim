@@ -1,0 +1,830 @@
+{"ts":1796991533.4451,"node":"bb05","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796991533.445288,"node":"bb05","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796991533.445316,"node":"bb05","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796991533.445332,"node":"bb05","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] bgpd state -> down : initial connection attempt failed"}
+{"ts":1796991533.445344,"node":"bb05","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] isisd state -> down : initial connection attempt failed"}
+{"ts":1796991533.445357,"node":"bb05","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] ldpd state -> down : initial connection attempt failed"}
+{"ts":1796991533.445375,"node":"bb05","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796991533.445387,"node":"bb05","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[YFT0P-5Q5YX] Forked background command [pid 17]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796991533.610185,"node":"ce03.custa","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796991533.610355,"node":"ce03.custa","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796991533.610376,"node":"ce03.custa","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796991533.61039,"node":"ce03.custa","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] bgpd state -> down : initial connection attempt failed"}
+{"ts":1796991533.610404,"node":"ce03.custa","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] isisd state -> down : initial connection attempt failed"}
+{"ts":1796991533.610417,"node":"ce03.custa","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] ldpd state -> down : initial connection attempt failed"}
+{"ts":1796991533.610428,"node":"ce03.custa","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796991533.61044,"node":"ce03.custa","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[YFT0P-5Q5YX] Forked background command [pid 17]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796991533.634483,"node":"bb06","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796991533.634651,"node":"bb06","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796991533.634674,"node":"bb06","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796991533.634688,"node":"bb06","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] bgpd state -> down : initial connection attempt failed"}
+{"ts":1796991533.6347,"node":"bb06","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] isisd state -> down : initial connection attempt failed"}
+{"ts":1796991533.634712,"node":"bb06","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] ldpd state -> down : initial connection attempt failed"}
+{"ts":1796991533.634724,"node":"bb06","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796991533.634735,"node":"bb06","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[YFT0P-5Q5YX] Forked background command [pid 17]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796991533.649583,"node":"bb04","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796991533.649677,"node":"bb04","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796991533.649698,"node":"bb04","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796991533.649718,"node":"bb04","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] bgpd state -> down : initial connection attempt failed"}
+{"ts":1796991533.649732,"node":"bb04","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] isisd state -> down : initial connection attempt failed"}
+{"ts":1796991533.649743,"node":"bb04","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] ldpd state -> down : initial connection attempt failed"}
+{"ts":1796991533.649754,"node":"bb04","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796991533.649765,"node":"bb04","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[YFT0P-5Q5YX] Forked background command [pid 17]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796991533.664059,"node":"bb05","facility":3,"severity":6,"program":"ldpd","pid":47,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991533.665234,"node":"bb05","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991533.665812,"node":"bb05","facility":3,"severity":6,"program":"staticd","pid":51,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991533.666514,"node":"bb05","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991533.674034,"node":"bb05","facility":3,"severity":6,"program":"isisd","pid":42,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991533.674104,"node":"bb05","facility":3,"severity":3,"program":"isisd","pid":42,"msg":"[TS11G-09SPQ][EC 100663301] zebra_interface_link_params_read: unknown ifindex 0, shouldn't happen"}
+{"ts":1796991533.675876,"node":"bb05","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796991533.67591,"node":"bb05","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796991533.675923,"node":"bb05","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] bgpd state -> up : connect succeeded"}
+{"ts":1796991533.675945,"node":"bb05","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] isisd state -> up : connect succeeded"}
+{"ts":1796991533.675968,"node":"bb05","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] ldpd state -> up : connect succeeded"}
+{"ts":1796991533.676007,"node":"bb05","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796991533.676018,"node":"bb05","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796991533.81178,"node":"host1","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796991533.811985,"node":"host1","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796991533.812008,"node":"host1","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796991533.812022,"node":"host1","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796991533.812044,"node":"host1","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[YFT0P-5Q5YX] Forked background command [pid 20]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796991533.817869,"node":"ce03.custa","facility":3,"severity":6,"program":"ldpd","pid":44,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991533.818082,"node":"ce04.custb","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796991533.818239,"node":"ce04.custb","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796991533.81826,"node":"ce04.custb","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796991533.818274,"node":"ce04.custb","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] bgpd state -> down : initial connection attempt failed"}
+{"ts":1796991533.818287,"node":"ce04.custb","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] isisd state -> down : initial connection attempt failed"}
+{"ts":1796991533.8183,"node":"ce04.custb","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] ldpd state -> down : initial connection attempt failed"}
+{"ts":1796991533.818312,"node":"ce04.custb","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796991533.818326,"node":"ce04.custb","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[YFT0P-5Q5YX] Forked background command [pid 17]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796991533.819793,"node":"ce03.custa","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991533.819994,"node":"ce03.custa","facility":3,"severity":4,"program":"bgpd","pid":35,"msg":"[YTHK0-FSPPJ][EC 33554500] sendmsg_nexthop: zclient_send_message() failed"}
+{"ts":1796991533.820474,"node":"ce03.custa","facility":3,"severity":6,"program":"staticd","pid":46,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991533.820576,"node":"ce03.custa","facility":3,"severity":4,"program":"isisd","pid":40,"msg":"[WDVAD-TY6HY] ISIS-LFA: failed to unregister RLFA with LDP"}
+{"ts":1796991533.820619,"node":"ce03.custa","facility":3,"severity":4,"program":"isisd","pid":40,"msg":"[WDVAD-TY6HY] ISIS-LFA: failed to unregister RLFA with LDP"}
+{"ts":1796991533.820635,"node":"ce03.custa","facility":3,"severity":4,"program":"isisd","pid":40,"msg":"[WDVAD-TY6HY] ISIS-LFA: failed to unregister RLFA with LDP"}
+{"ts":1796991533.820647,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991533.829809,"node":"ce03.custa","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991533.831637,"node":"ce03.custa","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796991533.831692,"node":"ce03.custa","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796991533.831711,"node":"ce03.custa","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] bgpd state -> up : connect succeeded"}
+{"ts":1796991533.831727,"node":"ce03.custa","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] isisd state -> up : connect succeeded"}
+{"ts":1796991533.831739,"node":"ce03.custa","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] ldpd state -> up : connect succeeded"}
+{"ts":1796991533.83175,"node":"ce03.custa","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796991533.831769,"node":"ce03.custa","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796991533.885349,"node":"bb06","facility":3,"severity":6,"program":"ldpd","pid":44,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991533.88691,"node":"bb06","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991533.887573,"node":"bb06","facility":3,"severity":6,"program":"staticd","pid":46,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991533.887827,"node":"bb06","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991533.889863,"node":"bb06","facility":3,"severity":4,"program":"isisd","pid":40,"msg":"[WDVAD-TY6HY] ISIS-LFA: failed to unregister RLFA with LDP"}
+{"ts":1796991533.889956,"node":"bb06","facility":3,"severity":4,"program":"isisd","pid":40,"msg":"[WDVAD-TY6HY] ISIS-LFA: failed to unregister RLFA with LDP"}
+{"ts":1796991533.889975,"node":"bb06","facility":3,"severity":4,"program":"isisd","pid":40,"msg":"[WDVAD-TY6HY] ISIS-LFA: failed to unregister RLFA with LDP"}
+{"ts":1796991533.893878,"node":"bb04","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991533.894364,"node":"bb04","facility":3,"severity":6,"program":"ldpd","pid":44,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991533.894475,"node":"bb04","facility":3,"severity":6,"program":"staticd","pid":46,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991533.895321,"node":"bb04","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991533.896937,"node":"bb04","facility":3,"severity":4,"program":"isisd","pid":40,"msg":"[WDVAD-TY6HY] ISIS-LFA: failed to unregister RLFA with LDP"}
+{"ts":1796991533.897035,"node":"bb04","facility":3,"severity":4,"program":"isisd","pid":40,"msg":"[WDVAD-TY6HY] ISIS-LFA: failed to unregister RLFA with LDP"}
+{"ts":1796991533.897053,"node":"bb04","facility":3,"severity":4,"program":"isisd","pid":40,"msg":"[WDVAD-TY6HY] ISIS-LFA: failed to unregister RLFA with LDP"}
+{"ts":1796991533.900254,"node":"bb06","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991533.906207,"node":"bb04","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991533.970912,"node":"host1","facility":3,"severity":4,"program":"watchfrr.sh","pid":null,"msg":"/etc/frr/frr.conf does not exist; skipping config apply"}
+{"ts":1796991533.971427,"node":"host1","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796991533.971464,"node":"host1","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796991533.97149,"node":"host1","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796991533.971504,"node":"host1","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796991533.978526,"node":"bb06","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796991533.978636,"node":"bb06","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796991533.978657,"node":"bb06","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] bgpd state -> up : connect succeeded"}
+{"ts":1796991533.978671,"node":"bb06","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] isisd state -> up : connect succeeded"}
+{"ts":1796991533.978693,"node":"bb06","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] ldpd state -> up : connect succeeded"}
+{"ts":1796991533.978704,"node":"bb06","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796991533.978715,"node":"bb06","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796991533.993633,"node":"bb01","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796991533.993834,"node":"bb01","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796991533.99385,"node":"bb01","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796991533.993862,"node":"bb01","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] bgpd state -> down : initial connection attempt failed"}
+{"ts":1796991533.993873,"node":"bb01","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] isisd state -> down : initial connection attempt failed"}
+{"ts":1796991533.993883,"node":"bb01","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] ldpd state -> down : initial connection attempt failed"}
+{"ts":1796991533.993894,"node":"bb01","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796991533.993906,"node":"bb01","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[YFT0P-5Q5YX] Forked background command [pid 17]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796991534.001873,"node":"bb04","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796991534.001914,"node":"bb04","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796991534.00193,"node":"bb04","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] bgpd state -> up : connect succeeded"}
+{"ts":1796991534.001942,"node":"bb04","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] isisd state -> up : connect succeeded"}
+{"ts":1796991534.001954,"node":"bb04","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] ldpd state -> up : connect succeeded"}
+{"ts":1796991534.001964,"node":"bb04","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796991534.001976,"node":"bb04","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796991534.075724,"node":"ce04.custb","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991534.076284,"node":"ce04.custb","facility":3,"severity":6,"program":"ldpd","pid":45,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991534.076373,"node":"ce04.custb","facility":3,"severity":4,"program":"bgpd","pid":35,"msg":"[YTHK0-FSPPJ][EC 33554500] sendmsg_nexthop: zclient_send_message() failed"}
+{"ts":1796991534.076556,"node":"ce04.custb","facility":3,"severity":6,"program":"staticd","pid":49,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991534.077424,"node":"ce04.custb","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991534.097013,"node":"ce04.custb","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991534.098941,"node":"ce04.custb","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796991534.098978,"node":"ce04.custb","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796991534.099012,"node":"ce04.custb","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] bgpd state -> up : connect succeeded"}
+{"ts":1796991534.099026,"node":"ce04.custb","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] isisd state -> up : connect succeeded"}
+{"ts":1796991534.099038,"node":"ce04.custb","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] ldpd state -> up : connect succeeded"}
+{"ts":1796991534.099144,"node":"ce04.custb","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796991534.099156,"node":"ce04.custb","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796991534.108334,"node":"host4","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796991534.108506,"node":"host4","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796991534.108527,"node":"host4","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796991534.108541,"node":"host4","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796991534.108555,"node":"host4","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[YFT0P-5Q5YX] Forked background command [pid 20]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796991534.123968,"node":"bb05","facility":3,"severity":6,"program":"isisd","pid":42,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0104 (eth3) for level-2 changed from Unknown to Initializing, unspecified"}
+{"ts":1796991534.145544,"node":"sw1.custa-s1","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796991534.145706,"node":"sw1.custa-s1","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796991534.145726,"node":"sw1.custa-s1","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796991534.145739,"node":"sw1.custa-s1","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796991534.145751,"node":"sw1.custa-s1","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[YFT0P-5Q5YX] Forked background command [pid 20]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796991534.154906,"node":"ce05.custb","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796991534.155076,"node":"ce05.custb","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796991534.155089,"node":"ce05.custb","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796991534.155101,"node":"ce05.custb","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] bgpd state -> down : initial connection attempt failed"}
+{"ts":1796991534.155113,"node":"ce05.custb","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] isisd state -> down : initial connection attempt failed"}
+{"ts":1796991534.155124,"node":"ce05.custb","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] ldpd state -> down : initial connection attempt failed"}
+{"ts":1796991534.155135,"node":"ce05.custb","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796991534.155153,"node":"ce05.custb","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[YFT0P-5Q5YX] Forked background command [pid 17]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796991534.172114,"node":"ce04.custb","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0005 (eth1) for level-2 changed from Unknown to Initializing, unspecified"}
+{"ts":1796991534.172188,"node":"ce04.custb","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0005 (eth1) for level-2 changed from Initializing to Up, unspecified"}
+{"ts":1796991534.217165,"node":"bb05","facility":3,"severity":6,"program":"isisd","pid":42,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0104 (eth3) for level-2 changed from Initializing to Up, unspecified"}
+{"ts":1796991534.218616,"node":"bb01","facility":3,"severity":6,"program":"ldpd","pid":44,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991534.22006,"node":"bb01","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991534.221305,"node":"bb01","facility":3,"severity":6,"program":"staticd","pid":46,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991534.22376,"node":"bb01","facility":3,"severity":4,"program":"isisd","pid":40,"msg":"[WDVAD-TY6HY] ISIS-LFA: failed to unregister RLFA with LDP"}
+{"ts":1796991534.223804,"node":"bb01","facility":3,"severity":4,"program":"isisd","pid":40,"msg":"[WDVAD-TY6HY] ISIS-LFA: failed to unregister RLFA with LDP"}
+{"ts":1796991534.223823,"node":"bb01","facility":3,"severity":4,"program":"isisd","pid":40,"msg":"[WDVAD-TY6HY] ISIS-LFA: failed to unregister RLFA with LDP"}
+{"ts":1796991534.225314,"node":"host4","facility":3,"severity":4,"program":"watchfrr.sh","pid":null,"msg":"/etc/frr/frr.conf does not exist; skipping config apply"}
+{"ts":1796991534.228762,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991534.228805,"node":"host4","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796991534.228824,"node":"host4","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796991534.228926,"node":"host4","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796991534.229019,"node":"host4","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796991534.233438,"node":"bb01","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991534.235483,"node":"bb01","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796991534.235518,"node":"bb01","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796991534.235533,"node":"bb01","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] bgpd state -> up : connect succeeded"}
+{"ts":1796991534.235546,"node":"bb01","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] isisd state -> up : connect succeeded"}
+{"ts":1796991534.235557,"node":"bb01","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] ldpd state -> up : connect succeeded"}
+{"ts":1796991534.235595,"node":"bb01","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796991534.235609,"node":"bb01","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796991534.280228,"node":"sw1.custa-s1","facility":3,"severity":4,"program":"watchfrr.sh","pid":null,"msg":"/etc/frr/frr.conf does not exist; skipping config apply"}
+{"ts":1796991534.280751,"node":"sw1.custa-s1","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796991534.280774,"node":"sw1.custa-s1","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796991534.280788,"node":"sw1.custa-s1","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796991534.280801,"node":"sw1.custa-s1","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796991534.301723,"node":"ce02.custa","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796991534.301885,"node":"ce02.custa","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796991534.301909,"node":"ce02.custa","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796991534.301924,"node":"ce02.custa","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] bgpd state -> down : initial connection attempt failed"}
+{"ts":1796991534.301937,"node":"ce02.custa","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] isisd state -> down : initial connection attempt failed"}
+{"ts":1796991534.301949,"node":"ce02.custa","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] ldpd state -> down : initial connection attempt failed"}
+{"ts":1796991534.30196,"node":"ce02.custa","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796991534.301971,"node":"ce02.custa","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[YFT0P-5Q5YX] Forked background command [pid 17]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796991534.331341,"node":"ce01.custa","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796991534.331501,"node":"ce01.custa","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796991534.331521,"node":"ce01.custa","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796991534.331536,"node":"ce01.custa","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] bgpd state -> down : initial connection attempt failed"}
+{"ts":1796991534.331548,"node":"ce01.custa","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] isisd state -> down : initial connection attempt failed"}
+{"ts":1796991534.33156,"node":"ce01.custa","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] ldpd state -> down : initial connection attempt failed"}
+{"ts":1796991534.331571,"node":"ce01.custa","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796991534.331582,"node":"ce01.custa","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[YFT0P-5Q5YX] Forked background command [pid 17]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796991534.384987,"node":"ce05.custb","facility":3,"severity":6,"program":"ldpd","pid":47,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991534.386547,"node":"ce05.custb","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991534.387136,"node":"ce05.custb","facility":3,"severity":6,"program":"staticd","pid":51,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991534.388453,"node":"ce05.custb","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991534.397072,"node":"ce05.custb","facility":3,"severity":6,"program":"isisd","pid":42,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991534.401757,"node":"ce05.custb","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796991534.401797,"node":"ce05.custb","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796991534.401813,"node":"ce05.custb","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] bgpd state -> up : connect succeeded"}
+{"ts":1796991534.401825,"node":"ce05.custb","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] isisd state -> up : connect succeeded"}
+{"ts":1796991534.401837,"node":"ce05.custb","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] ldpd state -> up : connect succeeded"}
+{"ts":1796991534.401848,"node":"ce05.custb","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796991534.40186,"node":"ce05.custb","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796991534.438353,"node":"bb03","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796991534.438497,"node":"bb03","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796991534.438526,"node":"bb03","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796991534.438541,"node":"bb03","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] bgpd state -> down : initial connection attempt failed"}
+{"ts":1796991534.438553,"node":"bb03","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] isisd state -> down : initial connection attempt failed"}
+{"ts":1796991534.438564,"node":"bb03","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] ldpd state -> down : initial connection attempt failed"}
+{"ts":1796991534.438576,"node":"bb03","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796991534.438601,"node":"bb03","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[YFT0P-5Q5YX] Forked background command [pid 17]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796991534.454307,"node":"host3","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796991534.454506,"node":"host3","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796991534.454523,"node":"host3","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796991534.454536,"node":"host3","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796991534.454547,"node":"host3","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[YFT0P-5Q5YX] Forked background command [pid 20]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796991534.517049,"node":"ce02.custa","facility":3,"severity":6,"program":"ldpd","pid":44,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991534.518635,"node":"ce02.custa","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991534.519209,"node":"ce02.custa","facility":3,"severity":6,"program":"staticd","pid":46,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991534.519307,"node":"ce02.custa","facility":3,"severity":4,"program":"bgpd","pid":35,"msg":"[YTHK0-FSPPJ][EC 33554500] sendmsg_nexthop: zclient_send_message() failed"}
+{"ts":1796991534.519854,"node":"ce02.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991534.52051,"node":"ce02.custa","facility":3,"severity":4,"program":"isisd","pid":40,"msg":"[WDVAD-TY6HY] ISIS-LFA: failed to unregister RLFA with LDP"}
+{"ts":1796991534.52067,"node":"ce02.custa","facility":3,"severity":4,"program":"isisd","pid":40,"msg":"[WDVAD-TY6HY] ISIS-LFA: failed to unregister RLFA with LDP"}
+{"ts":1796991534.520694,"node":"ce02.custa","facility":3,"severity":4,"program":"isisd","pid":40,"msg":"[WDVAD-TY6HY] ISIS-LFA: failed to unregister RLFA with LDP"}
+{"ts":1796991534.529192,"node":"ce02.custa","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991534.531494,"node":"ce02.custa","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796991534.531553,"node":"ce02.custa","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796991534.531572,"node":"ce02.custa","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] bgpd state -> up : connect succeeded"}
+{"ts":1796991534.531595,"node":"ce02.custa","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] isisd state -> up : connect succeeded"}
+{"ts":1796991534.53161,"node":"ce02.custa","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] ldpd state -> up : connect succeeded"}
+{"ts":1796991534.531622,"node":"ce02.custa","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796991534.531633,"node":"ce02.custa","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796991534.560849,"node":"bb05","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991534.574153,"node":"host3","facility":3,"severity":4,"program":"watchfrr.sh","pid":null,"msg":"/etc/frr/frr.conf does not exist; skipping config apply"}
+{"ts":1796991534.574676,"node":"host3","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796991534.574721,"node":"host3","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796991534.57474,"node":"host3","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796991534.574754,"node":"host3","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796991534.577622,"node":"bb05","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 61 says hello and bids fair to announce only bgp routes vrf=0"}
+{"ts":1796991534.577797,"node":"ce01.custa","facility":3,"severity":6,"program":"ldpd","pid":44,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991534.579301,"node":"ce01.custa","facility":3,"severity":6,"program":"zebra","pid":30,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991534.580266,"node":"ce01.custa","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991534.580289,"node":"ce01.custa","facility":3,"severity":4,"program":"bgpd","pid":35,"msg":"[YTHK0-FSPPJ][EC 33554500] sendmsg_nexthop: zclient_send_message() failed"}
+{"ts":1796991534.580323,"node":"ce01.custa","facility":3,"severity":6,"program":"staticd","pid":46,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991534.580751,"node":"ce01.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991534.582491,"node":"ce01.custa","facility":3,"severity":4,"program":"isisd","pid":40,"msg":"[WDVAD-TY6HY] ISIS-LFA: failed to unregister RLFA with LDP"}
+{"ts":1796991534.582543,"node":"ce01.custa","facility":3,"severity":4,"program":"isisd","pid":40,"msg":"[WDVAD-TY6HY] ISIS-LFA: failed to unregister RLFA with LDP"}
+{"ts":1796991534.582562,"node":"ce01.custa","facility":3,"severity":4,"program":"isisd","pid":40,"msg":"[WDVAD-TY6HY] ISIS-LFA: failed to unregister RLFA with LDP"}
+{"ts":1796991534.591157,"node":"ce01.custa","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991534.593035,"node":"ce01.custa","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796991534.593131,"node":"ce01.custa","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796991534.593149,"node":"ce01.custa","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] bgpd state -> up : connect succeeded"}
+{"ts":1796991534.593163,"node":"ce01.custa","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] isisd state -> up : connect succeeded"}
+{"ts":1796991534.593175,"node":"ce01.custa","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] ldpd state -> up : connect succeeded"}
+{"ts":1796991534.593186,"node":"ce01.custa","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796991534.593198,"node":"ce01.custa","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796991534.602571,"node":"host2","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796991534.6027,"node":"host2","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796991534.602721,"node":"host2","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796991534.602736,"node":"host2","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796991534.602749,"node":"host2","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[YFT0P-5Q5YX] Forked background command [pid 20]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796991534.618609,"node":"bb02","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796991534.618768,"node":"bb02","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796991534.618788,"node":"bb02","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796991534.618802,"node":"bb02","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] bgpd state -> down : initial connection attempt failed"}
+{"ts":1796991534.618814,"node":"bb02","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] isisd state -> down : initial connection attempt failed"}
+{"ts":1796991534.618825,"node":"bb02","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] ldpd state -> down : initial connection attempt failed"}
+{"ts":1796991534.618836,"node":"bb02","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796991534.618853,"node":"bb02","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[YFT0P-5Q5YX] Forked background command [pid 17]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796991534.635155,"node":"sw2.custa-s1","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796991534.635272,"node":"sw2.custa-s1","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796991534.635291,"node":"sw2.custa-s1","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796991534.635305,"node":"sw2.custa-s1","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796991534.635317,"node":"sw2.custa-s1","facility":3,"severity":6,"program":"watchfrr","pid":19,"msg":"[YFT0P-5Q5YX] Forked background command [pid 20]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796991534.653656,"node":"bb03","facility":3,"severity":6,"program":"ldpd","pid":47,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991534.654859,"node":"bb03","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991534.655704,"node":"bb03","facility":3,"severity":6,"program":"staticd","pid":51,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991534.656357,"node":"bb03","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991534.706622,"node":"bb03","facility":3,"severity":6,"program":"isisd","pid":42,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991534.708746,"node":"bb03","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796991534.708834,"node":"bb03","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796991534.708854,"node":"bb03","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] bgpd state -> up : connect succeeded"}
+{"ts":1796991534.708868,"node":"bb03","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] isisd state -> up : connect succeeded"}
+{"ts":1796991534.70888,"node":"bb03","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] ldpd state -> up : connect succeeded"}
+{"ts":1796991534.708891,"node":"bb03","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796991534.708902,"node":"bb03","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796991534.721923,"node":"ce03.custa","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991534.722242,"node":"ce03.custa","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 31 says hello and bids fair to announce only bgp routes vrf=0"}
+{"ts":1796991534.724761,"node":"host2","facility":3,"severity":4,"program":"watchfrr.sh","pid":null,"msg":"/etc/frr/frr.conf does not exist; skipping config apply"}
+{"ts":1796991534.725257,"node":"host2","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796991534.725367,"node":"host2","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796991534.725387,"node":"host2","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796991534.725409,"node":"host2","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796991534.748398,"node":"ce03.custa","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991534.748505,"node":"ce03.custa","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991534.748872,"node":"ce03.custa","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 36 says hello and bids fair to announce only bgp routes vrf=0"}
+{"ts":1796991534.749187,"node":"ce03.custa","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 39 says hello and bids fair to announce only vnc routes vrf=0"}
+{"ts":1796991534.771882,"node":"ce03.custa","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991534.77223,"node":"ce03.custa","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 46 says hello and bids fair to announce only isis routes vrf=0"}
+{"ts":1796991534.772368,"node":"ce03.custa","facility":3,"severity":3,"program":"isisd","pid":40,"msg":"[TS11G-09SPQ][EC 100663301] zebra_interface_link_params_read: unknown ifindex 0, shouldn't happen"}
+{"ts":1796991534.776667,"node":"sw2.custa-s1","facility":3,"severity":4,"program":"watchfrr.sh","pid":null,"msg":"/etc/frr/frr.conf does not exist; skipping config apply"}
+{"ts":1796991534.777141,"node":"sw2.custa-s1","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796991534.77717,"node":"sw2.custa-s1","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796991534.777183,"node":"sw2.custa-s1","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796991534.777195,"node":"sw2.custa-s1","facility":3,"severity":5,"program":"watchfrr","pid":19,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796991534.781901,"node":"ce03.custa","facility":3,"severity":3,"program":"isisd","pid":40,"msg":"[TS11G-09SPQ][EC 100663301] zebra_interface_link_params_read: unknown ifindex 0, shouldn't happen"}
+{"ts":1796991534.784762,"node":"bb06","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991534.785036,"node":"bb06","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 31 says hello and bids fair to announce only bgp routes vrf=0"}
+{"ts":1796991534.787751,"node":"ce03.custa","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991534.787848,"node":"ce03.custa","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991534.788172,"node":"ce03.custa","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 51 says hello and bids fair to announce only ldp routes vrf=0"}
+{"ts":1796991534.788743,"node":"ce03.custa","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 54 says hello and bids fair to announce only ldp routes vrf=0"}
+{"ts":1796991534.791668,"node":"bb04","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991534.792012,"node":"bb04","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 31 says hello and bids fair to announce only bgp routes vrf=0"}
+{"ts":1796991534.803783,"node":"ce03.custa","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991534.810886,"node":"bb06","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991534.810981,"node":"bb06","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991534.811185,"node":"bb06","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 36 says hello and bids fair to announce only bgp routes vrf=0"}
+{"ts":1796991534.811582,"node":"bb06","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 39 says hello and bids fair to announce only vnc routes vrf=0"}
+{"ts":1796991534.818153,"node":"bb04","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991534.818255,"node":"bb04","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991534.818481,"node":"bb04","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 36 says hello and bids fair to announce only bgp routes vrf=0"}
+{"ts":1796991534.818867,"node":"bb04","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 39 says hello and bids fair to announce only vnc routes vrf=0"}
+{"ts":1796991534.821828,"node":"ce03.custa","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 61 says hello and bids fair to announce only static routes vrf=0"}
+{"ts":1796991534.824439,"node":"bb02","facility":3,"severity":6,"program":"ldpd","pid":45,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991534.825572,"node":"bb02","facility":3,"severity":6,"program":"watchfrr","pid":16,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991534.826286,"node":"bb02","facility":3,"severity":6,"program":"staticd","pid":49,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991534.832185,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991534.834056,"node":"bb06","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991534.834372,"node":"bb06","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 46 says hello and bids fair to announce only isis routes vrf=0"}
+{"ts":1796991534.844693,"node":"bb04","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991534.845059,"node":"bb04","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 46 says hello and bids fair to announce only isis routes vrf=0"}
+{"ts":1796991534.845197,"node":"bb04","facility":3,"severity":3,"program":"isisd","pid":40,"msg":"[TS11G-09SPQ][EC 100663301] zebra_interface_link_params_read: unknown ifindex 0, shouldn't happen"}
+{"ts":1796991534.851723,"node":"bb06","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991534.852002,"node":"bb06","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 51 says hello and bids fair to announce only ldp routes vrf=0"}
+{"ts":1796991534.852746,"node":"bb06","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991534.853055,"node":"bb06","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 56 says hello and bids fair to announce only ldp routes vrf=0"}
+{"ts":1796991534.860784,"node":"bb04","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991534.861113,"node":"bb04","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 51 says hello and bids fair to announce only ldp routes vrf=0"}
+{"ts":1796991534.861823,"node":"bb04","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991534.862079,"node":"bb04","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 56 says hello and bids fair to announce only ldp routes vrf=0"}
+{"ts":1796991534.86962,"node":"bb06","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991534.877289,"node":"bb04","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991534.887965,"node":"bb04","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 61 says hello and bids fair to announce only static routes vrf=0"}
+{"ts":1796991534.888056,"node":"bb05","facility":3,"severity":6,"program":"isisd","pid":42,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0006 (eth2) for level-2 changed from Unknown to Initializing, unspecified"}
+{"ts":1796991534.888882,"node":"bb06","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 61 says hello and bids fair to announce only static routes vrf=0"}
+{"ts":1796991534.892872,"node":"bb04","facility":3,"severity":3,"program":"isisd","pid":40,"msg":"[TS11G-09SPQ][EC 100663301] zebra_interface_link_params_read: unknown ifindex 0, shouldn't happen"}
+{"ts":1796991534.892936,"node":"bb03","facility":3,"severity":6,"program":"isisd","pid":42,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0004 (eth2) for level-2 changed from Unknown to Initializing, unspecified"}
+{"ts":1796991534.8938,"node":"bb05","facility":3,"severity":6,"program":"isisd","pid":42,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0004 (eth1) for level-2 changed from Unknown to Initializing, unspecified"}
+{"ts":1796991534.910999,"node":"bb06","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0004 (eth3) for level-2 changed from Unknown to Initializing, unspecified"}
+{"ts":1796991534.919946,"node":"bb04","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0006 (eth3) for level-2 changed from Unknown to Initializing, unspecified"}
+{"ts":1796991534.919989,"node":"bb04","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0006 (eth3) for level-2 changed from Initializing to Up, unspecified"}
+{"ts":1796991534.920127,"node":"bb02","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991534.920354,"node":"bb03","facility":3,"severity":6,"program":"isisd","pid":42,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0002 (eth1) for level-2 changed from Unknown to Initializing, unspecified"}
+{"ts":1796991534.922448,"node":"bb02","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796991534.922534,"node":"bb02","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796991534.922553,"node":"bb02","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] bgpd state -> up : connect succeeded"}
+{"ts":1796991534.922567,"node":"bb02","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] isisd state -> up : connect succeeded"}
+{"ts":1796991534.92258,"node":"bb02","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] ldpd state -> up : connect succeeded"}
+{"ts":1796991534.922611,"node":"bb02","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796991534.922626,"node":"bb02","facility":3,"severity":5,"program":"watchfrr","pid":16,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796991534.935071,"node":"bb06","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0005 (eth1) for level-2 changed from Unknown to Initializing, unspecified"}
+{"ts":1796991534.935131,"node":"bb06","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0005 (eth1) for level-2 changed from Initializing to Up, unspecified"}
+{"ts":1796991534.936957,"node":"ce03.custa","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0006 (eth1) for level-2 changed from Unknown to Initializing, unspecified"}
+{"ts":1796991534.937922,"node":"ce05.custb","facility":3,"severity":6,"program":"isisd","pid":42,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0002 (eth1) for level-2 changed from Unknown to Initializing, unspecified"}
+{"ts":1796991534.941084,"node":"bb04","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0003 (eth1) for level-2 changed from Unknown to Initializing, unspecified"}
+{"ts":1796991534.941148,"node":"bb04","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0003 (eth1) for level-2 changed from Initializing to Up, unspecified"}
+{"ts":1796991534.942883,"node":"bb04","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0005 (eth2) for level-2 changed from Unknown to Initializing, unspecified"}
+{"ts":1796991534.942911,"node":"bb04","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0005 (eth2) for level-2 changed from Initializing to Up, unspecified"}
+{"ts":1796991534.965022,"node":"bb06","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0004 (eth3) for level-2 changed from Initializing to Up, unspecified"}
+{"ts":1796991534.968511,"node":"bb02","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0003 (eth2) for level-2 changed from Unknown to Initializing, unspecified"}
+{"ts":1796991534.968564,"node":"bb02","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0003 (eth2) for level-2 changed from Initializing to Up, unspecified"}
+{"ts":1796991534.975351,"node":"ce04.custb","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991534.975895,"node":"ce04.custb","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 51 says hello and bids fair to announce only bgp routes vrf=0"}
+{"ts":1796991534.982037,"node":"bb06","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0103 (eth4) for level-2 changed from Unknown to Initializing, unspecified"}
+{"ts":1796991534.982091,"node":"bb06","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0103 (eth4) for level-2 changed from Initializing to Up, unspecified"}
+{"ts":1796991534.984134,"node":"bb05","facility":3,"severity":6,"program":"isisd","pid":42,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0006 (eth2) for level-2 changed from Initializing to Up, unspecified"}
+{"ts":1796991534.986068,"node":"bb02","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0105 (eth3) for level-2 changed from Unknown to Initializing, unspecified"}
+{"ts":1796991534.986174,"node":"bb02","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0105 (eth3) for level-2 changed from Initializing to Up, unspecified"}
+{"ts":1796991534.989993,"node":"bb05","facility":3,"severity":6,"program":"isisd","pid":42,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to bb04 (eth1) for level-2 changed from Initializing to Up, unspecified"}
+{"ts":1796991534.990149,"node":"bb03","facility":3,"severity":6,"program":"isisd","pid":42,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0004 (eth2) for level-2 changed from Initializing to Up, unspecified"}
+{"ts":1796991535.002758,"node":"ce04.custb","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991535.003025,"node":"ce04.custb","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991535.003325,"node":"ce04.custb","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 56 says hello and bids fair to announce only bgp routes vrf=0"}
+{"ts":1796991535.016718,"node":"bb03","facility":3,"severity":6,"program":"isisd","pid":42,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0002 (eth1) for level-2 changed from Initializing to Up, unspecified"}
+{"ts":1796991535.017861,"node":"ce04.custb","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 59 says hello and bids fair to announce only vnc routes vrf=0"}
+{"ts":1796991535.031163,"node":"ce03.custa","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0006 (eth1) for level-2 changed from Initializing to Up, unspecified"}
+{"ts":1796991535.036271,"node":"ce05.custb","facility":3,"severity":6,"program":"isisd","pid":42,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0002 (eth1) for level-2 changed from Initializing to Up, unspecified"}
+{"ts":1796991535.117146,"node":"bb01","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991535.117414,"node":"bb01","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 36 says hello and bids fair to announce only bgp routes vrf=0"}
+{"ts":1796991535.143877,"node":"bb01","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991535.143987,"node":"bb01","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991535.144269,"node":"bb01","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 41 says hello and bids fair to announce only bgp routes vrf=0"}
+{"ts":1796991535.144818,"node":"bb01","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 44 says hello and bids fair to announce only vnc routes vrf=0"}
+{"ts":1796991535.167743,"node":"bb01","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991535.168058,"node":"bb01","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 51 says hello and bids fair to announce only isis routes vrf=0"}
+{"ts":1796991535.184802,"node":"bb01","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991535.184902,"node":"bb01","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991535.185164,"node":"bb01","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 56 says hello and bids fair to announce only ldp routes vrf=0"}
+{"ts":1796991535.199855,"node":"bb01","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 59 says hello and bids fair to announce only ldp routes vrf=0"}
+{"ts":1796991535.217469,"node":"bb02","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0001 (eth1) for level-2 changed from Unknown to Initializing, unspecified"}
+{"ts":1796991535.226837,"node":"bb06","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0001 (eth2) for level-2 changed from Unknown to Initializing, unspecified"}
+{"ts":1796991535.267353,"node":"bb01","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0002 (eth1) for level-2 changed from Unknown to Initializing, unspecified"}
+{"ts":1796991535.267411,"node":"bb01","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0002 (eth1) for level-2 changed from Initializing to Up, unspecified"}
+{"ts":1796991535.275564,"node":"bb01","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0006 (eth2) for level-2 changed from Unknown to Initializing, unspecified"}
+{"ts":1796991535.275601,"node":"bb01","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0006 (eth2) for level-2 changed from Initializing to Up, unspecified"}
+{"ts":1796991535.283205,"node":"ce05.custb","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991535.300949,"node":"ce05.custb","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 61 says hello and bids fair to announce only bgp routes vrf=0"}
+{"ts":1796991535.316242,"node":"bb02","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0001 (eth1) for level-2 changed from Initializing to Up, unspecified"}
+{"ts":1796991535.325437,"node":"bb06","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to bb01 (eth2) for level-2 changed from Initializing to Up, unspecified"}
+{"ts":1796991535.420489,"node":"ce02.custa","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991535.42096,"node":"ce02.custa","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 31 says hello and bids fair to announce only bgp routes vrf=0"}
+{"ts":1796991535.446878,"node":"ce02.custa","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991535.447011,"node":"ce02.custa","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991535.447321,"node":"ce02.custa","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 36 says hello and bids fair to announce only bgp routes vrf=0"}
+{"ts":1796991535.44794,"node":"ce02.custa","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 39 says hello and bids fair to announce only vnc routes vrf=0"}
+{"ts":1796991535.470772,"node":"ce02.custa","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991535.471218,"node":"ce02.custa","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 46 says hello and bids fair to announce only isis routes vrf=0"}
+{"ts":1796991535.471318,"node":"ce02.custa","facility":3,"severity":3,"program":"isisd","pid":40,"msg":"[TS11G-09SPQ][EC 100663301] zebra_interface_link_params_read: unknown ifindex 0, shouldn't happen"}
+{"ts":1796991535.479399,"node":"ce01.custa","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991535.47991,"node":"ce01.custa","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 31 says hello and bids fair to announce only bgp routes vrf=0"}
+{"ts":1796991535.486796,"node":"ce02.custa","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991535.48714,"node":"ce02.custa","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 51 says hello and bids fair to announce only ldp routes vrf=0"}
+{"ts":1796991535.48773,"node":"ce02.custa","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991535.488105,"node":"ce02.custa","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 56 says hello and bids fair to announce only ldp routes vrf=0"}
+{"ts":1796991535.501941,"node":"ce02.custa","facility":3,"severity":3,"program":"isisd","pid":40,"msg":"[TS11G-09SPQ][EC 100663301] zebra_interface_link_params_read: unknown ifindex 0, shouldn't happen"}
+{"ts":1796991535.502759,"node":"ce02.custa","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991535.506051,"node":"ce01.custa","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991535.506163,"node":"ce01.custa","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991535.506515,"node":"ce01.custa","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 36 says hello and bids fair to announce only bgp routes vrf=0"}
+{"ts":1796991535.506917,"node":"ce01.custa","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 39 says hello and bids fair to announce only vnc routes vrf=0"}
+{"ts":1796991535.517834,"node":"bb04","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0102 (eth4) for level-2 changed from Unknown to Initializing, unspecified"}
+{"ts":1796991535.523886,"node":"ce02.custa","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 61 says hello and bids fair to announce only static routes vrf=0"}
+{"ts":1796991535.529332,"node":"ce01.custa","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991535.529635,"node":"ce01.custa","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 46 says hello and bids fair to announce only isis routes vrf=0"}
+{"ts":1796991535.546848,"node":"ce01.custa","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991535.547276,"node":"ce01.custa","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 51 says hello and bids fair to announce only ldp routes vrf=0"}
+{"ts":1796991535.547794,"node":"ce01.custa","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991535.548123,"node":"ce01.custa","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 56 says hello and bids fair to announce only ldp routes vrf=0"}
+{"ts":1796991535.554299,"node":"bb03","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991535.562762,"node":"ce01.custa","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991535.564108,"node":"ce02.custa","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0004 (eth1) for level-2 changed from Unknown to Initializing, unspecified"}
+{"ts":1796991535.564148,"node":"ce02.custa","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0004 (eth1) for level-2 changed from Initializing to Up, unspecified"}
+{"ts":1796991535.564917,"node":"bb03","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 61 says hello and bids fair to announce only bgp routes vrf=0"}
+{"ts":1796991535.580408,"node":"bb03","facility":3,"severity":6,"program":"isisd","pid":42,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0101 (eth3) for level-2 changed from Unknown to Initializing, unspecified"}
+{"ts":1796991535.581906,"node":"ce01.custa","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 61 says hello and bids fair to announce only static routes vrf=0"}
+{"ts":1796991535.596991,"node":"ce02.custa","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0101 (eth2) for level-2 changed from Unknown to Initializing, unspecified"}
+{"ts":1796991535.612363,"node":"bb04","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0102 (eth4) for level-2 changed from Initializing to Up, unspecified"}
+{"ts":1796991535.629646,"node":"ce01.custa","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0003 (eth1) for level-2 changed from Unknown to Initializing, unspecified"}
+{"ts":1796991535.629754,"node":"ce01.custa","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0003 (eth1) for level-2 changed from Initializing to Up, unspecified"}
+{"ts":1796991535.645101,"node":"ce01.custa","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0102 (eth2) for level-2 changed from Unknown to Initializing, unspecified"}
+{"ts":1796991535.645142,"node":"ce01.custa","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0102 (eth2) for level-2 changed from Initializing to Up, unspecified"}
+{"ts":1796991535.678828,"node":"bb03","facility":3,"severity":6,"program":"isisd","pid":42,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0101 (eth3) for level-2 changed from Initializing to Up, unspecified"}
+{"ts":1796991535.695231,"node":"ce02.custa","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to ce01.custa (eth2) for level-2 changed from Initializing to Up, unspecified"}
+{"ts":1796991535.726674,"node":"bb02","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991535.727094,"node":"bb02","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 51 says hello and bids fair to announce only bgp routes vrf=0"}
+{"ts":1796991535.753122,"node":"bb02","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991535.753214,"node":"bb02","facility":3,"severity":4,"program":"zebra","pid":30,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991535.753489,"node":"bb02","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 56 says hello and bids fair to announce only bgp routes vrf=0"}
+{"ts":1796991535.763628,"node":"bb01","facility":3,"severity":5,"program":"softflowd","pid":99,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796991535.763673,"node":"bb01","facility":3,"severity":5,"program":"softflowd","pid":99,"msg":"Exporting flows from eth1 to [192.168.250.1]:2055"}
+{"ts":1796991535.763692,"node":"ce04.custb","facility":3,"severity":5,"program":"softflowd","pid":99,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796991535.763706,"node":"ce04.custb","facility":3,"severity":5,"program":"softflowd","pid":99,"msg":"Exporting flows from eth1 to [192.168.250.1]:2055"}
+{"ts":1796991535.764601,"node":"ce02.custa","facility":3,"severity":5,"program":"softflowd","pid":103,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796991535.764679,"node":"ce02.custa","facility":3,"severity":5,"program":"softflowd","pid":103,"msg":"Exporting flows from eth1 to [192.168.250.1]:2055"}
+{"ts":1796991535.764758,"node":"bb02","facility":3,"severity":5,"program":"softflowd","pid":104,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796991535.764853,"node":"bb02","facility":3,"severity":5,"program":"softflowd","pid":104,"msg":"Exporting flows from eth1 to [192.168.250.1]:2055"}
+{"ts":1796991535.765576,"node":"ce05.custb","facility":3,"severity":5,"program":"softflowd","pid":99,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796991535.765621,"node":"ce05.custb","facility":3,"severity":5,"program":"softflowd","pid":99,"msg":"Exporting flows from eth1 to [192.168.250.1]:2055"}
+{"ts":1796991535.77182,"node":"bb02","facility":3,"severity":5,"program":"zebra","pid":30,"msg":"[V98V0-MTWPF] client 59 says hello and bids fair to announce only vnc routes vrf=0"}
+{"ts":1796991535.772509,"node":"bb05","facility":3,"severity":5,"program":"softflowd","pid":103,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796991535.772629,"node":"bb05","facility":3,"severity":5,"program":"softflowd","pid":103,"msg":"Exporting flows from eth1 to [192.168.250.1]:2055"}
+{"ts":1796991535.77265,"node":"ce03.custa","facility":3,"severity":5,"program":"softflowd","pid":98,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796991535.772664,"node":"ce03.custa","facility":3,"severity":5,"program":"softflowd","pid":98,"msg":"Exporting flows from eth1 to [192.168.250.1]:2055"}
+{"ts":1796991535.772677,"node":"bb06","facility":3,"severity":5,"program":"softflowd","pid":107,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796991535.772691,"node":"bb06","facility":3,"severity":5,"program":"softflowd","pid":107,"msg":"Exporting flows from eth1 to [192.168.250.1]:2055"}
+{"ts":1796991535.773449,"node":"ce01.custa","facility":3,"severity":5,"program":"softflowd","pid":102,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796991535.773507,"node":"ce01.custa","facility":3,"severity":5,"program":"softflowd","pid":102,"msg":"Exporting flows from eth1 to [192.168.250.1]:2055"}
+{"ts":1796991535.774424,"node":"bb03","facility":3,"severity":5,"program":"softflowd","pid":103,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796991535.774454,"node":"bb03","facility":3,"severity":5,"program":"softflowd","pid":103,"msg":"Exporting flows from eth1 to [192.168.250.1]:2055"}
+{"ts":1796991535.785654,"node":"bb04","facility":3,"severity":5,"program":"softflowd","pid":107,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796991535.785754,"node":"bb04","facility":3,"severity":5,"program":"softflowd","pid":107,"msg":"Exporting flows from eth1 to [192.168.250.1]:2055"}
+{"ts":1796991536.262303,"node":"bb02","facility":3,"severity":5,"program":"softflowd","pid":107,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796991536.262404,"node":"bb02","facility":3,"severity":5,"program":"softflowd","pid":107,"msg":"Exporting flows from eth2 to [192.168.250.1]:2055"}
+{"ts":1796991536.272863,"node":"ce02.custa","facility":3,"severity":5,"program":"softflowd","pid":106,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796991536.272972,"node":"ce02.custa","facility":3,"severity":5,"program":"softflowd","pid":106,"msg":"Exporting flows from eth2 to [192.168.250.1]:2055"}
+{"ts":1796991536.278601,"node":"ce04.custb","facility":3,"severity":5,"program":"softflowd","pid":101,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796991536.278702,"node":"ce04.custb","facility":3,"severity":5,"program":"softflowd","pid":101,"msg":"Exporting flows from eth2 to [192.168.250.1]:2055"}
+{"ts":1796991536.280601,"node":"bb01","facility":3,"severity":5,"program":"softflowd","pid":102,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796991536.2807,"node":"bb01","facility":3,"severity":5,"program":"softflowd","pid":102,"msg":"Exporting flows from eth2 to [192.168.250.1]:2055"}
+{"ts":1796991536.285471,"node":"ce01.custa","facility":3,"severity":5,"program":"softflowd","pid":105,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796991536.285533,"node":"ce01.custa","facility":3,"severity":5,"program":"softflowd","pid":105,"msg":"Exporting flows from eth2 to [192.168.250.1]:2055"}
+{"ts":1796991536.287637,"node":"ce05.custb","facility":3,"severity":5,"program":"softflowd","pid":101,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796991536.287696,"node":"ce05.custb","facility":3,"severity":5,"program":"softflowd","pid":101,"msg":"Exporting flows from eth2 to [192.168.250.1]:2055"}
+{"ts":1796991536.292483,"node":"bb03","facility":3,"severity":5,"program":"softflowd","pid":106,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796991536.29252,"node":"bb03","facility":3,"severity":5,"program":"softflowd","pid":106,"msg":"Exporting flows from eth2 to [192.168.250.1]:2055"}
+{"ts":1796991536.292537,"node":"bb05","facility":3,"severity":5,"program":"softflowd","pid":106,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796991536.292557,"node":"bb05","facility":3,"severity":5,"program":"softflowd","pid":106,"msg":"Exporting flows from eth2 to [192.168.250.1]:2055"}
+{"ts":1796991536.29349,"node":"bb06","facility":3,"severity":5,"program":"softflowd","pid":111,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796991536.293537,"node":"bb06","facility":3,"severity":5,"program":"softflowd","pid":111,"msg":"Exporting flows from eth2 to [192.168.250.1]:2055"}
+{"ts":1796991536.294609,"node":"ce03.custa","facility":3,"severity":5,"program":"softflowd","pid":101,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796991536.294685,"node":"ce03.custa","facility":3,"severity":5,"program":"softflowd","pid":101,"msg":"Exporting flows from eth2 to [192.168.250.1]:2055"}
+{"ts":1796991536.296539,"node":"bb04","facility":3,"severity":5,"program":"softflowd","pid":111,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796991536.296582,"node":"bb04","facility":3,"severity":5,"program":"softflowd","pid":111,"msg":"Exporting flows from eth2 to [192.168.250.1]:2055"}
+{"ts":1796991536.776876,"node":"bb02","facility":3,"severity":5,"program":"softflowd","pid":109,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796991536.776977,"node":"bb02","facility":3,"severity":5,"program":"softflowd","pid":109,"msg":"Exporting flows from eth3 to [192.168.250.1]:2055"}
+{"ts":1796991536.795702,"node":"ce02.custa","facility":3,"severity":5,"program":"softflowd","pid":108,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796991536.795792,"node":"ce02.custa","facility":3,"severity":5,"program":"softflowd","pid":108,"msg":"Exporting flows from eth3 to [192.168.250.1]:2055"}
+{"ts":1796991536.803659,"node":"ce01.custa","facility":3,"severity":5,"program":"softflowd","pid":108,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796991536.803727,"node":"ce01.custa","facility":3,"severity":5,"program":"softflowd","pid":108,"msg":"Exporting flows from eth3 to [192.168.250.1]:2055"}
+{"ts":1796991536.81271,"node":"bb03","facility":3,"severity":5,"program":"softflowd","pid":109,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796991536.812805,"node":"bb03","facility":3,"severity":5,"program":"softflowd","pid":109,"msg":"Exporting flows from eth3 to [192.168.250.1]:2055"}
+{"ts":1796991536.813609,"node":"bb06","facility":3,"severity":5,"program":"softflowd","pid":113,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796991536.813712,"node":"bb06","facility":3,"severity":5,"program":"softflowd","pid":113,"msg":"Exporting flows from eth3 to [192.168.250.1]:2055"}
+{"ts":1796991536.818805,"node":"bb05","facility":3,"severity":5,"program":"softflowd","pid":109,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796991536.818908,"node":"bb05","facility":3,"severity":5,"program":"softflowd","pid":109,"msg":"Exporting flows from eth3 to [192.168.250.1]:2055"}
+{"ts":1796991536.819643,"node":"bb04","facility":3,"severity":5,"program":"softflowd","pid":114,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796991536.819726,"node":"bb04","facility":3,"severity":5,"program":"softflowd","pid":114,"msg":"Exporting flows from eth3 to [192.168.250.1]:2055"}
+{"ts":1796991537.324994,"node":"bb04","facility":3,"severity":5,"program":"softflowd","pid":116,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796991537.325073,"node":"bb04","facility":3,"severity":5,"program":"softflowd","pid":116,"msg":"Exporting flows from eth4 to [192.168.250.1]:2055"}
+{"ts":1796991537.343884,"node":"bb06","facility":3,"severity":5,"program":"softflowd","pid":116,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796991537.343988,"node":"bb06","facility":3,"severity":5,"program":"softflowd","pid":116,"msg":"Exporting flows from eth4 to [192.168.250.1]:2055"}
+{"ts":1796991566.28506,"node":"bb06","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.1(bb01) in vrf default Up"}
+{"ts":1796991566.28517,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.1(bb01) in vrf default Up"}
+{"ts":1796991566.285203,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.1.5(ce05.custb) in vrf default Up"}
+{"ts":1796991566.285344,"node":"ce05.custb","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.0.1 6/7 (Cease/Connection Collision Resolution) 0 bytes "}
+{"ts":1796991566.28545,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.1.5 6/7 (Cease/Connection Collision Resolution) 0 bytes "}
+{"ts":1796991566.285469,"node":"ce05.custb","facility":3,"severity":3,"program":"bgpd","pid":35,"msg":"[MVZKX-EG443][EC 33554452] bgp_process_packet: BGP OPEN receipt failed for peer: 10.255.0.1"}
+{"ts":1796991566.285486,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.2(bb02) in vrf default Up"}
+{"ts":1796991566.2855,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.6(bb06) in vrf default Up"}
+{"ts":1796991566.28596,"node":"ce05.custb","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.2(bb02) in vrf default Up"}
+{"ts":1796991566.287343,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.1.4 6/7 (Cease/Connection Collision Resolution) 0 bytes "}
+{"ts":1796991566.289046,"node":"bb05","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.1(bb01) in vrf default Up"}
+{"ts":1796991566.289613,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.1.5(ce05.custb) in vrf default Up"}
+{"ts":1796991566.289644,"node":"ce04.custb","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.0.1 6/7 (Cease/Connection Collision Resolution) 0 bytes "}
+{"ts":1796991566.28966,"node":"ce04.custb","facility":3,"severity":3,"program":"bgpd","pid":35,"msg":"[MVZKX-EG443][EC 33554452] bgp_process_packet: BGP OPEN receipt failed for peer: 10.255.0.1"}
+{"ts":1796991566.289889,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.1(bb01) in vrf default Up"}
+{"ts":1796991566.289954,"node":"bb03","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.1(bb01) in vrf default Up"}
+{"ts":1796991566.290642,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.5(bb05) in vrf default Up"}
+{"ts":1796991566.291339,"node":"ce05.custb","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.1(bb01) in vrf default Up"}
+{"ts":1796991566.291521,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.3(bb03) in vrf default Up"}
+{"ts":1796991566.291543,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.1.3(ce03.custa) in vrf default Up"}
+{"ts":1796991566.293788,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.1.4(ce04.custb) in vrf default Up"}
+{"ts":1796991566.29421,"node":"bb04","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.1(bb01) in vrf default Up"}
+{"ts":1796991566.296544,"node":"ce04.custb","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.1(bb01) in vrf default Up"}
+{"ts":1796991566.296814,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.4(bb04) in vrf default Up"}
+{"ts":1796991566.297139,"node":"ce01.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.1(bb01) in vrf default Up"}
+{"ts":1796991566.29967,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.1.1(ce01.custa) in vrf default Up"}
+{"ts":1796991566.300849,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.1.4(ce04.custb) in vrf default Up"}
+{"ts":1796991566.303426,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.1.3(ce03.custa) in vrf default Up"}
+{"ts":1796991566.303614,"node":"ce02.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.1(bb01) in vrf default Up"}
+{"ts":1796991566.304573,"node":"ce04.custb","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.2(bb02) in vrf default Up"}
+{"ts":1796991566.306081,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.1.2(ce02.custa) in vrf default Up"}
+{"ts":1796991566.306202,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.2(bb02) in vrf default Up"}
+{"ts":1796991566.784177,"node":"bb03","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.2(bb02) in vrf default Up"}
+{"ts":1796991566.784918,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.3(bb03) in vrf default Up"}
+{"ts":1796991566.789432,"node":"bb04","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.2(bb02) in vrf default Up"}
+{"ts":1796991566.789555,"node":"bb06","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.2(bb02) in vrf default Up"}
+{"ts":1796991566.789674,"node":"ce01.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.2(bb02) in vrf default Up"}
+{"ts":1796991566.791009,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.4(bb04) in vrf default Up"}
+{"ts":1796991566.791125,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.6(bb06) in vrf default Up"}
+{"ts":1796991566.791245,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.1.1(ce01.custa) in vrf default Up"}
+{"ts":1796991566.794389,"node":"bb05","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.2(bb02) in vrf default Up"}
+{"ts":1796991566.794449,"node":"ce02.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.2(bb02) in vrf default Up"}
+{"ts":1796991566.794468,"node":"ce02.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.0.2 6/7 (Cease/Connection Collision Resolution) 0 bytes "}
+{"ts":1796991566.797141,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.1.2 6/7 (Cease/Connection Collision Resolution) 0 bytes "}
+{"ts":1796991566.797171,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.5(bb05) in vrf default Up"}
+{"ts":1796991566.798053,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[HZN6M-XRM1G] %NOTIFICATION: received from neighbor 10.255.1.2 6/7 (Cease/Connection Collision Resolution) 0 bytes "}
+{"ts":1796991566.800607,"node":"ce02.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[HZN6M-XRM1G] %NOTIFICATION: received from neighbor 10.255.0.2 6/7 (Cease/Connection Collision Resolution) 0 bytes "}
+{"ts":1796991566.800708,"node":"ce02.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[PXVXG-TFNNT] %ADJCHANGE: neighbor 10.255.0.2(bb02) in vrf default Down BGP Notification received"}
+{"ts":1796991567.436025,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.6 in vrf default"}
+{"ts":1796991567.436989,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.6 in vrf default"}
+{"ts":1796991567.437228,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.1.5 in vrf default"}
+{"ts":1796991567.438338,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.1.5 in vrf default"}
+{"ts":1796991567.440956,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.3 in vrf default"}
+{"ts":1796991567.441053,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.5 in vrf default"}
+{"ts":1796991567.441868,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.3 in vrf default"}
+{"ts":1796991567.441925,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.1.3 in vrf default"}
+{"ts":1796991567.442038,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.5 in vrf default"}
+{"ts":1796991567.44298,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.1.3 in vrf default"}
+{"ts":1796991567.446387,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.4 in vrf default"}
+{"ts":1796991567.447226,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.4 in vrf default"}
+{"ts":1796991567.449061,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.1.1 in vrf default"}
+{"ts":1796991567.449854,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.1.4 in vrf default"}
+{"ts":1796991567.45004,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.1.1 in vrf default"}
+{"ts":1796991567.450898,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.1.4 in vrf default"}
+{"ts":1796991567.456504,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.1.2 in vrf default"}
+{"ts":1796991567.837372,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.1 in vrf default"}
+{"ts":1796991567.837472,"node":"bb06","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.1 in vrf default"}
+{"ts":1796991567.838468,"node":"bb03","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.1 in vrf default"}
+{"ts":1796991567.838516,"node":"bb05","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.1 in vrf default"}
+{"ts":1796991567.838531,"node":"ce05.custb","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.1 in vrf default"}
+{"ts":1796991567.838636,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.1 in vrf default"}
+{"ts":1796991567.839391,"node":"ce01.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.1 in vrf default"}
+{"ts":1796991567.839498,"node":"ce02.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.1 in vrf default"}
+{"ts":1796991567.83961,"node":"ce04.custb","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.1 in vrf default"}
+{"ts":1796991567.839724,"node":"bb04","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.1 in vrf default"}
+{"ts":1796991567.885973,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.2 in vrf default"}
+{"ts":1796991567.886289,"node":"bb03","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.2 in vrf default"}
+{"ts":1796991567.886369,"node":"ce05.custb","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.2 in vrf default"}
+{"ts":1796991567.887269,"node":"bb04","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.2 in vrf default"}
+{"ts":1796991567.887383,"node":"bb06","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.2 in vrf default"}
+{"ts":1796991567.887403,"node":"ce01.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.2 in vrf default"}
+{"ts":1796991567.888219,"node":"bb05","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.2 in vrf default"}
+{"ts":1796991567.888366,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.2 in vrf default"}
+{"ts":1796991567.889443,"node":"ce04.custb","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.2 in vrf default"}
+{"ts":1796991568.810246,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.1.2 6/7 (Cease/Connection Collision Resolution) 0 bytes "}
+{"ts":1796991568.81388,"node":"ce02.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.2(bb02) in vrf default Up"}
+{"ts":1796991568.813985,"node":"ce02.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.0.2 6/7 (Cease/Connection Collision Resolution) 0 bytes "}
+{"ts":1796991568.814007,"node":"ce02.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[HZN6M-XRM1G] %NOTIFICATION: received from neighbor 10.255.0.2 6/7 (Cease/Connection Collision Resolution) 0 bytes "}
+{"ts":1796991568.814032,"node":"ce02.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[PXVXG-TFNNT] %ADJCHANGE: neighbor 10.255.0.2(bb02) in vrf default Down BGP Notification received"}
+{"ts":1796991568.817015,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[HZN6M-XRM1G] %NOTIFICATION: received from neighbor 10.255.1.2 6/7 (Cease/Connection Collision Resolution) 0 bytes "}
+{"ts":1796991575.913951,"node":"ce02.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.2(bb02) in vrf default Up"}
+{"ts":1796991575.916495,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.1.2(ce02.custa) in vrf default Up"}
+{"ts":1796991577.067228,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.1.2 in vrf default"}
+{"ts":1796991577.469992,"node":"ce02.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.2 in vrf default"}
+{"ts":1796991599.549161,"node":"bb06","facility":3,"severity":4,"program":"isisd","pid":40,"msg":"[M7QDW-48DP2] isis_recv_pdu_bcast: ifname eth4, fd 18, bytesread -1, recvfrom(): Network is down"}
+{"ts":1796991599.549266,"node":"bb06","facility":3,"severity":4,"program":"isisd","pid":40,"msg":"[P42KE-G0CDM] packet is received on multiple interfaces: socket interface 0, circuit interface 6412, packet type 0"}
+{"ts":1796991599.549287,"node":"bb06","facility":3,"severity":4,"program":"isisd","pid":40,"msg":"[PT8ND-1Y17N] isis_recv_pdu_bcast: recvfrom() failed"}
+{"ts":1796991599.549302,"node":"bb06","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to ce03.custa (eth4) for level-2 changed from Up to Down, circuit is being brought down"}
+{"ts":1796991599.549318,"node":"bb06","facility":3,"severity":4,"program":"isisd","pid":40,"msg":"[TBBSQ-HBJMF] IS-IS pfpacket: could not transmit packet on eth4: Network is down"}
+{"ts":1796991599.549331,"node":"bb06","facility":3,"severity":3,"program":"isisd","pid":40,"msg":"[G7ZA5-AT06A][EC 67108865] ISIS-Adj (CORE): Send L2 IIH on eth4 failed"}
+{"ts":1796991599.565774,"node":"ce03.custa","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to bb06 (eth1) for level-2 changed from Up to Down, circuit is being brought down"}
+{"ts":1796991608.28712,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.0.1 4/0 (Hold Timer Expired) 0 bytes "}
+{"ts":1796991608.287225,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[PXVXG-TFNNT] %ADJCHANGE: neighbor 10.255.0.1(bb01) in vrf default Down BGP Notification send"}
+{"ts":1796991608.288956,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.0.2 4/0 (Hold Timer Expired) 0 bytes "}
+{"ts":1796991608.288979,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[PXVXG-TFNNT] %ADJCHANGE: neighbor 10.255.0.2(bb02) in vrf default Down BGP Notification send"}
+{"ts":1796991608.293158,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.1.3 4/0 (Hold Timer Expired) 0 bytes "}
+{"ts":1796991608.293277,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[PXVXG-TFNNT] %ADJCHANGE: neighbor 10.255.1.3(ce03.custa) in vrf default Down BGP Notification send"}
+{"ts":1796991608.294422,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.1.3 4/0 (Hold Timer Expired) 0 bytes "}
+{"ts":1796991608.294463,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[PXVXG-TFNNT] %ADJCHANGE: neighbor 10.255.1.3(ce03.custa) in vrf default Down BGP Notification send"}
+{"ts":1796991659.593465,"node":"bb06","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to ce03.custa (eth4) for level-2 changed from Unknown to Initializing, unspecified"}
+{"ts":1796991659.594216,"node":"ce03.custa","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to bb06 (eth1) for level-2 changed from Unknown to Initializing, unspecified"}
+{"ts":1796991659.639594,"node":"ce03.custa","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to bb06 (eth1) for level-2 changed from Initializing to Up, unspecified"}
+{"ts":1796991659.642356,"node":"bb06","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to ce03.custa (eth4) for level-2 changed from Initializing to Up, unspecified"}
+{"ts":1796991662.628834,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.1.3(ce03.custa) in vrf default Up"}
+{"ts":1796991662.630543,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.1(bb01) in vrf default Up"}
+{"ts":1796991662.634068,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.1.3(ce03.custa) in vrf default Up"}
+{"ts":1796991662.636469,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.2(bb02) in vrf default Up"}
+{"ts":1796991663.78318,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.1.3 in vrf default"}
+{"ts":1796991663.784189,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.1.3 in vrf default"}
+{"ts":1796991664.181496,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.1 in vrf default"}
+{"ts":1796991664.187182,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.2 in vrf default"}
+{"ts":1796991719.550245,"node":"bb06","facility":3,"severity":4,"program":"isisd","pid":40,"msg":"[M7QDW-48DP2] isis_recv_pdu_bcast: ifname eth4, fd 18, bytesread -1, recvfrom(): Network is down"}
+{"ts":1796991719.550354,"node":"bb06","facility":3,"severity":4,"program":"isisd","pid":40,"msg":"[P42KE-G0CDM] packet is received on multiple interfaces: socket interface 0, circuit interface 6412, packet type 0"}
+{"ts":1796991719.550376,"node":"bb06","facility":3,"severity":4,"program":"isisd","pid":40,"msg":"[PT8ND-1Y17N] isis_recv_pdu_bcast: recvfrom() failed"}
+{"ts":1796991719.550392,"node":"bb06","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to ce03.custa (eth4) for level-2 changed from Up to Down, circuit is being brought down"}
+{"ts":1796991719.550406,"node":"bb06","facility":3,"severity":4,"program":"isisd","pid":40,"msg":"[TBBSQ-HBJMF] IS-IS pfpacket: could not transmit packet on eth4: Network is down"}
+{"ts":1796991719.550419,"node":"bb06","facility":3,"severity":3,"program":"isisd","pid":40,"msg":"[G7ZA5-AT06A][EC 67108865] ISIS-Adj (CORE): Send L2 IIH on eth4 failed"}
+{"ts":1796991719.559762,"node":"ce03.custa","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to bb06 (eth1) for level-2 changed from Up to Down, circuit is being brought down"}
+{"ts":1796991723.598451,"node":"ce03.custa","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to bb06 (eth1) for level-2 changed from Unknown to Initializing, unspecified"}
+{"ts":1796991723.601338,"node":"bb06","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to ce03.custa (eth4) for level-2 changed from Unknown to Initializing, unspecified"}
+{"ts":1796991723.601376,"node":"bb06","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to ce03.custa (eth4) for level-2 changed from Initializing to Up, unspecified"}
+{"ts":1796991723.651545,"node":"ce03.custa","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to bb06 (eth1) for level-2 changed from Initializing to Up, unspecified"}
+{"ts":1796991725.63057,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.1.3 4/0 (Hold Timer Expired) 0 bytes "}
+{"ts":1796991725.630687,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[PXVXG-TFNNT] %ADJCHANGE: neighbor 10.255.1.3(ce03.custa) in vrf default Down BGP Notification send"}
+{"ts":1796991725.631456,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.0.1 4/0 (Hold Timer Expired) 0 bytes "}
+{"ts":1796991725.631558,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[PXVXG-TFNNT] %ADJCHANGE: neighbor 10.255.0.1(bb01) in vrf default Down BGP Notification send"}
+{"ts":1796991725.631778,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.1.3 4/0 (Hold Timer Expired) 0 bytes "}
+{"ts":1796991725.631874,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[PXVXG-TFNNT] %ADJCHANGE: neighbor 10.255.1.3(ce03.custa) in vrf default Down BGP Notification send"}
+{"ts":1796991725.637925,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.0.2 4/0 (Hold Timer Expired) 0 bytes "}
+{"ts":1796991725.637957,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[PXVXG-TFNNT] %ADJCHANGE: neighbor 10.255.0.2(bb02) in vrf default Down BGP Notification send"}
+{"ts":1796991759.71238,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.0.1 6/7 (Cease/Connection Collision Resolution) 0 bytes "}
+{"ts":1796991759.712488,"node":"ce03.custa","facility":3,"severity":3,"program":"bgpd","pid":35,"msg":"[MVZKX-EG443][EC 33554452] bgp_process_packet: BGP OPEN receipt failed for peer: 10.255.0.1"}
+{"ts":1796991759.71288,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.1.3 6/7 (Cease/Connection Collision Resolution) 0 bytes "}
+{"ts":1796991759.715193,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.0.2 6/7 (Cease/Connection Collision Resolution) 0 bytes "}
+{"ts":1796991759.715244,"node":"ce03.custa","facility":3,"severity":3,"program":"bgpd","pid":35,"msg":"[MVZKX-EG443][EC 33554452] bgp_process_packet: BGP OPEN receipt failed for peer: 10.255.0.2"}
+{"ts":1796991759.716161,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.1.3 6/7 (Cease/Connection Collision Resolution) 0 bytes "}
+{"ts":1796991759.717201,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.1.3(ce03.custa) in vrf default Up"}
+{"ts":1796991759.718876,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.1(bb01) in vrf default Up"}
+{"ts":1796991759.722451,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.1.3(ce03.custa) in vrf default Up"}
+{"ts":1796991759.724925,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.2(bb02) in vrf default Up"}
+{"ts":1796991760.871631,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.1.3 in vrf default"}
+{"ts":1796991760.872595,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.1.3 in vrf default"}
+{"ts":1796991761.269893,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.1 in vrf default"}
+{"ts":1796991761.275645,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.2 in vrf default"}
+{"ts":1796991779.543603,"node":"bb06","facility":3,"severity":4,"program":"isisd","pid":40,"msg":"[M7QDW-48DP2] isis_recv_pdu_bcast: ifname eth4, fd 18, bytesread -1, recvfrom(): Network is down"}
+{"ts":1796991779.543713,"node":"bb06","facility":3,"severity":4,"program":"isisd","pid":40,"msg":"[P42KE-G0CDM] packet is received on multiple interfaces: socket interface 0, circuit interface 6412, packet type 0"}
+{"ts":1796991779.543734,"node":"bb06","facility":3,"severity":4,"program":"isisd","pid":40,"msg":"[PT8ND-1Y17N] isis_recv_pdu_bcast: recvfrom() failed"}
+{"ts":1796991779.54375,"node":"bb06","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to ce03.custa (eth4) for level-2 changed from Up to Down, circuit is being brought down"}
+{"ts":1796991779.543763,"node":"bb06","facility":3,"severity":4,"program":"isisd","pid":40,"msg":"[TBBSQ-HBJMF] IS-IS pfpacket: could not transmit packet on eth4: Network is down"}
+{"ts":1796991779.543779,"node":"bb06","facility":3,"severity":3,"program":"isisd","pid":40,"msg":"[G7ZA5-AT06A][EC 67108865] ISIS-Adj (CORE): Send L2 IIH on eth4 failed"}
+{"ts":1796991779.562727,"node":"ce03.custa","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to bb06 (eth1) for level-2 changed from Up to Down, circuit is being brought down"}
+{"ts":1796991786.718167,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.1.3 4/0 (Hold Timer Expired) 0 bytes "}
+{"ts":1796991786.718275,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[PXVXG-TFNNT] %ADJCHANGE: neighbor 10.255.1.3(ce03.custa) in vrf default Down BGP Notification send"}
+{"ts":1796991786.719931,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.0.1 4/0 (Hold Timer Expired) 0 bytes "}
+{"ts":1796991786.720043,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[PXVXG-TFNNT] %ADJCHANGE: neighbor 10.255.0.1(bb01) in vrf default Down BGP Notification send"}
+{"ts":1796991786.720064,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.1.3 4/0 (Hold Timer Expired) 0 bytes "}
+{"ts":1796991786.72008,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[PXVXG-TFNNT] %ADJCHANGE: neighbor 10.255.1.3(ce03.custa) in vrf default Down BGP Notification send"}
+{"ts":1796991786.72628,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.0.2 4/0 (Hold Timer Expired) 0 bytes "}
+{"ts":1796991786.726312,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[PXVXG-TFNNT] %ADJCHANGE: neighbor 10.255.0.2(bb02) in vrf default Down BGP Notification send"}
+{"ts":1796991799.588423,"node":"ce03.custa","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to bb06 (eth1) for level-2 changed from Unknown to Initializing, unspecified"}
+{"ts":1796991799.590323,"node":"bb06","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to ce03.custa (eth4) for level-2 changed from Unknown to Initializing, unspecified"}
+{"ts":1796991799.590358,"node":"bb06","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to ce03.custa (eth4) for level-2 changed from Initializing to Up, unspecified"}
+{"ts":1796991799.637497,"node":"ce03.custa","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to bb06 (eth1) for level-2 changed from Initializing to Up, unspecified"}
+{"ts":1796991811.810705,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.1.3(ce03.custa) in vrf default Up"}
+{"ts":1796991811.812346,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.1(bb01) in vrf default Up"}
+{"ts":1796991811.814638,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.1.3(ce03.custa) in vrf default Up"}
+{"ts":1796991811.817296,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.2(bb02) in vrf default Up"}
+{"ts":1796991812.964847,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.1.3 in vrf default"}
+{"ts":1796991812.965805,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.1.3 in vrf default"}
+{"ts":1796991813.363096,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.1 in vrf default"}
+{"ts":1796991813.367851,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.2 in vrf default"}
+{"ts":1796991859.657024,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[PXVXG-TFNNT] %ADJCHANGE: neighbor 10.255.1.4(ce04.custb) in vrf default Down Peer closed the session"}
+{"ts":1796991859.658266,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[PXVXG-TFNNT] %ADJCHANGE: neighbor 10.255.1.4(ce04.custb) in vrf default Down Peer closed the session"}
+{"ts":1796991859.883774,"node":"bb05","facility":3,"severity":6,"program":"isisd","pid":42,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to ce04.custb (eth3) for level-2 changed from Up to Down, circuit is being brought down"}
+{"ts":1796991919.562251,"node":"ce04.custb","facility":3,"severity":5,"program":"watchfrr","pid":4114,"msg":"[T83RR-8SM5G] watchfrr 10.5.0_git starting: vty@0"}
+{"ts":1796991919.56263,"node":"ce04.custb","facility":3,"severity":6,"program":"watchfrr","pid":4114,"msg":"[ZCJ3S-SPH5S] mgmtd state -> down : initial connection attempt failed"}
+{"ts":1796991919.562654,"node":"ce04.custb","facility":3,"severity":6,"program":"watchfrr","pid":4114,"msg":"[ZCJ3S-SPH5S] zebra state -> down : initial connection attempt failed"}
+{"ts":1796991919.56268,"node":"ce04.custb","facility":3,"severity":6,"program":"watchfrr","pid":4114,"msg":"[ZCJ3S-SPH5S] bgpd state -> down : initial connection attempt failed"}
+{"ts":1796991919.562694,"node":"ce04.custb","facility":3,"severity":6,"program":"watchfrr","pid":4114,"msg":"[ZCJ3S-SPH5S] isisd state -> down : initial connection attempt failed"}
+{"ts":1796991919.562706,"node":"ce04.custb","facility":3,"severity":6,"program":"watchfrr","pid":4114,"msg":"[ZCJ3S-SPH5S] ldpd state -> down : initial connection attempt failed"}
+{"ts":1796991919.562718,"node":"ce04.custb","facility":3,"severity":6,"program":"watchfrr","pid":4114,"msg":"[ZCJ3S-SPH5S] staticd state -> down : initial connection attempt failed"}
+{"ts":1796991919.56273,"node":"ce04.custb","facility":3,"severity":6,"program":"watchfrr","pid":4114,"msg":"[YFT0P-5Q5YX] Forked background command [pid 4115]: /usr/lib/frr/watchfrr.sh restart all"}
+{"ts":1796991919.766241,"node":"ce04.custb","facility":3,"severity":6,"program":"ldpd","pid":4145,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991919.767994,"node":"ce04.custb","facility":3,"severity":6,"program":"watchfrr","pid":4114,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991919.768755,"node":"ce04.custb","facility":3,"severity":6,"program":"staticd","pid":4149,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991919.769066,"node":"ce04.custb","facility":3,"severity":6,"program":"bgpd","pid":4133,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991919.796619,"node":"ce04.custb","facility":3,"severity":6,"program":"isisd","pid":4140,"msg":"[VTVCM-Y2NW3] Configuration Read in Took: 00:00:00"}
+{"ts":1796991919.798615,"node":"ce04.custb","facility":3,"severity":5,"program":"watchfrr","pid":4114,"msg":"[QDG3Y-BY5TN] mgmtd state -> up : connect succeeded"}
+{"ts":1796991919.798692,"node":"ce04.custb","facility":3,"severity":5,"program":"watchfrr","pid":4114,"msg":"[QDG3Y-BY5TN] zebra state -> up : connect succeeded"}
+{"ts":1796991919.798711,"node":"ce04.custb","facility":3,"severity":5,"program":"watchfrr","pid":4114,"msg":"[QDG3Y-BY5TN] bgpd state -> up : connect succeeded"}
+{"ts":1796991919.798725,"node":"ce04.custb","facility":3,"severity":5,"program":"watchfrr","pid":4114,"msg":"[QDG3Y-BY5TN] isisd state -> up : connect succeeded"}
+{"ts":1796991919.798737,"node":"ce04.custb","facility":3,"severity":5,"program":"watchfrr","pid":4114,"msg":"[QDG3Y-BY5TN] ldpd state -> up : connect succeeded"}
+{"ts":1796991919.798749,"node":"ce04.custb","facility":3,"severity":5,"program":"watchfrr","pid":4114,"msg":"[QDG3Y-BY5TN] staticd state -> up : connect succeeded"}
+{"ts":1796991919.79876,"node":"ce04.custb","facility":3,"severity":5,"program":"watchfrr","pid":4114,"msg":"[KWE5Q-QNGFC] all daemons up, doing startup-complete notify"}
+{"ts":1796991919.815786,"node":"bb05","facility":3,"severity":6,"program":"isisd","pid":42,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to ce04.custb (eth3) for level-2 changed from Unknown to Initializing, unspecified"}
+{"ts":1796991919.865999,"node":"ce04.custb","facility":3,"severity":6,"program":"isisd","pid":4140,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0005 (eth1) for level-2 changed from Unknown to Initializing, unspecified"}
+{"ts":1796991919.866078,"node":"ce04.custb","facility":3,"severity":6,"program":"isisd","pid":4140,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to 0000.0000.0005 (eth1) for level-2 changed from Initializing to Up, unspecified"}
+{"ts":1796991919.915257,"node":"bb05","facility":3,"severity":6,"program":"isisd","pid":42,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to ce04.custb (eth3) for level-2 changed from Initializing to Up, unspecified"}
+{"ts":1796991920.547935,"node":"ce04.custb","facility":3,"severity":5,"program":"softflowd","pid":4191,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796991920.548036,"node":"ce04.custb","facility":3,"severity":5,"program":"softflowd","pid":4191,"msg":"Exporting flows from eth1 to [192.168.250.1]:2055"}
+{"ts":1796991920.667051,"node":"ce04.custb","facility":3,"severity":4,"program":"zebra","pid":4128,"msg":"[YDG3W-JND95] FD Limit set: 1048576 is stupidly large.  Is this what you intended?  Consider using --limit-fds also limiting size to 100000"}
+{"ts":1796991920.676974,"node":"ce04.custb","facility":3,"severity":5,"program":"zebra","pid":4128,"msg":"[V98V0-MTWPF] client 61 says hello and bids fair to announce only bgp routes vrf=0"}
+{"ts":1796991921.054982,"node":"ce04.custb","facility":3,"severity":5,"program":"softflowd","pid":4194,"msg":"softflowd v1.1.0 starting data collection"}
+{"ts":1796991921.055074,"node":"ce04.custb","facility":3,"severity":5,"program":"softflowd","pid":4194,"msg":"Exporting flows from eth2 to [192.168.250.1]:2055"}
+{"ts":1796991961.898047,"node":"ce04.custb","facility":3,"severity":6,"program":"bgpd","pid":4133,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.1(bb01) in vrf default Up"}
+{"ts":1796991961.900702,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.1.4(ce04.custb) in vrf default Up"}
+{"ts":1796991961.90319,"node":"ce04.custb","facility":3,"severity":6,"program":"bgpd","pid":4133,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.2(bb02) in vrf default Up"}
+{"ts":1796991961.907141,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.1.4(ce04.custb) in vrf default Up"}
+{"ts":1796991963.101824,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.1.4 in vrf default"}
+{"ts":1796991963.102855,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.1.4 in vrf default"}
+{"ts":1796991963.454211,"node":"ce04.custb","facility":3,"severity":6,"program":"bgpd","pid":4133,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.1 in vrf default"}
+{"ts":1796991963.46181,"node":"ce04.custb","facility":3,"severity":6,"program":"bgpd","pid":4133,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.2 in vrf default"}
+{"ts":1796991989.549151,"node":"bb06","facility":3,"severity":4,"program":"isisd","pid":40,"msg":"[M7QDW-48DP2] isis_recv_pdu_bcast: ifname eth4, fd 18, bytesread -1, recvfrom(): Network is down"}
+{"ts":1796991989.549246,"node":"bb06","facility":3,"severity":4,"program":"isisd","pid":40,"msg":"[P42KE-G0CDM] packet is received on multiple interfaces: socket interface 0, circuit interface 6412, packet type 0"}
+{"ts":1796991989.549266,"node":"bb06","facility":3,"severity":4,"program":"isisd","pid":40,"msg":"[PT8ND-1Y17N] isis_recv_pdu_bcast: recvfrom() failed"}
+{"ts":1796991989.54937,"node":"bb06","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to ce03.custa (eth4) for level-2 changed from Up to Down, circuit is being brought down"}
+{"ts":1796991989.549456,"node":"bb06","facility":3,"severity":4,"program":"isisd","pid":40,"msg":"[TBBSQ-HBJMF] IS-IS pfpacket: could not transmit packet on eth4: Network is down"}
+{"ts":1796991989.549477,"node":"bb06","facility":3,"severity":3,"program":"isisd","pid":40,"msg":"[G7ZA5-AT06A][EC 67108865] ISIS-Adj (CORE): Send L2 IIH on eth4 failed"}
+{"ts":1796991989.564742,"node":"ce03.custa","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to bb06 (eth1) for level-2 changed from Up to Down, circuit is being brought down"}
+{"ts":1796991997.815368,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.0.1 4/0 (Hold Timer Expired) 0 bytes "}
+{"ts":1796991997.815475,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[PXVXG-TFNNT] %ADJCHANGE: neighbor 10.255.0.1(bb01) in vrf default Down BGP Notification send"}
+{"ts":1796991997.815898,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.1.3 4/0 (Hold Timer Expired) 0 bytes "}
+{"ts":1796991997.815987,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[PXVXG-TFNNT] %ADJCHANGE: neighbor 10.255.1.3(ce03.custa) in vrf default Down BGP Notification send"}
+{"ts":1796991997.81708,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.1.3 4/0 (Hold Timer Expired) 0 bytes "}
+{"ts":1796991997.817189,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[PXVXG-TFNNT] %ADJCHANGE: neighbor 10.255.1.3(ce03.custa) in vrf default Down BGP Notification send"}
+{"ts":1796991997.821972,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.0.2 4/0 (Hold Timer Expired) 0 bytes "}
+{"ts":1796991997.822032,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[PXVXG-TFNNT] %ADJCHANGE: neighbor 10.255.0.2(bb02) in vrf default Down BGP Notification send"}
+{"ts":1796992001.589248,"node":"bb06","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to ce03.custa (eth4) for level-2 changed from Unknown to Initializing, unspecified"}
+{"ts":1796992001.590124,"node":"ce03.custa","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to bb06 (eth1) for level-2 changed from Unknown to Initializing, unspecified"}
+{"ts":1796992001.637392,"node":"ce03.custa","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to bb06 (eth1) for level-2 changed from Initializing to Up, unspecified"}
+{"ts":1796992001.640287,"node":"bb06","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to ce03.custa (eth4) for level-2 changed from Initializing to Up, unspecified"}
+{"ts":1796992022.114741,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.1.3(ce03.custa) in vrf default Up"}
+{"ts":1796992022.116435,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.1(bb01) in vrf default Up"}
+{"ts":1796992022.118695,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.1.3(ce03.custa) in vrf default Up"}
+{"ts":1796992022.121302,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.2(bb02) in vrf default Up"}
+{"ts":1796992023.268799,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.1.3 in vrf default"}
+{"ts":1796992023.269853,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.1.3 in vrf default"}
+{"ts":1796992023.667087,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.1 in vrf default"}
+{"ts":1796992023.671896,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.2 in vrf default"}
+{"ts":1796992059.548044,"node":"bb06","facility":3,"severity":4,"program":"isisd","pid":40,"msg":"[M7QDW-48DP2] isis_recv_pdu_bcast: ifname eth4, fd 18, bytesread -1, recvfrom(): Network is down"}
+{"ts":1796992059.548149,"node":"bb06","facility":3,"severity":4,"program":"isisd","pid":40,"msg":"[P42KE-G0CDM] packet is received on multiple interfaces: socket interface 0, circuit interface 6412, packet type 0"}
+{"ts":1796992059.548172,"node":"bb06","facility":3,"severity":4,"program":"isisd","pid":40,"msg":"[PT8ND-1Y17N] isis_recv_pdu_bcast: recvfrom() failed"}
+{"ts":1796992059.548189,"node":"bb06","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to ce03.custa (eth4) for level-2 changed from Up to Down, circuit is being brought down"}
+{"ts":1796992059.548203,"node":"bb06","facility":3,"severity":4,"program":"isisd","pid":40,"msg":"[TBBSQ-HBJMF] IS-IS pfpacket: could not transmit packet on eth4: Network is down"}
+{"ts":1796992059.548218,"node":"bb06","facility":3,"severity":3,"program":"isisd","pid":40,"msg":"[G7ZA5-AT06A][EC 67108865] ISIS-Adj (CORE): Send L2 IIH on eth4 failed"}
+{"ts":1796992059.569812,"node":"ce03.custa","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to bb06 (eth1) for level-2 changed from Up to Down, circuit is being brought down"}
+{"ts":1796992067.116116,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.1.3 4/0 (Hold Timer Expired) 0 bytes "}
+{"ts":1796992067.116237,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[PXVXG-TFNNT] %ADJCHANGE: neighbor 10.255.1.3(ce03.custa) in vrf default Down BGP Notification send"}
+{"ts":1796992067.117207,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.1.3 4/0 (Hold Timer Expired) 0 bytes "}
+{"ts":1796992067.117317,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[PXVXG-TFNNT] %ADJCHANGE: neighbor 10.255.1.3(ce03.custa) in vrf default Down BGP Notification send"}
+{"ts":1796992067.117682,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.0.1 4/0 (Hold Timer Expired) 0 bytes "}
+{"ts":1796992067.117726,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[PXVXG-TFNNT] %ADJCHANGE: neighbor 10.255.0.1(bb01) in vrf default Down BGP Notification send"}
+{"ts":1796992067.122545,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.0.2 4/0 (Hold Timer Expired) 0 bytes "}
+{"ts":1796992067.122572,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[PXVXG-TFNNT] %ADJCHANGE: neighbor 10.255.0.2(bb02) in vrf default Down BGP Notification send"}
+{"ts":1796992149.596418,"node":"bb06","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to ce03.custa (eth4) for level-2 changed from Unknown to Initializing, unspecified"}
+{"ts":1796992149.597426,"node":"ce03.custa","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to bb06 (eth1) for level-2 changed from Unknown to Initializing, unspecified"}
+{"ts":1796992149.64455,"node":"ce03.custa","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to bb06 (eth1) for level-2 changed from Initializing to Up, unspecified"}
+{"ts":1796992149.646506,"node":"bb06","facility":3,"severity":6,"program":"isisd","pid":40,"msg":"[Q7SVW-YVKRH] %ADJCHANGE: Adjacency to ce03.custa (eth4) for level-2 changed from Initializing to Up, unspecified"}
+{"ts":1796992151.651816,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.1.3(ce03.custa) in vrf default Up"}
+{"ts":1796992151.653418,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.1(bb01) in vrf default Up"}
+{"ts":1796992151.655782,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.1.3(ce03.custa) in vrf default Up"}
+{"ts":1796992151.658268,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.2(bb02) in vrf default Up"}
+{"ts":1796992152.805855,"node":"bb01","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.1.3 in vrf default"}
+{"ts":1796992152.806877,"node":"bb02","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.1.3 in vrf default"}
+{"ts":1796992153.204114,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.1 in vrf default"}
+{"ts":1796992153.208884,"node":"ce03.custa","facility":3,"severity":6,"program":"bgpd","pid":35,"msg":"[M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.2 in vrf default"}
+{"ts":1796992189.963337,"node":"bb01","facility":3,"severity":4,"program":"softflowd","pid":99,"msg":"Shutting down on user request"}
+{"ts":1796992189.963471,"node":"bb01","facility":3,"severity":4,"program":"softflowd","pid":102,"msg":"Shutting down on user request"}
+{"ts":1796992190.019752,"node":"bb02","facility":3,"severity":4,"program":"softflowd","pid":104,"msg":"Shutting down on user request"}
+{"ts":1796992190.01981,"node":"bb02","facility":3,"severity":4,"program":"softflowd","pid":107,"msg":"Shutting down on user request"}
+{"ts":1796992190.019829,"node":"bb02","facility":3,"severity":4,"program":"softflowd","pid":109,"msg":"Shutting down on user request"}
+{"ts":1796992190.069492,"node":"bb03","facility":3,"severity":4,"program":"softflowd","pid":103,"msg":"Shutting down on user request"}
+{"ts":1796992190.06961,"node":"bb03","facility":3,"severity":4,"program":"softflowd","pid":106,"msg":"Shutting down on user request"}
+{"ts":1796992190.069632,"node":"bb03","facility":3,"severity":4,"program":"softflowd","pid":109,"msg":"Shutting down on user request"}
+{"ts":1796992190.124539,"node":"bb04","facility":3,"severity":4,"program":"softflowd","pid":107,"msg":"Shutting down on user request"}
+{"ts":1796992190.124657,"node":"bb04","facility":3,"severity":4,"program":"softflowd","pid":111,"msg":"Shutting down on user request"}
+{"ts":1796992190.124677,"node":"bb04","facility":3,"severity":4,"program":"softflowd","pid":114,"msg":"Shutting down on user request"}
+{"ts":1796992190.124691,"node":"bb04","facility":3,"severity":4,"program":"softflowd","pid":116,"msg":"Shutting down on user request"}
+{"ts":1796992190.175519,"node":"bb05","facility":3,"severity":4,"program":"softflowd","pid":103,"msg":"Shutting down on user request"}
+{"ts":1796992190.175797,"node":"bb05","facility":3,"severity":4,"program":"softflowd","pid":106,"msg":"Shutting down on user request"}
+{"ts":1796992190.175864,"node":"bb05","facility":3,"severity":4,"program":"softflowd","pid":109,"msg":"Shutting down on user request"}
+{"ts":1796992190.225604,"node":"bb06","facility":3,"severity":4,"program":"softflowd","pid":107,"msg":"Shutting down on user request"}
+{"ts":1796992190.225694,"node":"bb06","facility":3,"severity":4,"program":"softflowd","pid":111,"msg":"Shutting down on user request"}
+{"ts":1796992190.22572,"node":"bb06","facility":3,"severity":4,"program":"softflowd","pid":113,"msg":"Shutting down on user request"}
+{"ts":1796992190.225786,"node":"bb06","facility":3,"severity":4,"program":"softflowd","pid":116,"msg":"Shutting down on user request"}
+{"ts":1796992190.2765,"node":"ce01.custa","facility":3,"severity":4,"program":"softflowd","pid":102,"msg":"Shutting down on user request"}
+{"ts":1796992190.276617,"node":"ce01.custa","facility":3,"severity":4,"program":"softflowd","pid":105,"msg":"Shutting down on user request"}
+{"ts":1796992190.276637,"node":"ce01.custa","facility":3,"severity":4,"program":"softflowd","pid":108,"msg":"Shutting down on user request"}
+{"ts":1796992190.323612,"node":"ce02.custa","facility":3,"severity":4,"program":"softflowd","pid":106,"msg":"Shutting down on user request"}
+{"ts":1796992190.323698,"node":"ce02.custa","facility":3,"severity":4,"program":"softflowd","pid":108,"msg":"Shutting down on user request"}
+{"ts":1796992190.378809,"node":"ce03.custa","facility":3,"severity":4,"program":"softflowd","pid":98,"msg":"Shutting down on user request"}
+{"ts":1796992190.378932,"node":"ce03.custa","facility":3,"severity":4,"program":"softflowd","pid":101,"msg":"Shutting down on user request"}
+{"ts":1796992190.427713,"node":"ce04.custb","facility":3,"severity":4,"program":"softflowd","pid":4191,"msg":"Shutting down on user request"}
+{"ts":1796992190.427838,"node":"ce04.custb","facility":3,"severity":4,"program":"softflowd","pid":4194,"msg":"Shutting down on user request"}
+{"ts":1796992190.478647,"node":"ce05.custb","facility":3,"severity":4,"program":"softflowd","pid":99,"msg":"Shutting down on user request"}
+{"ts":1796992190.478817,"node":"ce05.custb","facility":3,"severity":4,"program":"softflowd","pid":101,"msg":"Shutting down on user request"}

@@ -1,0 +1,25 @@
+{
+ "status": "Still ongoing. At the last sample (11:27:34Z), bb02 eth2 was discarding about 222 outbound packets/s. The link carried about 21 Mbps from bb03 to bb02 but only about 1 Mbps from bb02 to bb03. There are no Zabbix triggers for discards, so nothing alarmed.",
+ "diagnosis": "Traffic leaving bb02 on its core link to bb03 (eth2, 10.0.0.4/31, peer bb03 eth1 10.0.0.5) is being dropped. The link is a 10G core link and it stays up: there are no flaps, no IS-IS or BGP changes, and no interface errors. Until 11:26:04Z, eth2 had zero outbound discards and could send bursts of up to about 19.7 Mbps (sample at 11:25:34). From 11:26:09Z the discards started: 1, then 2.6, then peaks of 249 and 172 packets/s, and 222 packets/s at 11:27:34. Since then outbound bursts are capped at about 8 Mbps and are now about 1 Mbps. Traffic in the other direction (bb03 to bb02, up to about 21 Mbps) is not affected. Interface error counters are zero on both ends. MTU is 9100 on both sides. bb03 eth1 shows no discards. No other core link and no CE access port of custa (ce01, ce02, ce03) or custb (ce04, ce05) shows discards. This looks like an egress rate limit, queue limit or deliberate packet loss applied to bb02 eth2 egress at about 11:26Z. Losing that direction (data, or the ACKs for data flowing bb03\u2192bb02) explains the slow and stalling transfers between sites whose path crosses bb02\u2013bb03: for example custb ce05 (on bb02) \u2194 ce04 (on bb05), and custa flows from ce01 (on bb03) toward bb01/bb06. I could not confirm the exact mechanism: the class-of-service query on bb02 timed out, and the interface output does not show a queueing discipline.",
+ "recommended_actions": [
+  "Check egress QoS, shaper, policer or queueing discipline on bb02 eth2 (for example tc qdisc, class-of-service) and remove anything added around 11:26Z",
+  "Check the change and maintenance records and session logs for any work on bb02 around 11:25\u201311:26Z",
+  "As a short-term fix, raise the IS-IS metric on the bb02\u2013bb03 link (or drain it) so traffic takes the bb02\u2013bb01\u2013bb06 or bb03\u2013bb04 paths",
+  "Run a path test (ping or iperf with large packets) from ce05.custb to ce04.custb and from ce01.custa across the bb02\u2013bb03 link, and confirm afterwards that discards are back to 0",
+  "Add a Zabbix trigger for sustained outbound discards on core interfaces"
+ ],
+ "confidence": 0.72,
+ "other_findings": "There are many old open problems for CE BGP sessions and access links that are down (for example ce006.org001, ce087.org055, ce188.org114 and ce258.org156). They predate this ticket and are not related to it. There were also short recovered flaps around 11:17\u201311:26Z: bb03 to ce01.custa IS-IS, ce047.org029, ce03.custa BGP/IS-IS via bb06, and ce236.org142. All of them recovered. The NetBox changelog timestamps (12:31Z) are bulk inventory imports and are not relevant.",
+ "submitted_at": 1796992407.869185,
+ "tool_calls_before": 18,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 3,
+ "max_calls": null
+}

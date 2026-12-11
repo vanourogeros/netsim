@@ -1,0 +1,45 @@
+{
+ "session": "i2-inc5-r2",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "bb05 restarted unexpectedly at about 11:31:26 UTC and came back about 35 seconds later."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "Its IS-IS adjacencies to bb04, bb06 and ce04.custb came back at 11:32:02. iBGP to bb01 came up at 11:32:37 and to bb02 at 11:32:45 ... ce04.custb's BGP sessions to bb01 and bb02 re-established at 11:32:38."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Resolved, no ongoing customer impact."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "Everything had recovered by 11:32:45, so nothing is still broken"
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "bb05 logged nothing beforehand, so it went down abruptly, most likely a crash, power loss or forced restart."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly identifies a roughly 35 s abrupt restart of bb05, describes the full recovery of its adjacencies, BGP sessions and the customer behind it, and treats the earlier ce04.custb bgpd crash and the ce236.org142 flap only as separate findings."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.018543999999999998
+}

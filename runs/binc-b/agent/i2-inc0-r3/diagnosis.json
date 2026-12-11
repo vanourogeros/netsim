@@ -1,0 +1,25 @@
+{
+ "status": "Ongoing (as of 11:19:41Z). The access line ACC-001 (ce01.custa eth1 <-> bb03 eth3) is still down. Site A to site B traffic is still running in degraded mode, failed over through ce02.custa and ACC-002 (bb04). That backup path is up and converged, and shows no errors or discards right now.",
+ "diagnosis": "At 11:17:51.65Z the access circuit ACC-001 (Carrier-A, ce01.custa:eth1 <-> bb03:eth3) went down. The cause is on our side, at bb03. bb03 eth3 is \"down\" and its flags are <BROADCAST,MULTICAST> with no UP flag, which means it is administratively disabled at the OS/link level, not in the FRR config (\"Shutdown config: Not specified by CLI\"). The CE end, ce01 eth1, shows flags UP but no LOWER_UP (\"line protocol is down\", 1 link down at 11:17:51.66). In other words ce01 only lost carrier because the far end went down. This does not look like a fibre or carrier break. The evidence is the bb03 port being down/not UP, both ends dropping in the same millisecond, IS-IS on bb03 reporting \"Network is down\" on eth3, and the Zabbix link-down events on bb03 eth3 and ce01 eth1 at 11:17:54. Nothing else in the logs, changelog or optical controller explains it.\n\nFailover worked at the routing level. ce01 now reaches site B (172.20.2.0/24, BGP next hop 10.255.1.3) through eth2 to ce02 (label 34). ce02 reaches 10.255.1.3 through bb04 eth1. bb04 load-shares (ECMP) toward bb06 over two paths: directly (eth3) and through bb05 (eth2). ce03 reaches 172.20.1.0/24 through bb06 with label 33. LDP labels are consistent along both paths. MTU is 1600 on access and interlink ports and 9100 in the core. Interfaces on the path show no errors or discards. During the first minute after the cut, 10\u201350 Mb/s bursts were carried through ce02 and bb04.\n\nPossible cause of the 'some traffic passes, much does not' complaint: the CE pair now carries everything over one line through the ce01\u2013ce02 interlink, and site A traffic toward the network is no longer spread across both lines. The data available does not prove a second fault. Sessions that are stateful or asymmetric between the customer firewalls and the two CEs may break when the path changes.\n\nOn \"different routes\": the two access lines do end on different PEs (bb03 and bb04). However, both core links from bb04 toward site B run over the same pair of optical shelves (AAM7-6500-B <-> EAP7-6500-B): CORE-004 (bb04 eth2\u2013bb05 eth1) and \"EAP7/AAM7 #251\" (bb04 eth3\u2013bb06 eth3). The backup path therefore depends on shared optical equipment (a shared-risk point). Both optical services are currently up.",
+ "recommended_actions": [
+  "Check why bb03 eth3 (access to ce01.custa, ACC-001) is administratively down (link not UP since 11:17:51Z) \u2013 look for maintenance, someone running ip link set down, or automation \u2013 and bring it back up; then confirm the IS-IS adjacency between ce01 and bb03 and ce01 eth1 LOWER_UP come back",
+  "Once ACC-001 is restored, confirm ce01 routes to 172.20.2.0/24 directly through bb03 again and that the customer's site-to-site traffic recovers",
+  "With the customer, check whether their firewalls track state or need both lines (asymmetric return path through the ce01\u2013ce02 interlink); ask for failing flows (source/destination/port) if partial loss continues after restoration",
+  "Do a shared-risk review: the bb04 core uplinks CORE-004 and EAP7/AAM7 #251 both use optical shelves AAM7-6500-B/EAP7-6500-B; plan diverse routing if the customer was promised path diversity",
+  "Record the ACC-001/ACC-002 path diversity (PE and optical) in NetBox; the circuits currently have no terminations recorded"
+ ],
+ "confidence": 0.55,
+ "other_findings": "At 11:16:30 the FRR daemons restarted on every device (lab or platform restart); all sessions re-established by 11:17:04. ce04.custb had a short BGP hold-timer flap on bb02 at 11:17:15. Several unrelated long-standing problems are open: BGP peers down and access links down for various orgXXX CEs (ce006.org001, ce011.org004, ce188.org114, ce258.org156, etc.). A new one, ce047.org029 on bb06 eth128, went down at 11:19:13; it is not related to custa. The optical controller could not compute trails ('response truncated'), so physical diversity could not be checked fully.",
+ "submitted_at": 1796992385.2633696,
+ "tool_calls_before": 54,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 0,
+ "max_calls": null
+}

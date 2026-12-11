@@ -1,0 +1,45 @@
+{
+ "session": "i1-inc4-r1",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "ce04 has no BGP sessions to the route reflectors bb01/bb02 ... eth1 (access to bb05) and eth2 are up with no errors or discards, there is 1 IS-IS adjacency and 1 LDP session"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "This is a control-plane process failure on the CE, not a line or backbone fault."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "The customer prefixes behind ce04 are no longer advertised into the backbone, and ce04 has no BGP routes, so the site is unreachable."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "not a line or backbone fault"
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "Still happening."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly finds that bgpd on ce04.custb is down while the underlay is healthy, that the site's prefixes are no longer advertised, and that the problem is ongoing, without blaming the line or the route reflectors."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.016593999999999998
+}

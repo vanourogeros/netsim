@@ -1,0 +1,25 @@
+{
+ "status": "Resolved, but it's not clear why it happened. bb05 is back up and stable. ICMP is up. BGP to the route reflectors bb01 and bb02 is Established (state 6), and both have exchanged their full route tables (End-of-RIB). There are 3 IS-IS adjacencies and 3 LDP sessions. All interfaces are up with no errors or discards, and traffic is passing on the core and access links. ce04.custb's BGP sessions to bb01 and bb02 re-established at 11:32:38. No problem for bb05 is open in Zabbix now. The cause of the restart is unknown, so it could happen again.",
+ "diagnosis": "Backbone router bb05 restarted unexpectedly at about 11:31:26 UTC on 2026-12-11, causing an outage of roughly 70\u201380 seconds. Timeline: at 11:31:26 bb01 and bb02 logged \"neighbor 10.255.0.5(bb05) Down Peer closed the session\". bb04 (eth2), bb06 (eth1) and ce04.custb (eth1) all logged their IS-IS adjacencies to bb05 going down with \"circuit is being brought down\", meaning bb05's side went away on purpose rather than the links failing. Zabbix raised \"Unavailable by ICMP ping\" from 11:31:30 to 11:32:05. At 11:31:33, ce04.custb's BGP sessions to bb01 and bb02 hit hold-timer expiry because its path through bb05 was gone. At 11:32:01 the router came back with new process IDs (watchfrr pid 10529) and ran \"watchfrr.sh restart all\". IS-IS adjacencies returned within about 1 second. BGP to bb01 came up at 11:32:37 and to bb02 at 11:32:45. ce04.custb's BGP recovered at 11:32:38. System uptime now reads 61 s, which confirms a device/system restart rather than a link fault. bb05 logged nothing between 11:17 and the restart, so its own logs don't explain the cause. NetBox shows no matching change record (recent entries are only bulk prefix creation), so this doesn't look like planned work. The earlier 11:16:30 BGP alarms on bb05 coincide with the whole lab starting up (all FRR daemons starting with low process IDs), so they are not part of this incident.",
+ "recommended_actions": [
+  "Ask whether anyone restarted bb05 on purpose (maintenance, a manual reload or a container/VM restart) at about 11:31 UTC. If not, treat it as an unexpected crash.",
+  "Check bb05's host/hypervisor/container logs and any crash dumps (FRR core files, kernel log, OOM killer) for 11:31 UTC to find the cause of the restart.",
+  "Watch bb05's uptime and ICMP for repeat restarts over the next few hours. Escalate to the vendor/platform team if it restarts again.",
+  "Tell the affected customer(s) behind bb05 (e.g. ce04.custb) about the outage of about 75 s between 11:31:26 and 11:32:45 UTC, which has since been resolved.",
+  "No configuration change is needed now. Close the ticket once the cause of the restart is known."
+ ],
+ "other_findings": "Many BGP problems were already open before this incident and are unrelated to it. bb01 and bb02 have BGP sessions down to several CEs (ce006.org001, ce087.org055, ce134.org079, ce045.org027, ce029.org017, ce058.org037, ce260.org158, ce270.org166, ce057.org037, ce027.org015, ce254.org154), some since November. There are also access links down: bb02 eth118 (ce188.org114) and eth120 (ce196.org120), bb04 eth216 (ce258.org156), and bb01 eth113 (ce011.org004) and eth176 (ce155.org094). ce029.org017 sits behind bb05 on eth122, and that interface is up and passing traffic, but its BGP to the route reflectors has been down since long before today. These need their own tickets.",
+ "confidence": 0.85,
+ "submitted_at": 1796992451.8201208,
+ "tool_calls_before": 9,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 5,
+ "max_calls": null
+}

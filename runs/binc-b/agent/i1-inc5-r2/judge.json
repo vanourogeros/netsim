@@ -1,0 +1,45 @@
+{
+ "session": "i1-inc5-r2",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "bb05 restarted unexpectedly at about 11:31:27 UTC and was back up roughly 75 seconds later."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "bb05 answers ping. All 3 interfaces, the IS-IS adjacencies, the LDP sessions and both BGP sessions are up. ce04.custb's BGP was back by 11:32:38"
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Everything has recovered and nothing is still broken"
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "Everything has recovered and nothing is still broken"
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "Evidence that it was a restart, not a link fault"
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly identifies a short bb05 restart (about 75 s versus the expected ~30 s, still a short outage), confirms full recovery, and lists the decoy events only as separate findings."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.017732
+}

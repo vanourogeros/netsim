@@ -1,0 +1,25 @@
+2026-12-11T11:16:29 phase: network
+2026-12-11T11:16:29 phase: deploy
+2026-12-11T11:16:32 phase: configure
+2026-12-11T11:16:34 phase: converge
+2026-12-11T11:17:06 phase: running
+2026-12-11T11:17:51 fault 0 link_down bb03:eth3 applied: [{'node': 'bb03', 'cmd': 'ip link set dev eth3 down', 'rc': 0, 'err': None}]
+2026-12-11T11:19:42 snapshot incident-0: 11 routers x 16 commands
+2026-12-11T11:19:56 fault 0 link_down bb03:eth3 reverted: [{'node': 'bb03', 'cmd': 'ip link set dev eth3 up; [ -f /etc/gwos/routes.sh ] && sh /etc/gwos/routes.sh >/dev/null 2>&1; true', 'rc': 0, 'err': None}]
+2026-12-11T11:20:56 fault 1 if_mtu bb06:eth4 applied: [{'node': 'bb06', 'cmd': 'ip link set dev eth4 mtu 1400', 'rc': 0, 'err': None}]
+2026-12-11T11:22:17 snapshot incident-1: 11 routers x 16 commands
+2026-12-11T11:22:31 fault 1 if_mtu bb06:eth4 reverted: [{'node': 'bb06', 'cmd': 'ip link set dev eth4 mtu 1600', 'rc': 0, 'err': None}]
+2026-12-11T11:23:31 fault 2 route_blackhole ce05.custb applied: [{'node': 'ce05.custb', 'cmd': 'ip route add blackhole 172.20.4.0/25 proto static metric 0', 'rc': 0, 'err': None}]
+2026-12-11T11:24:52 snapshot incident-2: 11 routers x 16 commands
+2026-12-11T11:25:06 fault 2 route_blackhole ce05.custb reverted: [{'node': 'ce05.custb', 'cmd': 'ip route del blackhole 172.20.4.0/25 proto static metric 0', 'rc': 0, 'err': None}]
+2026-12-11T11:26:06 fault 3 link_loss bb02:eth2 applied: [{'node': 'bb02', 'cmd': 'tc qdisc change dev eth2 root netem loss 20% delay 1ms 0ms rate 100mbit limit 200', 'rc': 0, 'err': None}]
+2026-12-11T11:27:37 snapshot incident-3: 11 routers x 16 commands
+2026-12-11T11:27:51 fault 3 link_loss bb02:eth2 reverted: [{'node': 'bb02', 'cmd': 'tc qdisc change dev eth2 root netem delay 1ms 0ms rate 100mbit limit 200', 'rc': 0, 'err': None}]
+2026-12-11T11:28:51 fault 4 daemon_kill ce04.custb applied: [{'node': 'ce04.custb', 'cmd': "[ -e /usr/lib/frr/.bgpd.orig ] || mv /usr/lib/frr/bgpd /usr/lib/frr/.bgpd.orig; printf '#!/bin/sh\\nkill -SEGV $$\\n' > /usr/lib/frr/bgpd; chmod 755 /usr/lib/frr/bgpd; kill -KILL $(cat /var/run/frr/bgpd.pid)", 'rc': 0, 'err': None}]
+2026-12-11T11:30:12 snapshot incident-4: 11 routers x 16 commands
+2026-12-11T11:30:27 fault 4 daemon_kill ce04.custb reverted: [{'node': 'ce04.custb', 'cmd': "[ -e /usr/lib/frr/.bgpd.orig ] && mv /usr/lib/frr/.bgpd.orig /usr/lib/frr/bgpd; pgrep -f '^/usr/lib/frr/bgpd ' >/dev/null || (. /usr/lib/frr/frrcommon.sh; daemon_start bgpd) >/dev/null 2>&1 </dev/null; sleep 1; sh /etc/gwos/ha-apply.sh >/dev/null 2>&1; true", 'rc': 0, 'err': None}]
+2026-12-11T11:31:26 fault 5 node_down bb05 applied: [{'node': 'bb05', 'cmd': 'netsim-power off', 'rc': 0, 'err': None}]
+2026-12-11T11:32:03 fault 5 node_down bb05 reverted: [{'node': 'bb05', 'cmd': 'netsim-power on', 'rc': 0, 'err': None}]
+2026-12-11T11:33:02 snapshot incident-5: 11 routers x 16 commands
+2026-12-11T11:33:36 phase: stopping
+2026-12-11T11:34:00 phase: done

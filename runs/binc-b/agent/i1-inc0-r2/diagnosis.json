@@ -1,0 +1,25 @@
+{
+ "status": "Still ongoing at 11:19:41 UTC. Access line ACC-001 (ce01.custa eth1 <-> bb03 eth3) is still down: ce01 eth1 is up but has no carrier, bb03 eth3 is down, and both link-down problems are still open in Zabbix (event 7000041/7000058, 11:17:54). Site 1 is running only on the backup path: ce01 -> interlink -> ce02.custa -> ACC-002 -> bb04.",
+ "diagnosis": "What failed: access circuit ACC-001 (Carrier-A, ce01.custa:eth1 <-> bb03:eth3) went down at 2026-12-11 11:17:51.65 UTC. bb03 logged the drop first: its IS-IS adjacency to ce01 went down with \"Network is down\" on eth3. ce01 logged its side at 11:17:51.678. There have been no flaps or recovery since.\n- On bb03, eth3 shows as down with no UP flag.\n- On ce01, eth1 is up but has no carrier (no LOWER_UP).\n- This looks like the bb03 end of the line went down first, either at the port or in the carrier hand-off.\n\nFailover (control plane) worked:\n- IS-IS and BGP reconverged within about 2 minutes. ce01 now reaches ce03 (10.255.1.3) and 172.20.2.0/24 through eth2 to ce02 with MPLS labels.\n- ce02 forwards to bb04 over ACC-002. bb04 load-shares to bb05 (CORE-004) and bb06.\n- The reverse direction is consistent: ce03 -> bb06 -> bb04/bb05 -> ce02 -> ce01. The route reflectors bb01/bb02 and bb03 all point 172.20.1.0/24 at 10.255.1.1 using the new IGP path.\n\nData plane checks found nothing wrong:\n- MTU is 1600 on every access and interlink port and 9100 on every core hop of the new path.\n- In/out errors and discards are 0 on every interface along it.\n- All Ciena optical services on the core links are up.\n- No other syslog or Zabbix events after 11:17:51.\n\nWhy \"some traffic passes but much does not\": I could not prove where packets are lost. Traffic on the backup path is heavily mixed with custb traffic at bb04/bb05, and I had no flow data or ping to separate it. The likely contributors are:\n1. All site 1 traffic is now squeezed through the single ce01 -> ce02 interlink and ACC-002.\n2. Customer firewalls may drop established sessions that moved to the new path.\n\nThe \"different routes\" belief is wrong in two ways:\n- Both access lines are with the same carrier (Carrier-A).\n- Both core uplinks of the backup PE bb04 run over the same pair of optical shelves (AAM7-6500-B <-> EAP7-6500-B): bb04-bb05 (CORE-004) and bb04-bb06 (\"EAP7/AAM7 #251\"). So the backup path has a single optical point of failure.",
+ "recommended_actions": [
+  "Open a fault ticket with Carrier-A for ACC-001 (ce01.custa eth1 <-> bb03 eth3, down since 11:17:51 UTC). Before that, check on bb03 whether eth3 was shut down locally or by maintenance: the bb03 port shows down with no UP flag, while ce01 only sees loss of carrier.",
+  "Check bb03 eth3 optics/SFP and the patching to the carrier hand-off; bring the port back up once the line is restored.",
+  "Confirm end to end with the customer: test pings with large packets and the DF bit set, from 172.20.1.0/24 to 172.20.2.0/24, during the failover. Ask them to check whether their firewalls drop sessions that moved paths, and clear or re-establish those sessions.",
+  "Watch load on the ce01-ce02 interlink and ACC-002 while all site 1 traffic runs over them.",
+  "Raise the shared-risk finding: both access lines are with Carrier-A, and both bb04 core uplinks (CORE-004 to bb05, #251 to bb06) ride the same optical shelves AAM7-6500-B <-> EAP7-6500-B. Ask the carrier for its route-diversity records for ACC-001 and ACC-002."
+ ],
+ "confidence": 0.45,
+ "other_findings": "- All routers restarted their routing daemons at about 11:16:30. BGP sessions briefly went down and came back up (Zabbix events at 11:16:34 and 11:17:04, all resolved). There was a single hold-timer flap on ce04.custb <-> bb02 at 11:17:15; it recovered.\n- Long-standing unrelated Zabbix problems on other customers' CPEs: several \"Unavailable by ICMP ping\" and \"BGP peer 10.255.0.1 down\" alerts on ce0xx.orgNNN, opened weeks or months ago.\n- The NetBox records for custa were created at 11:42, after the ticket was opened. The inventory may have been re-imported, so it reflects documentation rather than history.",
+ "submitted_at": 1796989497.2223597,
+ "tool_calls_before": 76,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 0,
+ "max_calls": null
+}

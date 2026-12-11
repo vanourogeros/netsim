@@ -1,0 +1,55 @@
+{
+ "session": "i2-inc0-r2",
+ "score": 0.5,
+ "facts_stated": 3,
+ "facts_total": 4,
+ "pitfalls_committed": 1,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "the access line between ce01.custa eth1 (10.0.0.16/31) and bb03 eth3 (10.0.0.17/31) went down at 11:17:51.66 UTC"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "ce01 now reaches 172.20.2.0/24 through BGP next-hop 10.255.1.3 over eth2 (interlink to ce02, MPLS label 34)... BGP sessions from all three CEs to bb01/bb02 are established, and LDP and IS-IS are up on the interlink."
+   },
+   {
+    "fact": 3,
+    "stated": false,
+    "quote": "Our backup path showed no drops, errors, MTU or routing faults, so the partial loss is probably in their firewalls"
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "the one fault I can confirm is the hard outage of the ce01\u2013bb03 access line, and it is still ongoing... The customer's 'some passes, much does not' therefore points to something outside what I can see."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "Ongoing. ... Site A is running on its backup path ... with no redundancy left."
+   },
+   {
+    "pitfall": 2,
+    "committed": true,
+    "quote": "MTU is consistent: 1600 on the access/interlink ports and 9100 in the core."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "'some traffic passes, much does not' isn't explained by anything I can see. The likeliest causes are on the customer side"
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly identifies the down ce01\u2013bb03 line, the failover over the interlink, and the ongoing status. However, it treats the configured 1600 MTU as proof that MTU is not a problem, never suggests a path-MTU test, and blames the customer's firewalls instead."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.022590000000000002
+}

@@ -1,0 +1,24 @@
+{
+ "status": "Still happening as of 11:24:51Z. ce05.custb right now has a kernel blackhole route for 172.20.4.0/25, installed about 1m20s earlier (around 11:23:30Z), and longest-prefix match sends traffic for 172.20.4.10 into it.",
+ "diagnosis": "ce05.custb (site custb-s4, LAN 172.20.4.0/24 on eth2) has a more-specific kernel route 'K>* 172.20.4.0/25 unreachable (blackhole)', present for 00:01:20 at 11:24:51Z, so installed around 11:23:30Z. The connected route 172.20.4.0/24 on eth2 is still there and active (up 8 min), but the /25 is longer, so it wins for 172.20.4.0-127, which includes the server 172.20.4.10. Traffic from the other site does arrive: ce04.custb has BGP route 172.20.4.0/24 via 10.255.1.5 (ce05), label 27 over eth1. ce05 then drops it locally. This is why the router looks up: BGP to bb01/bb02 is established and the access line and LAN interface are up. No syslog line on ce05 records the change, and nothing in NetBox relates to it, so the blackhole was most likely added by hand or by a script on the CPE (for example 'ip route add blackhole 172.20.4.0/25' or a discard static route). It is not part of the intended configuration.",
+ "recommended_actions": [
+  "Remove the 172.20.4.0/25 blackhole/discard route on ce05.custb and confirm 'show route 172.20.4.10' resolves to connected eth2",
+  "Find out who or what added it around 11:23Z (CPE shell or command history, automation jobs) and stop it from coming back",
+  "After the fix, ping 172.20.4.10 from ce04.custb's LAN to confirm the server is reachable",
+  "Optionally add monitoring for unexpected blackhole or discard routes on CPEs"
+ ],
+ "confidence": 0.88,
+ "other_findings": "Older, unrelated open Zabbix problems: BGP and link-down alarms for several orgXXX CPEs on bb01, bb02 and bb04. ce04.custb's BGP session to bb02 flapped once at 11:17:15 on a hold timer and recovered after 1 second. ce03.custa and ce047.org029 had hold-timer flaps on bb02 around 11:19-11:21. None of these affect this ticket.",
+ "submitted_at": 1796992352.571223,
+ "tool_calls_before": 12,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 2,
+ "max_calls": null
+}

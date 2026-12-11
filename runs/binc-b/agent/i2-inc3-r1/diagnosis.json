@@ -1,0 +1,25 @@
+{
+ "status": "Still happening. In the latest sample (11:27:34 UTC) bb02 eth2 was dropping about 222 outbound packets per second. Discards climbed again in the last two 5-second samples (1.8 \u2192 53 \u2192 222 per second), so nothing points to recovery.",
+ "diagnosis": "Packets are being dropped on the way out of bb02 eth2, the 10G core link from bb02 to bb03. This started at about 11:26:05\u201311:26:09 UTC (first nonzero ifOutDiscards sample at 11:26:09).\n\nEvidence:\n- bb02 eth2 ifOutDiscards was 0 from the lab start until 11:26:04. After that it went 1 \u2192 2.6 \u2192 249 \u2192 172 per second, then kept hitting bursts (12/s, 53/s, 222/s), and was still rising at the last sample.\n- Over the same time, outbound throughput on that interface collapsed. Before 11:26, transfers ran at a steady ~20\u201322 Mbps. Afterwards it shows short bursts of at most ~8 Mbps that fall back to almost nothing, which is the classic pattern of TCP backing off after loss. This matches \"slow and stalling transfers\".\n- This is not congestion. The link is 10G (MTU 9100) and carries only about 1 Mbps outbound when the drops happen.\n- The link is clean otherwise: eth2 is up/up, no input or output errors on either end, and bb03 eth1 receives what bb02 actually sends. So the loss happens inside bb02 before transmit, most likely an egress shaper, policer or queue setting on bb02 eth2.\n- No other core link has discards or errors (bb01\u2013bb06 all 0).\n- ce05.custb hangs off bb02 (eth3) and ce01.custa off bb03, so both customers' traffic crosses bb02\u2192bb03.\n- No alarm fired because there is no trigger on discards. The link and IS-IS/BGP stay up.\n\nLogs and NetBox do not show who made a change or what changed on bb02 at 11:26. CLI access was limited: the class-of-service command timed out, and the interface output does not show the queue setup.",
+ "recommended_actions": [
+  "Check the egress shaper/policer/queue setup on bb02 eth2 (for example `tc -s qdisc show dev eth2` or the platform's class-of-service view) and remove any shaper, policer or loss setting that was added around 11:26 UTC",
+  "While this is being fixed, consider raising the IS-IS metric on bb02\u2013bb03 to move customer traffic onto bb02\u2013bb01\u2013bb06 (this cannot be done from this read-only session)",
+  "Afterwards, confirm ifOutDiscards on bb02 eth2 is back to 0 and that custa/custb transfers reach normal throughput again (~20 Mbps or more)",
+  "Find out who or what changed bb02 at 11:26 (change records, automation, AAA logs)",
+  "Add Zabbix triggers on the discard/error rate of core interfaces so silent loss like this raises an alarm"
+ ],
+ "other_findings": "- 11:21:04\u201311:22:32: the IS-IS adjacency between ce03.custa and bb06 eth4 flapped (hold time expired). BGP from ce03.custa to bb01/bb02 dropped at 11:21:12 and came back at 11:22:43. It has recovered, but it is worth checking that access link if custa reports short outages.\n- ce047.org029 (11:19\u201311:21) and ce236.org142 (11:25\u201311:26) had short access flaps and recovered. They are not related to this ticket.\n- There are many old open problems (CE BGP peers down, access links down, e.g. ce188, ce258, ce011, ce155, ce196). They are long-standing and unrelated.\n- ce089 is disabled in Zabbix.",
+ "confidence": 0.8,
+ "submitted_at": 1796992413.3868022,
+ "tool_calls_before": 22,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 3,
+ "max_calls": null
+}

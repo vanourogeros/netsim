@@ -1,0 +1,45 @@
+{
+ "session": "i1-inc1-r3",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "ce03 lost its BGP sessions to both bb01 and bb02... The link, IS-IS, LDP and ping are all up... Site custa-s2 (LAN 172.20.2.0/24) is unreachable"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "bb06 eth4 is running MTU 1400, but ce03.custa eth1 (the other end of the same link) is at 1600. NetBox also records 1600."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "The outage is still going on."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "The link, IS-IS, LDP and ping are all up."
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "bb06 eth4 is running MTU 1400, but ce03.custa eth1 ... is at 1600. NetBox also records 1600."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly identifies the ongoing BGP outage despite an up link, and attributes it to the running MTU mismatch (1400 vs 1600) found by comparing both ends rather than relying on the inventory."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.016698
+}

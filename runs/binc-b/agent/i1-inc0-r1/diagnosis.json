@@ -1,0 +1,26 @@
+{
+ "status": "Ongoing. The access line is still down: bb03 eth3 and ce01 eth1 are oper-down and both Zabbix problems are still open. The forwarding fault on bb05 is also still there. In the latest samples (11:19:14 to 11:19:24 UTC), traffic entering bb05 from bb06 still leaves on eth3 towards ce04.custb, and only a fraction of ce03\u2192ce01 traffic reaches ce02. Nothing in the control plane has changed since the failover.",
+ "diagnosis": "There are two linked problems.\n\n1) The trigger. The access line ACC-001 (Carrier-A, ce01.custa eth1 to bb03 eth3) went down at 11:17:51 UTC. bb03 isisd logged \"Network is down\" on eth3, and the IS-IS adjacency to ce01 dropped. ce01 failed over correctly over its interlink to ce02.custa, which uses line ACC-002 to bb04. The line ce02\u2013bb04 is up and carries the return traffic.\n\n2) Why failover is incomplete. For the site-B (ce03, 172.20.2.0/24) to site-A (ce01, 172.20.1.0/24) direction, bb06 load-shares traffic for 10.255.1.1/172.20.1.0/24 over two equal-cost paths:\n- via bb04 (eth3, label 30), which works;\n- via bb05 (eth1, label 34).\n\nbb05's routing table is correct (10.255.1.1 via 10.0.0.8 eth1 to bb04, out-label 30). But its forwarding plane sends the label-34 traffic out eth3, the access port of another customer's router (ce04.custb). The interface counters match almost exactly:\n- 11:18:54: bb06\u2192bb05 13.69 Mb/s, bb05\u2192ce04.custb 13.62 Mb/s, bb05\u2192bb04 0.05 Mb/s\n- 11:19:14: 6.51 vs 6.46 Mb/s\n- 11:19:19: 2.11 vs 2.07 Mb/s\n- 11:18:29: 10.64 vs 10.74 Mb/s\n\nMeanwhile ce03 sends 12\u201325 Mb/s and ce02 receives only 1\u20132 Mb/s, or about 16 kb/s at times. The control plane doesn't explain this: label 34 is not bb05's label for ce04's loopback (bb06 and bb04 use label 26 for 10.255.1.4). So the likely cause is a stale or corrupt MPLS forwarding entry for in-label 34 on bb05, left over from re-convergence after the access link went down.\n\nResult: about half of the flows (the ECMP hash share going via bb05) are blackholed or leaked into custb. The rest passes via bb04, which matches \"some traffic passes but much does not\".\n\nNo interface errors or discards anywhere, all core links are up, BGP/IS-IS/LDP are up, and the optical services (CORE-004, bb06-bb01, bb02-bb03) are up. So this is not a second line fault. Being on different physical routes didn't matter here: the second line works, and the fault is in the core.",
+ "recommended_actions": [
+  "Raise a fault with Carrier-A on ACC-001 (ce01.custa eth1 to bb03 eth3), down since 11:17:51 UTC.",
+  "On bb05, check the MPLS forwarding table / LDP bindings for in-label 34 (show mpls table / LFIB, LDP local bindings for 10.255.1.1/32) and compare with the FIB, which shows 10.255.1.1 via eth1 to bb04 with label 30.",
+  "As a quick mitigation, take bb05 out of the path (e.g. raise the IS-IS metric on bb06 eth1 / bb05 eth2) so bb06 sends custa traffic only via bb04, then clear/re-sync LDP on bb05, or restart zebra/ldpd in a maintenance window to reprogram the LFIB.",
+  "Treat this as a security incident too: custa traffic was delivered to ce04.custb's router. Notify security/the account owners of both customers and check how far the leak went.",
+  "After the fix, confirm that ce03 eth1 out matches ce02 eth1 in and that bb05 eth3 out drops back to custb-only levels.",
+  "Check whether other in-labels on bb05 have the same mismatch between the forwarding table and the control plane."
+ ],
+ "other_findings": "- All the CE/BB FRR daemons restarted together around 11:16:30, then BGP re-established (11:17:03). ce04.custb had a short BGP hold-timer flap with bb02 at 11:17:15.\n- Unrelated open Zabbix problems on other organisations' CEs: route-reflector BGP down and ICMP unavailable on ce04x/ce1xx/ce2xx.orgNNN.\n- Some traffic sent to ce04.custb appears to come back from ce04 to bb05 and on to bb04/ce02, so a small part of the leaked traffic may hairpin through custb's router.\n- Some device commands timed out on bb05 (LDP database, mpls label usage).",
+ "confidence": 0.8,
+ "submitted_at": 1796989427.0027974,
+ "tool_calls_before": 41,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 0,
+ "max_calls": null
+}

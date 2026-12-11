@@ -1,0 +1,24 @@
+{
+ "status": "Ongoing. At 11:24:51 ce05.custb still has the blackhole route as its active forwarding entry for 172.20.4.10. Since about 11:23:35, traffic sent out of eth2 toward the server has been about 0 bps, while all control-plane checks still look healthy.",
+ "diagnosis": "On ce05.custb (site custb-s4), a kernel route \"K>* 172.20.4.0/25 unreachable (blackhole)\" was installed at about 11:23:31 UTC (age 00:01:20 at 11:24:51). It is more specific than the connected 172.20.4.0/24 on eth2 (client port, 172.20.4.1/24), so the router discards traffic for 172.20.4.0\u2013127, which includes the server 172.20.4.10. The rest of the path is fine. ce04.custb and bb02 both have 172.20.4.0/24 via BGP next-hop 10.255.1.5 (ce05), using the MPLS label and bb02 eth3. Both of ce05's BGP sessions to bb01/bb02 are Established (6), IS-IS and LDP are up, ICMP ping is OK, and eth1/eth2 are up with no errors or discards. Zabbix shows eth2 carrying 10\u201340 Mbps in each direction until 11:23:29. From 11:23:34 onward it shows only about 2\u20134 kbps received and about 0 bps sent. The route is a kernel route, not FRR/BGP, and there are no syslog entries on ce05 after 11:17. That points to a manual or out-of-band change on the host, such as \"ip route add blackhole 172.20.4.0/25\", rather than a protocol event. NetBox has no change for custb.",
+ "recommended_actions": [
+  "Remove the kernel blackhole route 172.20.4.0/25 on ce05.custb (e.g. ip route del blackhole 172.20.4.0/25), after checking with whoever added it",
+  "Find out who or what added the route at about 11:23:30 UTC (shell history, automation or scripts on ce05) and stop it from coming back",
+  "Afterwards, confirm that traffic sent out of ce05 eth2 is back and that 172.20.4.10 can be reached from ce04.custb's site",
+  "Add monitoring or config-drift detection for unexpected kernel and static routes on CPEs"
+ ],
+ "other_findings": "The lab or routers restarted at about 11:16. ce04.custb's BGP session to bb02 flapped once at 11:17:15 (hold timer) and came back right away. ce047.org029 and ce03.custa had brief hold-timer flaps at 11:19 and 11:21. Older open Zabbix problems for other org CEs are not related. A \"show arp interface eth2\" on ce05 timed out.",
+ "confidence": 0.9,
+ "submitted_at": 1796992360.1375542,
+ "tool_calls_before": 23,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 2,
+ "max_calls": null
+}

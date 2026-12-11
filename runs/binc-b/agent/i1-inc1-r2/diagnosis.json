@@ -1,0 +1,25 @@
+{
+ "status": "Still ongoing as of 11:22:16 UTC. ce03.custa's iBGP sessions to both route reflectors, bb01 (10.255.0.1) and bb02 (10.255.0.2), are stuck in Connect. Their last reset was about 11:21:11, when ce03 sent Hold Timer Expired. The Zabbix BGP-down problems opened at 11:21:14 and are still open. ce03 has 0 accepted prefixes, and eth2 (customer LAN) is sending 0 bps, so the customer site has no routes and cannot be reached.",
+ "diagnosis": "There is an MTU mismatch on the access link ACC-003 (ce03.custa eth1, 10.0.0.22/31 <-> bb06 eth4, 10.0.0.23/31). On the live router, bb06 eth4 runs at MTU 1400. ce03 eth1 runs at 1600, and NetBox also records 1600 for bb06 eth4, so the live setting differs from the documented one. Timeline: bb06 eth4 went down at 11:16:31 and came back up (its last link-up was 11:20:56). The first BGP-down alarms on ce03 and on bb06 fired at 11:16:34 and cleared at 11:17:04. At about 11:21:11 ce03's BGP sessions to both RRs failed again with Hold Timer Expired, and the alarms re-opened at 11:21:14. The basic link checks are fine: link up, IS-IS adjacency up, LDP up, ping OK, and the RR loopbacks are reachable through IS-IS via 10.0.0.23. Only BGP fails, and in the same way to both RRs. The likely mechanism is that large frames crossing the 1600/1400 boundary are dropped at bb06 eth4, so ce03 stops receiving traffic from the RRs until its hold timer runs out. bb06's own sessions to the RRs are fine (Established, up 5 min), which points to the bb06\u2013ce03 access link, not the core or the RRs. The link flaps and the MTU of 1400 suggest someone made an unrecorded config change on bb06 eth4 at about 11:16\u201311:21, with no maintenance logged.",
+ "recommended_actions": [
+  "Set bb06 eth4 MTU back to 1600 to match ce03 eth1 and NetBox (intended config)",
+  "Find out who changed bb06 eth4 at about 11:16\u201311:21 UTC (AAA/commit history), since no maintenance was known",
+  "After the fix, confirm ce03's sessions to bb01 and bb02 reach Established, prefixes are received, and the customer LAN (172.20.2.0/24) is reachable",
+  "Check other bb06 access ports for similar MTU drift",
+  "Fix the log store (la_logs tables currently unavailable)"
+ ],
+ "other_findings": "The log store (ClickHouse la_logs, la_logs_hourly) returns UNKNOWN_TABLE, so syslog could not be checked. The NetBox change log has no entries for bb06 eth4 around the incident; the latest entries are bulk creates at 11:42. ce03 reports a synced tcp-mss of 524 to both RRs, which is unusually low.",
+ "confidence": 0.8,
+ "submitted_at": 1796989373.6581898,
+ "tool_calls_before": 22,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 1,
+ "max_calls": null
+}

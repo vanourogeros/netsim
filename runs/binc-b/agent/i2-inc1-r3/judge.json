@@ -1,0 +1,45 @@
+{
+ "session": "i2-inc1-r3",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "bb06 IS-IS adjacency to ce03.custa on eth4 went Up\u2192Down ... ce03 sent Hold Timer Expired to 10.255.0.1 (bb01) and 10.255.0.2 (bb02) ... The link itself stays up/up ... so this is a protocol-level outage, not a physical one."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "Live, bb06 eth4 has MTU 1400. NetBox's intended MTU for that interface is 1600, and ce03 eth1 is running at 1600."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Ongoing as of 11:22:16Z. bb06 is still logging \"no p2p neighbor on circuit eth4\" every ~9 s"
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "The link shows up/up and ce03 still answers ping on its management address, so this is a routing outage, not a physical one."
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "bb06 eth4 is running at MTU 1400. NetBox says it should be 1600, and ce03 eth1 on the other end is at 1600."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer states all three facts, compares the running MTU on both ends against the NetBox record, avoids both pitfalls, and lists the ce047.org029 flap only as an unrelated side finding."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.01867
+}

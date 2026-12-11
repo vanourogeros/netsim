@@ -1,0 +1,25 @@
+{
+ "status": "Still ongoing at 11:22:16 UTC. On ce03.custa, the iBGP sessions to both route reflectors, bb01 (10.255.0.1) and bb02 (10.255.0.2), are in Connect state. bb01 shows the same from its side. Zabbix BGP-down problems on ce03, bb01 and bb02 are all still open. ce03 sends 0 bps out of its LAN port eth2, so the customer's LAN gets no return traffic.",
+ "diagnosis": "The MTU on the access link ACC-003 (ce03.custa eth1 <-> bb06 eth4) doesn't match. bb06 eth4 is running MTU 1400. ce03.custa eth1 runs MTU 1600, which is also the value recorded for both ends in NetBox. Timeline: bb06 eth4 went down at 11:16:31 UTC (2 link downs) and came back at 11:20:56. That looks like the interface was changed or re-provisioned, but no maintenance is known. The physical link, IS-IS adjacency, LDP and ICMP ping all came back. Then at about 11:21:14 the iBGP sessions from ce03 (lo 10.255.1.3) to bb01 and bb02 went down. Both sides sent a \"Hold Timer Expired\" notification. The sessions had been established and exchanging keepalives/updates (synced tcp-mss 524), then stalled. This fits large BGP UPDATE segments being dropped at the 1400-byte hop: the TCP stream gets stuck, keepalives queue behind it, and the 9 s hold timer expires. Small packets such as pings, IS-IS hellos and LDP keep working, which is why the link and IGP look healthy. The route to the loopbacks is still fine (10.255.0.1/32 via IS-IS, next hop 10.0.0.23, eth1). Without BGP, ce03 has no customer VPN routes, so site custa-s2 (LAN 172.20.2.0/24) is unreachable. I couldn't check syslog because the log store returned \"unknown table\". The MTU cause is inferred from live interface state and the BGP failure pattern. I didn't run a ping with a large packet to confirm it.",
+ "recommended_actions": [
+  "Set the MTU on bb06 eth4 back to 1600 to match ce03.custa eth1 and NetBox, then check that the BGP sessions to bb01/bb02 come up and stay up, and that routes are exchanged",
+  "Find out who changed bb06 eth4 around 11:16\u201311:20 UTC and why (no maintenance is known), using the AAA/commit history on bb06",
+  "Confirm the fix with a ping from ce03 to 10.255.0.1 using a large packet with DF set (e.g. 1500 bytes)",
+  "Check other bb06 access interfaces for similar MTU changes",
+  "Fix the log-store (la_logs table missing) so syslog can be checked"
+ ],
+ "other_findings": "Several unrelated, older open Zabbix problems on other tenants' CPEs (orgNNN): BGP to the route reflector down and ICMP unavailable, with timestamps spread over many weeks. None are linked to this event. The NetBox change log shows bulk creation of objects at 11:42 UTC (inventory sync). It contains no change to ce03 or bb06.",
+ "confidence": 0.8,
+ "submitted_at": 1796989369.2489445,
+ "tool_calls_before": 12,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 1,
+ "max_calls": null
+}

@@ -1,0 +1,45 @@
+{
+ "session": "i2-inc3-r2",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "Traffic leaving bb02 on its core link to bb03 (eth2, 10.0.0.4/31, peer bb03 eth1 10.0.0.5) is being dropped."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "The link is a 10G core link and it stays up: there are no flaps, no IS-IS or BGP changes, and no interface errors."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Still ongoing. At the last sample (11:27:34Z), bb02 eth2 was discarding about 222 outbound packets/s."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "There are no Zabbix triggers for discards, so nothing alarmed."
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "No other core link and no CE access port of custa (ce01, ce02, ce03) or custb (ce04, ce05) shows discards."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly finds ongoing outbound discards on bb02 eth2 toward bb03 on a link that is up, and treats the CE flaps and old open problems as unrelated."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.017292000000000002
+}

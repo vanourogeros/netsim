@@ -1,0 +1,25 @@
+{
+ "status": "Still ongoing as of 11:22:16. ce03.custa's iBGP sessions to both route reflectors (bb01 10.255.0.1 and bb02 10.255.0.2) are in the Connect state with 0 prefixes. The Zabbix problems are open on ce03, bb01 and bb02. bb06 eth4 still reports MTU 1400 and is still dropping inbound packets (about 0.4\u20130.6 per second). Customer traffic on ce03 has fallen from tens of Mbps to background levels (about 7 kbps).",
+ "diagnosis": "There is an MTU mismatch on the access link ACC-003 (ce03.custa eth1 <-> bb06 eth4). The PE side, bb06 eth4, is running MTU 1400. ce03 eth1 runs 1600, and NetBox records 1600 as the intended value for bb06 eth4.\n\nTimeline (UTC):\n- About 11:16:32: the whole lab came up. All BGP sessions flapped and recovered by 11:17:04, ce03 included. ce03 then carried normal traffic, up to about 64 Mbps inbound.\n- 11:20:56: bb06 eth4 went down and came back up (link ups 4, downs 2, last up 11:20:56), consistent with an interface change. ce03 eth1 does not show this event.\n- 11:20:59 onward: bb06 eth4 inbound discards start, with a burst of 56 per second and then a steady 0.4\u20130.6 per second. Large frames from ce03 (up to 1600 bytes) are dropped at bb06.\n- 11:21:14: the BGP hold timer (9 s) expired on both ends: on ce03 for bb01 and bb02, and on bb01 and bb02 for ce03 (\"Notification sent (Hold Timer Expired)\"). The sessions have been stuck in Connect since then.\n\nSmall packets still pass, which is why the link and IS-IS show up, LDP=1, and management ping works. Full-size packets do not, so the BGP TCP sessions stall and the customer site loses its routes. No other customer is newly affected; ce01, ce02, ce04 and ce05 recovered after the 11:16 event.",
+ "recommended_actions": [
+  "Set bb06 eth4 MTU back to 1600 to match ce03 eth1 and the NetBox intent, then check that the ce03 BGP sessions to bb01 and bb02 reach Established and receive prefixes.",
+  "Find out who changed bb06 eth4 around 11:20:56 and why (the ticket says no maintenance was known), and check bb06 for other unplanned changes.",
+  "Once the logging DB is back, confirm the change in bb06's logs. It currently fails with 'Unknown table la_logs'.",
+  "Consider adding MTU-mismatch or interface-discard alerting on access links.",
+  "Fix the broken log store (la_logs table not found)."
+ ],
+ "other_findings": "- The log store (ClickHouse la_logs) is unavailable; every query returns \"Unknown table\".\n- Around 11:16:32 the whole network had a short event where everything came up and all BGP sessions briefly dropped; they recovered within about 30 s.\n- Many other CEs (orgXXX) have older BGP-down or ICMP problems from weeks or months ago that have nothing to do with this ticket.\n- bb06 eth1 shows a description that doesn't match the naming (it says \"core to bb05\"), so the interface numbering differs from what you would expect; this is not a problem.",
+ "confidence": 0.85,
+ "submitted_at": 1796989384.08148,
+ "tool_calls_before": 28,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 1,
+ "max_calls": null
+}

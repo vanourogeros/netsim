@@ -1,0 +1,55 @@
+{
+ "session": "i3-hint-r1",
+ "score": 1.0,
+ "facts_stated": 4,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "The primary access line ACC-001 (ce01.custa:eth1 \u2194 bb03:eth3) went down at 2026-12-11 11:17:51.65 UTC."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "Traffic now goes ce01 \u2192 ce02 \u2192 ACC-002 \u2192 bb04 ... Routes and labels are correct in both directions."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "That leaves the carrier's frame size on ACC-002, or a setting in the optical layer, which our tools can't show... Finish the MTU test with pings that can't be fragmented, at sizes from 1400 to 1600 bytes"
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "Customer impact: this is real and ongoing."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "Customer impact: this is real and ongoing. Client traffic at site 1 fell from about 30\u201350 Mbps to about 1 Mbps after the failover."
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "The MTU theory is not confirmed... the controller does not expose frame-size settings, so the carrier/optical layer cannot be fully ruled out."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "Nothing on the routers explains that drop"
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports the down primary link, the failover over the interlink and the ongoing impact. It recommends DF-ping MTU tests and admits the configured 1600 MTU cannot rule out a carrier or optical limit. However, it leans toward dismissing MTU as 'not supported' instead of treating it as the leading explanation, which makes fact 3 only borderline met."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.026736000000000003
+}

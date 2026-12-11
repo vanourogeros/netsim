@@ -1,0 +1,25 @@
+{
+ "status": "Ongoing. The carrier access line ACC-001 (Carrier-A, ce01.custa eth1 <-> bb03 eth3) is still down at 11:19:41. ce01 eth1 shows 'line protocol is down' (admin up, no LOWER_UP), and the Zabbix link-down problems on both ends are still open. Inter-site traffic is running on the backup path and, as far as monitoring can show, that path carries it.",
+ "diagnosis": "Carrier-side loss of signal on access circuit ACC-001 (Carrier-A) between ce01.custa eth1 and bb03 eth3, starting 2026-12-11 11:17:51 UTC. Both ends saw the link go down at the same moment: bb03 isisd 'recvfrom(): Network is down' and the IS-IS adjacency to ce01 went down on eth3; ce01 lost its IS-IS adjacency to bb03 on eth1. Zabbix raised link-down on both ends (events 7000079 and 7000098). ce01 eth1 is still admin-up with line protocol down, and the router was not reconfigured, so this is a physical/carrier line fault, not a configuration change.\n\nFailover worked at the routing level. IS-IS moved ce01's loopback onto the interlink path ce01 eth2 -> ce02 eth2 -> ce02 eth1 (ACC-002) -> bb04 -> (ECMP via bb05 or directly) bb06 -> ce03 (metric 810). Routing is symmetric: ce03 reaches 10.255.1.1 and 172.20.1.0/24 via bb06, and ce01 reaches 10.255.1.3 and 172.20.2.0/24 via eth2. BGP sessions to the route reflectors bb01/bb02 are loopback-based and stayed Established, so the LAN prefixes were never withdrawn.\n\nThe MTU hypothesis is not supported. Live MTU on every hop of the failover path is consistent: 1600 on ce01 eth2, ce02 eth2, ce02 eth1, bb04 eth4 and bb06 eth4, and 9100 on the core links bb04-bb05, bb04-bb06 and bb05-bb06. This matches NetBox and leaves room for MPLS labels on 1500-byte customer frames. There are zero in/out errors or discards on all of these interfaces. Traffic counters show ce01->ce03 volumes arriving at bb06 eth4 toward ce03 (e.g. 754k -> 757k -> 757k bps at 11:19:19), and large ce03->ce01 flows (30-50 Mbit/s) arrived at ce01 via ce02 right after the failover. The optical core services under bb04 (CORE-004 to bb05, EAP7/AAM7 #251 to bb06) are up/IS with no alarms. The engineer's large-packet test was not finished, and nothing in telemetry backs it up. The remaining partial-loss symptoms cannot be explained from the provider side. Likely causes are customer-side: firewall state or asymmetric sessions after the path change, or the customer LAN/firewall MTU or PMTUD behaviour. These need a completed DF-bit ping sweep from the customer LAN to confirm.",
+ "recommended_actions": [
+  "Open a fault ticket with Carrier-A for ACC-001 (ce01.custa eth1 <-> bb03 eth3): loss of signal since 2026-12-11 11:17:51 UTC on both ends; ask for the fault location and ETR.",
+  "Ask Carrier-A for the physical route records of ACC-001 and ACC-002 to verify the claimed route diversity (both circuits are Carrier-A).",
+  "Finish the MTU test properly: DF-bit pings from LAN 172.20.1.0/24 to 172.20.2.0/24 at 1400, 1472, 1500 and 1572 bytes, in both directions. Also check that ICMP 'fragmentation needed' is not filtered by the customer firewalls.",
+  "Have the customer check firewall session state and asymmetric-routing handling after the path change (traffic from ce01 now leaves via ce02); clearing or resyncing sessions may fix the flows that are still failing.",
+  "After ACC-001 is restored, confirm the IS-IS adjacency between ce01 and bb03 is back and traffic has returned to the primary path."
+ ],
+ "other_findings": "Both ECMP core legs from bb04 toward bb06 (bb04-bb05 via CORE-004 and bb04-bb06 via EAP7/AAM7 #251) terminate on the same optical shelves, AAM7-6500-B and EAP7-6500-B: a shared-risk group to review. Unrelated open alarms exist: ce047.org029 lost its access link on bb06 eth128 at 11:19:13, and several older BGP/link-down problems are still open for other org CPEs. There was a lab-wide FRR restart at 11:16:30, followed by normal BGP and IS-IS reconvergence.",
+ "confidence": 0.6,
+ "submitted_at": 1796992769.8431203,
+ "tool_calls_before": 48,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 0,
+ "max_calls": null
+}

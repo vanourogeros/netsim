@@ -1,0 +1,25 @@
+{
+ "status": "Still happening. The most recent samples (11:27:29 and 11:27:34 UTC, a couple of seconds before the ticket was picked up) show outbound discards on bb02 eth2 rising again: 53.6/s, then 222/s. Nothing shows the discards stopping.",
+ "diagnosis": "Packets are being dropped on egress on the core link bb02 eth2 \u2192 bb03 (10.0.0.4/31, 10G, MTU 9100). This started at about 11:26:05\u201311:26:09 UTC on 2026-12-11. Traffic of both customers that crosses this link loses packets, so TCP slows down and stalls.\n\nEvidence:\n- Zabbix item 10302012 (bb02 eth2 \"Outbound packets discarded\") was 0 for the whole earlier window. It turned non-zero at 11:26:09 and then read: 1, 2.6, 249/s, 172/s, then 1.4\u201312/s, then 53.6/s and 222/s in the last two samples.\n- This is not congestion. Before the discards started, egress on the same link reached 20\u201336 Mbps with zero drops. Afterwards it dropped about 250 packets/s at only about 8 Mbps, which looks like an impairment or a mis-applied queue/policer, not a full link.\n- Every other backbone interface (bb01\u2013bb06, core and access) shows 0 discards and 0 errors in both directions. The far end (bb03 eth1, inbound) shows no errors or discards. Interface errors on bb02 eth2 are 0, the link is up/up at 10G, and the log store has no syslog event at 11:26.\n- No Zabbix trigger covers discard rate, so no alarm opened. That matches the ticket.\n\nWhich customers are affected: custb ce05 sits on bb02 and custa ce01 on bb03. Traffic from bb02 towards bb03/bb04 goes out this interface. All custa/custb CEs still answer ICMP ping, so there is no hard outage, only packet loss.\n\nI could not find the exact mechanism on the box. The CoS command timed out and the queue/policer commands are not supported on this router.",
+ "recommended_actions": [
+  "Check the egress qdisc/shaper/policer and any traffic-control or netem setting on bb02 eth2 (towards bb03). Remove whatever was added around 11:26 UTC, and check change/automation logs for work done on bb02 at that time.",
+  "As a quick fix, raise the IS-IS metric on the bb02\u2013bb03 link (or drain it) so customer traffic goes another way, e.g. bb02\u2192bb01\u2192bb06\u2192bb04, until the cause is found.",
+  "Check the physical/optics side of bb02 eth2 and bb03 eth1, and reseat or replace if the discards continue with no config cause.",
+  "Add a Zabbix trigger on the outbound-discard rate of core interfaces so this kind of silent loss raises an alarm.",
+  "After fixing, confirm with the customers that transfers between custa and custb sites are back to normal throughput."
+ ],
+ "other_findings": "- Old, unrelated open problems on other customers' CPEs (various ceXXX.orgYYY): several \"Unavailable by ICMP ping\" and \"BGP peer to route reflector down\" alarms, some open for months.\n- Short events between 11:16 and 11:22 UTC: the bb02 eth2 link went down and up at 11:16:31\u201333; BGP to all peers re-converged at 11:17; ce04.custb BGP flapped at 11:17; bb03 eth3 to ce01.custa went down at 11:17:51 and back at 11:19:56; ce03.custa lost IS-IS and BGP from 11:21 to 11:22. All of these recovered before the discards started.\n- Host ce089 is disabled in Zabbix.\n- The NetBox changelog contains bulk inventory creation (prefixes and circuits) at 11:42 UTC, a timestamp later than the ticket time. It is not related.",
+ "confidence": 0.72,
+ "submitted_at": 1796989489.082318,
+ "tool_calls_before": 20,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 3,
+ "max_calls": null
+}

@@ -1,0 +1,24 @@
+{
+ "status": "Still happening as of 11:30:11Z. bb01 reports neighbor 10.255.1.4 (ce04.custb) in state Active with 0 prefixes; the session was last reset 1m21s earlier with \"Peer closed the session\". On ce04, watchfrr tried to restart bgpd at 11:28:56 and again at 11:29:57, and both attempts failed (\"Failed to start bgpd!\").",
+ "diagnosis": "The bgpd process on CE ce04.custb crashed at 2026-12-11 11:28:51Z and has not come back. watchfrr logged \"bgpd state -> down : read returned EOF\". zebra then dropped the bgp/vnc clients and removed 4 BGP routes from the RIB. bb01 and bb02 logged \"%ADJCHANGE neighbor 10.255.1.4(ce04.custb) Down Peer closed the session\" at the same moment. Since then, watchfrr's restart attempts fail every minute (\"Cannot stop bgpd: pid 35 not running\" / \"Failed to start bgpd!\").\n\nThis is a control-plane problem on the CE, not a transport fault. eth1 (access to bb05) is up with no errors, IS-IS has 1 adjacency, LDP has 1 session and ICMP ping works. That matches the customer's \"access line looks up\". With no BGP, ce04 neither sends nor receives the site's prefixes, so the site behind ce04 cannot be reached.\n\nThe Zabbix BGP items for ce04 still show 6 (established), but their lastclock is 11:28:49. They are stale because bgpd stopped answering, which is why there is no open Zabbix problem.",
+ "recommended_actions": [
+  "Log in to ce04.custb and find out why bgpd will not start: check the FRR logs, look for a core dump or crash backtrace in /var/log/frr or /var/crash, check frr.conf/bgpd config syntax, disk space and memory, and look for a leftover pid or vty socket file.",
+  "Restart bgpd by hand (or restart FRR) once the cause is fixed, then check that sessions to bb01/bb02 (10.255.0.1/.2) come up and the customer prefixes are advertised again.",
+  "Fix the monitoring: add a nodata/staleness trigger on the bgp.peer.state items so a crashed bgpd raises an alarm instead of freezing on the last value.",
+  "If the crash is a software fault, raise it with the FRR/CPE vendor (FRRouting 10.5.0_git)."
+ ],
+ "confidence": 0.9,
+ "other_findings": "There was an earlier short flap at about 11:16:34\u201311:17:03Z (the Zabbix BGP-down events at 1796987794\u20131796987824) on both ce04.custb and ce05.custb. It looks like a restart/boot (softflowd started at 11:16:33) and it recovered. ce04 also had a hold-timer expiry towards bb02 at 11:17:15 and re-established a second later. ce05.custb is healthy now: Established with bb01 for 13 minutes. Not related: ce047.org029 had an IS-IS/BGP flap via bb06 between 11:19 and 11:21, and it has recovered.",
+ "submitted_at": 1796992434.0667727,
+ "tool_calls_before": 11,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 4,
+ "max_calls": null
+}

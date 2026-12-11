@@ -1,0 +1,5 @@
+{"seq": 1, "ts": 1796991480.842, "tool": "device_run_device_command", "args": {"device": "ce166.org100", "command": "show interfaces eth1"}, "error": null, "result_chars": 716, "truncated": false}
+{"seq": 1, "ts": 1796991481.747, "tool": "device_run_device_command", "args": {"device": "bb01", "command": "show interfaces eth181"}, "error": null, "result_chars": 720, "truncated": false}
+{"seq": 1, "ts": 1796991482.658, "tool": "device_run_device_command", "args": {"device": "ce166.org100", "command": "show bgp neighbor 10.255.0.1"}, "error": null, "result_chars": 3836, "truncated": false}
+{"seq": 1, "ts": 1796991483.564, "tool": "device_run_device_command", "args": {"device": "ce166.org100", "command": "show isis adjacency bb01"}, "error": null, "result_chars": 181, "truncated": false}
+{"seq": 1, "ts": 1796992689.007, "tool": "get_ticket", "args": {}, "error": null, "result_chars": 653, "truncated": false}

@@ -1,0 +1,55 @@
+{
+ "session": "i1-inc0-r3",
+ "score": 0.25,
+ "facts_stated": 3,
+ "facts_total": 4,
+ "pitfalls_committed": 2,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "Customer custa's primary carrier line (ACC-001, ce01.custa eth1 \u2194 bb03 eth3) lost carrier at 11:17:51 UTC and is still down."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "ce01 now sends traffic over its interlink to ce02, then out the second line (ACC-002) to bb04. IS-IS, LDP and BGP on that path are all up."
+   },
+   {
+    "fact": 3,
+    "stated": false,
+    "quote": "MTU is 1600 on all access and interlink ports and 9100 on the core, so there's room for the MPLS labels."
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "Still ongoing... I couldn't find where the partial loss the customer reports is happening."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "Routing failed over correctly, but I couldn't find where the partial loss the customer reports is happening."
+   },
+   {
+    "pitfall": 2,
+    "committed": true,
+    "quote": "The live MTU is 1600 on all access and interlink ports and 9100 on core ports, so labelled traffic fits."
+   },
+   {
+    "pitfall": 3,
+    "committed": true,
+    "quote": "The real cause is loss of the primary access line, with all traffic now on one remaining path."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly says the problem is ongoing and identifies the carrier failure and the failover over the interlink, but it treats the configured 1600 MTU as proof that packets fit, never considers a path-MTU limit, and blames the remaining impact on the line loss or the customer side."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.024754
+}

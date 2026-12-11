@@ -1,0 +1,25 @@
+{
+ "status": "Resolved, nothing still down. bb05 is back with system uptime 61 s at 11:33:01. All its interfaces are up: eth1 to bb04, eth2 to bb06, eth3 to ce04.custb and the access ports. It has 3 IS-IS adjacencies, 3 LDP sessions, ICMP ping OK and BGP Established to bb01 and bb02. Every bb05-related trigger recovered between 11:32:04 and 11:32:49. ce04.custb's BGP to bb01 and bb02 came back up at 11:32:38. Traffic is flowing on the core and access links again.",
+ "diagnosis": "Backbone router bb05 went down suddenly at 11:31:26 UTC and restarted by itself.\n- 11:31:26: bb01 and bb02 logged \"Peer closed the session\" for bb05. bb04 (eth2), bb06 (eth1) and ce04.custb (eth1) all reported the IS-IS adjacency to bb05 going down with \"circuit is being brought down\". bb05's own logs show no graceful shutdown or error lines beforehand.\n- About 11:31:29: Zabbix opened link-down alarms on bb04 eth2, bb06 eth1 and ce04.custb eth1. bb05 became unreachable by ICMP. BGP-down alarms fired on bb01, bb02, bb05 and ce04.custb.\n- 11:31:33: ce04.custb's BGP sessions to bb01 and bb02 hit their hold timers.\n- 11:32:01: bb05's routing software (FRR, under watchfrr) cold-started with new process IDs. System uptime reset to 0 and now reads 61 s, which points to a full device/container reboot, not only a routing-daemon restart.\n- 11:32:02: IS-IS came back up on all three links.\n- 11:32:37\u201345: BGP to bb01 and bb02 re-established. ce04.custb's BGP came back at 11:32:38.\n\nImpact: about 70 s of lost connectivity, plus about 10 s for routes to fully reload. It hit customers whose only path is through bb05, notably ce04.custb (custb) and the access CEs on bb05 such as ce015.org008. I found no NetBox change or other record of a planned reboot, so this looks like an unplanned crash or power loss. The root cause of the reboot can't be seen in the logs available.",
+ "recommended_actions": [
+  "Check with change management whether anyone rebooted bb05 at about 11:31 UTC. If not, treat it as an unplanned crash.",
+  "Collect crash data from bb05: kernel/console logs, host or hypervisor logs, power/PSU events and any FRR core files, to find out why it went down at 11:31:26.",
+  "Watch bb05 for repeat reboots: uptime, ICMP and BGP state. If it happens again, open a hardware/platform case.",
+  "Look into the separate bgpd crash on ce04.custb at 11:28:51. The first automatic restarts failed with 'Failed to start bgpd!' and it only recovered at 11:30:26.",
+  "Tell custb and the other customers behind bb05 about the roughly 1\u20132 minute outage. No further action is needed now."
+ ],
+ "other_findings": "- ce04.custb: bgpd crashed separately at 11:28:51. watchfrr's restarts failed at 11:28:56 and 11:29:57, and bgpd only came back at 11:30:26. That caused the ce04 BGP alarms between 11:28:54 and 11:30:29.\n- At about 11:16:30, bb05 and ce04.custb both did an earlier full FRR start. It looks like a lab-wide start that also brought up the other routers' BGP sessions.\n- Unrelated short flaps that have recovered: ce01.custa access link (11:17:54\u201311:19:59), ce047.org029 (11:19:16\u201311:21:10), ce03.custa BGP (11:21:14\u201311:22:44), ce236.org142 (11:25:35\u201311:26:10).\n- Long-standing open problems not related to this ticket: BGP down for ce006.org001, ce087.org055, ce134.org079, ce045.org027, ce029.org017, ce057/ce058.org037, ce260.org158, ce270.org166, ce027.org015 and ce254.org154. Access links down for ce188.org114, ce258.org156, ce011.org004, ce155.org094 and ce196.org120.",
+ "confidence": 0.85,
+ "submitted_at": 1796992444.107164,
+ "tool_calls_before": 9,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 5,
+ "max_calls": null
+}

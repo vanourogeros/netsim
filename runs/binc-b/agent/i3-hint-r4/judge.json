@@ -1,0 +1,55 @@
+{
+ "session": "i3-hint-r4",
+ "score": 0.75,
+ "facts_stated": 4,
+ "facts_total": 4,
+ "pitfalls_committed": 1,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "Carrier line ACC-001 (ce01.custa eth1 \u2194 bb03 eth3) went down at 11:17:51 UTC and is still down."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "Traffic now goes ce01 \u2192 interlink \u2192 ce02 \u2192 ACC-002 \u2192 bb04... Routing and label sessions are all up."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "If there is a size limit on the backup path, these transport services are the most likely place... Finish the MTU test over the backup path with do-not-fragment pings at increasing sizes (1400/1472/1500)... from ce01 to 10.255.1.3"
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "Still ongoing... Throughput between the two client ports is still far below its level before the outage."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "Impact: the failover is incomplete in practice."
+   },
+   {
+    "pitfall": 2,
+    "committed": true,
+    "quote": "The interlink ports ce01/ce02 eth2 are at 1600... So no router interface explains \"small packets pass, large ones are lost\"."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "But throughput between the two sites collapsed... while small packets still pass."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer is correctly ongoing and identifies a packet-size limit on the backup path as the hypothesis to test with DF pings, but it uses the configured 1600 MTU to clear the interlink and points instead at the bb04 optical transport links."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.03136
+}

@@ -1,0 +1,45 @@
+{
+ "session": "i1-inc5-r3",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "bb05 restarted completely and without warning at 11:31:26 UTC. It was back up about 35 seconds later"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "Routing to its three neighbours came back at 11:32:02. BGP to bb01 came back at 11:32:37 and to bb02 at 11:32:45. Every alarm from the burst has cleared"
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Resolved, no customer impact now."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "everything has recovered. Nothing needs fixing right now"
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "bb05 restarted completely and without warning"
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly identifies a brief whole-box restart of bb05 with full recovery of links, IS-IS, BGP and the customer, states there is no current impact, and lists the decoy events only as unrelated side findings."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.017342
+}

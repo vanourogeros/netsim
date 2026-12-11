@@ -1,0 +1,24 @@
+{
+ "status": "Still ongoing at 11:30:11Z. bgpd on ce04.custb is not running. The device CLI returns \"error: bgpd is not running\". bb01 shows neighbor 10.255.1.4 in state Active (last reset 00:01:21, \"Peer closed the session\"). The Zabbix problems on bb01 and bb02 for peer 10.255.1.4 are still open. watchfrr's restart attempts failed at 11:28:57 and 11:29:57.",
+ "diagnosis": "The BGP daemon (bgpd) on customer CE ce04.custb crashed or exited at 2026-12-11 11:28:51Z and has not come back. The physical and IGP layers are fine: eth1 to bb05 is up with 0 errors, the IS-IS adjacency is up (1), the LDP session is up (1) and ICMP ping works. Evidence: at 11:28:51.671, ce04.custb watchfrr logged \"bgpd state -> down : read returned EOF\". zebra removed 4 BGP routes from the RIB. bb01 and bb02 logged \"%ADJCHANGE neighbor 10.255.1.4(ce04.custb) Down Peer closed the session\" at 11:28:51.675. watchfrr ran \"watchfrr.sh restart bgpd\" at 11:28:56 and again at 11:29:57, and both attempts logged \"Cannot stop bgpd: pid 35 not running\" and then \"Failed to start bgpd!\". Because there is no BGP, ce04.custb neither learns nor advertises customer routes, so the site is unreachable over the VPN even though the access line is up. In Zabbix, ce04's BGP peer items still show 6 (established), but they stopped updating at 11:28:49. That stale value is misleading.",
+ "recommended_actions": [
+  "On ce04.custb, find out why bgpd cannot start: check FRR/bgpd logs, the core dump or crash backtrace, the config syntax, and any stale pid or lock file, memory or disk space",
+  "Restart FRR bgpd manually (or the whole FRR service) on ce04.custb once the cause is fixed, then check that the iBGP sessions to bb01/bb02 (10.255.0.1/10.255.0.2) are re-established and the customer prefixes are re-advertised",
+  "If bgpd keeps failing, escalate to the vendor/FRR team with the crash information; consider checking whether ce05.custb can carry the site's traffic in the meantime",
+  "Fix the Zabbix monitoring so that BGP state items go to unknown/no-data when bgpd is down, instead of keeping the last value (6)"
+ ],
+ "other_findings": "At 11:17:15, ce04.custb had a brief hold-timer expiry with bb02, which recovered within 1 s. ce03.custa had a hold-timer expiry with bb01/bb02 at 11:21 and recovered at 11:22. On bb03, eth3 (towards ce01.custa) went down at 11:17:51. There are many old, unrelated open problems on orgNNN CEs (RR peer down / ICMP unavailable). The bb01 BGP neighbor output for ce04 shows a 9 s hold time and 3 s keepalive (aggressive timers).",
+ "confidence": 0.9,
+ "submitted_at": 1796989471.394451,
+ "tool_calls_before": 11,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 4,
+ "max_calls": null
+}

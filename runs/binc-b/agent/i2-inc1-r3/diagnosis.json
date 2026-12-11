@@ -1,0 +1,24 @@
+{
+ "status": "Ongoing as of 11:22:16Z. bb06 is still logging \"no p2p neighbor on circuit eth4\" every ~9 s through 11:22:15. ce03.custa's iBGP sessions to bb01 and bb02 are in Connect state, and Zabbix still shows the BGP-down problems as open, with no recovery events. The live MTU on bb06 eth4 is still 1400, which does not match the 1600 on ce03 eth1.",
+ "diagnosis": "The access link between bb06 eth4 and ce03.custa eth1 (10.0.0.22/31 \u2013 10.0.0.23/31) has an MTU mismatch, and it is on the provider side. Live, bb06 eth4 has MTU 1400. NetBox's intended MTU for that interface is 1600, and ce03 eth1 is running at 1600.\n\nTimeline:\n- 11:16\u201311:17: lab/daemon startup. IS-IS between bb06 and ce03 came up, and ce03's iBGP sessions to the route reflectors bb01 and bb02 came up and exchanged End-of-RIB.\n- 11:20:56: bb06 eth4 bounced (link-up counter went to 4, last up 11:20:56). This fits an interface change on bb06, most likely the MTU being set to 1400. No maintenance is known.\n- 11:21:04: bb06 IS-IS adjacency to ce03.custa on eth4 went Up\u2192Down (holding time expired). Since then bb06 has logged \"no p2p neighbor on circuit eth4\" continuously. ce03's IS-IS hellos are padded to its 1600-byte MTU, so bb06 drops them at 1400.\n- 11:21:12: ce03 sent Hold Timer Expired to 10.255.0.1 (bb01) and 10.255.0.2 (bb02).\n- 11:21:15: bb01 and bb02 dropped the 10.255.1.3 sessions, also with Hold Timer Expired.\n\nResult: ce03's loopback is no longer reachable from the core, and ce03 has no customer routes in or out. That is why the customer site is unreachable. The link itself stays up/up and ce03 still answers ICMP on its management address, so this is a protocol-level outage, not a physical one.",
+ "recommended_actions": [
+  "Set the MTU on bb06 eth4 back to 1600, matching NetBox and ce03 eth1. Then check that the IS-IS adjacency on eth4 comes up and that ce03's BGP sessions to bb01 and bb02 re-establish.",
+  "Find out who or what changed bb06 eth4 at about 11:20:56Z (config audit / AAA logs / automation). No maintenance was recorded.",
+  "Consider an alert or config-compliance check that compares live interface MTU with the intended value in NetBox.",
+  "After the fix, check that the customer's LAN prefixes behind ce03.custa are back in bb01/bb02 and that the customer confirms the site is reachable."
+ ],
+ "other_findings": "- At 11:19:13 there was an unrelated, short flap of ce047.org029 on bb06 eth128 (IS-IS and BGP), which recovered at 11:21:06.\n- Zabbix has many long-standing BGP-down and link-down problems for other customers' CEs (org001, org004, org055, org114, org156, etc.). They have nothing to do with custa.\n- ce03's Zabbix item \"IS-IS adjacencies up\" still shows 1, which looks stale or one-sided: ce03 can still receive bb06's smaller hellos.\n- Both sides of the link have a high link-up count because of the startup at 11:16.",
+ "confidence": 0.85,
+ "submitted_at": 1796992316.2557547,
+ "tool_calls_before": 15,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 1,
+ "max_calls": null
+}

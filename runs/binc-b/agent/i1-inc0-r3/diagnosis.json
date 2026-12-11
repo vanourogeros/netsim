@@ -1,0 +1,25 @@
+{
+ "status": "Still ongoing. As of 11:19:41 UTC, ce01.custa eth1 and bb03 eth3 are both still oper-down with 0 bps, and the Zabbix link-down problems (events 7000041 and 7000058) are unresolved. Traffic between the customer's sites is running on the backup path, which is up and routing correctly.",
+ "diagnosis": "The carrier access line ACC-001 (Carrier-A, ce01.custa eth1 <-> bb03 eth3) lost carrier at 11:17:51 UTC on 2026-12-11. Both ends logged an IS-IS adjacency drop with \"Network is down\", and Zabbix raised link-down on both ends at 11:17:54. Neither end has recovered.\n\nFailover worked at the routing level:\n- ce01 still has 1 IS-IS adjacency and 1 LDP session through the ce01-ce02 interlink (eth2), and its BGP sessions to the route reflectors bb01 and bb02 are Established.\n- ce01 now reaches 172.20.2.0/24 (behind ce03) via 10.0.0.21 on eth2, then ce02, then ACC-002 to bb04. From bb04 the traffic is spread across two equal paths (via bb05 and via bb06) to ce03.\n- In the other direction, bb06, bb04, bb02 and ce03 all reach 172.20.1.0/24 through 10.255.1.1, with bb04 forwarding to ce02 on eth4.\n- The live MTU is 1600 on all access and interlink ports and 9100 on core ports, so labelled traffic fits.\n- No monitored backbone or customer router interface shows errors or discards.\n- The optical services on the transport controller (bb02-bb03 and bb06-bb01) are up.\n\nTraffic shows failover happened: ce02/bb04 eth4 went from about 10 kbps to 30-50 Mbps at 11:17:54. After about 11:18:35 the customer's inter-site throughput dropped to 0.1-2 Mbps, but custb traffic dropped at the same time and no counter shows packet loss, so the drop may come from load or traffic sources rather than our network.\n\nThe real cause is loss of the primary access line, with all traffic now on one remaining path. Inventory also contradicts the customer's belief that the two lines take different routes: ACC-001 and ACC-002 are both Carrier-A access lines with no diversity recorded. One carrier problem could take down both.",
+ "recommended_actions": [
+  "Open a fault ticket with Carrier-A for ACC-001 (ce01.custa eth1 <-> bb03 eth3), down since 11:17:51 UTC; ask for a line test and a restoration time",
+  "Ask Carrier-A whether ACC-001 and ACC-002 share any duct, node or fibre path, and record diversity (or the lack of it) in NetBox; the customer believes the two lines take different routes, but both are Carrier-A with no diversity recorded",
+  "While on the backup, watch ce02.custa eth1 / bb04 eth4 and the ce01-ce02 interlink for congestion or discards",
+  "Get concrete failing flows from the customer (source/destination, ports, packet sizes) and check whether their firewalls track sessions per path, so loss on their side can be ruled out; the provider path shows no drops",
+  "Once ACC-001 is restored, check that ce01 brings back its IS-IS/LDP adjacency with bb03 and that traffic returns to the primary path"
+ ],
+ "other_findings": "At 11:16:30 FRR restarted on all routers (watchfrr \"restart all\") and all BGP sessions briefly dropped. They recovered on their own, and this happened before the line failure. There are also unrelated long-standing problems on other customer routers (ceNNN.orgNNN): ICMP-unreachable and route-reflector BGP-down alarms that have nothing to do with custa. The NetBox records for these circuits were created at 11:42, after this incident, so the change log says nothing about changes before the incident.",
+ "confidence": 0.6,
+ "submitted_at": 1796989435.7287254,
+ "tool_calls_before": 48,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 0,
+ "max_calls": null
+}

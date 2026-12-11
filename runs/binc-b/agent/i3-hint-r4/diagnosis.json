@@ -1,0 +1,25 @@
+{
+ "status": "Still ongoing. The Zabbix problems on bb03 eth3 and ce01.custa eth1 (access to bb03) are still open with no recovery event. ce01 eth1 shows oper status 2 (down) and 0 bps at the last poll (11:19:39). ce01's route to site 2 (10.255.1.3) still goes through the backup path over the eth2 interlink. Throughput between the two client ports is still far below its level before the outage.",
+ "diagnosis": "Main fault: the Carrier-A access line ACC-001 (ce01.custa eth1 <-> bb03 eth3) went down at 2026-12-11 11:17:51 UTC and is still down. At that moment bb03 logged \"could not transmit packet on eth3: Network is down\", and the IS-IS adjacency on both ends dropped (bb03 eth3 and ce01 eth1). Both Zabbix link-down triggers are still open.\n\nRerouting: ce01 now sends site-2 traffic over the eth2 interlink to ce02, then over ACC-002 to bb04, then split across two equal-cost links, bb04-bb05-bb06 and bb04-bb06, then over ACC-003 to ce03. Routes checked: ce01 via eth2 to 10.0.0.21 (metric 810); ce02 via eth1; bb04 equal-cost over eth2 and eth3; return path from bb06 equal-cost over eth1 and eth3. Control plane is healthy: BGP sessions established and LDP up.\n\nImpact: the failover is incomplete in practice. Zabbix history for the client ports shows tens of Mbps (up to about 50 Mbps) before and just after the outage. About 40 to 60 s after the line dropped, this fell to kB/s and low-Mbps bursts, while small packets still pass.\n\nMTU hypothesis (not confirmed on the routers): I checked every router hop on the backup path, live and in NetBox. The interlink ports ce01/ce02 eth2 are at 1600. The access ports ce02 eth1, bb04 eth4, bb06 eth4 and ce03 eth1 are at 1600. The core ports bb04 eth2/eth3, bb05 eth1/eth2 and bb06 eth1/eth3 are at 9100. The client LAN ports are at 1500. None of these interfaces shows discards or errors. So no router interface explains \"small packets pass, large ones are lost\".\n\nThe two bb04 core links on the backup path are carried over the optical transport as CORE-004 (bb04 eth2 to bb05 eth1) and \"EAP7/AAM7 #251\" (bb04 eth3 to bb06 eth3). Both run between the same pair of Ciena 6500 shelves, AAM7-6500-B and EAP7-6500-B. Both show up/IS, but the controller does not expose their client maximum frame size. The normal path does not use these two links (bb02-bb03 and bb06-bb01 are separate \"10GE\" services). If there is a size limit on the backup path, these transport services are the most likely place that the routers cannot see. This needs checking.",
+ "recommended_actions": [
+  "Open a fault ticket with Carrier-A for ACC-001 (ce01.custa eth1 <-> bb03 eth3), down since 11:17:51 UTC. Restoring it puts traffic back on the primary path and is the fastest fix for the customer.",
+  "Finish the MTU test over the backup path with do-not-fragment pings at increasing sizes (1400/1472/1500, including MPLS label overhead), from ce01 to 10.255.1.3 and to 172.20.2.1. Test each of bb04's two core links separately to find which one drops large frames.",
+  "Check the client-port maximum frame size on the Ciena 6500 services CORE-004 (bb04 eth2 to bb05 eth1) and EAP7/AAM7 #251 (bb04 eth3 to bb06 eth3), on shelves AAM7-6500-B and EAP7-6500-B. Make sure they carry 9100-byte core frames, like the services on the normal path.",
+  "While the line is down, consider clamping TCP MSS on the customer firewalls as a temporary workaround if a size limit is confirmed.",
+  "Check with Carrier-A whether ACC-001 and ACC-002 really take different physical routes. Also note that bb04's two core links share one optical shelf pair, which is a single point of failure."
+ ],
+ "other_findings": "Unrelated open alarms elsewhere: since 11:19:13, bb06 eth128 (ce047.org029) is down, along with its BGP sessions. Older open BGP-down and link-down alarms exist for many orgNNN CPEs on bb01, bb02 and bb04 (for example ce188.org114, ce258.org156 and ce011.org004). The whole lab or network restarted around 11:16:30, so all interfaces and sessions show flaps at that time. NetBox has no termination or path details for the ACC circuits, and the description says only Carrier-A.",
+ "confidence": 0.55,
+ "submitted_at": 1796992792.4952521,
+ "tool_calls_before": 61,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 0,
+ "max_calls": null
+}

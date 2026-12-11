@@ -1,0 +1,45 @@
+{
+ "session": "i1-inc5-r1",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "bb05 went completely down for about 35 seconds at 11:31:26 UTC and came back by itself."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "IS-IS adjacencies to bb04, bb06 and ce04.custb were back up from 11:32:02... both iBGP sessions to the route reflectors bb01 (10.255.0.1) and bb02 (10.255.0.2) were Established... ce04's BGP came back at 11:32:38"
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Everything has recovered and nothing is broken now."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "Resolved, and nothing is down right now."
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "Everything failing together means the whole box went away, not one link."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly identifies a roughly 35 s bb05 restart with full recovery and no ongoing impact, and treats the ce04 bgpd crash and other flaps as separate events; LDP recovery is not mentioned, but the links, IS-IS, BGP and customer recovery are covered."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.019202
+}

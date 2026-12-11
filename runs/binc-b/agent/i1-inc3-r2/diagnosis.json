@@ -1,0 +1,24 @@
+{
+ "status": "Ongoing. The last sample (11:27:34 UTC) shows bb02 eth2 dropping 222 outbound packets/s while sending only about 1.07 Mbps. The previous sample showed 54/s. There is no sign it has recovered.",
+ "diagnosis": "Packets are being dropped on the egress side of bb02 eth2, the 10G core link from bb02 to bb03 (10.0.0.4/31). The drops started at about 11:26:09 UTC (1796988369). Before that, ifOutDiscards on this port was 0 for the whole hour. Since then it reads 1\u20132.6/s, with bursts of 249/s and 173/s around 11:26:24\u201329, then 12/s, 54/s and 222/s. All other backbone interfaces show 0 discards, and every interface shows 0 errors, so this is not a physical or CRC problem.\n\nThe drops happen at low traffic levels. Before 11:26, this port sent 20\u201335 Mbps with no loss. Now it drops 222 pps at only about 1 Mbps and 249 pps at about 8 Mbps. So this is not congestion on a 10G link. It points to a new rate limit, policer or shaper, or to forced loss on bb02's egress toward bb03. I estimate roughly 25% loss during bursts.\n\nThe opposite direction (bb03 eth1 \u2192 bb02, about 21 Mbps) is clean. Losing packets in one direction makes TCP slow down and stall, which matches the \"slow and stalling transfers\" in the ticket.\n\nBoth customers on the backbone use this link: custb (ce05.custb is on bb02 eth3) and custa (ce01.custa is on bb03 eth3). No alarm fired because Zabbix has no trigger on discards and the link stays up, which matches \"no alarms are open\".\n\nI could not see the egress configuration on the device: 'show interfaces queue eth2' returned \"device queue not found\" and 'show class-of-service interface eth2' timed out. 'show interfaces eth2 extensive' shows the link up, MTU 9100, speed 10000. The last link flap was at 11:16:33, during the backbone-wide FRR restart, which was 10 minutes before the drops started.",
+ "recommended_actions": [
+  "On bb02, check the egress queueing/policy on eth2 (tc qdisc/netem/policer/shaper) and any change made around 11:26 UTC; remove the rate limit or loss if it is there",
+  "Until it is fixed, consider raising the IS-IS metric on bb02\u2013bb03 to steer traffic away from it, e.g. via bb01\u2013bb06\u2013bb04 (other links show no discards)",
+  "Confirm afterwards that ifOutDiscards on bb02 eth2 is back to 0 and that custa/custb throughput has recovered",
+  "Add a Zabbix trigger for a sustained increase in interface out-discards, so this kind of problem raises an alarm"
+ ],
+ "confidence": 0.75,
+ "other_findings": "At about 11:16:30 FRR restarted (watchfrr 'restart all') on all six backbone routers. This caused brief link and adjacency flaps, and the network re-converged. At 11:21:15 the BGP session from bb02 to ce03.custa (10.255.1.3) dropped on hold-timer expiry and came back at 11:22:43. Both events happened before the drops started and both have recovered. Older open problems on unrelated org CPEs (some unavailable by ping, some with the BGP session to route reflector 10.255.0.1 down) date back weeks or months and are not related to this ticket. Host ce089 is disabled in Zabbix.",
+ "submitted_at": 1796989474.0792363,
+ "tool_calls_before": 17,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 3,
+ "max_calls": null
+}

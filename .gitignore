@@ -19,3 +19,5 @@ runs/bcase01-44*/lab/
 data/meetings/
 docs/backbone_data.html
 docs/deck/
+runs/.*
+runs/*/.*.log

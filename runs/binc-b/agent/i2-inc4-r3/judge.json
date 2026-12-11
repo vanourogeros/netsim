@@ -1,0 +1,45 @@
+{
+ "session": "i2-inc4-r3",
+ "score": 1.0,
+ "facts_stated": 3,
+ "facts_total": 3,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "bb01 and bb02 both logged peer 10.255.1.4 down with \"Peer closed the session\"... the uplink to bb05 (eth1) is up with no errors or discards. The other routing protocols on that link (IS-IS and LDP) are still up, and the router answers ping. Only BGP is down."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "The BGP daemon (bgpd) on ce04.custb crashed and won't restart... This is a control-plane process failure on the CE, not a transport fault."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "the customer LAN prefixes are no longer advertised to the backbone, so the site is unreachable... The outage is still ongoing."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "The access line itself is fine."
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "The outage is still ongoing."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly finds that bgpd is not running on ce04.custb while the line, IS-IS and LDP are up, says the site's prefixes are withdrawn and the outage is ongoing, and treats the other incidents only as side findings."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.017633999999999997
+}
