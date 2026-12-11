@@ -32,9 +32,9 @@ def build(topo, seed):
         inv["devices"].append({"name": name, "role": role, "site": site, "model": model, "tenant": tenant,
                                "status": status})
 
-    def iface(device, name, typ, mtu=None, desc="", lag=None):
+    def iface(device, name, typ, mtu=None, desc="", lag=None, ip=None):
         inv["interfaces"].append({"device": device, "name": name, "type": typ, "mtu": mtu, "description": desc,
-                                  "lag": lag})
+                                  "lag": lag, "ip": ip})
     # optical nodes: one per backbone site, a second at larger sites
     for s in sites:
         n_here = sum(1 for b in bb if nodes[b]["site"] == s)
@@ -93,13 +93,16 @@ def build(topo, seed):
             dev(name, "CPE", site, rng.choice(("SRX300",) * 6 + ("SRX345", "MX204", "EX2300")), tenant, status)
             pe = rng.choices(bb, weights=[weights[b] for b in bb])[0]
             nxt[pe] += 1
-            iface(pe, f"eth{nxt[pe]}", "10gbase-x-sfpp", 1600, f"access line to {name}")
-            iface(name, "eth1", "10gbase-x-sfpp", 1600, f"access line to {pe}")
+            # addresses follow the record number, so both ends and every tool agree on them
+            lo = f"10.255.{2 + k // 250}.{k % 250 + 1}"
+            pe_ip, ce_ip = f"10.1.{k // 128}.{2 * (k % 128)}", f"10.1.{k // 128}.{2 * (k % 128) + 1}"
+            iface(pe, f"eth{nxt[pe]}", "10gbase-x-sfpp", 1600, f"access to {name}", ip=f"{pe_ip}/31")
+            iface(name, "eth1", "10gbase-x-sfpp", 1600, f"access to {pe}", ip=f"{ce_ip}/31")
             inv["cables"].append(((pe, f"eth{nxt[pe]}"), (name, "eth1"), "access"))
             inv["circuits"].append({"cid": f"ACC-{k:03d}", "provider": rng.choice(("Carrier-A", "Carrier-B", "Carrier-C")),
                                     "type": "Access line", "tenant": tenant,
                                     "description": f"{name}:eth1 <-> {pe}:eth{nxt[pe]}"})
-            iface(name, "lo0", "virtual", None, "router id")
+            iface(name, "lo0", "virtual", None, "router id", ip=f"{lo}/32")
             for p in range(2, rng.choice((4, 6, 6, 8, 12, 23))):
                 iface(name, f"eth{p}", "1000base-t", 1500, "client port" if p < 4 else "")
             if status == "active":
@@ -108,7 +111,8 @@ def build(topo, seed):
                 tech = f"{name}.mgmt.net.example"
                 disp = name if u < 0.95 else name.split(".")[0] if u < 0.98 else f"cpe-{k:03d}"
                 inv["zabbix_hosts"].append({"host": tech, "name": disp, "netbox": name, "pe": pe,
-                                            "pe_if": f"eth{nxt[pe]}", "enabled": rng.random() < 0.98})
+                                            "pe_if": f"eth{nxt[pe]}", "enabled": rng.random() < 0.98,
+                                            "loopback": lo, "ip": ce_ip, "pe_ip": pe_ip, "tenant": tenant})
     # third-party CPEs: recorded, never cabled into our equipment, not monitored under a matching name
     for i in range(TARGET["third_party"]):
         site = f"tp-site-{i + 1:03d}"

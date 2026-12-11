@@ -35,4 +35,35 @@ for path in sorted(glob.glob("scenarios/*.json")):
     except Exception as e:
         failures += 1
         print(f"FAIL {path}: {e!r}")
+
+
+# the shared timeline of record-only routers: same seed, same story; both ends derived from it
+def _timeline_check():
+    from netsim.sim import inventory, timeline, simlogs
+    sc = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scenarios", "backbone-small.json")))
+    topo = T.build(sc)
+    inv = inventory.build(topo, 1)
+    cp = [h for h in inv["zabbix_hosts"] if h["enabled"]]
+    rr = [(k, n["loopback"]) for k, n in sorted(topo["nodes"].items()) if n.get("reflector")]
+    a = timeline.Timeline(cp, rr, 1, 1000.0, 4600.0)
+    b = timeline.Timeline(cp, rr, 1, 1000.0, 4600.0)
+    assert a.describe() == b.describe(), "timeline is not deterministic"
+    assert a.describe() != timeline.Timeline(cp, rr, 2, 1000.0, 4600.0).describe(), "timeline ignores the seed"
+    assert len({h["loopback"] for h in cp}) == len(cp) and len({(h["pe"], h["pe_if"]) for h in cp}) == len(cp)
+    for e in a.events:
+        if e["kind"] in ("line_down", "flap", "reboot"):
+            mid = (e["start"] + e["end"]) / 2
+            assert not a.line_up(e["cpe"], mid) and a.traffic(e["cpe"], mid) == (0.0, 0.0)
+            assert not a.igp_up(e["cpe"], mid)
+            assert a.line_up(e["cpe"], e["end"] + 0.01)
+    logs = simlogs.records(a)
+    assert logs == sorted(logs, key=lambda r: r["ts"]) and all(r["ts"] >= a.t0 for r in logs)
+    print(f"ok   shared timeline: {len(a.events)} events over an hour for {len(cp)} record-only routers, {len(logs)} log lines")
+
+
+try:
+    _timeline_check()
+except AssertionError as e:
+    failures += 1
+    print('FAIL shared timeline:', e)
 sys.exit(1 if failures else 0)

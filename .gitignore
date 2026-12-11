@@ -18,3 +18,4 @@ runs/bcase01-44*/lab/
 .clickhouse.env
 data/meetings/
 docs/backbone_data.html
+docs/deck/

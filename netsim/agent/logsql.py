@@ -69,12 +69,13 @@ def _template(program, msg):
     return f"{program}: {pat}"[:300]
 
 
-def load(run_dir, now, device_ok):
+def load(run_dir, now, device_ok, extra=()):
     """Load the run's syslog (up to `now`, devices passing device_ok) into its own
     database unless already there. The agent's queries run inside that database,
     where the tables carry the production names."""
     import hashlib
-    db = "r_" + hashlib.blake2b(f"{os.path.abspath(run_dir)}@{now:.0f}".encode(), digest_size=6).hexdigest()
+    sig = hashlib.blake2b("".join(f"{r['ts']:.3f}{r['node']}{r['msg']}" for r in extra).encode(), digest_size=6).hexdigest()
+    db = "r_" + hashlib.blake2b(f"{os.path.abspath(run_dir)}@{now:.0f}+{sig}".encode(), digest_size=6).hexdigest()
     admin = ClickHouse()
     ch = ClickHouse(db)
     try:
@@ -95,10 +96,10 @@ def load(run_dir, now, device_ok):
             ENGINE = SummingMergeTree ORDER BY (bucket, device, event_type_id)""")
     types, rows = {}, []
     with open(f"{run_dir}/telemetry/syslog.jsonl") as f:
-        for line in f:
-            r = json.loads(line)
-            if r["ts"] > now or not device_ok(r["node"]):
-                continue
+        recs = [r for r in (json.loads(line) for line in f) if r["ts"] <= now and device_ok(r["node"])]
+    recs = sorted(recs + [r for r in extra if r["ts"] <= now], key=lambda r: r["ts"])   # extra: derived records
+    if True:
+        for r in recs:
             pat = _template(r["program"], r["msg"])
             et = types.setdefault(pat, str(uuid.uuid5(uuid.NAMESPACE_URL, pat)))
             fields = {"program": r["program"], "severity": str(r["severity"])}

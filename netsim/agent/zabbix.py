@@ -21,9 +21,10 @@ BGP = {1.0: "6", 0.0: "1"}
 
 
 class Zabbix:
-    def __init__(self, run, hidden_peer, extra_hosts=()):
+    def __init__(self, run, hidden_peer, extra_hosts=(), timeline=None):
         self.run, self.now = run, run.now
         self.extra = list(extra_hosts)
+        self.tl = timeline
         self.hidden_peer = hidden_peer            # (device, ifname) -> True if the far end is not ours
         nodes = run.topo["nodes"]
         self.hosts = {}
@@ -43,32 +44,87 @@ class Zabbix:
         self._events()
 
     def _simulated(self):
-        """Monitored hosts that are records only: healthy, apart from a long-standing
-        backlog (a few unreachable or with their BGP session idle for days)."""
-        import random
-        rng = random.Random(f"zabbix-{len(self.extra)}")
+        """Monitored hosts that are records only. Their values, the values of the backbone
+        router port each hangs off, and the reflectors' BGP sessions with them all come
+        from the shared timeline (netsim/sim/timeline.py), sampled like real items."""
+        tl, now, inf = self.tl, self.now, float("inf")
+        tech_of = {v: k for k, v in self.node_of.items()}
         for k, h in enumerate(self.extra, 1):
             hid = str(20000 + k)
             self.hosts[hid] = h["host"]
             self.hostid[h["host"]] = hid
             self.display[h["host"]] = h["name"]
             self.disabled[hid] = not h["enabled"]
-            age = rng.uniform(2, 60) * 86400
-            u = rng.random()
-            ping = [(self.now - age, 0)] if u < 0.02 else [(self.now - 30, 1)]
-            bgp = [(self.now - age, 1)] if 0.02 <= u < 0.09 else [(self.now - 30, 6)]
-            pid = self._add(h["host"], "icmpping", "ICMP ping", "", ping)
-            self.meta[pid] = ("ping", h["host"], None, "ICMP ping", "ping")
-            sid = self._add(h["host"], "net.if.status[ifOperStatus.1]", f"Interface eth1(access to {h['pe']}): Operational status",
-                            "", [(self.now - 30, 1)])
-            self.meta[sid] = ("link", h["host"], "eth1", f"Interface eth1(access to {h['pe']})", "access")
-            bid = self._add(h["host"], "bgp.peer.state[10.255.0.1]", "BGP peer 10.255.0.1 (route reflector): state", "", bgp)
-            self.meta[bid] = ("bgp", h["host"], "10.255.0.1", "BGP peer 10.255.0.1 (route reflector)", "bgp")
+        if tl is None:
+            return
+        for h in self.extra:
+            name = h["netbox"]
+            if name not in tl.cpes:
+                continue                              # a disabled host collects nothing
+            host, pe = h["host"], tech_of[h["pe"]]
+            since = [s for s, e in tl.line.get(name, ()) if e == inf and s < tl.t0]
+            # the router answers its own polls only while its one line is up
+            grid = [t for t in tl.grid(host, tl.t0, now) if tl.line_up(name, t)]
+            allg = tl.grid(host, tl.t0, now)
+            ping = ([(since[0], 0)] if since else []) + [(t, 1 if tl.line_up(name, t) else 0) for t in allg]
+            pid = self._add(host, "icmpping", "ICMP ping", "", ping)
+            self.meta[pid] = ("ping", host, None, "ICMP ping", "ping")
+            label = f"Interface eth1(access to {h['pe']})"
+            old = [(since[0] - 60, 1)] if since else []
+            sid = self._add(host, "net.if.status[ifOperStatus.1]", f"{label}: Operational status", "",
+                            old + [(t, 1) for t in grid])
+            self.meta[sid] = ("link", host, "eth1", label, "access")
+            self._add(host, "net.if.in[ifHCInOctets.1]", f"{label}: Bits received", "bps",
+                      [(t, tl.traffic(name, t)[0]) for t in grid])
+            self._add(host, "net.if.out[ifHCOutOctets.1]", f"{label}: Bits sent", "bps",
+                      [(t, tl.traffic(name, t)[1]) for t in grid])
+            self._add(host, "net.if.in.errors[ifInErrors.1]", f"{label}: Inbound packets with errors", "",
+                      [(t, tl.error_rate(name, t)) for t in grid], "0")
+            for key, nm in (("net.if.in.discards[ifInDiscards.1]", "Inbound packets discarded"),
+                            ("net.if.out.discards[ifOutDiscards.1]", "Outbound packets discarded"),
+                            ("net.if.out.errors[ifOutErrors.1]", "Outbound packets with errors")):
+                self._add(host, key, f"{label}: {nm}", "", [(t, 0.0) for t in grid], "0")
+            for rr, rr_ip in tl.reflectors:
+                bid = self._add(host, f"bgp.peer.state[{rr_ip}]", f"BGP peer {rr_ip} ({rr}): state", "",
+                                [(t, 6 if tl.bgp_up(name, t) else 1) for t in grid])
+                self.meta[bid] = ("bgp", host, rr_ip, f"BGP peer {rr_ip} ({rr})", "bgp")
+            self._add(host, "isis.adjacency.count", "IS-IS adjacencies up", "",
+                      [(t, 1 if tl.igp_up(name, t) else 0) for t in grid])
+            self._add(host, "ldp.session.count", "LDP sessions operational", "",
+                      [(t, 1 if tl.igp_up(name, t) else 0) for t in grid])
+            self._add(host, "system.uptime", "System uptime", "uptime",
+                      [(grid[-1], round(tl.uptime(name, grid[-1])))] if grid else [])
+            # the other end of the line: a port on a running backbone router
+            idx = h["pe_if"][3:]
+            pg = tl.grid(pe, tl.t0, now)
+            plabel = f"Interface {h['pe_if']}(access to {name})"
+            psid = self._add(pe, f"net.if.status[ifOperStatus.{idx}]", f"{plabel}: Operational status", "",
+                             ([(since[0], 2)] if since else []) + [(t, 1 if tl.line_up(name, t) else 2) for t in pg])
+            self.meta[psid] = ("link", pe, h["pe_if"], plabel, "access")
+            self._add(pe, f"net.if.in[ifHCInOctets.{idx}]", f"{plabel}: Bits received", "bps",
+                      [(t, tl.traffic(name, t)[1]) for t in pg])
+            self._add(pe, f"net.if.out[ifHCOutOctets.{idx}]", f"{plabel}: Bits sent", "bps",
+                      [(t, tl.traffic(name, t)[0]) for t in pg])
+            self._add(pe, f"net.if.in.errors[ifInErrors.{idx}]", f"{plabel}: Inbound packets with errors", "",
+                      [(t, tl.error_rate(name, t)) for t in pg], "0")
+            for key, nm in ((f"net.if.in.discards[ifInDiscards.{idx}]", "Inbound packets discarded"),
+                            (f"net.if.out.discards[ifOutDiscards.{idx}]", "Outbound packets discarded"),
+                            (f"net.if.out.errors[ifOutErrors.{idx}]", "Outbound packets with errors")):
+                self._add(pe, key, f"{plabel}: {nm}", "", [(t, 0.0) for t in pg], "0")
+            # the reflectors' view of this router's BGP sessions
+            for rr, _ in tl.reflectors:
+                rh = tech_of[rr]
+                old = [(s, 1) for s, e in tl.bgp.get(name, ()) if e == inf and s < tl.t0][:1]
+                rid = self._add(rh, f"bgp.peer.state[{h['loopback']}]", f"BGP peer {h['loopback']} ({name}): state", "",
+                                old + [(t, 6 if tl.bgp_up(name, t) else 1) for t in tl.grid(rh, tl.t0, now)])
+                self.meta[rid] = ("bgp", rh, h["loopback"], f"BGP peer {h['loopback']} ({name})", "bgp")
 
     # ---------------------------------------------------------------- build
     def _add(self, host, key, name, units, pts, vt="3"):
         hid = self.hostid[host]
-        iid = str(int(hid) * 1000 + sum(1 for i in self.items.values() if i["hostid"] == hid) + 1)
+        self._n = getattr(self, "_n", {})
+        self._n[hid] = self._n.get(hid, 0) + 1
+        iid = str(int(hid) * 10000 + self._n[hid])
         last = pts[-1] if pts else None
         prev = pts[-2] if len(pts) > 1 else None
         self.items[iid] = {"itemid": iid, "hostid": hid, "name": name, "key_": key, "type": "20", "status": "0",

@@ -1,0 +1,30 @@
+{
+ "bgp_hold": [
+  5.5,
+  9.7
+ ],
+ "bgp_follow": [
+  1.9,
+  3.4
+ ],
+ "igp_up": [
+  0.1,
+  0.5
+ ],
+ "bgp_retry": [
+  21.9,
+  37.5
+ ],
+ "restart_bgp_down": [
+  0.1,
+  0.2
+ ],
+ "restart_bgp_up": [
+  33.5,
+  46.6
+ ],
+ "_source": [
+  "bcal-proto1",
+  "binc-b"
+ ]
+}

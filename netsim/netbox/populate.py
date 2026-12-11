@@ -85,6 +85,8 @@ def backbone(run_dir):
     for i in inv["interfaces"]:
         ifs.append({"device": dev_id[i["device"]], "name": i["name"], "type": i["type"], "description": i["description"],
                     **({"mtu": i["mtu"]} if i["mtu"] else {})})
+        if i.get("ip"):
+            ips.append((i["device"], i["name"], i["ip"]))
     if_id = {(x["device"]["name"], x["name"]): x["id"] for x in nb.bulk("/api/dcim/interfaces/", ifs, chunk=1000)}
     nb.bulk("/api/ipam/ip-addresses/", [{"address": ip, "status": "active", "assigned_object_type": "dcim.interface",
                                          "assigned_object_id": if_id[(d, i)]} for d, i, ip in ips])
@@ -127,6 +129,12 @@ def backbone(run_dir):
     nb.bulk("/api/circuits/circuits/", circuits, chunk=500)
     pf = [{"prefix": n["lan"], "status": "active", "tenant": tenants[n["customer"]], "description": f"LAN behind {k}",
            "scope_type": "dcim.site", "scope_id": site_id[n["site"]]} for k, n in routers.items() if n.get("lan")]
+    for d in inv["devices"]:               # record-only customer routers have a LAN prefix on record too
+        if d["role"] == "CPE":
+            k = int(d["name"][2:5])
+            pf.append({"prefix": f"172.{24 + k // 250}.{k % 250}.0/24", "status": "active",
+                       "tenant": tenants[d["tenant"]], "description": f"LAN behind {d['name']}",
+                       "scope_type": "dcim.site", "scope_id": site_id[d["site"]]})
     nb.bulk("/api/ipam/prefixes/", pf)
     print(f"NetBox populated in {time.time() - t0:.0f} s: {len(site_id)} sites, {len(devs)} devices, "
           f"{len(ifs)} interfaces, {len(ips)} addresses, {len(cables)} cables, {len(circuits)} circuits, {len(pf)} prefixes")

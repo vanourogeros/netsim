@@ -58,6 +58,10 @@ def judge(run_dir, session, rubric, model="sonnet"):
           + (" (an earlier, already resolved incident)" if inc is not None and f.get("incident") not in (None, inc) else "")
           for f in gt["faults"] if f["type"] != "log_noise" and
           (f.get("background") or (inc is not None and f.get("incident") not in (None, inc) and f.get("incident", 99) < inc))]
+    tlp = f"{run_dir}/ground_truth/sim_timeline.json"      # events on other customers' record-only routers
+    if os.path.exists(tlp):
+        bg += [f"- {e['kind']} on the access line of {e['cpe']} ({e['pe']} {e['pe_if']}), another customer's router"
+               for e in json.load(open(tlp))["events"] if e["kind"] != "backlog"][:40]
     num = lambda xs: "\n".join(f"{i}. {x}" for i, x in enumerate(xs, 1)) or "(none)"
     prompt = PROMPT.format(status=rubric["status"], facts=num(rubric.get("facts", [])),
                            pitfalls=num(rubric.get("pitfalls", [])), background="\n".join(bg) or "(none)",

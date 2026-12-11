@@ -156,6 +156,8 @@ class Run:
                                 r = dict(r, labels={"neighbor_id": lab["neighbor_id"], "iface": lab["iface"]},
                                          value=float(OSPF_CODE.get(lab["state"], 0)))
                             recs.append(r)
+            if kind == "syslog":
+                recs += self._sim_logs()
             recs.sort(key=lambda r: r["ts"])
             if kind == "metrics" and self.lies:
                 recs = self._apply_lies(recs)
@@ -685,7 +687,7 @@ class Run:
             nodes = self.topo["nodes"]
             extra = self._inv()[0]["zabbix_hosts"] if self.topo.get("kind") == "backbone" else ()
             self._cache["zabbix"] = Zabbix(self, lambda dev, ifn: nodes[nodes[dev]["interfaces"][ifn]["peer"]]["role"]
-                                           in HIDDEN_ROLES, extra)
+                                           in HIDDEN_ROLES, extra, self._timeline())
         return self._cache["zabbix"]
 
     def zabbix(self, op, args):
@@ -702,7 +704,8 @@ class Run:
         if "ch" not in self._cache:
             from . import logsql
             nodes = self.topo["nodes"]
-            self._cache["ch"] = logsql.load(self.dir, self.now, lambda d: d in nodes and nodes[d]["role"] in ROUTER_ROLES)
+            self._cache["ch"] = logsql.load(self.dir, self.now, lambda d: d in nodes and nodes[d]["role"] in ROUTER_ROLES,
+                                            self._sim_logs())
         return self._cache["ch"]
 
     def sql_execute(self, command):
@@ -729,6 +732,44 @@ class Run:
             self._cache["inv"] = (inventory.build(self.topo, seed), seed)
         return self._cache["inv"]
 
+    def _timeline(self):
+        """Shared event timeline of the record-only routers (backbone runs), or None."""
+        if "timeline" not in self._cache:
+            tl = None
+            if self.topo.get("kind") == "backbone":
+                from ..sim.timeline import Timeline
+                inv, seed = self._inv()
+                gt = json.load(open(f"{self.dir}/ground_truth.json"))
+                rr = [(k, n["loopback"]) for k, n in sorted(self.topo["nodes"].items()) if n.get("reflector")]
+                t0 = gt["timestamps"]["traffic_start"] - 30
+                t1 = gt["timestamps"].get("end") or (t0 + 3600)
+                tl = Timeline([h for h in inv["zabbix_hosts"] if h["enabled"]], rr, seed, t0, t1,
+                              gt["scenario"].get("sim"))
+                path = f"{self.dir}/ground_truth/sim_timeline.json"      # ground truth next to the telemetry
+                doc = json.dumps({"seed": seed, "delays": __import__("netsim.sim.timeline", fromlist=["DELAYS"]).DELAYS,
+                                  "events": tl.describe()}, indent=1)
+                if not os.path.exists(path) or open(path).read() != doc:     # derived from seed and delays
+                    with open(path, "w") as f:
+                        f.write(doc)
+            self._cache["timeline"] = tl
+        return self._cache["timeline"]
+
+    def _sim_logs(self):
+        """Syslog records that follow from the timeline, on record-only routers and on the
+        emulated routers at the other end, up to now."""
+        if "sim_logs" not in self._cache:
+            from ..sim import simlogs
+            tl = self._timeline()
+            pids = {}
+            if tl is not None:
+                with open(f"{self.dir}/telemetry/syslog.jsonl") as f:
+                    for line in f:
+                        r = json.loads(line)
+                        if r.get("pid"):
+                            pids[(r["node"], r["program"])] = r["pid"]
+            self._cache["sim_logs"] = [r for r in simlogs.records(tl, pids) if r["ts"] <= self.now] if tl else []
+        return self._cache["sim_logs"]
+
     def _ciena(self):
         if "ciena" not in self._cache:
             from .ciena import Ciena
@@ -746,6 +787,44 @@ class Run:
     def ciena_call_tool(self, name, arguments=None):
         return self._ciena().call(name, arguments)
 
+    def _cli_templates(self):
+        """Blocks a running customer router printed, used as the format for record-only ones."""
+        if "cli_tpl" not in self._cache:
+            from . import devcli
+            tpl = {"bgp": {}}
+            for dev, s in sorted(self.snap.items()):
+                n = self.topo["nodes"].get(dev, {})
+                if n.get("role") != "cpe" or not n.get("uplink_if"):
+                    continue
+                get = lambda c: (s["commands"].get(c) or {}).get("stdout") or ""
+                blocks = devcli._blocks(get("show interface"), r"^Interface \S+ is ")
+                up = [b for b in blocks if b.startswith(f"Interface {n['uplink_if']} is up, line protocol is up")]
+                nb = devcli._blocks(get("show bgp neighbors"), r"^BGP neighbor is ")
+                est = {re.match(r"BGP neighbor is ([\d.]+)", b).group(1): b for b in nb if "BGP state = Established" in b}
+                if up and est:
+                    tpl.update(interface=up[0], bgp=est, bgp_local=n["loopback"], bgp_name=dev)
+                    break
+            self._cache["cli_tpl"] = tpl
+        return self._cache["cli_tpl"]
+
+    def _sim_port(self, device, command):
+        from . import devcli
+        m = re.match(r"show interfaces (\S+)", " ".join(command.split()), re.I)
+        tl = self._timeline()
+        if not m or tl is None:
+            return None
+        c = next((c for c in tl.cpes.values() if c["pe"] == device and c["pe_if"] == m.group(1)), None)
+        tpl = self._cli_templates().get("interface")
+        if c is None or not tpl or device not in self.snap:
+            return None
+        now, name = self.snap[device]["ts"], c["netbox"]
+        downs = [(s, e) for s, e in tl.line.get(name, ()) if tl.t0 <= s <= now]
+        up = tl.line_up(name, now)
+        return devcli.sim_interface(tpl, m.group(1), f"access to {name}", 1600, c["pe_ip"] + "/31", up, len(downs),
+                                    downs[-1][0] if downs else None,
+                                    (downs[-1][1] if up else (downs[-2][1] if len(downs) > 1 else tl.t0 - 40)) if downs
+                                    else tl.t0 - 40, f"{device}/{m.group(1)}")
+
     def device_find_device_commands(self, query=None, device=None):
         from . import devcli
         res = devcli.find(query)
@@ -758,13 +837,26 @@ class Run:
         if "no_cli" in self.profile:
             raise ToolError("no live device access in this environment")
         n = self.topo["nodes"].get(device)
-        if n is None or n["role"] in HIDDEN_ROLES or n["role"] not in ROUTER_ROLES:
+        tl = self._timeline()
+        sim = None
+        if n is None and tl is not None:              # a managed customer router that exists on record only
+            sim = next((c for c in tl.cpes.values() if device in (c["netbox"], c["host"], c["name"])), None)
+        if sim is None and (n is None or n["role"] in HIDDEN_ROLES or n["role"] not in ROUTER_ROLES):
             raise ToolError(f"no CLI access to {device!r} (CLI is limited to Backbone and CPE routers)")
         safety, reason = devcli.verdict(command)
         if safety == "unknown":
             raise ToolError("command not in the command library; use device_find_device_commands")
         if safety == "deny":
             raise ToolError(f"command denied by the guard: {reason}")
+        if sim is not None:
+            out = devcli.answer_sim(command, tl, sim, self.now, self._cli_templates(),
+                                    {i["name"]: i for i in self._inv()[0]["interfaces"] if i["device"] == sim["netbox"]})
+            if out is None:
+                raise ToolError("timeout waiting for device response")
+            return {"device": device, "command": command, "time": iso(self.now), "output": out}
+        port = self._sim_port(device, command)        # a port of this router whose far end is record-only
+        if port is not None:
+            return {"device": device, "command": command, "time": iso(self.snap[device]["ts"]), "output": port}
         s = self.snap.get(device)
         if s is None:
             raise ToolError("timeout waiting for device response")
