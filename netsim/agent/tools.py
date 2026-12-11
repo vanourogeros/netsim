@@ -124,7 +124,10 @@ class Run:
                     os.path.abspath(__file__)))), "scenarios", f"{base}.json")
                 if os.path.exists(path):
                     with open(path) as f:
-                        var = (json.load(f).get("ticket_variants") or {}).get(ticket)
+                        cur = json.load(f)
+                        if self.incident is not None and len(cur.get("incidents", [])) > self.incident:
+                            cur = cur["incidents"][self.incident]
+                        var = (cur.get("ticket_variants") or {}).get(ticket)
             if var is None:
                 raise ToolError(f"scenario has no ticket variant {ticket!r}")
             self.ticket = dict(self.ticket, **var)

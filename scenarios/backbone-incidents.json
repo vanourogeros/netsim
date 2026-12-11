@@ -106,6 +106,9 @@
         "vague": {
           "subject": "Partial connectivity for a customer",
           "text": "A customer reports that since a short while some of their traffic between sites passes but much does not. Please check."
+        },
+        "hint": {
+          "text": "Monitoring reported a carrier-facing link outage on customer router ce01.custa. The customer reports that since then some traffic between their two sites passes but much does not, although their firewalls look healthy and both lines were believed to take different routes. Please check for a line or routing disturbance. Work notes: an engineer suspects an MTU problem on the path used during failover. In a first test small packets passed between the sites while larger packets were lost; the test was not finished."
         }
       },
       "grading": {
