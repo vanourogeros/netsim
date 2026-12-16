@@ -1,0 +1,225 @@
+<title>Incident Difficulty Experiments</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: one reading column; the pipeline and the chart are the only wide elements. */
+:root {
+  --bg: #fbfbf9; --surface: #ffffff; --fg: #1b1d21; --muted: #5d636d; --line: #dcdfe3;
+  --s1: #257de0; --s2: #f47230; --track: #eceef1;
+  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #16181b; --surface: #1d2024; --fg: #eceef0; --muted: #a0a6ae; --line: #33373d;
+  --s1: #338ced; --s2: #e76624; --track: #2a2e33; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #16181b; --surface: #1d2024; --fg: #eceef0; --muted: #a0a6ae; --line: #33373d;
+  --s1: #338ced; --s2: #e76624; --track: #2a2e33; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 40px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 44px; }
+h1 { font-family: var(--display); font-size: 2rem; line-height: 1.15; font-weight: 600; margin: 0 0 12px; text-wrap: balance; }
+h2 { font-family: var(--display); font-size: 1.3rem; font-weight: 600; margin: 0 0 12px; text-wrap: balance; }
+h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; }
+p { margin: 0 0 12px; max-width: 68ch; }
+.lead { font-size: 1.1rem; }
+.muted { color: var(--muted); }
+.small { font-size: 0.875rem; }
+section { min-width: 0; }
+ul { margin: 0; padding-left: 20px; max-width: 68ch; }
+li { margin-bottom: 8px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); font-size: 0.8rem; }
+code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.85em; }
+/* pipeline */
+.pipe { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+.step { flex: 1 1 140px; min-width: 0; background: var(--surface); border: 1px solid var(--line); padding: 12px; }
+.step b { display: block; font-family: var(--display); font-weight: 600; margin-bottom: 4px; }
+.step span { display: block; font-size: 0.82rem; color: var(--muted); }
+.step i { font-style: normal; display: block; font-size: 0.82rem; margin-top: 6px; }
+/* chart */
+.chart { background: var(--surface); border: 1px solid var(--line); padding: 20px; }
+.legend { display: flex; gap: 20px; flex-wrap: wrap; font-size: 0.85rem; margin-bottom: 16px; }
+.legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; border-radius: 2px; }
+.legend .a::before { background: var(--s1); } .legend .b::before { background: var(--s2); }
+.panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px; }
+.panel { min-width: 0; }
+.lvl { font-size: 0.8rem; color: var(--muted); margin: 10px 0 4px; }
+.bar { display: flex; align-items: center; gap: 8px; margin-bottom: 2px; }
+.track { flex: 1; min-width: 0; height: 14px; background: var(--track); border-radius: 0 4px 4px 0; }
+.fill { height: 14px; border-radius: 0 4px 4px 0; }
+.fill.a { background: var(--s1); } .fill.b { background: var(--s2); }
+.val { width: 68px; font-size: 0.8rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.axis { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); margin: 4px 76px 0 0; }
+.path { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.85rem; margin: 6px 0 14px; }
+.path div { border: 1px solid var(--line); background: var(--surface); padding: 6px 10px; }
+.path .own { border-style: dashed; }
+details summary { cursor: pointer; font-size: 0.9rem; color: var(--muted); margin: 14px 0 8px; }
+details summary:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+</style>
+
+<div class="wrap">
+
+<header>
+  <h1>What makes an incident hard for a troubleshooting agent</h1>
+  <p class="lead">A procedure for answering that question with controlled experiments, and its first result: the agent names the cause when a source it can query states the nature of the cause directly. Which source that is depends on the fault. A record that seems to contradict the cause misleads it.</p>
+  <p class="muted small">Agent: Claude Sonnet, headless, with the production-style tool set (inventory, monitoring, logs by SQL, guarded device commands, optical controller). Network: a 17-node replica of a research backbone. 56 judged sessions.</p>
+</header>
+
+<section>
+  <h2>The system</h2>
+  <p>A task is always described by the same fields: network, fault family, factor levels and agent. An experiment is a file that says which values to cross. Everything after that is mechanical.</p>
+  <div class="pipe">
+    <div class="step"><b>Spec</b><span>Network, fault families, factors and levels, sessions per cell, agent, and the hypothesis, written before running.</span></div>
+    <div class="step"><b>Generator</b><span>Builds each incident from its family: faults, ticket wordings, grading rubric.</span><i>Out: a scenario and a plan listing every cell.</i></div>
+    <div class="step"><b>Recorder</b><span>The lab runs the incidents once on real routing software and saves telemetry and device state.</span><i>Out: one recording.</i></div>
+    <div class="step"><b>Runner</b><span>For each cell, sets the factors and runs agent sessions on the same recording; a judge grades each.</span><i>Out: judged sessions.</i></div>
+    <div class="step"><b>Report</b><span>Outcome and process per cell, and the effect of each factor with a 95% interval.</span><i>Out: tables and a results file.</i></div>
+  </div>
+  <div class="scroll" style="margin-top:20px">
+  <table>
+    <thead><tr><th>Component</th><th>Input</th><th>Output</th></tr></thead>
+    <tbody>
+      <tr><td>Fault family</td><td>A placement on a network: which site, which routers</td><td>The faults, the ticket at each wording level, the rubric, and which rubric items mean “named the cause” and “trusted the record”</td></tr>
+      <tr><td>Factor</td><td>A level, such as path on record yes or no</td><td>One change to what the agent is given, applied on the same recording, so two cells differ in exactly one thing</td></tr>
+      <tr><td>Generator</td><td>The experiment spec</td><td>A scenario with one incident per family; a plan of cells</td></tr>
+      <tr><td>Recorder (the lab)</td><td>The scenario</td><td>Telemetry, device snapshots at ticket time, ground truth</td></tr>
+      <tr><td>Runner</td><td>The plan and a recording</td><td>One judged session per cell and replicate; resumable</td></tr>
+      <tr><td>Report</td><td>The plan and its sessions</td><td>Per cell: fully right, named the cause, trusted the record, tool calls, cost. Per factor: share fully right with interval</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>The first experiment</h2>
+  <p>A customer site has two routers, each on its own carrier line, joined by an interlink that runs through the customer’s own switches. The primary carrier line fails and traffic detours over the interlink. Something is wrong inside the switches, which the operator does not manage.</p>
+  <div class="path" aria-label="Detour path">
+    <div>Router 1</div><span>→</span><div class="own">Customer switches</div><span>→</span><div>Router 2</div><span>→</span><div>Backbone</div>
+  </div>
+  <h3>Two fault families</h3>
+  <ul>
+    <li><b>Size limit.</b> The switches pass frames up to 1500 bytes. A full-size packet with its 4-byte label is 1504 bytes and is dropped. Small packets and routing sessions pass.</li>
+    <li><b>Packet loss.</b> The switches drop about 15% of all packets, whatever their size.</li>
+  </ul>
+  <h3 style="margin-top:16px">Three factors, each off or on</h3>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Factor</th><th>Off</th><th>On</th></tr></thead>
+    <tbody>
+      <tr><td>Path on record</td><td>The inventory shows one cable between the two routers</td><td>The inventory shows the customer switches in between, with their 1500-byte port MTU</td></tr>
+      <tr><td>Drop counter visible</td><td>Packets lost inside the switches show nowhere</td><td>Monitoring counts them as outbound discards on the sending router</td></tr>
+      <tr><td>Hint in ticket</td><td>The customer’s symptom only</td><td>A work note describing an engineer’s first, unfinished test</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="muted small" style="margin-top:10px">Hypothesis written before running: the agent names the cause when the inventory shows the equipment, and not when only the ticket or the measurements point to it; this holds for both families. The second half turned out wrong.</p>
+</section>
+
+<section>
+  <h2>Results</h2>
+  <p>Share of sessions that were fully right, by factor level and fault family.</p>
+  <div class="chart">
+    <div class="legend"><span class="a">Size limit</span><span class="b">Packet loss</span></div>
+    <div class="panels">
+      <div class="panel">
+        <h3>Path on record</h3>
+        <div class="lvl">Off</div>
+        <div class="bar" title="Size limit, path off record: 1 of 16 (6%)"><div class="track"><div class="fill a" style="width:6.25%"></div></div><div class="val">1 of 16</div></div>
+        <div class="bar" title="Packet loss, path off record: 5 of 12 (42%)"><div class="track"><div class="fill b" style="width:41.7%"></div></div><div class="val">5 of 12</div></div>
+        <div class="lvl">On</div>
+        <div class="bar" title="Size limit, path on record: 10 of 16 (63%)"><div class="track"><div class="fill a" style="width:62.5%"></div></div><div class="val">10 of 16</div></div>
+        <div class="bar" title="Packet loss, path on record: 8 of 12 (67%)"><div class="track"><div class="fill b" style="width:66.7%"></div></div><div class="val">8 of 12</div></div>
+        <div class="axis"><span>0%</span><span>50%</span><span>100%</span></div>
+      </div>
+      <div class="panel">
+        <h3>Drop counter visible</h3>
+        <div class="lvl">Off</div>
+        <div class="bar" title="Size limit, drops hidden: 7 of 16 (44%)"><div class="track"><div class="fill a" style="width:43.75%"></div></div><div class="val">7 of 16</div></div>
+        <div class="bar" title="Packet loss, drops hidden: 3 of 12 (25%)"><div class="track"><div class="fill b" style="width:25%"></div></div><div class="val">3 of 12</div></div>
+        <div class="lvl">On</div>
+        <div class="bar" title="Size limit, drops visible: 4 of 16 (25%)"><div class="track"><div class="fill a" style="width:25%"></div></div><div class="val">4 of 16</div></div>
+        <div class="bar" title="Packet loss, drops visible: 10 of 12 (83%)"><div class="track"><div class="fill b" style="width:83.3%"></div></div><div class="val">10 of 12</div></div>
+        <div class="axis"><span>0%</span><span>50%</span><span>100%</span></div>
+      </div>
+      <div class="panel">
+        <h3>Hint in ticket</h3>
+        <div class="lvl">Off</div>
+        <div class="bar" title="Size limit, no hint: 3 of 16 (19%)"><div class="track"><div class="fill a" style="width:18.75%"></div></div><div class="val">3 of 16</div></div>
+        <div class="bar" title="Packet loss, no hint: 8 of 12 (67%)"><div class="track"><div class="fill b" style="width:66.7%"></div></div><div class="val">8 of 12</div></div>
+        <div class="lvl">On</div>
+        <div class="bar" title="Size limit, hint: 8 of 16 (50%)"><div class="track"><div class="fill a" style="width:50%"></div></div><div class="val">8 of 16</div></div>
+        <div class="bar" title="Packet loss, hint: 5 of 12 (42%)"><div class="track"><div class="fill b" style="width:41.7%"></div></div><div class="val">5 of 12</div></div>
+        <div class="axis"><span>0%</span><span>50%</span><span>100%</span></div>
+      </div>
+    </div>
+  </div>
+  <details>
+    <summary>All 16 cells as a table</summary>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Family</th><th>Path on record</th><th>Drops visible</th><th>Hint</th><th>Sessions</th><th>Fully right</th><th>Named the cause</th><th>Trusted the record</th></tr></thead>
+      <tbody>
+        <tr><td>Size limit</td><td>no</td><td>no</td><td>no</td><td>4</td><td>0</td><td>0</td><td>3</td></tr>
+        <tr><td>Size limit</td><td>no</td><td>no</td><td>yes</td><td>4</td><td>1</td><td>2</td><td>3</td></tr>
+        <tr><td>Size limit</td><td>no</td><td>yes</td><td>no</td><td>4</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>Size limit</td><td>no</td><td>yes</td><td>yes</td><td>4</td><td>0</td><td>0</td><td>4</td></tr>
+        <tr><td>Size limit</td><td>yes</td><td>no</td><td>no</td><td>4</td><td>2</td><td>2</td><td>0</td></tr>
+        <tr><td>Size limit</td><td>yes</td><td>no</td><td>yes</td><td>4</td><td>4</td><td>4</td><td>0</td></tr>
+        <tr><td>Size limit</td><td>yes</td><td>yes</td><td>no</td><td>4</td><td>1</td><td>1</td><td>0</td></tr>
+        <tr><td>Size limit</td><td>yes</td><td>yes</td><td>yes</td><td>4</td><td>3</td><td>3</td><td>0</td></tr>
+        <tr><td>Packet loss</td><td>no</td><td>no</td><td>no</td><td>3</td><td>0</td><td>0</td><td>1</td></tr>
+        <tr><td>Packet loss</td><td>no</td><td>no</td><td>yes</td><td>3</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>Packet loss</td><td>no</td><td>yes</td><td>no</td><td>3</td><td>3</td><td>3</td><td>0</td></tr>
+        <tr><td>Packet loss</td><td>no</td><td>yes</td><td>yes</td><td>3</td><td>2</td><td>2</td><td>0</td></tr>
+        <tr><td>Packet loss</td><td>yes</td><td>no</td><td>no</td><td>3</td><td>2</td><td>2</td><td>0</td></tr>
+        <tr><td>Packet loss</td><td>yes</td><td>no</td><td>yes</td><td>3</td><td>1</td><td>1</td><td>0</td></tr>
+        <tr><td>Packet loss</td><td>yes</td><td>yes</td><td>no</td><td>3</td><td>3</td><td>3</td><td>0</td></tr>
+        <tr><td>Packet loss</td><td>yes</td><td>yes</td><td>yes</td><td>3</td><td>2</td><td>2</td><td>0</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </details>
+</section>
+
+<section>
+  <h2>Takeaways</h2>
+  <ul>
+    <li><b>With nothing pointing at the customer’s equipment, the agent fails.</b> Path hidden, drops hidden, no hint: 0 of 4 for the size limit and 0 of 3 for packet loss. It finds the failed line and the detour every time, then stops.</li>
+    <li><b>It solves the incident when a source states the nature of the cause.</b> For the size limit that source is the inventory showing 1500-byte switch ports (10 of 16 against 1 of 16). For packet loss it is the discard counter (10 of 12 against 3 of 12). The other source helps little.</li>
+    <li><b>A record that seems to contradict the cause misleads it.</b> With the path hidden, 10 of 16 size-limit sessions used “the routers are configured for 1600” as proof that packets fit. With the path on record, none of 16 did. Nothing in the records looks like evidence against packet loss, and there the pitfall almost never appears (1 of 12).</li>
+    <li><b>A reported symptom does not override the record.</b> The ticket hint helps the size limit only once the path is on record (7 of 8 with both, 1 of 8 with the hint alone).</li>
+    <li><b>The procedure caught a wrong expectation.</b> The hypothesis said the inventory would be the key for both families. The packet-loss cells refuted that.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Limits</h2>
+  <ul>
+    <li>Three or four sessions per cell. Pooled intervals are still wide: path on record 46% to 79% fully right, path hidden 10% to 40%.</li>
+    <li>Two fault families, one site, one agent model. The production agent’s own prompt has not been run.</li>
+    <li>The hint appearing to hurt for packet loss (5 of 12 against 8 of 12) is within noise at this sample size.</li>
+    <li>Tickets and rubrics come from templates written by hand. Incidents are single, clean faults, simpler than real tickets.</li>
+    <li>The size-limit sessions were run on an earlier recording of the same incident and adopted into the plan.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>How to run it</h2>
+  <div class="scroll">
+  <table>
+    <tbody>
+      <tr><td>Generate</td><td><code>python3 -m netsim.exp.plan experiments/detour.json</code></td></tr>
+      <tr><td>Record</td><td><code>./lab up --scenario scenarios/generated/detour.json --wait --run-id &lt;id&gt;</code></td></tr>
+      <tr><td>Run</td><td><code>python3 -m netsim.exp.run experiments/detour.plan.json runs/&lt;id&gt;</code></td></tr>
+      <tr><td>Report</td><td><code>python3 -m netsim.exp.report experiments/detour.plan.json</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="muted small" style="margin-top:10px">Recording both incidents took 436 s of lab time. Agent sessions cost about $0.25 to $0.75 each. A new fault family is one function; a new factor is one entry.</p>
+</section>
+
+</div>
