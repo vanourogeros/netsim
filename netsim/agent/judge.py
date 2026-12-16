@@ -78,6 +78,8 @@ def judge(run_dir, session, rubric, model="sonnet"):
     v = json.loads(txt[txt.index("{"):txt.rindex("}") + 1])
     facts = [f["stated"] for f in v.get("facts", [])]
     pit = sum(1 for x in v.get("pitfalls", []) if x["committed"])
+    if rubric["status"] == "any":            # a question, not an outage: status is not graded
+        v["status_correct"] = True
     score = (sum(facts) / len(facts) if facts else 1.0) * (1.0 if v.get("status_correct") else 0.5)
     score = max(0.0, score - 0.25 * pit - 0.1 * len(v.get("unrelated_blamed", [])))
     res = {"session": session, "score": round(score, 3), "facts_stated": sum(facts), "facts_total": len(facts),

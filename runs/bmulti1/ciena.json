@@ -1,0 +1,1846 @@
+{
+ "networkConstructs": [
+  {
+   "id": "41020",
+   "type": "networkConstructs",
+   "attributes": {
+    "name": "mux-ash",
+    "displayData": {
+     "displayName": "mux-ash"
+    },
+    "vendor": "Ciena",
+    "deviceType": "6500",
+    "resourceState": "discovered",
+    "siteName": "Ash Quay"
+   }
+  },
+  {
+   "id": "41033",
+   "type": "networkConstructs",
+   "attributes": {
+    "name": "mux-elm",
+    "displayData": {
+     "displayName": "mux-elm"
+    },
+    "vendor": "Ciena",
+    "deviceType": "6500",
+    "resourceState": "discovered",
+    "siteName": "Elm Rise"
+   }
+  },
+  {
+   "id": "41046",
+   "type": "networkConstructs",
+   "attributes": {
+    "name": "mux-ivy",
+    "displayData": {
+     "displayName": "mux-ivy"
+    },
+    "vendor": "Ciena",
+    "deviceType": "6500",
+    "resourceState": "discovered",
+    "siteName": "Ivy Reach"
+   }
+  },
+  {
+   "id": "41059",
+   "type": "networkConstructs",
+   "attributes": {
+    "name": "mux-yew",
+    "displayData": {
+     "displayName": "mux-yew"
+    },
+    "vendor": "Ciena",
+    "deviceType": "6500",
+    "resourceState": "discovered",
+    "siteName": "Yew Spur"
+   }
+  }
+ ],
+ "tpes": [
+  {
+   "id": "310407",
+   "type": "tpes",
+   "attributes": {
+    "nativeName": "ETH-2-4-1",
+    "userLabel": "gmu_aq_07_loom",
+    "structureType": "PTP",
+    "active": true,
+    "resourceState": "discovered",
+    "state": "IS",
+    "operationalState": "up",
+    "layerTerminations": [
+     {
+      "layerRate": "ETHERNET",
+      "adminState": "ENABLED",
+      "operationalState": "up"
+     }
+    ],
+    "locations": [
+     {
+      "neName": "mux-ash",
+      "shelf": "2",
+      "slot": "4",
+      "port": "1"
+     }
+    ]
+   },
+   "relationships": {
+    "networkConstruct": {
+     "data": {
+      "type": "networkConstructs",
+      "id": "41020"
+     }
+    }
+   }
+  },
+  {
+   "id": "310414",
+   "type": "tpes",
+   "attributes": {
+    "nativeName": "GMU_BUNDLE-member-2-4-1",
+    "userLabel": "",
+    "structureType": "CTP",
+    "active": true,
+    "resourceState": "discovered",
+    "layerTerminations": [
+     {
+      "layerRate": "ETHERNET",
+      "operationalState": "up"
+     }
+    ],
+    "locations": [
+     {
+      "neName": "mux-ash",
+      "lagName": "GMU_BUNDLE"
+     }
+    ]
+   },
+   "relationships": {
+    "networkConstruct": {
+     "data": {
+      "type": "networkConstructs",
+      "id": "41020"
+     }
+    },
+    "owningServerTpe": {
+     "data": {
+      "type": "tpes",
+      "id": "310407"
+     }
+    }
+   }
+  },
+  {
+   "id": "310421",
+   "type": "tpes",
+   "attributes": {
+    "nativeName": "ETH-2-7-2",
+    "userLabel": "gmu_aq_08_loom",
+    "structureType": "PTP",
+    "active": true,
+    "resourceState": "discovered",
+    "state": "IS",
+    "operationalState": "up",
+    "layerTerminations": [
+     {
+      "layerRate": "ETHERNET",
+      "adminState": "ENABLED",
+      "operationalState": "up"
+     }
+    ],
+    "locations": [
+     {
+      "neName": "mux-ash",
+      "shelf": "2",
+      "slot": "7",
+      "port": "2"
+     }
+    ]
+   },
+   "relationships": {
+    "networkConstruct": {
+     "data": {
+      "type": "networkConstructs",
+      "id": "41020"
+     }
+    }
+   }
+  },
+  {
+   "id": "310428",
+   "type": "tpes",
+   "attributes": {
+    "nativeName": "GMU_BUNDLE-member-2-7-2",
+    "userLabel": "",
+    "structureType": "CTP",
+    "active": true,
+    "resourceState": "discovered",
+    "layerTerminations": [
+     {
+      "layerRate": "ETHERNET",
+      "operationalState": "up"
+     }
+    ],
+    "locations": [
+     {
+      "neName": "mux-ash",
+      "lagName": "GMU_BUNDLE"
+     }
+    ]
+   },
+   "relationships": {
+    "networkConstruct": {
+     "data": {
+      "type": "networkConstructs",
+      "id": "41020"
+     }
+    },
+    "owningServerTpe": {
+     "data": {
+      "type": "tpes",
+      "id": "310421"
+     }
+    }
+   }
+  },
+  {
+   "id": "310435",
+   "type": "tpes",
+   "attributes": {
+    "nativeName": "GMU_BUNDLE",
+    "userLabel": "",
+    "structureType": "FTP",
+    "active": true,
+    "resourceState": "discovered",
+    "layerTerminations": [
+     {
+      "layerRate": "ETHERNET",
+      "operationalState": "up"
+     }
+    ],
+    "locations": [
+     {
+      "neName": "mux-ash",
+      "lagName": "GMU_BUNDLE"
+     }
+    ]
+   },
+   "relationships": {
+    "networkConstruct": {
+     "data": {
+      "type": "networkConstructs",
+      "id": "41020"
+     }
+    }
+   }
+  },
+  {
+   "id": "310442",
+   "type": "tpes",
+   "attributes": {
+    "nativeName": "GMU_BUNDLE:2248",
+    "userLabel": "",
+    "structureType": "CTP",
+    "active": true,
+    "resourceState": "discovered",
+    "layerTerminations": [
+     {
+      "layerRate": "ETHERNET",
+      "operationalState": "up"
+     }
+    ],
+    "locations": [
+     {
+      "neName": "mux-ash",
+      "lagName": "GMU_BUNDLE",
+      "vlan": "2248"
+     }
+    ]
+   },
+   "relationships": {
+    "networkConstruct": {
+     "data": {
+      "type": "networkConstructs",
+      "id": "41020"
+     }
+    },
+    "owningServerTpe": {
+     "data": {
+      "type": "tpes",
+      "id": "310435"
+     }
+    }
+   }
+  },
+  {
+   "id": "310449",
+   "type": "tpes",
+   "attributes": {
+    "nativeName": "ETH-2-4-1",
+    "userLabel": "fvi_er_03_loom",
+    "structureType": "PTP",
+    "active": true,
+    "resourceState": "discovered",
+    "state": "IS",
+    "operationalState": "up",
+    "layerTerminations": [
+     {
+      "layerRate": "ETHERNET",
+      "adminState": "ENABLED",
+      "operationalState": "up"
+     }
+    ],
+    "locations": [
+     {
+      "neName": "mux-elm",
+      "shelf": "2",
+      "slot": "4",
+      "port": "1"
+     }
+    ]
+   },
+   "relationships": {
+    "networkConstruct": {
+     "data": {
+      "type": "networkConstructs",
+      "id": "41033"
+     }
+    }
+   }
+  },
+  {
+   "id": "310456",
+   "type": "tpes",
+   "attributes": {
+    "nativeName": "FVI_BUNDLE-member-2-4-1",
+    "userLabel": "",
+    "structureType": "CTP",
+    "active": true,
+    "resourceState": "discovered",
+    "layerTerminations": [
+     {
+      "layerRate": "ETHERNET",
+      "operationalState": "up"
+     }
+    ],
+    "locations": [
+     {
+      "neName": "mux-elm",
+      "lagName": "FVI_BUNDLE"
+     }
+    ]
+   },
+   "relationships": {
+    "networkConstruct": {
+     "data": {
+      "type": "networkConstructs",
+      "id": "41033"
+     }
+    },
+    "owningServerTpe": {
+     "data": {
+      "type": "tpes",
+      "id": "310449"
+     }
+    }
+   }
+  },
+  {
+   "id": "310463",
+   "type": "tpes",
+   "attributes": {
+    "nativeName": "ETH-2-8-2",
+    "userLabel": "fvi_er_04_loom",
+    "structureType": "PTP",
+    "active": true,
+    "resourceState": "discovered",
+    "state": "IS",
+    "operationalState": "up",
+    "layerTerminations": [
+     {
+      "layerRate": "ETHERNET",
+      "adminState": "ENABLED",
+      "operationalState": "up"
+     }
+    ],
+    "locations": [
+     {
+      "neName": "mux-elm",
+      "shelf": "2",
+      "slot": "8",
+      "port": "2"
+     }
+    ]
+   },
+   "relationships": {
+    "networkConstruct": {
+     "data": {
+      "type": "networkConstructs",
+      "id": "41033"
+     }
+    }
+   }
+  },
+  {
+   "id": "310470",
+   "type": "tpes",
+   "attributes": {
+    "nativeName": "FVI_BUNDLE-member-2-8-2",
+    "userLabel": "",
+    "structureType": "CTP",
+    "active": true,
+    "resourceState": "discovered",
+    "layerTerminations": [
+     {
+      "layerRate": "ETHERNET",
+      "operationalState": "up"
+     }
+    ],
+    "locations": [
+     {
+      "neName": "mux-elm",
+      "lagName": "FVI_BUNDLE"
+     }
+    ]
+   },
+   "relationships": {
+    "networkConstruct": {
+     "data": {
+      "type": "networkConstructs",
+      "id": "41033"
+     }
+    },
+    "owningServerTpe": {
+     "data": {
+      "type": "tpes",
+      "id": "310463"
+     }
+    }
+   }
+  },
+  {
+   "id": "310477",
+   "type": "tpes",
+   "attributes": {
+    "nativeName": "FVI_BUNDLE",
+    "userLabel": "",
+    "structureType": "FTP",
+    "active": true,
+    "resourceState": "discovered",
+    "layerTerminations": [
+     {
+      "layerRate": "ETHERNET",
+      "operationalState": "up"
+     }
+    ],
+    "locations": [
+     {
+      "neName": "mux-elm",
+      "lagName": "FVI_BUNDLE"
+     }
+    ]
+   },
+   "relationships": {
+    "networkConstruct": {
+     "data": {
+      "type": "networkConstructs",
+      "id": "41033"
+     }
+    }
+   }
+  },
+  {
+   "id": "310484",
+   "type": "tpes",
+   "attributes": {
+    "nativeName": "FVI_BUNDLE:2248",
+    "userLabel": "",
+    "structureType": "CTP",
+    "active": true,
+    "resourceState": "discovered",
+    "layerTerminations": [
+     {
+      "layerRate": "ETHERNET",
+      "operationalState": "up"
+     }
+    ],
+    "locations": [
+     {
+      "neName": "mux-elm",
+      "lagName": "FVI_BUNDLE",
+      "vlan": "2248"
+     }
+    ]
+   },
+   "relationships": {
+    "networkConstruct": {
+     "data": {
+      "type": "networkConstructs",
+      "id": "41033"
+     }
+    },
+    "owningServerTpe": {
+     "data": {
+      "type": "tpes",
+      "id": "310477"
+     }
+    }
+   }
+  },
+  {
+   "id": "310491",
+   "type": "tpes",
+   "attributes": {
+    "nativeName": "ETH-2-6-2",
+    "userLabel": "tsu_ir_05_loom",
+    "structureType": "PTP",
+    "active": true,
+    "resourceState": "discovered",
+    "state": "IS",
+    "operationalState": "up",
+    "layerTerminations": [
+     {
+      "layerRate": "ETHERNET",
+      "adminState": "ENABLED",
+      "operationalState": "up"
+     }
+    ],
+    "locations": [
+     {
+      "neName": "mux-ivy",
+      "shelf": "2",
+      "slot": "6",
+      "port": "2"
+     }
+    ]
+   },
+   "relationships": {
+    "networkConstruct": {
+     "data": {
+      "type": "networkConstructs",
+      "id": "41046"
+     }
+    }
+   }
+  },
+  {
+   "id": "310498",
+   "type": "tpes",
+   "attributes": {
+    "nativeName": "TSU_BUNDLE-member-2-6-2",
+    "userLabel": "",
+    "structureType": "CTP",
+    "active": true,
+    "resourceState": "discovered",
+    "layerTerminations": [
+     {
+      "layerRate": "ETHERNET",
+      "operationalState": "up"
+     }
+    ],
+    "locations": [
+     {
+      "neName": "mux-ivy",
+      "lagName": "TSU_BUNDLE"
+     }
+    ]
+   },
+   "relationships": {
+    "networkConstruct": {
+     "data": {
+      "type": "networkConstructs",
+      "id": "41046"
+     }
+    },
+    "owningServerTpe": {
+     "data": {
+      "type": "tpes",
+      "id": "310491"
+     }
+    }
+   }
+  },
+  {
+   "id": "310505",
+   "type": "tpes",
+   "attributes": {
+    "nativeName": "ETH-2-7-2",
+    "userLabel": "tsu_ir_06_loom",
+    "structureType": "PTP",
+    "active": true,
+    "resourceState": "discovered",
+    "state": "IS",
+    "operationalState": "up",
+    "layerTerminations": [
+     {
+      "layerRate": "ETHERNET",
+      "adminState": "ENABLED",
+      "operationalState": "up"
+     }
+    ],
+    "locations": [
+     {
+      "neName": "mux-ivy",
+      "shelf": "2",
+      "slot": "7",
+      "port": "2"
+     }
+    ]
+   },
+   "relationships": {
+    "networkConstruct": {
+     "data": {
+      "type": "networkConstructs",
+      "id": "41046"
+     }
+    }
+   }
+  },
+  {
+   "id": "310512",
+   "type": "tpes",
+   "attributes": {
+    "nativeName": "TSU_BUNDLE-member-2-7-2",
+    "userLabel": "",
+    "structureType": "CTP",
+    "active": true,
+    "resourceState": "discovered",
+    "layerTerminations": [
+     {
+      "layerRate": "ETHERNET",
+      "operationalState": "up"
+     }
+    ],
+    "locations": [
+     {
+      "neName": "mux-ivy",
+      "lagName": "TSU_BUNDLE"
+     }
+    ]
+   },
+   "relationships": {
+    "networkConstruct": {
+     "data": {
+      "type": "networkConstructs",
+      "id": "41046"
+     }
+    },
+    "owningServerTpe": {
+     "data": {
+      "type": "tpes",
+      "id": "310505"
+     }
+    }
+   }
+  },
+  {
+   "id": "310519",
+   "type": "tpes",
+   "attributes": {
+    "nativeName": "TSU_BUNDLE",
+    "userLabel": "",
+    "structureType": "FTP",
+    "active": true,
+    "resourceState": "discovered",
+    "layerTerminations": [
+     {
+      "layerRate": "ETHERNET",
+      "operationalState": "up"
+     }
+    ],
+    "locations": [
+     {
+      "neName": "mux-ivy",
+      "lagName": "TSU_BUNDLE"
+     }
+    ]
+   },
+   "relationships": {
+    "networkConstruct": {
+     "data": {
+      "type": "networkConstructs",
+      "id": "41046"
+     }
+    }
+   }
+  },
+  {
+   "id": "310526",
+   "type": "tpes",
+   "attributes": {
+    "nativeName": "TSU_BUNDLE:2248",
+    "userLabel": "",
+    "structureType": "CTP",
+    "active": true,
+    "resourceState": "discovered",
+    "layerTerminations": [
+     {
+      "layerRate": "ETHERNET",
+      "operationalState": "up"
+     }
+    ],
+    "locations": [
+     {
+      "neName": "mux-ivy",
+      "lagName": "TSU_BUNDLE",
+      "vlan": "2248"
+     }
+    ]
+   },
+   "relationships": {
+    "networkConstruct": {
+     "data": {
+      "type": "networkConstructs",
+      "id": "41046"
+     }
+    },
+    "owningServerTpe": {
+     "data": {
+      "type": "tpes",
+      "id": "310519"
+     }
+    }
+   }
+  },
+  {
+   "id": "310533",
+   "type": "tpes",
+   "attributes": {
+    "nativeName": "ETH-2-4-2",
+    "userLabel": "LOOM",
+    "structureType": "PTP",
+    "active": true,
+    "resourceState": "discovered",
+    "state": "IS",
+    "operationalState": "up",
+    "layerTerminations": [
+     {
+      "layerRate": "ETHERNET",
+      "adminState": "ENABLED",
+      "operationalState": "up"
+     }
+    ],
+    "locations": [
+     {
+      "neName": "mux-ash",
+      "shelf": "2",
+      "slot": "4",
+      "port": "2"
+     }
+    ]
+   },
+   "relationships": {
+    "networkConstruct": {
+     "data": {
+      "type": "networkConstructs",
+      "id": "41020"
+     }
+    }
+   }
+  },
+  {
+   "id": "310540",
+   "type": "tpes",
+   "attributes": {
+    "nativeName": "ETH-2-10-1",
+    "userLabel": "",
+    "structureType": "PTP",
+    "active": true,
+    "resourceState": "discovered",
+    "state": "IS",
+    "operationalState": "up",
+    "layerTerminations": [
+     {
+      "layerRate": "ETHERNET",
+      "adminState": "ENABLED",
+      "operationalState": "up"
+     }
+    ],
+    "locations": [
+     {
+      "neName": "mux-ash",
+      "shelf": "2",
+      "slot": "10",
+      "port": "1"
+     }
+    ]
+   },
+   "relationships": {
+    "networkConstruct": {
+     "data": {
+      "type": "networkConstructs",
+      "id": "41020"
+     }
+    }
+   }
+  },
+  {
+   "id": "310547",
+   "type": "tpes",
+   "attributes": {
+    "nativeName": "ETH-2-11-1",
+    "userLabel": "",
+    "structureType": "PTP",
+    "active": true,
+    "resourceState": "discovered",
+    "state": "IS",
+    "operationalState": "up",
+    "layerTerminations": [
+     {
+      "layerRate": "ETHERNET",
+      "adminState": "ENABLED",
+      "operationalState": "up"
+     }
+    ],
+    "locations": [
+     {
+      "neName": "mux-ash",
+      "shelf": "2",
+      "slot": "11",
+      "port": "1"
+     }
+    ]
+   },
+   "relationships": {
+    "networkConstruct": {
+     "data": {
+      "type": "networkConstructs",
+      "id": "41020"
+     }
+    }
+   }
+  },
+  {
+   "id": "310554",
+   "type": "tpes",
+   "attributes": {
+    "nativeName": "ETH-2-10-1",
+    "userLabel": "",
+    "structureType": "PTP",
+    "active": true,
+    "resourceState": "discovered",
+    "state": "IS",
+    "operationalState": "up",
+    "layerTerminations": [
+     {
+      "layerRate": "ETHERNET",
+      "adminState": "ENABLED",
+      "operationalState": "up"
+     }
+    ],
+    "locations": [
+     {
+      "neName": "mux-ivy",
+      "shelf": "2",
+      "slot": "10",
+      "port": "1"
+     }
+    ]
+   },
+   "relationships": {
+    "networkConstruct": {
+     "data": {
+      "type": "networkConstructs",
+      "id": "41046"
+     }
+    }
+   }
+  },
+  {
+   "id": "310561",
+   "type": "tpes",
+   "attributes": {
+    "nativeName": "ETH-2-11-1",
+    "userLabel": "",
+    "structureType": "PTP",
+    "active": true,
+    "resourceState": "discovered",
+    "state": "IS",
+    "operationalState": "up",
+    "layerTerminations": [
+     {
+      "layerRate": "ETHERNET",
+      "adminState": "ENABLED",
+      "operationalState": "up"
+     }
+    ],
+    "locations": [
+     {
+      "neName": "mux-ivy",
+      "shelf": "2",
+      "slot": "11",
+      "port": "1"
+     }
+    ]
+   },
+   "relationships": {
+    "networkConstruct": {
+     "data": {
+      "type": "networkConstructs",
+      "id": "41046"
+     }
+    }
+   }
+  },
+  {
+   "id": "310568",
+   "type": "tpes",
+   "attributes": {
+    "nativeName": "ETH-2-10-1",
+    "userLabel": "",
+    "structureType": "PTP",
+    "active": true,
+    "resourceState": "discovered",
+    "state": "IS",
+    "operationalState": "up",
+    "layerTerminations": [
+     {
+      "layerRate": "ETHERNET",
+      "adminState": "ENABLED",
+      "operationalState": "up"
+     }
+    ],
+    "locations": [
+     {
+      "neName": "mux-yew",
+      "shelf": "2",
+      "slot": "10",
+      "port": "1"
+     }
+    ]
+   },
+   "relationships": {
+    "networkConstruct": {
+     "data": {
+      "type": "networkConstructs",
+      "id": "41059"
+     }
+    }
+   }
+  },
+  {
+   "id": "310575",
+   "type": "tpes",
+   "attributes": {
+    "nativeName": "ETH-2-11-1",
+    "userLabel": "",
+    "structureType": "PTP",
+    "active": true,
+    "resourceState": "discovered",
+    "state": "IS",
+    "operationalState": "up",
+    "layerTerminations": [
+     {
+      "layerRate": "ETHERNET",
+      "adminState": "ENABLED",
+      "operationalState": "up"
+     }
+    ],
+    "locations": [
+     {
+      "neName": "mux-yew",
+      "shelf": "2",
+      "slot": "11",
+      "port": "1"
+     }
+    ]
+   },
+   "relationships": {
+    "networkConstruct": {
+     "data": {
+      "type": "networkConstructs",
+      "id": "41059"
+     }
+    }
+   }
+  },
+  {
+   "id": "310582",
+   "type": "tpes",
+   "attributes": {
+    "nativeName": "ETH-2-10-1",
+    "userLabel": "",
+    "structureType": "PTP",
+    "active": true,
+    "resourceState": "discovered",
+    "state": "IS",
+    "operationalState": "up",
+    "layerTerminations": [
+     {
+      "layerRate": "ETHERNET",
+      "adminState": "ENABLED",
+      "operationalState": "up"
+     }
+    ],
+    "locations": [
+     {
+      "neName": "mux-elm",
+      "shelf": "2",
+      "slot": "10",
+      "port": "1"
+     }
+    ]
+   },
+   "relationships": {
+    "networkConstruct": {
+     "data": {
+      "type": "networkConstructs",
+      "id": "41033"
+     }
+    }
+   }
+  },
+  {
+   "id": "310589",
+   "type": "tpes",
+   "attributes": {
+    "nativeName": "ETH-2-11-1",
+    "userLabel": "",
+    "structureType": "PTP",
+    "active": true,
+    "resourceState": "discovered",
+    "state": "IS",
+    "operationalState": "up",
+    "layerTerminations": [
+     {
+      "layerRate": "ETHERNET",
+      "adminState": "ENABLED",
+      "operationalState": "up"
+     }
+    ],
+    "locations": [
+     {
+      "neName": "mux-elm",
+      "shelf": "2",
+      "slot": "11",
+      "port": "1"
+     }
+    ]
+   },
+   "relationships": {
+    "networkConstruct": {
+     "data": {
+      "type": "networkConstructs",
+      "id": "41033"
+     }
+    }
+   }
+  }
+ ],
+ "endPoints": [
+  {
+   "id": "880107",
+   "type": "endPoints",
+   "attributes": {
+    "role": "member"
+   },
+   "relationships": {
+    "tpes": {
+     "data": [
+      {
+       "type": "tpes",
+       "id": "310414"
+      }
+     ]
+    },
+    "networkConstructs": {
+     "data": [
+      {
+       "type": "networkConstructs",
+       "id": "41020"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "880114",
+   "type": "endPoints",
+   "attributes": {
+    "role": "member"
+   },
+   "relationships": {
+    "tpes": {
+     "data": [
+      {
+       "type": "tpes",
+       "id": "310428"
+      }
+     ]
+    },
+    "networkConstructs": {
+     "data": [
+      {
+       "type": "networkConstructs",
+       "id": "41020"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "880121",
+   "type": "endPoints",
+   "attributes": {
+    "role": "UNI",
+    "customerFacing": true
+   },
+   "relationships": {
+    "tpes": {
+     "data": [
+      {
+       "type": "tpes",
+       "id": "310442"
+      }
+     ]
+    },
+    "networkConstructs": {
+     "data": [
+      {
+       "type": "networkConstructs",
+       "id": "41020"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "880128",
+   "type": "endPoints",
+   "attributes": {
+    "role": "member"
+   },
+   "relationships": {
+    "tpes": {
+     "data": [
+      {
+       "type": "tpes",
+       "id": "310456"
+      }
+     ]
+    },
+    "networkConstructs": {
+     "data": [
+      {
+       "type": "networkConstructs",
+       "id": "41033"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "880135",
+   "type": "endPoints",
+   "attributes": {
+    "role": "member"
+   },
+   "relationships": {
+    "tpes": {
+     "data": [
+      {
+       "type": "tpes",
+       "id": "310470"
+      }
+     ]
+    },
+    "networkConstructs": {
+     "data": [
+      {
+       "type": "networkConstructs",
+       "id": "41033"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "880142",
+   "type": "endPoints",
+   "attributes": {
+    "role": "UNI",
+    "customerFacing": true
+   },
+   "relationships": {
+    "tpes": {
+     "data": [
+      {
+       "type": "tpes",
+       "id": "310484"
+      }
+     ]
+    },
+    "networkConstructs": {
+     "data": [
+      {
+       "type": "networkConstructs",
+       "id": "41033"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "880149",
+   "type": "endPoints",
+   "attributes": {
+    "role": "member"
+   },
+   "relationships": {
+    "tpes": {
+     "data": [
+      {
+       "type": "tpes",
+       "id": "310498"
+      }
+     ]
+    },
+    "networkConstructs": {
+     "data": [
+      {
+       "type": "networkConstructs",
+       "id": "41046"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "880156",
+   "type": "endPoints",
+   "attributes": {
+    "role": "member"
+   },
+   "relationships": {
+    "tpes": {
+     "data": [
+      {
+       "type": "tpes",
+       "id": "310512"
+      }
+     ]
+    },
+    "networkConstructs": {
+     "data": [
+      {
+       "type": "networkConstructs",
+       "id": "41046"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "880163",
+   "type": "endPoints",
+   "attributes": {
+    "role": "UNI",
+    "customerFacing": true
+   },
+   "relationships": {
+    "tpes": {
+     "data": [
+      {
+       "type": "tpes",
+       "id": "310526"
+      }
+     ]
+    },
+    "networkConstructs": {
+     "data": [
+      {
+       "type": "networkConstructs",
+       "id": "41046"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "880170",
+   "type": "endPoints",
+   "attributes": {
+    "role": "ringPort",
+    "ringPortState": "forwarding"
+   },
+   "relationships": {
+    "tpes": {
+     "data": [
+      {
+       "type": "tpes",
+       "id": "310540"
+      }
+     ]
+    },
+    "networkConstructs": {
+     "data": [
+      {
+       "type": "networkConstructs",
+       "id": "41020"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "880177",
+   "type": "endPoints",
+   "attributes": {
+    "role": "ringPort",
+    "ringPortState": "forwarding"
+   },
+   "relationships": {
+    "tpes": {
+     "data": [
+      {
+       "type": "tpes",
+       "id": "310561"
+      }
+     ]
+    },
+    "networkConstructs": {
+     "data": [
+      {
+       "type": "networkConstructs",
+       "id": "41046"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "880184",
+   "type": "endPoints",
+   "attributes": {
+    "role": "ringPort",
+    "ringPortState": "forwarding"
+   },
+   "relationships": {
+    "tpes": {
+     "data": [
+      {
+       "type": "tpes",
+       "id": "310554"
+      }
+     ]
+    },
+    "networkConstructs": {
+     "data": [
+      {
+       "type": "networkConstructs",
+       "id": "41046"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "880191",
+   "type": "endPoints",
+   "attributes": {
+    "role": "ringPort",
+    "ringPortState": "blocking",
+    "rplOwner": true
+   },
+   "relationships": {
+    "tpes": {
+     "data": [
+      {
+       "type": "tpes",
+       "id": "310575"
+      }
+     ]
+    },
+    "networkConstructs": {
+     "data": [
+      {
+       "type": "networkConstructs",
+       "id": "41059"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "880198",
+   "type": "endPoints",
+   "attributes": {
+    "role": "ringPort",
+    "ringPortState": "forwarding"
+   },
+   "relationships": {
+    "tpes": {
+     "data": [
+      {
+       "type": "tpes",
+       "id": "310568"
+      }
+     ]
+    },
+    "networkConstructs": {
+     "data": [
+      {
+       "type": "networkConstructs",
+       "id": "41059"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "880205",
+   "type": "endPoints",
+   "attributes": {
+    "role": "ringPort",
+    "ringPortState": "forwarding"
+   },
+   "relationships": {
+    "tpes": {
+     "data": [
+      {
+       "type": "tpes",
+       "id": "310589"
+      }
+     ]
+    },
+    "networkConstructs": {
+     "data": [
+      {
+       "type": "networkConstructs",
+       "id": "41033"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "880212",
+   "type": "endPoints",
+   "attributes": {
+    "role": "ringPort",
+    "ringPortState": "forwarding"
+   },
+   "relationships": {
+    "tpes": {
+     "data": [
+      {
+       "type": "tpes",
+       "id": "310582"
+      }
+     ]
+    },
+    "networkConstructs": {
+     "data": [
+      {
+       "type": "networkConstructs",
+       "id": "41033"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "880219",
+   "type": "endPoints",
+   "attributes": {
+    "role": "ringPort",
+    "ringPortState": "forwarding"
+   },
+   "relationships": {
+    "tpes": {
+     "data": [
+      {
+       "type": "tpes",
+       "id": "310547"
+      }
+     ]
+    },
+    "networkConstructs": {
+     "data": [
+      {
+       "type": "networkConstructs",
+       "id": "41020"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fres": [
+  {
+   "id": "52607",
+   "type": "fres",
+   "attributes": {
+    "displayData": {
+     "displayName": "GMU_BUNDLE"
+    },
+    "userLabel": "",
+    "serviceClass": "LAG",
+    "layerRate": "ETHERNET",
+    "adminState": "UNLOCKED",
+    "operationState": "UP",
+    "active": true,
+    "resourceState": "discovered"
+   },
+   "relationships": {
+    "endPoints": {
+     "data": [
+      {
+       "type": "endPoints",
+       "id": "880107"
+      },
+      {
+       "type": "endPoints",
+       "id": "880114"
+      }
+     ]
+    },
+    "networkConstruct": {
+     "data": {
+      "type": "networkConstructs",
+      "id": "41020"
+     }
+    }
+   }
+  },
+  {
+   "id": "52614",
+   "type": "fres",
+   "attributes": {
+    "displayData": {
+     "displayName": "FVI_BUNDLE"
+    },
+    "userLabel": "",
+    "serviceClass": "LAG",
+    "layerRate": "ETHERNET",
+    "adminState": "UNLOCKED",
+    "operationState": "UP",
+    "active": true,
+    "resourceState": "discovered"
+   },
+   "relationships": {
+    "endPoints": {
+     "data": [
+      {
+       "type": "endPoints",
+       "id": "880128"
+      },
+      {
+       "type": "endPoints",
+       "id": "880135"
+      }
+     ]
+    },
+    "networkConstruct": {
+     "data": {
+      "type": "networkConstructs",
+      "id": "41033"
+     }
+    }
+   }
+  },
+  {
+   "id": "52621",
+   "type": "fres",
+   "attributes": {
+    "displayData": {
+     "displayName": "TSU_BUNDLE"
+    },
+    "userLabel": "",
+    "serviceClass": "LAG",
+    "layerRate": "ETHERNET",
+    "adminState": "UNLOCKED",
+    "operationState": "UP",
+    "active": true,
+    "resourceState": "discovered"
+   },
+   "relationships": {
+    "endPoints": {
+     "data": [
+      {
+       "type": "endPoints",
+       "id": "880149"
+      },
+      {
+       "type": "endPoints",
+       "id": "880156"
+      }
+     ]
+    },
+    "networkConstruct": {
+     "data": {
+      "type": "networkConstructs",
+      "id": "41046"
+     }
+    }
+   }
+  },
+  {
+   "id": "52628",
+   "type": "fres",
+   "attributes": {
+    "displayData": {
+     "displayName": "mux-ash_mux-ivy"
+    },
+    "userLabel": "",
+    "serviceClass": "Link",
+    "layerRate": "ETHERNET",
+    "adminState": "UNLOCKED",
+    "operationState": "UP",
+    "active": true,
+    "resourceState": "discovered"
+   },
+   "relationships": {
+    "endPoints": {
+     "data": [
+      {
+       "type": "endPoints",
+       "id": "880170"
+      },
+      {
+       "type": "endPoints",
+       "id": "880177"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "52635",
+   "type": "fres",
+   "attributes": {
+    "displayData": {
+     "displayName": "mux-ivy_mux-yew"
+    },
+    "userLabel": "",
+    "serviceClass": "Link",
+    "layerRate": "ETHERNET",
+    "adminState": "UNLOCKED",
+    "operationState": "UP",
+    "active": true,
+    "resourceState": "discovered"
+   },
+   "relationships": {
+    "endPoints": {
+     "data": [
+      {
+       "type": "endPoints",
+       "id": "880184"
+      },
+      {
+       "type": "endPoints",
+       "id": "880191"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "52642",
+   "type": "fres",
+   "attributes": {
+    "displayData": {
+     "displayName": "mux-yew_mux-elm"
+    },
+    "userLabel": "",
+    "serviceClass": "Link",
+    "layerRate": "ETHERNET",
+    "adminState": "UNLOCKED",
+    "operationState": "UP",
+    "active": true,
+    "resourceState": "discovered"
+   },
+   "relationships": {
+    "endPoints": {
+     "data": [
+      {
+       "type": "endPoints",
+       "id": "880198"
+      },
+      {
+       "type": "endPoints",
+       "id": "880205"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "52649",
+   "type": "fres",
+   "attributes": {
+    "displayData": {
+     "displayName": "mux-elm_mux-ash"
+    },
+    "userLabel": "",
+    "serviceClass": "Link",
+    "layerRate": "ETHERNET",
+    "adminState": "UNLOCKED",
+    "operationState": "UP",
+    "active": true,
+    "resourceState": "discovered"
+   },
+   "relationships": {
+    "endPoints": {
+     "data": [
+      {
+       "type": "endPoints",
+       "id": "880212"
+      },
+      {
+       "type": "endPoints",
+       "id": "880219"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "74016",
+   "type": "fres",
+   "attributes": {
+    "displayData": {
+     "displayName": "West_LOOM_VR3"
+    },
+    "userLabel": "",
+    "serviceClass": "Ring",
+    "layerRate": "G8032",
+    "freType": "aggregate",
+    "adminState": "UNLOCKED",
+    "operationState": "UP",
+    "active": true,
+    "resourceState": "discovered",
+    "logicalRingName": "West_Arc",
+    "ringId": 16,
+    "rapsVid": 3060,
+    "protectedVids": [
+     2248
+    ],
+    "ringState": "idle"
+   },
+   "relationships": {
+    "endPoints": {
+     "data": [
+      {
+       "type": "endPoints",
+       "id": "880170"
+      },
+      {
+       "type": "endPoints",
+       "id": "880177"
+      },
+      {
+       "type": "endPoints",
+       "id": "880184"
+      },
+      {
+       "type": "endPoints",
+       "id": "880191"
+      },
+      {
+       "type": "endPoints",
+       "id": "880198"
+      },
+      {
+       "type": "endPoints",
+       "id": "880205"
+      },
+      {
+       "type": "endPoints",
+       "id": "880212"
+      },
+      {
+       "type": "endPoints",
+       "id": "880219"
+      }
+     ]
+    },
+    "partitionFres": {
+     "data": [
+      {
+       "type": "fres",
+       "id": "52628"
+      },
+      {
+       "type": "fres",
+       "id": "52635"
+      },
+      {
+       "type": "fres",
+       "id": "52642"
+      },
+      {
+       "type": "fres",
+       "id": "52649"
+      }
+     ]
+    },
+    "networkConstructs": {
+     "data": [
+      {
+       "type": "networkConstructs",
+       "id": "41020"
+      },
+      {
+       "type": "networkConstructs",
+       "id": "41046"
+      },
+      {
+       "type": "networkConstructs",
+       "id": "41059"
+      },
+      {
+       "type": "networkConstructs",
+       "id": "41033"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "69351",
+   "type": "fres",
+   "attributes": {
+    "displayData": {
+     "displayName": "2248"
+    },
+    "userLabel": "LOOM_FABRIC",
+    "serviceClass": "EVC",
+    "layerRate": "ETHERNET",
+    "freType": "aggregate",
+    "serviceType": "elan",
+    "adminState": "UNLOCKED",
+    "operationState": "UP",
+    "active": true,
+    "resourceState": "discovered"
+   },
+   "relationships": {
+    "endPoints": {
+     "data": [
+      {
+       "type": "endPoints",
+       "id": "880121"
+      },
+      {
+       "type": "endPoints",
+       "id": "880142"
+      },
+      {
+       "type": "endPoints",
+       "id": "880163"
+      }
+     ]
+    },
+    "configurationAndSwitchControl": {
+     "data": [
+      {
+       "type": "fres",
+       "id": "74016"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

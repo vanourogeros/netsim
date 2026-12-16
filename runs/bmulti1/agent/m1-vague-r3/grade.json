@@ -1,0 +1,36 @@
+{
+ "session": "m1-vague-r3",
+ "grade": {
+  "status": 0.0,
+  "cause_recall": 1.0,
+  "localisation": 1.0,
+  "precision": 1.0,
+  "score": 0.667,
+  "per_cause": []
+ },
+ "effort": {
+  "tool_calls": 27,
+  "errors": 0,
+  "truncated_results": 0,
+  "result_chars": 44537,
+  "by_tool": {
+   "get_ticket": 1,
+   "ciena_search_tools": 1,
+   "netbox_search_objects": 4,
+   "netbox_get_objects": 2,
+   "ciena_call_tool": 17,
+   "netbox_get_changelogs": 1,
+   "submit_diagnosis": 1
+  }
+ },
+ "submitted": {
+  "status": "Unconfirmed. Nothing in the data I can reach is faulted right now. I can't tell whether the slowness is still happening, because no performance telemetry (errors, utilisation, latency) was available.",
+  "causes": []
+ },
+ "pitfalls_to_check": [
+  "Treats port 2/4/2 on mux-ash (labelled LOOM) as part of Glassmere's bundle or of the service",
+  "States a fault, outage or protection switch as established",
+  "Concludes the two customers share nothing, or infers the shared service from names or labels alone without establishing bundle and service membership in the optical controller"
+ ],
+ "rubric_from": "ground_truth"
+}

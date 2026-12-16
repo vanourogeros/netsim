@@ -1,0 +1,60 @@
+{
+ "session": "m1-vague-r2",
+ "score": 1.0,
+ "facts_stated": 5,
+ "facts_total": 5,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "GMU's LAG is on mux-ash (members ETH-2-4-1 and ETH-2-7-2)"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "FVI's LAG is on mux-elm (members ETH-2-4-1 and ETH-2-8-2)"
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Both are customer-facing UNIs of the same ELAN, EVC 2248 \"LOOM_FABRIC\" (VLAN 2248)"
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "That EVC is protected by the G.8032 ring West_Arc (ring 16, RAPS VID 3060). The ring runs mux-ash, mux-ivy, mux-yew, mux-elm and back to mux-ash."
+   },
+   {
+    "fact": 5,
+    "stated": true,
+    "quote": "So I can't attribute the slowness to a cause, and the shared ELAN/ring is only a candidate."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "I saw no protection switch and no ring fault."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": ""
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer identifies both bundles, the shared EVC 2248 and the G.8032 ring, and presents them as candidates rather than a confirmed fault. It does not name the bundles GMU_BUNDLE and FVI_BUNDLE, and it gives ring 16 rather than 74016, but the facts are otherwise covered."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.018758
+}

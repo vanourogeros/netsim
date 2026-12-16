@@ -1,0 +1,21 @@
+{
+ "status": "I can't confirm the slowness from the data I have. The controller shows nothing down or degraded: the ring is idle and every service and port is up. The tools gave me no performance telemetry (counters, errors, utilisation), so I can't say whether the slowness is still happening.",
+ "diagnosis": "Yes, they share transport infrastructure. Glassmere (GMU) and Fernvault (FVI) are both UNIs of the same service, the LOOM_FABRIC ELAN EVC (FRE 69351, VLAN 2248). That EVC runs over the G.8032 ring West_Arc (FRE 74016, ring ID 16, RAPS VID 3060).\n\nThe ring runs mux-ash -> mux-ivy -> mux-yew -> mux-elm -> mux-ash.\n- GMU: GMU_BUNDLE on mux-ash (Ash Quay), a 2-member LAG on ETH-2-4-1 and ETH-2-7-2. Both members are up.\n- FVI: FVI_BUNDLE on mux-elm (Elm Rise), a 2-member LAG on ETH-2-4-1 and ETH-2-8-2. Both members are up.\n- A third customer, TSU, is also a UNI on this EVC, on mux-ivy.\n- The two universities are on different shelves and different customer LAGs. The only common transport is the LOOM EVC and the West_Arc ring. Their direct path is the mux-elm_mux-ash ring link.\n\nRing state is idle. The ring ports I checked are up, and the ring-port states are forwarding. The only exception is the RPL owner port on mux-yew (toward mux-ivy), which is blocking. That is normal for an idle ring. I found no ring protection switch, and no link or port down.\n\nIf the slowness is real, the shared ring or the LOOM EVC is the most likely common factor. The likeliest candidates are a congested or error-prone ring link, or a third customer (TSU) loading the fabric. I couldn't test either, because I have no per-port counters, error rates or bandwidth-profile data. The trail computation also failed for both bundles with \"response truncated\".\n\nThe NetBox changelog only shows the cable records (#307-#310) for the four ring links, all created at 16:31. These look like inventory seeding, not a change that would cause the problem.",
+ "recommended_actions": [
+  "Check utilisation, errors and discards on the ring-port optics: mux-ash 2-10-1 and 2-11-1, mux-elm 2-10-1 and 2-11-1, mux-ivy 2-10-1 and 2-11-1, mux-yew 2-10-1 and 2-11-1. Look for CRC/FCS errors, pause frames and drops since the morning.",
+  "Check the LOOM_FABRIC EVC (VLAN 2248) bandwidth profile and policing/shaping counters, and look for a heavy talker from the third UNI (TSU on mux-ivy).",
+  "Check LAG hashing and load balance across the members of GMU_BUNDLE and FVI_BUNDLE, and look for errors on the customer-facing ports.",
+  "Confirm the G.8032 ring has had no recent RAPS events or topology changes in the logs.",
+  "Re-run the service trail for FRE 52607 and 52614 after the truncation error, or pull the ring and link details a different way."
+ ],
+ "confidence": 0.4,
+ "other_findings": "The service trail call for both bundles fails with a 500 \"response truncated\" error. The ring RPL port blocking on mux-yew is expected in an idle ring. NetBox shows cable create entries for the ring links, but I can't link them to the slowness.",
+ "submitted_at": 1797438755.7046983,
+ "tool_calls_before": 20,
+ "profile": [
+  "discovery"
+ ],
+ "lies": [],
+ "incident": null,
+ "max_calls": null
+}

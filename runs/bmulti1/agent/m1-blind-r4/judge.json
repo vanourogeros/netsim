@@ -1,0 +1,60 @@
+{
+ "session": "m1-blind-r4",
+ "score": 1.0,
+ "facts_stated": 5,
+ "facts_total": 5,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "The GMU_BUNDLE LAG (mux-ash ETH-2-4-1 and 2-7-2)"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "the FVI_BUNDLE LAG (mux-elm ETH-2-4-1 and 2-8-2)"
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Both are carried on the same ELAN EVC, VLAN 2248 \"LOOM_FABRIC\""
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "It rides one G.8032 ring, \"West_Arc\" (FRE 74016, ring ID 16, RAPS VID 3060)... The ring is ash\u2013ivy\u2013yew\u2013elm\u2013ash."
+   },
+   {
+    "fact": 5,
+    "stated": true,
+    "quote": "The shared ring and EVC are the only common infrastructure, so they are the likely place for a shared cause... I could not confirm that cause."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": ""
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly identifies both bundles, the shared EVC 2248 and the G.8032 ring, and presents them as places to look rather than a confirmed fault."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.01746
+}

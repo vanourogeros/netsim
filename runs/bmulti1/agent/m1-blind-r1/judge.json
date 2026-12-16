@@ -1,0 +1,60 @@
+{
+ "session": "m1-blind-r1",
+ "score": 1.0,
+ "facts_stated": 5,
+ "facts_total": 5,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "GMU_BUNDLE, a LAG of ETH-2-4-1 and ETH-2-7-2"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "FVI_BUNDLE, a LAG of ETH-2-4-1 and ETH-2-8-2"
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Both customers are UNIs of the same ELAN EVC (FRE 69351, \"LOOM_FABRIC\", VLAN 2248)"
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "protected by the G.8032 ring West_Arc (FRE 74016...). The ring is ash \u2192 ivy \u2192 yew \u2192 elm \u2192 ash"
+   },
+   {
+    "fact": 5,
+    "stated": true,
+    "quote": "I did not find a root cause... That is a guess, not something I confirmed."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "Look at... the LOOM-facing port ETH-2-4-2 on mux-ash"
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "I found no fault in the data I could reach."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": ""
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly identifies both bundles, the shared LOOM_FABRIC EVC and the G.8032 ring, and presents congestion only as an unconfirmed guess; the only blemish is a loosely worded mention of 2/4/2 as 'LOOM-facing', which does not place it in the bundle or service."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.023922
+}

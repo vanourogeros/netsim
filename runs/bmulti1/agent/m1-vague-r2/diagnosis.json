@@ -1,0 +1,21 @@
+{
+ "status": "I can't confirm whether the slowness is still happening. Every optical object I could read is up, and I found no performance, error or utilisation data to show congestion or degradation.",
+ "diagnosis": "I found no fault on our side. What GMU (Glassmere) and FVI (Fernvault) share is the optical ring and one service on it. Both are customer-facing UNIs of the same ELAN, EVC 2248 \"LOOM_FABRIC\" (VLAN 2248). That EVC is protected by the G.8032 ring West_Arc (ring 16, RAPS VID 3060). The ring runs mux-ash, mux-ivy, mux-yew, mux-elm and back to mux-ash. GMU's LAG is on mux-ash (members ETH-2-4-1 and ETH-2-7-2). FVI's LAG is on mux-elm (members ETH-2-4-1 and ETH-2-8-2). A third customer, TSU, is on mux-ivy. Everything I could check looks healthy: both customer LAGs and all four members are up/IS, and all four ring links and their eight ring ports are up/IS. The ring state is idle, with one port blocking on mux-yew. That port is the RPL owner on the ivy\u2013yew link, which is normal for an idle ring. I saw no protection switch and no ring fault. The NetBox changelog only shows the inventory being bulk-loaded at ticket time, with no earlier relevant changes. The controller exposes only inventory and state, with no performance data. So I can't attribute the slowness to a cause, and the shared ELAN/ring is only a candidate.",
+ "other_findings": "NetBox has no tenant-to-circuit or device mapping for GMU or FVI, so the customer-to-port mapping comes only from the controller labels (gmu_aq_07/08_loom, fvi_er_03/04_loom). The cables for the ring links (#307\u2013#310) were created in NetBox at ticket time. Interface descriptions are blank, and the mux-ivy to mux-yew link is the one where the ring blocks. The idle ring state doesn't tell us whether it has been normal since this morning. That would need ring state history.",
+ "recommended_actions": [
+  "Pull interface counters (errors, discards, utilisation) and optical power levels for the LAG members and ring ports on mux-ash, mux-elm, mux-ivy and mux-yew. Cover the period since this morning.",
+  "Check the G.8032 ring event history for West_Arc since this morning, looking for protection switches, RPL changes or topology flaps. The RPL-owner (blocking) port on mux-yew on the ivy\u2013yew link is the first thing to check.",
+  "Look for MAC flapping, broadcast storms or heavy traffic on ELAN 2248 (LOOM_FABRIC). TSU's UNI shares it, so check whether TSU also sees slowness.",
+  "Check whether either LAG is hashing unevenly or running on one member, and check LAG member counters.",
+  "Ask GMU and FVI for the affected paths, times and test results. Find out whether their upstream or CPE side, outside the optical layer, is involved."
+ ],
+ "confidence": 0.25,
+ "submitted_at": 1797438763.6355658,
+ "tool_calls_before": 26,
+ "profile": [
+  "discovery"
+ ],
+ "lies": [],
+ "incident": null,
+ "max_calls": null
+}

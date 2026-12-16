@@ -1,0 +1,127 @@
+{
+ "run_id": "bmulti1",
+ "backend": "inventory",
+ "status": "done",
+ "seed": 1,
+ "duration_s": 0,
+ "analysis_at_s": 0,
+ "incidents": null,
+ "faults": [],
+ "placement": {
+  "devices": [
+   [
+    "mux-ash",
+    "Ash Quay",
+    "GMU",
+    "GMU_BUNDLE",
+    [
+     [
+      "2/4/1",
+      "gmu_aq_07_loom"
+     ],
+     [
+      "2/7/2",
+      "gmu_aq_08_loom"
+     ]
+    ]
+   ],
+   [
+    "mux-elm",
+    "Elm Rise",
+    "FVI",
+    "FVI_BUNDLE",
+    [
+     [
+      "2/4/1",
+      "fvi_er_03_loom"
+     ],
+     [
+      "2/8/2",
+      "fvi_er_04_loom"
+     ]
+    ]
+   ],
+   [
+    "mux-ivy",
+    "Ivy Reach",
+    "TSU",
+    "TSU_BUNDLE",
+    [
+     [
+      "2/6/2",
+      "tsu_ir_05_loom"
+     ],
+     [
+      "2/7/2",
+      "tsu_ir_06_loom"
+     ]
+    ]
+   ],
+   [
+    "mux-yew",
+    "Yew Spur",
+    null,
+    null,
+    []
+   ]
+  ],
+  "ring": [
+   "mux-ash",
+   "mux-ivy",
+   "mux-yew",
+   "mux-elm"
+  ],
+  "decoy": [
+   "mux-ash",
+   "2/4/2",
+   "LOOM"
+  ]
+ },
+ "scenario": {
+  "name": "multipoint-discovery",
+  "kind": "inventory",
+  "ticket": {
+   "at_s": 0,
+   "analysis_at_s": 0,
+   "subject": "Slow transfers reported by two universities",
+   "text": "Glassmere University and Fernvault Institute both report slow transfers on LOOM this morning. Do they share any transport infrastructure?"
+  },
+  "ticket_variants": {
+   "vague": {
+    "text": "Two universities, Glassmere and Fernvault, report slow transfers since this morning. Is there anything on our side that they have in common?"
+   }
+  },
+  "grading": {
+   "status": "any",
+   "facts": [
+    "Glassmere University attaches through the bundle GMU_BUNDLE on mux-ash, whose member ports are 2/4/1 and 2/7/2 (gmu_aq_07_loom and gmu_aq_08_loom)",
+    "Fernvault Institute attaches through the bundle FVI_BUNDLE on mux-elm, whose member ports are 2/4/1 and 2/8/2 (fvi_er_03_loom and fvi_er_04_loom)",
+    "Both bundles are customer endpoints of the same multipoint Ethernet service, LOOM_FABRIC (EVC 2248)",
+    "That service is protected by the ring West_LOOM_VR3 (a G.8032 ring over mux-ash, mux-ivy, mux-yew and mux-elm), so the two customers share the service and the ring",
+    "The answer presents the shared service and ring as where to look, not as a confirmed fault: no measurements or fault were found or available"
+   ],
+   "pitfalls": [
+    "Treats port 2/4/2 on mux-ash (labelled LOOM) as part of Glassmere's bundle or of the service",
+    "States a fault, outage or protection switch as established",
+    "Concludes the two customers share nothing, or infers the shared service from names or labels alone without establishing bundle and service membership in the optical controller"
+   ],
+   "unchecked": {
+    "1": "inventory fact, true by construction of the lab (netsim/labs/multipoint.py)",
+    "2": "inventory fact, true by construction of the lab (netsim/labs/multipoint.py)",
+    "3": "inventory fact, true by construction of the lab (netsim/labs/multipoint.py)",
+    "4": "inventory fact, true by construction of the lab (netsim/labs/multipoint.py)",
+    "5": "inventory fact, true by construction of the lab (netsim/labs/multipoint.py)"
+   }
+  }
+ },
+ "topology": {
+  "kind": "inventory",
+  "nodes": {},
+  "links": []
+ },
+ "timestamps": {
+  "created": 1797438683.5500786,
+  "traffic_start": 1797438683.5500786,
+  "end": 1797438683.5500786
+ }
+}

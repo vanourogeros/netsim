@@ -1,0 +1,21 @@
+{
+ "status": "Unconfirmed. Nothing in the data I can reach is faulted right now. I can't tell whether the slowness is still happening, because no performance telemetry (errors, utilisation, latency) was available.",
+ "diagnosis": "I did not find a root cause. What the two universities share is the LOOM_FABRIC service. This is the ELAN EVC on VLAN 2248 (FRE 69351). It connects the GMU_BUNDLE UNI on mux-ash, the FVI_BUNDLE UNI on mux-elm and the TSU_BUNDLE UNI on mux-ivy. All of it is carried over the West_Arc G.8032 ring (West_LOOM_VR3, ring ID 16, R-APS VID 3060). The ring runs ash \u2192 ivy \u2192 yew \u2192 elm \u2192 ash.\n\nCurrent state looks healthy:\n- The ring state is idle. Seven ring ports are forwarding, and the single blocking port is the RPL owner on mux-yew, as expected.\n- Both GMU_BUNDLE and FVI_BUNDLE LAGs are UP, and both of each bundle's member ports are up/IS.\n- The EVC and all four ring link FREs are UP.\n- NetBox shows cables #307\u2013#310 closing the ring as created at 16:31 today. The earlier NetBox changelog entries I read were all admin inventory creation (the mux-ivy and mux-yew devices and sites, their interfaces and the ring cables) at about 16:31. They are NetBox records, not a field change.\n\nTwo things could explain slow transfers on a shared ELAN ring, but I could not test either. One is a congested or degraded ring segment, or traffic that is hairpinning over a longer path. The other is a problem on the shared fabric, such as a loop or MAC flooding in VLAN 2248. TSU is on the same service, so ask whether TSU is also affected.",
+ "recommended_actions": [
+  "Pull port counters (errors, CRC, discards, utilisation) for the ring links: ash 2-10-1 and 2-11-1, ivy 2-10-1 and 2-11-1, yew 2-10-1 and 2-11-1, elm 2-10-1 and 2-11-1.",
+  "Pull LAG member counters and LACP state on GMU_BUNDLE (mux-ash) and FVI_BUNDLE (mux-elm). Look for traffic imbalance or hashing onto a single member.",
+  "Check VLAN 2248 for broadcast storms, MAC flapping or a loop, and for R-APS events and ring topology changes since this morning.",
+  "Check whether TSU (mux-ivy) is also affected, and look for any one-sided optical power degradation on the 10G SFP+ ring links.",
+  "Ask both universities for the affected source and destination, and whether the slowness is between themselves or toward the internet. If it is only between GMU and FVI, concentrate on the ash\u2013elm ring segment."
+ ],
+ "other_findings": "NetBox cables #307\u2013#310 and the mux-ivy and mux-yew devices and sites were created in NetBox at 16:31 today, which is also the time the ticket was opened. This looks like inventory loading or backfill. It doesn't prove any physical change. NetBox has no circuits tied to the GMU or FVI tenants, so the customer-to-circuit mapping isn't documented there.",
+ "confidence": 0.2,
+ "submitted_at": 1797438766.8563106,
+ "tool_calls_before": 26,
+ "profile": [
+  "discovery"
+ ],
+ "lies": [],
+ "incident": null,
+ "max_calls": null
+}

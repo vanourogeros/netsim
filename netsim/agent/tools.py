@@ -46,7 +46,7 @@ METRIC_HELP = {
 # OSPF neighbour states as numeric codes, the way Otto's neighbour tool returns them
 OSPF_CODE = {"Down": 1, "Attempt": 2, "Init": 3, "2-Way": 4, "TwoWay": 4, "ExStart": 5,
              "Exchange": 6, "Loading": 6, "Full": 7}
-PROFILES = {"rich", "otto", "no_cli", "no_probes", "freeform", "prod", "netbox", "belnet", "show_drops"}
+PROFILES = {"rich", "otto", "no_cli", "no_probes", "freeform", "prod", "netbox", "belnet", "show_drops", "discovery"}
 ROUTER_ROLES = ("spine", "leaf", "gateway", "backbone", "cpe")
 HIDDEN_ROLES = ("isp", "switch")      # not the operator's equipment: not in inventory, monitoring or CLI
 NB_TYPES = {}
@@ -777,6 +777,10 @@ class Run:
         return self._cache["sim_logs"]
 
     def _ciena(self):
+        if "ciena" not in self._cache and os.path.exists(f"{self.dir}/ciena.json"):
+            from .ciena import CienaStatic          # a lab with its own optical inventory
+            with open(f"{self.dir}/ciena.json") as f:
+                self._cache["ciena"] = CienaStatic(json.load(f))
         if "ciena" not in self._cache:
             from .ciena import Ciena
             inv, seed = self._inv()
@@ -787,8 +791,8 @@ class Run:
             self._cache["ciena"] = Ciena(self.topo, inv, seed, {k for k, v in last.items() if v == "down"})
         return self._cache["ciena"]
 
-    def ciena_search_tools(self, query=None):
-        return self._ciena().search_tools(query)
+    def ciena_search_tools(self, query=None, pattern=None):
+        return self._ciena().search_tools(pattern or query)
 
     def ciena_call_tool(self, name, arguments=None):
         return self._ciena().call(name, arguments)

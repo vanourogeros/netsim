@@ -112,3 +112,84 @@ class Ciena:
         if name == "get_service_trail":
             return {"errors": [{"code": "500", "title": "trail computation failed", "detail": "response truncated"}]}
         return {"errors": [{"code": "400", "title": f"unknown operation {name}; use ciena_search_tools"}]}
+
+
+class CienaStatic:
+    """The same tool surface over a fixed object inventory (a run's ciena.json): network
+    constructs, termination points, endpoints and services with typed references between
+    them. Searches match display names, user labels and native names; detail reads return
+    the object with its referenced endpoints (and their termination points) in `included`."""
+    OPS = dict(OPS, **{
+        "list_tpes": "List termination points of one network construct. arguments: networkConstruct.id, limit, offset",
+        "search_tpes": "Search termination points by text in native name, user label or location. arguments: searchText, [networkConstruct.id], limit, offset",
+        "get_tpe": "One termination point by id, with what it references. arguments: tpeId",
+        "search_fres": "Search forwarding relationships (services, bundles, rings, links) by text in display name or user label. arguments: searchText, [serviceClass], [layerRate], limit, offset",
+        "get_fre": "One forwarding relationship by id, with its endpoints. arguments: freId",
+        "get_service_trail": "End-to-end trail of a service. arguments: freId"})
+
+    def __init__(self, objs):
+        self.by = {t: {o["id"]: o for o in objs.get(t, [])} for t in ("networkConstructs", "tpes", "endPoints", "fres")}
+
+    def search_tools(self, query=None, pattern=None):
+        import re
+        rx = re.compile(pattern or query or ".", re.I)
+        return {"tools": [{"name": k, "description": v} for k, v in self.OPS.items() if rx.search(k) or rx.search(v)]}
+
+    @staticmethod
+    def _text(o):
+        a = o.get("attributes", {})
+        loc = " ".join(str(v) for l in a.get("locations", []) for v in l.values())
+        return " ".join(str(x) for x in (a.get("name", ""), a.get("nativeName", ""), a.get("userLabel", ""),
+                                         (a.get("displayData") or {}).get("displayName", ""), loc)).lower()
+
+    def _included(self, objs):
+        out, seen = [], set()
+        for o in objs:
+            for rel in (o.get("relationships") or {}).values():
+                data = rel.get("data")
+                for r in (data if isinstance(data, list) else [data] if data else []):
+                    if r["type"] == "endPoints" and (r["type"], r["id"]) not in seen and r["id"] in self.by["endPoints"]:
+                        seen.add((r["type"], r["id"]))
+                        out.append(self.by["endPoints"][r["id"]])
+        return out
+
+    @staticmethod
+    def _page(rows, a):
+        limit, offset = max(1, min(int(a.get("limit") or 20), 100)), int(a.get("offset") or 0)
+        return rows[offset:offset + limit], {"total": len(rows), "limit": limit, "offset": offset}
+
+    def call(self, name, arguments=None):
+        a = arguments or {}
+        q = str(a.get("searchText") or a.get("query") or a.get("name") or a.get("userLabel") or "").lower()
+        nc = a.get("networkConstruct.id") or a.get("networkConstructId")
+        if name == "list_network_constructs":
+            rows, meta = self._page(sorted(self.by["networkConstructs"].values(), key=lambda o: o["attributes"]["name"]), a)
+            return {"data": rows, "meta": meta}
+        if name in ("list_tpes", "search_tpes"):
+            rows = [t for t in self.by["tpes"].values() if (not nc or t["relationships"]["networkConstruct"]["data"]["id"] == str(nc))
+                    and (name == "list_tpes" or q in self._text(t))]
+            rows, meta = self._page(rows, a)
+            return {"data": rows, "meta": meta}
+        if name == "get_tpe":
+            t = self.by["tpes"].get(str(a.get("tpeId") or a.get("id")))
+            if not t:
+                return {"errors": [{"code": "404", "title": "TPE not found"}]}
+            inc = [self.by["networkConstructs"][t["relationships"]["networkConstruct"]["data"]["id"]]]
+            srv = (t["relationships"].get("owningServerTpe") or {}).get("data")
+            if srv:
+                inc.append(self.by["tpes"][srv["id"]])
+            return {"data": t, "included": inc}
+        if name == "search_fres":
+            rows = [f for f in self.by["fres"].values() if q in self._text(f)
+                    and (not a.get("serviceClass") or f["attributes"].get("serviceClass", "").lower() == str(a["serviceClass"]).lower())
+                    and (not a.get("layerRate") or f["attributes"].get("layerRate", "").lower() == str(a["layerRate"]).lower())]
+            rows, meta = self._page(sorted(rows, key=lambda f: f["id"]), a)
+            return {"data": rows, "included": self._included(rows), "meta": meta}
+        if name == "get_fre":
+            f = self.by["fres"].get(str(a.get("freId") or a.get("id")))
+            if not f:
+                return {"errors": [{"code": "404", "title": "FRE not found"}]}
+            return {"data": f, "included": self._included([f])}
+        if name == "get_service_trail":
+            return {"errors": [{"code": "500", "title": "trail computation failed", "detail": "response truncated"}]}
+        return {"errors": [{"code": "400", "title": f"unknown operation {name}; use ciena_search_tools"}]}

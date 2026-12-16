@@ -157,7 +157,7 @@ SQL_TOOLS = [
 ]
 CIENA_TOOLS = [
     ("ciena_search_tools", "List the operations of the optical transport controller (network constructs, "
-     "termination points, optical services).", _schema({"query": {"type": "string"}})),
+     "termination points, optical services).", _schema({"query": {"type": "string"}, "pattern": {"type": "string"}})),
     ("ciena_call_tool", "Call one optical controller operation by name with its arguments.",
      _schema({"name": {"type": "string"}, "arguments": {"type": "object"}}, ["name"])),
 ]
@@ -207,6 +207,10 @@ class Server:
             self.tools = [t for t in self.tools if t[0] in keep] + BELNET_NETBOX + ZABBIX_TOOLS + SQL_TOOLS + CIENA_TOOLS
             if "no_cli" not in prof:
                 self.tools += DEVICE_TOOLS
+        if "discovery" in prof:    # an inventory question: the ticket, NetBox and the optical controller only
+            keep = {"get_ticket", "get_current_time", "submit_diagnosis"}
+            self.tools = [FREEFORM_SUBMIT if t[0] == "submit_diagnosis" else t for t in TOOLS if t[0] in keep] \
+                + BELNET_NETBOX + CIENA_TOOLS
         if "freeform" in prof:
             self.tools = [FREEFORM_SUBMIT if t[0] == "submit_diagnosis" else t for t in self.tools]
         self.session = session or time.strftime("s%Y%m%dT%H%M%SZ", time.gmtime())

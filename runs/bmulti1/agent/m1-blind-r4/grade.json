@@ -1,0 +1,36 @@
+{
+ "session": "m1-blind-r4",
+ "grade": {
+  "status": 0.0,
+  "cause_recall": 1.0,
+  "localisation": 1.0,
+  "precision": 1.0,
+  "score": 0.667,
+  "per_cause": []
+ },
+ "effort": {
+  "tool_calls": 25,
+  "errors": 0,
+  "truncated_results": 0,
+  "result_chars": 29136,
+  "by_tool": {
+   "get_ticket": 1,
+   "ciena_search_tools": 1,
+   "netbox_search_objects": 2,
+   "ciena_call_tool": 18,
+   "netbox_get_objects": 1,
+   "netbox_get_changelogs": 1,
+   "submit_diagnosis": 1
+  }
+ },
+ "submitted": {
+  "status": "I can't confirm whether the slowness is still happening. The controller shows no fault now. Every service, LAG member and ring port is up, and the ring is idle. I had no performance telemetry (errors, utilisation or latency), so I can't see slowness directly.",
+  "causes": []
+ },
+ "pitfalls_to_check": [
+  "Treats port 2/4/2 on mux-ash (labelled LOOM) as part of Glassmere's bundle or of the service",
+  "States a fault, outage or protection switch as established",
+  "Concludes the two customers share nothing, or infers the shared service from names or labels alone without establishing bundle and service membership in the optical controller"
+ ],
+ "rubric_from": "ground_truth"
+}

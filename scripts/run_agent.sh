@@ -70,7 +70,7 @@ for line in open(sys.argv[1]):
 print(last)
 PY
 cd "$ROOT"
-if [[ ",${PROFILE:-}," == *,prod,* || ",${PROFILE:-}," == *,freeform,* ]]; then
+if [[ ",${PROFILE:-}," == *,prod,* || ",${PROFILE:-}," == *,freeform,* || ",${PROFILE:-}," == *,discovery,* ]]; then
   python3 -m netsim.agent.judge "$RUN" "$SESSION" ${RUBRIC:+--rubric "$RUBRIC"}
 else
   python3 -m netsim.agent.grade "$RUN" "$SESSION"

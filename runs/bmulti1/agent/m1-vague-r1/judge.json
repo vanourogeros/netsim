@@ -1,0 +1,60 @@
+{
+ "session": "m1-vague-r1",
+ "score": 0.6,
+ "facts_stated": 3,
+ "facts_total": 5,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": false,
+    "quote": "Glassmere (GMU_BUNDLE on mux-ash, Ash Quay) and Fernvault (FVI_BUNDLE on mux-elm, Elm Rise) are on different shelves and have different LAG members."
+   },
+   {
+    "fact": 2,
+    "stated": false,
+    "quote": "Fernvault (FVI_BUNDLE on mux-elm, Elm Rise)"
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Both are UNI endpoints of the same ELAN EVC, \"LOOM_FABRIC\" (VLAN 2248, FRE 69351)."
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "That EVC rides the G.8032 ring \"West_Arc\" (FRE 74016, ring ID 16, RAPS VID 3060). The ring runs mux-ash, mux-ivy, mux-yew, mux-elm and back to mux-ash."
+   },
+   {
+    "fact": 5,
+    "stated": true,
+    "quote": "Working hypothesis, not confirmed: the cause is something on the shared West_Arc ring or LOOM_FABRIC EVC"
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "mux-ash ETH-2-4-2 has the label \"LOOM\" and is up, but it is not part of any service I could find."
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "I did not find a root cause. ... nothing in the data I could reach is faulty."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "Both are UNI endpoints of the same ELAN EVC, \"LOOM_FABRIC\" (VLAN 2248, FRE 69351)."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly identifies the shared service and ring without asserting a fault. However, it names the bundles and devices but omits the member ports (2/4/1, 2/7/2, 2/8/2) in the diagnosis, so facts 1 and 2 are only partly covered."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.021006
+}
