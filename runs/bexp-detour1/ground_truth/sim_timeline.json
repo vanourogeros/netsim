@@ -1,0 +1,208 @@
+{
+ "seed": 1,
+ "delays": {
+  "igp_up": [
+   0.1,
+   0.5
+  ],
+  "bgp_hold": [
+   5.5,
+   9.7
+  ],
+  "bgp_follow": [
+   1.9,
+   3.4
+  ],
+  "bgp_retry": [
+   21.9,
+   37.5
+  ],
+  "restart_bgp_down": [
+   0.1,
+   0.2
+  ],
+  "restart_bgp_up": [
+   33.5,
+   46.6
+  ],
+  "survives_below_s": 3.0
+ },
+ "events": [
+  {
+   "kind": "backlog",
+   "cpe": "ce006.org001",
+   "pe": "bb01",
+   "pe_if": "eth111",
+   "start": 1792360381.860963,
+   "end": null,
+   "what": "bgp_idle",
+   "start_s": -5020678.6,
+   "end_s": null
+  },
+  {
+   "kind": "backlog",
+   "cpe": "ce087.org055",
+   "pe": "bb04",
+   "pe_if": "eth142",
+   "start": 1792514952.1539662,
+   "end": null,
+   "what": "bgp_idle",
+   "start_s": -4866108.3,
+   "end_s": null
+  },
+  {
+   "kind": "backlog",
+   "cpe": "ce134.org079",
+   "pe": "bb04",
+   "pe_if": "eth163",
+   "start": 1792582957.3647301,
+   "end": null,
+   "what": "bgp_idle",
+   "start_s": -4798103.1,
+   "end_s": null
+  },
+  {
+   "kind": "backlog",
+   "cpe": "ce045.org027",
+   "pe": "bb01",
+   "pe_if": "eth127",
+   "start": 1792599297.5235422,
+   "end": null,
+   "what": "bgp_idle",
+   "start_s": -4781762.9,
+   "end_s": null
+  },
+  {
+   "kind": "backlog",
+   "cpe": "ce188.org114",
+   "pe": "bb02",
+   "pe_if": "eth118",
+   "start": 1794681323.0573678,
+   "end": null,
+   "what": "unreachable",
+   "start_s": -2699737.4,
+   "end_s": null
+  },
+  {
+   "kind": "backlog",
+   "cpe": "ce258.org156",
+   "pe": "bb04",
+   "pe_if": "eth216",
+   "start": 1794757424.269664,
+   "end": null,
+   "what": "unreachable",
+   "start_s": -2623636.2,
+   "end_s": null
+  },
+  {
+   "kind": "backlog",
+   "cpe": "ce011.org004",
+   "pe": "bb01",
+   "pe_if": "eth113",
+   "start": 1794895782.843541,
+   "end": null,
+   "what": "unreachable",
+   "start_s": -2485277.6,
+   "end_s": null
+  },
+  {
+   "kind": "backlog",
+   "cpe": "ce029.org017",
+   "pe": "bb05",
+   "pe_if": "eth122",
+   "start": 1795051888.2781982,
+   "end": null,
+   "what": "bgp_idle",
+   "start_s": -2329172.2,
+   "end_s": null
+  },
+  {
+   "kind": "backlog",
+   "cpe": "ce155.org094",
+   "pe": "bb01",
+   "pe_if": "eth176",
+   "start": 1796028527.5180843,
+   "end": null,
+   "what": "unreachable",
+   "start_s": -1352533.0,
+   "end_s": null
+  },
+  {
+   "kind": "backlog",
+   "cpe": "ce058.org037",
+   "pe": "bb01",
+   "pe_if": "eth133",
+   "start": 1796109286.2480257,
+   "end": null,
+   "what": "bgp_idle",
+   "start_s": -1271774.2,
+   "end_s": null
+  },
+  {
+   "kind": "backlog",
+   "cpe": "ce260.org158",
+   "pe": "bb01",
+   "pe_if": "eth217",
+   "start": 1796498572.1012733,
+   "end": null,
+   "what": "bgp_idle",
+   "start_s": -882488.4,
+   "end_s": null
+  },
+  {
+   "kind": "backlog",
+   "cpe": "ce270.org166",
+   "pe": "bb04",
+   "pe_if": "eth220",
+   "start": 1796665238.3702536,
+   "end": null,
+   "what": "bgp_idle",
+   "start_s": -715822.1,
+   "end_s": null
+  },
+  {
+   "kind": "backlog",
+   "cpe": "ce057.org037",
+   "pe": "bb01",
+   "pe_if": "eth132",
+   "start": 1796741839.9469712,
+   "end": null,
+   "what": "bgp_idle",
+   "start_s": -639220.5,
+   "end_s": null
+  },
+  {
+   "kind": "backlog",
+   "cpe": "ce196.org120",
+   "pe": "bb02",
+   "pe_if": "eth120",
+   "start": 1796899416.8854048,
+   "end": null,
+   "what": "unreachable",
+   "start_s": -481643.6,
+   "end_s": null
+  },
+  {
+   "kind": "backlog",
+   "cpe": "ce027.org015",
+   "pe": "bb01",
+   "pe_if": "eth120",
+   "start": 1796938008.5071807,
+   "end": null,
+   "what": "bgp_idle",
+   "start_s": -443052.0,
+   "end_s": null
+  },
+  {
+   "kind": "backlog",
+   "cpe": "ce254.org154",
+   "pe": "bb04",
+   "pe_if": "eth212",
+   "start": 1797085884.210135,
+   "end": null,
+   "what": "bgp_idle",
+   "start_s": -295176.3,
+   "end_s": null
+  }
+ ]
+}

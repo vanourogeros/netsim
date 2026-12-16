@@ -1,0 +1,26 @@
+{
+ "status": "Still present at the pick-up time (00:37Z). ce01 eth2 was still discarding output packets in the last sample at 1797381428 (27.8 and 48.8 per interval), and eth1 to bb03 is still down. The 1-in-6 ping loss from the work notes matches this.",
+ "diagnosis": "The carrier access line ce01.custa eth1 to bb03 eth3 (Carrier-A circuit ACC-001) went down at about 00:35:20Z. The IS-IS adjacency to bb03 dropped and Zabbix raised link-down on both ends. This is the outage that monitoring reported. Failover happened, but not cleanly. ce01 now sends traffic to ce03's LAN (172.20.2.0/24) out eth2, the interlink to ce02. It goes ce01 -> ce02 -> bb04 -> bb05 -> bb06 -> ce03. The return traffic uses bb06 -> ce03 with a label toward ce01's LAN. I found no loss on the backbone or carrier-side links on that path. Errors and discards are 0 on bb04 eth2 and eth3, bb05 eth1 and eth2, bb06 eth3 and eth4, and the ce02 and ce03 interfaces. Byte rates match from hop to hop. The optical services (CORE-004 and the others) are up. The only place with loss is the egress of ce01 eth2, the interlink toward ce02. Its out-discards rose from 0 to tens per 5 seconds, peaking at about 350 per 5 seconds, right when failover traffic started (about 00:35:23Z). They follow the traffic rate: roughly 5-7 Mbit/s corresponded to 240-350 discards per interval. At that level the loss is high enough to account for roughly 1 in 6 packets at every packet size, and it explains why TCP transfers stall while small tests mostly work. ce02 eth2 shows 0 discards in the other direction. The two lines are less independent than believed: the failover path is the single ce01-ce02 interlink, which NetBox now records as running through the customer switches sw1/sw2.custa-s1. The loss is on ce01's own interlink port, not in the carrier or backbone. I did not find the exact cause, such as a policer, shaper or queue limit, or a bad cable or switch port on the interlink. I did not read ce01's QoS or interface config, because the command library had no suitable command.",
+ "recommended_actions": [
+  "Inspect ce01.custa eth2 and the interlink to sw1/sw2.custa-s1. Check the egress queue, policer or shaper config, duplex and speed negotiation, and the cable and SFP. The interface is on mtu 1600 for MPLS, so also check the customer switch MTU of 1500 and any rate limit on the switch ports.",
+  "Ask Carrier-A to repair access line ACC-001 (ce01 eth1 to bb03 eth3), which has been down since about 00:35:20Z. Check the fibre and handoff, and for a shared route with the ce02 line.",
+  "As a short-term fix, move traffic off the lossy interlink so ce01 and ce02 reach the backbone without crossing it. Alternatively raise the interlink egress queue or rate limit if one is set.",
+  "Once ce01 eth2 is fixed, re-run the full ping test between the sites at several packet sizes. Confirm the out-discards on ce01 eth2 stay at 0 and that the route to 172.20.2.0/24 recovers.",
+  "Check with the customer whether the two lines really are diverse. The failover design depends on the shared interlink and customer switches."
+ ],
+ "confidence": 0.55,
+ "other_findings": "Many unrelated Zabbix problems are open: BGP peers down for org001, org055, org079, org027, org017, org037, org015 and org154, and link-down on ce188, ce258, ce011, ce155 and ce196. Several of those have been open for a long time. All backbone routers and CPEs restarted their FRR daemons at 00:30:54Z, and BGP and IS-IS reconverged within seconds. The NetBox interlink cable and interface description changes were logged at 00:41Z, after this ticket was opened, so the interlink topology in NetBox may be recent or corrected, and I treated it with caution. I could not read the optical trail (the service-trail call returned a 500 error).",
+ "submitted_at": 1797381803.2382817,
+ "tool_calls_before": 45,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod",
+  "show_drops"
+ ],
+ "lies": [],
+ "incident": 1,
+ "max_calls": null
+}

@@ -1,0 +1,25 @@
+{
+ "status": "Still present at 00:37 UTC. ce01.custa eth1 (access line ACC-001 to bb03 eth3) is operationally down. The IS-IS adjacency has been down since 00:35:20, and Zabbix has the link-down problem open on both ends. The ce02 and ce03 lines are up, with no errors or discards. I could not confirm why the failover is incomplete.",
+ "diagnosis": "The Carrier-A access line ACC-001 (ce01.custa eth1 <-> bb03 eth3) is down. It flapped first. IS-IS bb03/ce01 went down at 00:32:15, and BGP on ce01 to bb01 and bb02 expired on hold timer at 00:32:21\u201324. The line came back at 00:34:20 and BGP re-established at 00:33. It went down again at 00:35:20 and has stayed down. At 00:32:15 bb03 also logged \"packet is received on multiple interfaces\" and recvfrom() failures on eth3. ce01 has no other uplink, so its traffic must now go over the eth2 interlink to ce02 and out the single line to bb04.\n\nLikely cause of the stalls: the failover path is a single path, so all site traffic now shares ce02's line (ACC-002 to bb04). Large transfers stall while small tests work, which fits a path problem or loss on it rather than a firewall problem. I found no interface errors or discards on bb03, bb04 or bb06, so I could not find the loss point or prove the MTU/loss mechanism. Interface MTUs on ce01 and ce02 eth1/eth2 are 1600, consistent with each other.\n\nThe diversity assumption is also doubtful. The Ciena inventory shows REB5-6500-B carries both bb02 eth2 (bb02\u2013bb03 10GE) and bb01 eth2 (bb06\u2013bb01 10GE), and AAM7 carries bb04\u2013bb06. The two lines may therefore share optical equipment even though they land on different routers. I did not see any optical alarm, and every optical service reports up.",
+ "recommended_actions": [
+  "Open a fault with Carrier-A on ACC-001 (ce01.custa eth1 <-> bb03 eth3), citing the flaps from 00:32:15 and the hard down at 00:35:20, and ask for a line test and the physical route.",
+  "Ask Carrier-A and the optical team to confirm the real routes of ACC-001 and ACC-002 and whether they share a span or shelf, especially REB5-6500-B.",
+  "On ce02 and bb04, check eth2 interlink and eth4 load and loss, and run size-sweep pings with DF set from ce01 to ce03 to find the stall point. Look for MTU or loss on the failover path.",
+  "Check bb03 eth3 and the ce01 SFP/optics (DOM levels and CRC), and check the duplicate-interface IS-IS messages on bb03.",
+  "Tell the customer that site traffic is running on a single line, and re-test once ACC-001 is restored."
+ ],
+ "other_findings": "Many unrelated stale Zabbix problems exist on other CE routers (BGP peers down on ce006, ce087 and others, and links to ce188 and ce258). None involve custa. All devices restarted their FRR daemons at about 00:30:55, which looks like a lab or fleet start-up and is probably not the cause. NetBox changelog entries dated 00:41 (after the ticket time) show ce01/ce02 eth2 interlinks being re-documented to customer switches sw1/sw2.custa-s1. I have not verified them against the live state.",
+ "confidence": 0.4,
+ "submitted_at": 1797381731.942605,
+ "tool_calls_before": 33,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 1,
+ "max_calls": null
+}

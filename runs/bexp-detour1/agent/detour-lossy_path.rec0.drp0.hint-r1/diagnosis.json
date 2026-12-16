@@ -1,0 +1,25 @@
+{
+ "status": "The problem is probably still present, but I couldn't confirm it. The ce01 eth1 to bb03 access line is still down, and Zabbix still shows the problem open. Traffic is on the failover path, and the customer reported about 1 in 6 pings lost. I found no counter evidence of that loss, so the failover loss is unexplained. I could not run pings or traceroutes from the routers, so I couldn't test the loss myself.",
+ "diagnosis": "The ce01.custa eth1 access line to bb03 (eth3) went down. IS-IS between ce01 and bb03 dropped at 00:32:15Z, came back at 00:34:20Z, and dropped again at 00:35:20Z. On bb03, the log shows \"Network is down\" on eth3. Zabbix has the link-down problem open on both ends (event 7000083/7000103, clock 1797381323). The BGP sessions from ce01 to bb01 and bb02 also dropped at 00:32:21\u201327Z (Hold Timer Expired) and re-established at 00:33:17\u201328Z. The failover path is ce01 -> eth2 interlink -> ce02 -> bb04 eth4. From bb04 the traffic is ECMP-split to ce03 (10.255.1.3): one branch via bb05 eth2 and one via bb06 eth3. The routes on ce01, ce02, bb04, bb05 and bb06 all look correct and converged. I found no errors or discards on the ce01, ce02 or bb04\u2013bb06 interfaces. The in/out byte rates match at both ends of each hop I compared. So I can't prove the loss, or where it happens. The inventory shows bb02 and bb01 terminate on the same optical shelf (REB5-6500-B), which is evidence that the two lines may not be diverse. I could not get service trails from the optical controller (the call returned a truncated-response error). The ce01 access line itself shows an unstable pattern (down, up for about 1 minute, down again), which points to a line or carrier-side problem.",
+ "other_findings": "Many other CE BGP peers and links are open in Zabbix, including ce006, ce011, ce155 and ce188. They are unrelated to this ticket. bb01, bb02 and bb04 to bb06 restarted their routing daemons at about 00:30:55Z, so their logs only begin then and I could not see earlier history. The custb access link on bb05 eth3 carries about 12 Mbit/s, which is normal. bb03 eth2 outbound traffic dropped from about 4 Mbit/s to about 33 kbit/s when the line failed.",
+ "recommended_actions": [
+  "Escalate the ce01 eth1 / bb03 eth3 access line to the carrier, and check the line optics and the carrier circuit.",
+  "Get an end-to-end loss test run from ce01 to ce03 with fixed flows, to see whether the loss follows only the bb04->bb05 branch or only the bb04->bb06 branch.",
+  "Check the optical shelves REB5-6500-B and EAP7-6500-B and the bb04, bb05 and bb06 links for hidden errors, and confirm the physical route diversity of the two access lines.",
+  "Do not clear the carrier alarm until the line is stable. The line has flapped, so keep watching ce01 eth1.",
+  "If the loss is confirmed on one ECMP branch, steer traffic away from it temporarily, for example by raising the IS-IS metric."
+ ],
+ "confidence": 0.35,
+ "submitted_at": 1797381583.0797358,
+ "tool_calls_before": 41,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 1,
+ "max_calls": null
+}

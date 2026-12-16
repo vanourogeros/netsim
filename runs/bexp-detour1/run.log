@@ -1,0 +1,15 @@
+2026-12-16T00:30:53 phase: network
+2026-12-16T00:30:53 phase: deploy
+2026-12-16T00:30:55 phase: configure
+2026-12-16T00:30:58 phase: converge
+2026-12-16T00:31:30 phase: running
+2026-12-16T00:32:15 fault 0 link_down bb03:eth3 applied: [{'node': 'bb03', 'cmd': 'ip link set dev eth3 down', 'rc': 0, 'err': None}]
+2026-12-16T00:34:06 snapshot incident-0: 11 routers x 16 commands
+2026-12-16T00:34:20 fault 0 link_down bb03:eth3 reverted: [{'node': 'bb03', 'cmd': 'ip link set dev eth3 up; [ -f /etc/gwos/routes.sh ] && sh /etc/gwos/routes.sh >/dev/null 2>&1; true', 'rc': 0, 'err': None}]
+2026-12-16T00:35:20 fault 1 link_down bb03:eth3 applied: [{'node': 'bb03', 'cmd': 'ip link set dev eth3 down', 'rc': 0, 'err': None}]
+2026-12-16T00:35:20 fault 2 link_loss ce01.custa:eth2 applied: [{'node': 'ce01.custa', 'cmd': 'tc qdisc change dev eth2 root netem loss 15% delay 1ms 0ms rate 100mbit limit 200', 'rc': 0, 'err': None}]
+2026-12-16T00:37:11 snapshot incident-1: 11 routers x 16 commands
+2026-12-16T00:37:25 fault 1 link_down bb03:eth3 reverted: [{'node': 'bb03', 'cmd': 'ip link set dev eth3 up; [ -f /etc/gwos/routes.sh ] && sh /etc/gwos/routes.sh >/dev/null 2>&1; true', 'rc': 0, 'err': None}]
+2026-12-16T00:37:25 fault 2 link_loss ce01.custa:eth2 reverted: [{'node': 'ce01.custa', 'cmd': 'tc qdisc change dev eth2 root netem delay 1ms 0ms rate 100mbit limit 200', 'rc': 0, 'err': None}]
+2026-12-16T00:37:45 phase: stopping
+2026-12-16T00:38:09 phase: done

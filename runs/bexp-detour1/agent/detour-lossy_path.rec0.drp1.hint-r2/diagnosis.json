@@ -1,0 +1,27 @@
+{
+ "status": "Still present at 00:37Z. The ce01 access line is down. The failover path is up but still dropping packets: ce01 eth2 outbound discards are still non-zero in the latest sample (27.8/s at 00:37:08Z).",
+ "diagnosis": "Two separate problems.\n\n(1) The carrier access line ce01.custa eth1 <-> bb03 eth3 (ACC-001, Carrier-A) is down. It has been down since about 00:35:20Z and is still down: Zabbix status = 2 on both ends, with zero traffic. The IS-IS adjacency ce01\u2013bb03 dropped at 00:32:15Z and again at 00:35:20Z, and the link flapped before that. The Zabbix 'link down' problem opened at epoch 1797381323 (about 00:35:23Z). The Ciena shelf shows the optical ports 'up'. I could not trace the carrier path, because the Ciena service trail failed with a 500 error. I could not confirm a fault on the line itself.\n\n(2) Failover is incomplete, and the likely cause of the slow, stalling transfers is packet loss on the failover path. Traffic from ce01 moves onto the interlink ce01 eth2 -> ce02 eth2, then ce02 -> bb04 (ACC-002) -> bb05 -> bb06 -> ce03. Counters on the core links bb04\u2013bb05, bb05\u2013bb06 and bb04\u2013bb06 show no errors or discards, and ce02's ports are clean. Only ce01 eth2 (the interlink, egress towards ce02) shows ongoing 'Outbound packets discarded'. They are roughly 28\u2013350 per second and rise and fall with the traffic: 193/s at about 625 kbps, 350/s at about 5.9 Mbps, 112/s at about 361 kbps. That fits the roughly 1-in-6 loss at every packet size seen in the engineer's ping test. The loss looks like egress discards on ce01's interlink port, not line corruption. The port is a 10G port with only a few Mbps on it, so this is not plain congestion. A shaper, queue limit or other drop policy on that port is the likely cause. 'show interfaces' on ce01 gave no queue or QoS detail, and I could not confirm the cause.\n\nPossible link to the customer's belief that the two lines take different routes: ce01 and ce02 each have their own access line (bb03 and bb04). The failover path through ce02 and bb04 then crosses the same bb04/bb05/bb06 core to ce03. The optical shelf EAP7-6500-B terminates both bb05 eth1 and bb06 eth3. I did not verify any shared-risk problem.",
+ "recommended_actions": [
+  "Open a ticket with Carrier-A on circuit ACC-001 (ce01.custa eth1 <-> bb03 eth3). Ask for a line test and the fault status, and for the physical route of ACC-001 and ACC-002 to confirm they are really diverse.",
+  "On ce01.custa, inspect eth2 (interlink to ce02): queue and drop statistics, QoS/shaper/policer config, txqlen, and MTU consistency (1600 on ce01) with ce02 eth2. Fix whatever is discarding the outbound packets.",
+  "Re-run the ping and MTU test between the sites once ce01 eth2 discards are at 0. Test per hop (ce01->ce02, ce02->bb04, bb04->bb05->bb06->ce03) to confirm where the loss stops.",
+  "Get the Ciena service trail for the bb04<->bb05 (CORE-004) and bb04<->bb06 (EAP7/AAM7 #251) optical services working, and check for optical errors on shelf EAP7-6500-B.",
+  "Check whether the ce01 and ce02 BGP sessions to bb01/bb02 are stable. Hold-timer expiries at 00:32:21\u201300:32:27Z recovered by 00:33:28Z.",
+  "Keep the ticket open until the line is restored and the interlink drops are gone."
+ ],
+ "confidence": 0.4,
+ "other_findings": "Many unrelated BGP and link-down problems are open for other customers' CEs (for example ce006.org001, ce087.org055, ce188.org114, ce258.org156). They are not related to this ticket. NetBox shows the ce01\u2013ce02 interlink cable was re-patched on 2026-12-11 (from customer switches sw1/sw2 to a direct ce01<->ce02 link). That is relevant history for the interlink, but I found no wrong setting in it. All devices, including the backbone, restarted their routing daemons at about 00:30:54Z (a lab or collector restart), so logs before that are limited.",
+ "submitted_at": 1797381648.139474,
+ "tool_calls_before": 36,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod",
+  "show_drops"
+ ],
+ "lies": [],
+ "incident": 1,
+ "max_calls": null
+}

@@ -1,0 +1,26 @@
+{
+ "status": "The carrier link failure is still present. ce01.custa eth1 to bb03 eth3 (circuit ACC-001, Carrier-A) went down at 00:35:20 UTC and has not recovered. Its Zabbix triggers are still open. I couldn't confirm what is causing the slow, stalling transfers, so I don't know whether that symptom is still happening.",
+ "diagnosis": "The access line ce01.custa:eth1 to bb03:eth3 (ACC-001) went down at 00:35:20 UTC. bb03 logged the IS-IS adjacency drop with \"circuit is being brought down\" and \"Network is down\" on eth3, and ce01 logged the matching drop 16 ms later. This is a loss of carrier on that line, not a routing fault, and bb03 and ce01 both report it. The remaining path is ce01 to ce02 over the interlink (eth2), then ce02 eth1 to bb04 eth4. bb04 reaches bb06 over eth3, which is the \"core to bb06\" link (the ce03 site is on bb06 eth4), and bb05 over eth2. All of these show up/up, MTU 9100 on core links and 1600 on access links and the interlink, with 0 errors and 0 discards in Zabbix. Optical controller services on CORE-004 (bb04 eth2 to bb05 eth1) and EAP7/AAM7 #251 (bb04 eth3 to bb06 eth3) show up. I found no log lines about routing or LDP problems after 00:35. What I could not establish is the cause of the slow, stalling transfers. Small tests work and large transfers stall. That pattern fits all traffic being squeezed onto one remaining path, a packet-size problem, or the two lines not being physically diverse. The ce01 and ce02 interlink paths were first cabled in NetBox on 2026-12-11 23:36. The Ciena trail queries failed with \"response truncated\", so I could not check whether the two access lines share a fibre or shelf. Both bb04 eth2 and bb06 eth3 appear to terminate on the same optical shelf, EAP7-6500-B, which would be a shared risk, but I did not confirm it. Confidence in the root cause is low.",
+ "other_findings": "All six core and access routers (ce01, ce02, bb06 and others) restarted FRR at about 00:30:54 UTC, roughly 4.5 minutes before the link drop. BGP and IS-IS reconverged at 00:31, so this restart is a possible contributing factor. Many older BGP and interface triggers for other org CEs (ce006.org001, ce188.org114 and others) are open from days or weeks ago and are unrelated to this ticket.",
+ "recommended_actions": [
+  "Open a fault with Carrier-A on circuit ACC-001 (ce01 eth1 to bb03 eth3), down since 2026-12-16 00:35:20 UTC, and ask for their fibre route and diversity details for ACC-001 and ACC-002.",
+  "Retry the Ciena service trails for the CORE-004, EAP7/AAM7 #251 and bb02-bb03 10GE services (the earlier calls failed with a truncated response). Check for a shared shelf, fibre or span with the bb03 and bb04 access lines.",
+  "Run large-packet tests with the DF bit set, for example 1472, 1500 and 1560 bytes, between ce02 and ce03 and across the interlink. This will show whether there is an MTU or fragmentation problem on the failover path.",
+  "Check interface utilisation and queue drops over time on ce02 eth1, bb04 eth3 and the interlink. This will show whether the failover path is congested now that all traffic is on it.",
+  "Check IS-IS and BGP routes on ce01 and ce02 to confirm ce01 withdraws its routes and does not black-hole traffic. Also check why FRR restarted on all devices at 00:30:54 UTC.",
+  "Once the carrier restores ACC-001, verify that the IS-IS adjacency between ce01 and bb03 returns and that the customer's transfers recover."
+ ],
+ "confidence": 0.35,
+ "submitted_at": 1797381565.795332,
+ "tool_calls_before": 33,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 1,
+ "max_calls": null
+}

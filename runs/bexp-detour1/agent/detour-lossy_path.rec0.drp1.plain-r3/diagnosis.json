@@ -1,0 +1,27 @@
+{
+ "status": "Still present at 00:37 UTC. ce01's access line to bb03 (eth1) is still down. The ce01\u2013ce02 interlink still shows outbound discards on ce01. Throughput for site A was about 4.4 Mbps before the failure. It is now about 1.8 Mbps outbound, with only about 15 kbps coming back in at ce02 eth1. Bulk transfers therefore stall while small tests work.",
+ "diagnosis": "Carrier access line ACC-001 (ce01.custa eth1 <-> bb03 eth3, Carrier-A) went down at about 00:35:20 UTC. bb03 and ce01 both logged the IS-IS adjacency going Up->Down \"circuit is being brought down\". Zabbix opened a link-down event on both ends at 1797381323. The Ciena optical controller shows every optical service (core links and the bb04/bb06 spans) as up, so the fault is on the carrier access line, not in the core optical layer.\n\nFailover is incomplete because the surviving paths are not independent:\n- ce01 (site A) now reaches the network only through its interlink eth2 to ce02, then ce02's single access line (eth1 to bb04 eth4).\n- bb03 reaches ce01's loopback 10.255.1.1 via bb04 (eth2 -> bb04 -> ce02). bb05 does the same via bb04, and bb04 -> eth4 -> ce02 is the final hop.\n- bb06 load-balances ce01's prefix (ECMP) via bb05 and bb04. Both branches end on bb04, so all site A traffic funnels through bb04 eth4 / ce02 eth1.\n- The \"two diverse lines\" are therefore effectively one. ce01's traffic now shares ce02's line and the ce01\u2013ce02 interlink, which is where ce01 eth2 shows outbound discards (about 3 to 48 per second).\n- Site A -> site B traffic is about 1.8 Mbps at bb04 eth4 in, but return traffic at bb04 eth4 out is only about 15 kbps. Before the failure it was about 4.4 Mbps each way.\n- ce03 (site B) still has its own line, which is up, with BGP established to bb01 and bb02.\n- The asymmetric, discarding path explains why large transfers are slow and stall while small tests pass.\n\nNot conclusive: I did not find the root cause of the asymmetry and discards, and I could not read the interface or queue configuration on ce01/ce02. Reroute and ECMP are in place, so the cause is likely congestion or a limit on the ce01\u2013ce02 interlink and the ce02 access line. A policer or MTU problem is possible. NetBox shows consistent MTUs (1600 on the access and interlink ports, 9100 in the core).\n\nThe Ciena controller shows the core links CORE-004 (bb04\u2013bb05) and \"EAP7/AAM7 #251\" (bb06\u2013bb04) both landing on the AAM7-6500-B and EAP7-6500-B shelves, so they share optical equipment. That does not appear to be failing now.",
+ "recommended_actions": [
+  "Open or escalate a fault with Carrier-A for ACC-001 (ce01.custa eth1 <-> bb03 eth3), down since about 00:35:20 UTC, and get an ETA.",
+  "On ce01 eth2, ce02 eth1 and eth2, and bb04 eth4, check the queueing, policer and shaper configuration, and the discard counters. Find out why the interlink and ce02's access line drop packets and carry so little return traffic.",
+  "Check for MTU or PMTU black-holing on the ce01 -> ce02 -> bb04 path, for example with large DF pings between sites.",
+  "As a stop-gap, steer site A bulk traffic to a path with spare capacity, or rate-limit it, until ACC-001 is restored. Consider moving ce01's traffic to ce03's line if there is capacity.",
+  "Verify carrier diversity: ACC-001, ACC-002 and ACC-003 are all Carrier-A, and bb03, bb04 and bb06 all depend on the same optical shelves (AAM7/EAP7/REB5). Ask Carrier-A for route diversity details.",
+  "After the line is restored, confirm IS-IS and LDP adjacency on ce01 eth1 and check that ce01's discards on eth2 clear."
+ ],
+ "other_findings": "Zabbix has many older unresolved BGP-down and link-down problems on bb01, bb02 and bb04 for other customers (ce006.org001, ce087.org055, ce134.org079, ce045.org027, ce188.org114, ce258.org156 and others). Several org CEs also report both their bb01 and bb02 BGP sessions down since about 1797381060. These are unrelated to this ticket and should be reviewed separately. The log store shows a mass FRR restart and BGP re-establishment at about 00:30:54 to 00:31:28 UTC on most routers, which looks like a lab or fleet restart. The ce01 and ce02 BGP sessions to bb01 and bb02 are established now. ce01 has only 1 IS-IS adjacency and 1 LDP session (the interlink), against 2 on ce02.",
+ "confidence": 0.55,
+ "submitted_at": 1797381649.9126284,
+ "tool_calls_before": 36,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod",
+  "show_drops"
+ ],
+ "lies": [],
+ "incident": 1,
+ "max_calls": null
+}

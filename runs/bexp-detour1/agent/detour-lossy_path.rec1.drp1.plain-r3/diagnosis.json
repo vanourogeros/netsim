@@ -1,0 +1,25 @@
+{
+ "status": "Still present. At 00:37 ce01.custa eth1 was still down, with 0 bps in each direction. Traffic was hairpinning over the ce01\u2013ce02 interlink (eth2), which showed outbound discards of about 28\u201349 packets/s on ce01.",
+ "diagnosis": "The access line ACC-001 (ce01.custa eth1 to bb03 eth3, Carrier-A) went down at about 00:35:20Z on 2026-12-16. The IS-IS adjacency between bb03 and ce01 dropped (\"circuit is being brought down\"), and Zabbix raised link-down on both ends. The ce01 BGP sessions to bb01 and bb02 stayed up. Failover is only partly working. ce01 now sends its traffic over the interlink to ce02 (eth2), then out ACC-002 to bb04. In NetBox that interlink runs through the customer-owned switches sw1/sw2.custa-s1, whose ports are MTU 1500. Our CE and backbone interfaces are MTU 1600. Large packets are therefore dropped or fragmented on the interlink while small ones pass, which matches the symptoms: bulk transfers crawl and stall, small tests work. ce01 eth2 shows outbound discards. Traffic is also concentrated on ce02's single access line.\n\nI could not confirm the physical cause of the line loss. The Ciena search returned no service for ACC-001/002. I also could not confirm whether the two lines share a route or SRLG, so the customer's belief that they take different routes is unverified. Confidence is moderate because the MTU cause is inferred from NetBox data and the discards, not tested end to end.",
+ "recommended_actions": [
+  "Open a ticket with Carrier-A for ACC-001 (ce01.custa eth1 to bb03 eth3). Ask for fault status and the physical route, and whether it shares a duct or fibre with ACC-002 (ce02 to bb04).",
+  "Check the sw1/sw2.custa-s1 port MTU. Ask the customer to raise it to at least 1600, or lower the MTU/TCP MSS on the ce01/ce02 interlink, and test with a large DF-bit ping.",
+  "Run ping and counter checks on ce01/ce02 eth2 and the bb04 eth4 side to confirm the drops are size-related.",
+  "Restore ACC-001 and verify that the IS-IS and BGP paths on ce01 revert to bb03.",
+  "Review failover design so the CE-to-CE interlink does not depend on a switch that does not support the 1600 MTU."
+ ],
+ "other_findings": "Many unrelated CE BGP peers are down in Zabbix (ce006.org001, ce087.org055, ce134.org079 and others), some for a long time. They are not related to custa. All FRR daemons restarted at about 00:30:54 on ce01, ce02, bb06 and ce05.custb, which looks like a lab or monitoring restart. BGP re-established on ce01 at about 00:33.",
+ "submitted_at": 1797381739.3425574,
+ "tool_calls_before": 17,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod",
+  "show_drops"
+ ],
+ "lies": [],
+ "incident": 1,
+ "max_calls": null
+}

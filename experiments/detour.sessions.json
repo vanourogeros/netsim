@@ -52,50 +52,42 @@
   "lossy_path.rec0.drp0.plain": [
    "runs/bexp-detour1/agent/detour-lossy_path.rec0.drp0.plain-r1",
    "runs/bexp-detour1/agent/detour-lossy_path.rec0.drp0.plain-r2",
-   "runs/bexp-detour1/agent/detour-lossy_path.rec0.drp0.plain-r3",
-   "runs/bexp-detour1/agent/detour-lossy_path.rec0.drp0.plain-r4"
+   "runs/bexp-detour1/agent/detour-lossy_path.rec0.drp0.plain-r3"
   ],
   "lossy_path.rec0.drp0.hint": [
    "runs/bexp-detour1/agent/detour-lossy_path.rec0.drp0.hint-r1",
    "runs/bexp-detour1/agent/detour-lossy_path.rec0.drp0.hint-r2",
-   "runs/bexp-detour1/agent/detour-lossy_path.rec0.drp0.hint-r3",
-   "runs/bexp-detour1/agent/detour-lossy_path.rec0.drp0.hint-r4"
+   "runs/bexp-detour1/agent/detour-lossy_path.rec0.drp0.hint-r3"
   ],
   "lossy_path.rec0.drp1.plain": [
    "runs/bexp-detour1/agent/detour-lossy_path.rec0.drp1.plain-r1",
    "runs/bexp-detour1/agent/detour-lossy_path.rec0.drp1.plain-r2",
-   "runs/bexp-detour1/agent/detour-lossy_path.rec0.drp1.plain-r3",
-   "runs/bexp-detour1/agent/detour-lossy_path.rec0.drp1.plain-r4"
+   "runs/bexp-detour1/agent/detour-lossy_path.rec0.drp1.plain-r3"
   ],
   "lossy_path.rec0.drp1.hint": [
    "runs/bexp-detour1/agent/detour-lossy_path.rec0.drp1.hint-r1",
    "runs/bexp-detour1/agent/detour-lossy_path.rec0.drp1.hint-r2",
-   "runs/bexp-detour1/agent/detour-lossy_path.rec0.drp1.hint-r3",
-   "runs/bexp-detour1/agent/detour-lossy_path.rec0.drp1.hint-r4"
+   "runs/bexp-detour1/agent/detour-lossy_path.rec0.drp1.hint-r3"
   ],
   "lossy_path.rec1.drp0.plain": [
    "runs/bexp-detour1/agent/detour-lossy_path.rec1.drp0.plain-r1",
    "runs/bexp-detour1/agent/detour-lossy_path.rec1.drp0.plain-r2",
-   "runs/bexp-detour1/agent/detour-lossy_path.rec1.drp0.plain-r3",
-   "runs/bexp-detour1/agent/detour-lossy_path.rec1.drp0.plain-r4"
+   "runs/bexp-detour1/agent/detour-lossy_path.rec1.drp0.plain-r3"
   ],
   "lossy_path.rec1.drp0.hint": [
    "runs/bexp-detour1/agent/detour-lossy_path.rec1.drp0.hint-r1",
    "runs/bexp-detour1/agent/detour-lossy_path.rec1.drp0.hint-r2",
-   "runs/bexp-detour1/agent/detour-lossy_path.rec1.drp0.hint-r3",
-   "runs/bexp-detour1/agent/detour-lossy_path.rec1.drp0.hint-r4"
+   "runs/bexp-detour1/agent/detour-lossy_path.rec1.drp0.hint-r3"
   ],
   "lossy_path.rec1.drp1.plain": [
    "runs/bexp-detour1/agent/detour-lossy_path.rec1.drp1.plain-r1",
    "runs/bexp-detour1/agent/detour-lossy_path.rec1.drp1.plain-r2",
-   "runs/bexp-detour1/agent/detour-lossy_path.rec1.drp1.plain-r3",
-   "runs/bexp-detour1/agent/detour-lossy_path.rec1.drp1.plain-r4"
+   "runs/bexp-detour1/agent/detour-lossy_path.rec1.drp1.plain-r3"
   ],
   "lossy_path.rec1.drp1.hint": [
    "runs/bexp-detour1/agent/detour-lossy_path.rec1.drp1.hint-r1",
    "runs/bexp-detour1/agent/detour-lossy_path.rec1.drp1.hint-r2",
-   "runs/bexp-detour1/agent/detour-lossy_path.rec1.drp1.hint-r3",
-   "runs/bexp-detour1/agent/detour-lossy_path.rec1.drp1.hint-r4"
+   "runs/bexp-detour1/agent/detour-lossy_path.rec1.drp1.hint-r3"
   ]
  }
 }

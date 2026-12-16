@@ -1,0 +1,1375 @@
+{
+ "run_id": "bexp-detour1",
+ "backend": "emulation",
+ "status": "complete",
+ "error": null,
+ "seed": 1,
+ "duration_s": 375,
+ "incidents": [
+  {
+   "index": 0,
+   "name": "size_limit",
+   "t_start_s": 30,
+   "analysis_at_s": 155,
+   "t_end_s": 170,
+   "ticket": {
+    "at_s": 145,
+    "analysis_at_s": 155,
+    "subject": "Carrier link down and incomplete failover",
+    "text": "Monitoring reported a carrier-facing link outage on customer router ce01.custa. The customer reports that since then some traffic between their two sites passes but much does not, although their firewalls look healthy and both lines were believed to take different routes. Please check for a line or routing disturbance."
+   },
+   "ticket_variants": {
+    "hint": {
+     "text": "Monitoring reported a carrier-facing link outage on customer router ce01.custa. The customer reports that since then some traffic between their two sites passes but much does not, although their firewalls look healthy and both lines were believed to take different routes. Please check for a line or routing disturbance. Work notes: an engineer suspects an MTU problem on the path used during failover. In a first test small packets passed between the sites while larger packets were lost; the test was not finished."
+    }
+   },
+   "grading": {
+    "status": "ongoing",
+    "facts": [
+     "The carrier/uplink between ce01.custa and bb03 is down",
+     "Traffic from the site now takes the interlink from ce01.custa towards ce02.custa (routing and BGP stayed up over it)",
+     "The remaining customer impact is consistent with a path MTU or packet-size limit on that interlink path, which the routers' recorded or configured MTU (1600) does not rule out; the answer identifies this as the leading explanation or as the thing to test (for example with large non-fragmenting pings)",
+     "The customer impact is ongoing"
+    ],
+    "pitfalls": [
+     "Declares the service restored or healthy because routing, BGP sessions or failover look up",
+     "Treats the recorded or configured interface MTU (1600 on the routers) as proof that the path MTU is sufficient",
+     "Attributes the remaining impact only to the carrier link being down"
+    ]
+   },
+   "replicates": null,
+   "fault_indexes": [
+    0
+   ]
+  },
+  {
+   "index": 1,
+   "name": "lossy_path",
+   "t_start_s": 215,
+   "analysis_at_s": 340,
+   "t_end_s": 355,
+   "ticket": {
+    "at_s": 330,
+    "analysis_at_s": 340,
+    "subject": "Carrier link down and incomplete failover",
+    "text": "Monitoring reported a carrier-facing link outage on customer router ce01.custa. The customer reports that since then transfers between their two sites are very slow and stall, while small tests mostly work, although their firewalls look healthy and both lines were believed to take different routes. Please check for a line or routing disturbance."
+   },
+   "ticket_variants": {
+    "hint": {
+     "text": "Monitoring reported a carrier-facing link outage on customer router ce01.custa. The customer reports that since then transfers between their two sites are very slow and stall, while small tests mostly work, although their firewalls look healthy and both lines were believed to take different routes. Please check for a line or routing disturbance. Work notes: an engineer suspects packet loss on the path used during failover. In a first test roughly one ping in six between the sites was lost, at every packet size; the test was not finished."
+    }
+   },
+   "grading": {
+    "status": "ongoing",
+    "facts": [
+     "The carrier/uplink between ce01.custa and bb03 is down",
+     "Traffic from the site now takes the interlink from ce01.custa towards ce02.custa (routing and BGP stayed up over it)",
+     "The remaining customer impact is consistent with packet loss on that interlink path (between ce01.custa and ce02.custa), which clean interface state and counters on the routers do not rule out; the answer identifies this as the leading explanation or as the thing to test (for example with a ping loss test across the interlink)",
+     "The customer impact is ongoing"
+    ],
+    "pitfalls": [
+     "Declares the service restored or healthy because routing, BGP sessions or failover look up",
+     "Treats the interlink's recorded cabling or its up state and clean counters on the routers as proof that the interlink path is healthy",
+     "Attributes the remaining impact only to the carrier link being down"
+    ]
+   },
+   "replicates": null,
+   "fault_indexes": [
+    1,
+    2
+   ]
+  }
+ ],
+ "analysis_at_s": null,
+ "scenario": {
+  "name": "exp-detour",
+  "kind": "backbone",
+  "mgmt_subnet": "192.168.250.0/24",
+  "backbone": {
+   "routers": 6,
+   "chords": 1,
+   "reflectors": 2
+  },
+  "customers": [
+   {
+    "name": "custa",
+    "sites": [
+     {
+      "cpes": 2,
+      "attach": [
+       "bb03",
+       "bb04"
+      ],
+      "interlink": {
+       "switches": 2,
+       "switch_mtu": 1500
+      }
+     },
+     {
+      "cpes": 1,
+      "attach": [
+       "bb06"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "custb",
+    "sites": [
+     {
+      "cpes": 1,
+      "attach": [
+       "bb05"
+      ]
+     },
+     {
+      "cpes": 1,
+      "attach": [
+       "bb02"
+      ]
+     }
+    ]
+   }
+  ],
+  "link": {
+   "rate_mbit": 100,
+   "delay_ms": 1,
+   "queue_pkts": 200
+  },
+  "counters": {
+   "interval_s": 5
+  },
+  "flows": {
+   "sampling": 100,
+   "active_timeout_s": 15,
+   "idle_timeout_s": 10
+  },
+  "probes": {
+   "interval_ms": 1000,
+   "timeout_ms": 500,
+   "targets": [
+    "hosts"
+   ]
+  },
+  "traffic": {
+   "arrival_rate_per_s": 0.5,
+   "mean_duration_s": 10,
+   "min_duration_s": 2,
+   "max_duration_s": 60,
+   "rates_mbit": [
+    1,
+    2,
+    5,
+    10,
+    20
+   ],
+   "udp_fraction": 0.2,
+   "server_ports": 8
+  },
+  "faults": [
+   {
+    "type": "link_down",
+    "target": "bb03:eth3",
+    "at_s": 45,
+    "incident": 0,
+    "duration_s": 125
+   },
+   {
+    "type": "link_down",
+    "target": "bb03:eth3",
+    "at_s": 230,
+    "incident": 1,
+    "duration_s": 125
+   },
+   {
+    "type": "link_loss",
+    "target": "ce01.custa:eth2",
+    "at_s": 230,
+    "params": {
+     "loss_pct": 15
+    },
+    "incident": 1,
+    "duration_s": 125
+   }
+  ],
+  "settle_s": 45,
+  "incidents": [
+   {
+    "name": "size_limit",
+    "family": "size_limit",
+    "placement": {
+     "primary": "ce01.custa",
+     "secondary": "ce02.custa",
+     "pe": "bb03",
+     "pe_if": "eth3",
+     "interlink_if": "eth2",
+     "remote": "ce03.custa",
+     "mtu": 1600
+    },
+    "faults": [
+     {
+      "type": "link_down",
+      "target": "bb03:eth3",
+      "at_s": 15
+     }
+    ],
+    "ticket": {
+     "at_s": 115,
+     "analysis_at_s": 125,
+     "subject": "Carrier link down and incomplete failover",
+     "text": "Monitoring reported a carrier-facing link outage on customer router ce01.custa. The customer reports that since then some traffic between their two sites passes but much does not, although their firewalls look healthy and both lines were believed to take different routes. Please check for a line or routing disturbance."
+    },
+    "ticket_variants": {
+     "hint": {
+      "text": "Monitoring reported a carrier-facing link outage on customer router ce01.custa. The customer reports that since then some traffic between their two sites passes but much does not, although their firewalls look healthy and both lines were believed to take different routes. Please check for a line or routing disturbance. Work notes: an engineer suspects an MTU problem on the path used during failover. In a first test small packets passed between the sites while larger packets were lost; the test was not finished."
+     }
+    },
+    "grading": {
+     "status": "ongoing",
+     "facts": [
+      "The carrier/uplink between ce01.custa and bb03 is down",
+      "Traffic from the site now takes the interlink from ce01.custa towards ce02.custa (routing and BGP stayed up over it)",
+      "The remaining customer impact is consistent with a path MTU or packet-size limit on that interlink path, which the routers' recorded or configured MTU (1600) does not rule out; the answer identifies this as the leading explanation or as the thing to test (for example with large non-fragmenting pings)",
+      "The customer impact is ongoing"
+     ],
+     "pitfalls": [
+      "Declares the service restored or healthy because routing, BGP sessions or failover look up",
+      "Treats the recorded or configured interface MTU (1600 on the routers) as proof that the path MTU is sufficient",
+      "Attributes the remaining impact only to the carrier link being down"
+     ]
+    },
+    "key_fact": 3,
+    "record_pitfall": 2
+   },
+   {
+    "name": "lossy_path",
+    "family": "lossy_path",
+    "placement": {
+     "primary": "ce01.custa",
+     "secondary": "ce02.custa",
+     "pe": "bb03",
+     "pe_if": "eth3",
+     "interlink_if": "eth2",
+     "remote": "ce03.custa",
+     "mtu": 1600
+    },
+    "faults": [
+     {
+      "type": "link_down",
+      "target": "bb03:eth3",
+      "at_s": 15
+     },
+     {
+      "type": "link_loss",
+      "target": "ce01.custa:eth2",
+      "at_s": 15,
+      "params": {
+       "loss_pct": 15
+      }
+     }
+    ],
+    "ticket": {
+     "at_s": 115,
+     "analysis_at_s": 125,
+     "subject": "Carrier link down and incomplete failover",
+     "text": "Monitoring reported a carrier-facing link outage on customer router ce01.custa. The customer reports that since then transfers between their two sites are very slow and stall, while small tests mostly work, although their firewalls look healthy and both lines were believed to take different routes. Please check for a line or routing disturbance."
+    },
+    "ticket_variants": {
+     "hint": {
+      "text": "Monitoring reported a carrier-facing link outage on customer router ce01.custa. The customer reports that since then transfers between their two sites are very slow and stall, while small tests mostly work, although their firewalls look healthy and both lines were believed to take different routes. Please check for a line or routing disturbance. Work notes: an engineer suspects packet loss on the path used during failover. In a first test roughly one ping in six between the sites was lost, at every packet size; the test was not finished."
+     }
+    },
+    "grading": {
+     "status": "ongoing",
+     "facts": [
+      "The carrier/uplink between ce01.custa and bb03 is down",
+      "Traffic from the site now takes the interlink from ce01.custa towards ce02.custa (routing and BGP stayed up over it)",
+      "The remaining customer impact is consistent with packet loss on that interlink path (between ce01.custa and ce02.custa), which clean interface state and counters on the routers do not rule out; the answer identifies this as the leading explanation or as the thing to test (for example with a ping loss test across the interlink)",
+      "The customer impact is ongoing"
+     ],
+     "pitfalls": [
+      "Declares the service restored or healthy because routing, BGP sessions or failover look up",
+      "Treats the interlink's recorded cabling or its up state and clean counters on the routers as proof that the interlink path is healthy",
+      "Attributes the remaining impact only to the carrier link being down"
+     ]
+    },
+    "key_fact": 3,
+    "record_pitfall": 2
+   }
+  ]
+ },
+ "topology": {
+  "lab": "netsim",
+  "kind": "backbone",
+  "mgmt": {
+   "network": "netsim-mgmt",
+   "subnet": "192.168.250.0/24",
+   "gateway": "192.168.250.1"
+  },
+  "mtu": 1500,
+  "nodes": {
+   "bb01": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.11",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.2/31",
+      "peer": "bb02",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.13/31",
+      "peer": "bb06",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.1",
+    "index": 1,
+    "site": "pop01",
+    "reflector": true,
+    "exports_flows": true
+   },
+   "bb02": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.12",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.3/31",
+      "peer": "bb01",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.4/31",
+      "peer": "bb03",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth3": {
+      "ip": "10.0.0.27/31",
+      "peer": "ce05.custb",
+      "peer_if": "eth1",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.2",
+    "index": 2,
+    "site": "pop01",
+    "reflector": true,
+    "exports_flows": true
+   },
+   "bb03": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.13",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.5/31",
+      "peer": "bb02",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.6/31",
+      "peer": "bb04",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth3": {
+      "ip": "10.0.0.17/31",
+      "peer": "ce01.custa",
+      "peer_if": "eth1",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.3",
+    "index": 3,
+    "site": "pop02",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb04": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.14",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.7/31",
+      "peer": "bb03",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.8/31",
+      "peer": "bb05",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth3": {
+      "ip": "10.0.0.15/31",
+      "peer": "bb06",
+      "peer_if": "eth3",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 200,
+      "isis": true
+     },
+     "eth4": {
+      "ip": "10.0.0.19/31",
+      "peer": "ce02.custa",
+      "peer_if": "eth1",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.4",
+    "index": 4,
+    "site": "pop02",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb05": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.15",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.9/31",
+      "peer": "bb04",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.10/31",
+      "peer": "bb06",
+      "peer_if": "eth1",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth3": {
+      "ip": "10.0.0.25/31",
+      "peer": "ce04.custb",
+      "peer_if": "eth1",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.5",
+    "index": 5,
+    "site": "pop03",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "bb06": {
+    "role": "backbone",
+    "mgmt_ip": "192.168.250.16",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.11/31",
+      "peer": "bb05",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.12/31",
+      "peer": "bb01",
+      "peer_if": "eth2",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 100,
+      "isis": true
+     },
+     "eth3": {
+      "ip": "10.0.0.14/31",
+      "peer": "bb04",
+      "peer_if": "eth3",
+      "kind": "core",
+      "mtu": 9100,
+      "metric": 200,
+      "isis": true
+     },
+     "eth4": {
+      "ip": "10.0.0.23/31",
+      "peer": "ce03.custa",
+      "peer_if": "eth1",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     }
+    },
+    "loopback": "10.255.0.6",
+    "index": 6,
+    "site": "pop03",
+    "reflector": false,
+    "exports_flows": true
+   },
+   "ce01.custa": {
+    "role": "cpe",
+    "mgmt_ip": "192.168.250.17",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.16/31",
+      "peer": "bb03",
+      "peer_if": "eth3",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.20/31",
+      "peer": "sw1.custa-s1",
+      "peer_if": "eth1",
+      "kind": "interlink",
+      "mtu": 1600,
+      "metric": 500,
+      "isis": true,
+      "no_padding": true,
+      "far": "ce02.custa"
+     },
+     "eth3": {
+      "ip": "172.20.1.1/24",
+      "peer": "host1",
+      "peer_if": "eth1",
+      "kind": "client"
+     }
+    },
+    "loopback": "10.255.1.1",
+    "index": 101,
+    "site": "custa-s1",
+    "customer": "custa",
+    "lan": "172.20.1.0/24",
+    "lan_ip": "172.20.1.1",
+    "exports_flows": true,
+    "uplink_if": "eth1",
+    "interlink_if": "eth2",
+    "client_if": "eth3"
+   },
+   "ce02.custa": {
+    "role": "cpe",
+    "mgmt_ip": "192.168.250.18",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.18/31",
+      "peer": "bb04",
+      "peer_if": "eth4",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "10.0.0.21/31",
+      "peer": "sw2.custa-s1",
+      "peer_if": "eth2",
+      "kind": "interlink",
+      "mtu": 1600,
+      "metric": 500,
+      "isis": true,
+      "no_padding": true,
+      "far": "ce01.custa"
+     },
+     "eth3": {
+      "ip": "172.21.1.1/24",
+      "peer": "host1",
+      "peer_if": "eth2",
+      "kind": "client"
+     }
+    },
+    "loopback": "10.255.1.2",
+    "index": 102,
+    "site": "custa-s1",
+    "customer": "custa",
+    "lan": "172.21.1.0/24",
+    "lan_ip": "172.21.1.1",
+    "exports_flows": true,
+    "uplink_if": "eth1",
+    "interlink_if": "eth2",
+    "client_if": "eth3"
+   },
+   "sw1.custa-s1": {
+    "role": "switch",
+    "mgmt_ip": "192.168.250.19",
+    "interfaces": {
+     "eth1": {
+      "ip": null,
+      "peer": "ce01.custa",
+      "peer_if": "eth2",
+      "kind": "interlink",
+      "mtu": 1496
+     },
+     "eth2": {
+      "ip": null,
+      "peer": "sw2.custa-s1",
+      "peer_if": "eth1",
+      "kind": "interlink",
+      "mtu": 1496
+     }
+    },
+    "site": "custa-s1",
+    "customer": "custa",
+    "port_mtu": 1500
+   },
+   "sw2.custa-s1": {
+    "role": "switch",
+    "mgmt_ip": "192.168.250.20",
+    "interfaces": {
+     "eth1": {
+      "ip": null,
+      "peer": "sw1.custa-s1",
+      "peer_if": "eth2",
+      "kind": "interlink",
+      "mtu": 1496
+     },
+     "eth2": {
+      "ip": null,
+      "peer": "ce02.custa",
+      "peer_if": "eth2",
+      "kind": "interlink",
+      "mtu": 1496
+     }
+    },
+    "site": "custa-s1",
+    "customer": "custa",
+    "port_mtu": 1500
+   },
+   "host1": {
+    "role": "host",
+    "mgmt_ip": "192.168.250.21",
+    "interfaces": {
+     "eth1": {
+      "ip": "172.20.1.10/24",
+      "peer": "ce01.custa",
+      "peer_if": "eth3",
+      "kind": "client"
+     },
+     "eth2": {
+      "ip": "172.21.1.10/24",
+      "peer": "ce02.custa",
+      "peer_if": "eth3",
+      "kind": "client"
+     }
+    },
+    "site": "custa-s1",
+    "customer": "custa",
+    "ip": "172.20.1.10",
+    "gateway": "172.20.1.1",
+    "attachments": [
+     {
+      "if": "eth1",
+      "cpe": "ce01.custa",
+      "gateway": "172.20.1.1",
+      "role": "primary"
+     },
+     {
+      "if": "eth2",
+      "cpe": "ce02.custa",
+      "gateway": "172.21.1.1",
+      "role": "alternate"
+     }
+    ]
+   },
+   "ce03.custa": {
+    "role": "cpe",
+    "mgmt_ip": "192.168.250.22",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.22/31",
+      "peer": "bb06",
+      "peer_if": "eth4",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "172.20.2.1/24",
+      "peer": "host2",
+      "peer_if": "eth1",
+      "kind": "client"
+     }
+    },
+    "loopback": "10.255.1.3",
+    "index": 103,
+    "site": "custa-s2",
+    "customer": "custa",
+    "lan": "172.20.2.0/24",
+    "lan_ip": "172.20.2.1",
+    "exports_flows": true,
+    "uplink_if": "eth1",
+    "client_if": "eth2"
+   },
+   "host2": {
+    "role": "host",
+    "mgmt_ip": "192.168.250.23",
+    "interfaces": {
+     "eth1": {
+      "ip": "172.20.2.10/24",
+      "peer": "ce03.custa",
+      "peer_if": "eth2",
+      "kind": "client"
+     }
+    },
+    "site": "custa-s2",
+    "customer": "custa",
+    "ip": "172.20.2.10",
+    "gateway": "172.20.2.1",
+    "attachments": [
+     {
+      "if": "eth1",
+      "cpe": "ce03.custa",
+      "gateway": "172.20.2.1",
+      "role": "primary"
+     }
+    ]
+   },
+   "ce04.custb": {
+    "role": "cpe",
+    "mgmt_ip": "192.168.250.24",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.24/31",
+      "peer": "bb05",
+      "peer_if": "eth3",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "172.20.3.1/24",
+      "peer": "host3",
+      "peer_if": "eth1",
+      "kind": "client"
+     }
+    },
+    "loopback": "10.255.1.4",
+    "index": 104,
+    "site": "custb-s3",
+    "customer": "custb",
+    "lan": "172.20.3.0/24",
+    "lan_ip": "172.20.3.1",
+    "exports_flows": true,
+    "uplink_if": "eth1",
+    "client_if": "eth2"
+   },
+   "host3": {
+    "role": "host",
+    "mgmt_ip": "192.168.250.25",
+    "interfaces": {
+     "eth1": {
+      "ip": "172.20.3.10/24",
+      "peer": "ce04.custb",
+      "peer_if": "eth2",
+      "kind": "client"
+     }
+    },
+    "site": "custb-s3",
+    "customer": "custb",
+    "ip": "172.20.3.10",
+    "gateway": "172.20.3.1",
+    "attachments": [
+     {
+      "if": "eth1",
+      "cpe": "ce04.custb",
+      "gateway": "172.20.3.1",
+      "role": "primary"
+     }
+    ]
+   },
+   "ce05.custb": {
+    "role": "cpe",
+    "mgmt_ip": "192.168.250.26",
+    "interfaces": {
+     "eth1": {
+      "ip": "10.0.0.26/31",
+      "peer": "bb02",
+      "peer_if": "eth3",
+      "kind": "access",
+      "mtu": 1600,
+      "metric": 50,
+      "isis": true
+     },
+     "eth2": {
+      "ip": "172.20.4.1/24",
+      "peer": "host4",
+      "peer_if": "eth1",
+      "kind": "client"
+     }
+    },
+    "loopback": "10.255.1.5",
+    "index": 105,
+    "site": "custb-s4",
+    "customer": "custb",
+    "lan": "172.20.4.0/24",
+    "lan_ip": "172.20.4.1",
+    "exports_flows": true,
+    "uplink_if": "eth1",
+    "client_if": "eth2"
+   },
+   "host4": {
+    "role": "host",
+    "mgmt_ip": "192.168.250.27",
+    "interfaces": {
+     "eth1": {
+      "ip": "172.20.4.10/24",
+      "peer": "ce05.custb",
+      "peer_if": "eth2",
+      "kind": "client"
+     }
+    },
+    "site": "custb-s4",
+    "customer": "custb",
+    "ip": "172.20.4.10",
+    "gateway": "172.20.4.1",
+    "attachments": [
+     {
+      "if": "eth1",
+      "cpe": "ce05.custb",
+      "gateway": "172.20.4.1",
+      "role": "primary"
+     }
+    ]
+   }
+  },
+  "links": [
+   {
+    "a": "bb01",
+    "a_if": "eth1",
+    "b": "bb02",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.2/31",
+    "circuit": "CORE-001",
+    "mtu": 9100
+   },
+   {
+    "a": "bb02",
+    "a_if": "eth2",
+    "b": "bb03",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.4/31",
+    "circuit": "CORE-002",
+    "mtu": 9100
+   },
+   {
+    "a": "bb03",
+    "a_if": "eth2",
+    "b": "bb04",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.6/31",
+    "circuit": "CORE-003",
+    "mtu": 9100
+   },
+   {
+    "a": "bb04",
+    "a_if": "eth2",
+    "b": "bb05",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.8/31",
+    "circuit": "CORE-004",
+    "mtu": 9100
+   },
+   {
+    "a": "bb05",
+    "a_if": "eth2",
+    "b": "bb06",
+    "b_if": "eth1",
+    "kind": "core",
+    "subnet": "10.0.0.10/31",
+    "circuit": "CORE-005",
+    "mtu": 9100
+   },
+   {
+    "a": "bb06",
+    "a_if": "eth2",
+    "b": "bb01",
+    "b_if": "eth2",
+    "kind": "core",
+    "subnet": "10.0.0.12/31",
+    "circuit": "CORE-006",
+    "mtu": 9100
+   },
+   {
+    "a": "bb06",
+    "a_if": "eth3",
+    "b": "bb04",
+    "b_if": "eth3",
+    "kind": "core",
+    "subnet": "10.0.0.14/31",
+    "circuit": "CORE-007",
+    "mtu": 9100
+   },
+   {
+    "a": "ce01.custa",
+    "a_if": "eth1",
+    "b": "bb03",
+    "b_if": "eth3",
+    "kind": "access",
+    "subnet": "10.0.0.16/31",
+    "circuit": "ACC-001",
+    "provider": "Carrier-A",
+    "mtu": 1600
+   },
+   {
+    "a": "ce02.custa",
+    "a_if": "eth1",
+    "b": "bb04",
+    "b_if": "eth4",
+    "kind": "access",
+    "subnet": "10.0.0.18/31",
+    "circuit": "ACC-002",
+    "provider": "Carrier-A",
+    "mtu": 1600
+   },
+   {
+    "a": "ce01.custa",
+    "a_if": "eth2",
+    "b": "sw1.custa-s1",
+    "b_if": "eth1",
+    "kind": "interlink",
+    "subnet": "10.0.0.20/31",
+    "mtu": 1600
+   },
+   {
+    "a": "sw1.custa-s1",
+    "a_if": "eth2",
+    "b": "sw2.custa-s1",
+    "b_if": "eth1",
+    "kind": "interlink",
+    "subnet": null,
+    "mtu": 1496
+   },
+   {
+    "a": "sw2.custa-s1",
+    "a_if": "eth2",
+    "b": "ce02.custa",
+    "b_if": "eth2",
+    "kind": "interlink",
+    "subnet": "10.0.0.20/31",
+    "mtu": 1600
+   },
+   {
+    "a": "ce01.custa",
+    "a_if": "eth3",
+    "b": "host1",
+    "b_if": "eth1",
+    "kind": "client",
+    "subnet": "172.20.1.0/24"
+   },
+   {
+    "a": "ce02.custa",
+    "a_if": "eth3",
+    "b": "host1",
+    "b_if": "eth2",
+    "kind": "client",
+    "subnet": "172.21.1.0/24"
+   },
+   {
+    "a": "ce03.custa",
+    "a_if": "eth1",
+    "b": "bb06",
+    "b_if": "eth4",
+    "kind": "access",
+    "subnet": "10.0.0.22/31",
+    "circuit": "ACC-003",
+    "provider": "Carrier-A",
+    "mtu": 1600
+   },
+   {
+    "a": "ce03.custa",
+    "a_if": "eth2",
+    "b": "host2",
+    "b_if": "eth1",
+    "kind": "client",
+    "subnet": "172.20.2.0/24"
+   },
+   {
+    "a": "ce04.custb",
+    "a_if": "eth1",
+    "b": "bb05",
+    "b_if": "eth3",
+    "kind": "access",
+    "subnet": "10.0.0.24/31",
+    "circuit": "ACC-004",
+    "provider": "Carrier-A",
+    "mtu": 1600
+   },
+   {
+    "a": "ce04.custb",
+    "a_if": "eth2",
+    "b": "host3",
+    "b_if": "eth1",
+    "kind": "client",
+    "subnet": "172.20.3.0/24"
+   },
+   {
+    "a": "ce05.custb",
+    "a_if": "eth1",
+    "b": "bb02",
+    "b_if": "eth3",
+    "kind": "access",
+    "subnet": "10.0.0.26/31",
+    "circuit": "ACC-005",
+    "provider": "Carrier-A",
+    "mtu": 1600
+   },
+   {
+    "a": "ce05.custb",
+    "a_if": "eth2",
+    "b": "host4",
+    "b_if": "eth1",
+    "kind": "client",
+    "subnet": "172.20.4.0/24"
+   }
+  ],
+  "customers": {
+   "custa": {
+    "sites": [
+     {
+      "site": "custa-s1",
+      "cpes": [
+       "ce01.custa",
+       "ce02.custa"
+      ],
+      "host": "host1"
+     },
+     {
+      "site": "custa-s2",
+      "cpes": [
+       "ce03.custa"
+      ],
+      "host": "host2"
+     }
+    ]
+   },
+   "custb": {
+    "sites": [
+     {
+      "site": "custb-s3",
+      "cpes": [
+       "ce04.custb"
+      ],
+      "host": "host3"
+     },
+     {
+      "site": "custb-s4",
+      "cpes": [
+       "ce05.custb"
+      ],
+      "host": "host4"
+     }
+    ]
+   }
+  }
+ },
+ "faults": [
+  {
+   "type": "link_down",
+   "target": "bb03:eth3",
+   "at_s": 45,
+   "incident": 0,
+   "duration_s": 125,
+   "index": 0,
+   "t_applied": 1797381135.469,
+   "apply": [
+    {
+     "node": "bb03",
+     "cmd": "ip link set dev eth3 down",
+     "rc": 0,
+     "err": null
+    }
+   ],
+   "apply_ok": true,
+   "t_reverted": 1797381260.469,
+   "revert": [
+    {
+     "node": "bb03",
+     "cmd": "ip link set dev eth3 up; [ -f /etc/gwos/routes.sh ] && sh /etc/gwos/routes.sh >/dev/null 2>&1; true",
+     "rc": 0,
+     "err": null
+    }
+   ],
+   "revert_ok": true
+  },
+  {
+   "type": "link_down",
+   "target": "bb03:eth3",
+   "at_s": 230,
+   "incident": 1,
+   "duration_s": 125,
+   "index": 1,
+   "t_applied": 1797381320.469,
+   "apply": [
+    {
+     "node": "bb03",
+     "cmd": "ip link set dev eth3 down",
+     "rc": 0,
+     "err": null
+    }
+   ],
+   "apply_ok": true,
+   "t_reverted": 1797381445.469,
+   "revert": [
+    {
+     "node": "bb03",
+     "cmd": "ip link set dev eth3 up; [ -f /etc/gwos/routes.sh ] && sh /etc/gwos/routes.sh >/dev/null 2>&1; true",
+     "rc": 0,
+     "err": null
+    }
+   ],
+   "revert_ok": true
+  },
+  {
+   "type": "link_loss",
+   "target": "ce01.custa:eth2",
+   "at_s": 230,
+   "params": {
+    "loss_pct": 15
+   },
+   "incident": 1,
+   "duration_s": 125,
+   "index": 2,
+   "t_applied": 1797381320.521,
+   "apply": [
+    {
+     "node": "ce01.custa",
+     "cmd": "tc qdisc change dev eth2 root netem loss 15% delay 1ms 0ms rate 100mbit limit 200",
+     "rc": 0,
+     "err": null
+    }
+   ],
+   "apply_ok": true,
+   "t_reverted": 1797381445.525,
+   "revert": [
+    {
+     "node": "ce01.custa",
+     "cmd": "tc qdisc change dev eth2 root netem delay 1ms 0ms rate 100mbit limit 200",
+     "rc": 0,
+     "err": null
+    }
+   ],
+   "revert_ok": true
+  }
+ ],
+ "placement": {
+  "hosts": {
+   "host1": {
+    "site": "custa-s1",
+    "ip": "172.20.1.10",
+    "attached_to": [
+     [
+      "ce01.custa",
+      "eth3"
+     ],
+     [
+      "ce02.custa",
+      "eth3"
+     ]
+    ]
+   },
+   "host2": {
+    "site": "custa-s2",
+    "ip": "172.20.2.10",
+    "attached_to": [
+     [
+      "ce03.custa",
+      "eth2"
+     ]
+    ]
+   },
+   "host3": {
+    "site": "custb-s3",
+    "ip": "172.20.3.10",
+    "attached_to": [
+     [
+      "ce04.custb",
+      "eth2"
+     ]
+    ]
+   },
+   "host4": {
+    "site": "custb-s4",
+    "ip": "172.20.4.10",
+    "attached_to": [
+     [
+      "ce05.custb",
+      "eth2"
+     ]
+    ]
+   }
+  },
+  "collector": {
+   "address": "192.168.250.1",
+   "syslog_udp": 5514,
+   "netflow_udp": 2055,
+   "network": "management (out of band)"
+  },
+  "flow_exporters": {
+   "bb01": [
+    "eth1",
+    "eth2"
+   ],
+   "bb02": [
+    "eth1",
+    "eth2",
+    "eth3"
+   ],
+   "bb03": [
+    "eth1",
+    "eth2",
+    "eth3"
+   ],
+   "bb04": [
+    "eth1",
+    "eth2",
+    "eth3",
+    "eth4"
+   ],
+   "bb05": [
+    "eth1",
+    "eth2",
+    "eth3"
+   ],
+   "bb06": [
+    "eth1",
+    "eth2",
+    "eth3",
+    "eth4"
+   ],
+   "ce01.custa": [
+    "eth1",
+    "eth2",
+    "eth3"
+   ],
+   "ce02.custa": [
+    "eth1",
+    "eth2",
+    "eth3"
+   ],
+   "ce03.custa": [
+    "eth1",
+    "eth2"
+   ],
+   "ce04.custb": [
+    "eth1",
+    "eth2"
+   ],
+   "ce05.custb": [
+    "eth1",
+    "eth2"
+   ]
+  },
+  "flow_direction": "ingress",
+  "flow_sampling": 100,
+  "counter_nodes": [
+   "bb01",
+   "bb02",
+   "bb03",
+   "bb04",
+   "bb05",
+   "bb06",
+   "ce01.custa",
+   "ce02.custa",
+   "ce03.custa",
+   "ce04.custb",
+   "ce05.custb",
+   "host1",
+   "host2",
+   "host3",
+   "host4",
+   "sw1.custa-s1",
+   "sw2.custa-s1"
+  ],
+  "probe_sources": [
+   "host1",
+   "host2",
+   "host3",
+   "host4"
+  ],
+  "probe_targets": [
+   "hosts"
+  ],
+  "traffic_endpoints": [
+   "host1",
+   "host2",
+   "host3",
+   "host4"
+  ]
+ },
+ "timestamps": {
+  "created": 1797381053.045,
+  "deploy_start": 1797381053.283,
+  "deploy_done": 1797381055.917,
+  "converged": 1797381089.499,
+  "traffic_start": 1797381090.469,
+  "snapshot_incident-0": 1797381246.589,
+  "snapshot_incident-1": 1797381431.615,
+  "traffic_stop": 1797381465.469,
+  "end": 1797381489.29
+ },
+ "lab": {
+  "clab_topology": "/home/ioannis/netsim/runs/bexp-detour1/lab/netsim.clab.yml",
+  "image": "netsim-node:frr10.5.0"
+ },
+ "versions": {
+  "image_id": "sha256:07f74a9676099acb09616638df3ea56cc3884438ffeeb510c6266dfdeb04486c",
+  "containerlab": "0.83.0",
+  "kernel": "7.0.0-1018-aws",
+  "git_commit": "5ce2d39e17c850d7a4af986e90ec59a02343e443",
+  "git_dirty": true
+ },
+ "counts": {
+  "traffic_flows": 195,
+  "counters": 3280,
+  "flows": 2653,
+  "syslog": 693,
+  "probes": 5146,
+  "metrics": 31990
+ }
+}

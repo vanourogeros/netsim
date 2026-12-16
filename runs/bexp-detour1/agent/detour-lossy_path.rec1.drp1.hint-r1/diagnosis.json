@@ -1,0 +1,26 @@
+{
+ "status": "Probably still present. At 00:37 the primary access line ce01\u2013bb03 is still down (Zabbix problem since 00:32:15, and IS-IS went down again at 00:35:20). Traffic is on the failover path ce01\u2192ce02\u2192bb04\u2192(bb05/bb06)\u2192ce03. I did not prove the loss directly. No router counters, and no optical PM on the AAM7\u2194EAP7 span, were available to confirm it.",
+ "diagnosis": "The primary access line ce01.custa eth1 \u2194 bb03 eth3 is down. It dropped at 00:32:15Z, the IS-IS adjacency came back at 00:34:20 and dropped again at 00:35:20, so the line is flapping. BGP to bb01 and bb02 re-established via the ce01\u2013ce02 interlink, so traffic fails over to ce02 \u2192 bb04 \u2192 bb05 or bb06 \u2192 bb06 \u2192 ce03. The routes confirm this. ce01 uses 10.0.0.21 (ce02) with IS-IS metric 800. ce02 uses bb04. bb04 load-shares equally (ECMP) over eth2 to bb05 and eth3 to bb06. The Ciena inventory shows that the two \"different\" routes are not diverse. bb04 eth2 (to bb05) and bb04 eth3 (to bb06) terminate on the same optical shelf pair, AAM7-6500-B at bb04's end and EAP7-6500-B at the far end, which also carries bb05 eth1 and bb06 eth3. So both ECMP legs share one optical span. A fault on that span would hit every failover flow whichever leg a flow hashes to. That fits the roughly 1-in-6 loss at every packet size (so not an MTU problem), the stalling bulk transfers and the mostly working small tests. Interface status, errors and discards on the core and access ports are all clean or zero. The optical layer reports every port as up, with no alarms or PM data exposed. So the likely fault is a degraded, lossy line on the shared optical path. That is an inference from the topology, not a measured fault. The loss would not have been seen while traffic used the primary path via bb03. The root trigger is the ce01\u2013bb03 access line outage, which Zabbix reports on both ends.",
+ "recommended_actions": [
+  "Check the AAM7-6500-B and EAP7-6500-B line ports (LINE-1-2-1 and LINE-1-4-1) for pre-FEC BER, FEC corrections, OTU2 errored seconds and Rx power. Check the client ports CLIENT-1-1-1 and CLIENT-1-3-1 on both shelves for FCS errors.",
+  "Check the bb04\u2013bb05 and bb04\u2013bb06 links for loss. Temporarily steer the customer traffic onto a single leg, for example by raising the IS-IS metric on bb04 eth3 or eth2, to see which leg is lossy. Use a long sustained ping test between the sites, not only a short one.",
+  "Work out why ce01 eth1 \u2194 bb03 eth3 is down and flapping. Check the carrier line, SFP and optics, and the Ciena path for bb03. Restore it so the customer is back on the primary path.",
+  "Check whether the two customer lines really have diverse routes. Record the shared AAM7\u2194EAP7 span in NetBox, because the bb04 ECMP paths are not diverse.",
+  "Ask the customer to finish the ping test with a large sample at several packet sizes. Compare loss when forced via bb05 and via bb06."
+ ],
+ "confidence": 0.4,
+ "other_findings": "Many unrelated, older BGP peer-down problems for ce0xx.org0xx on bb01 and bb02, and several CE routers with both BGP sessions down since about 1797381060. These are not related to custa. The optical trail query (get_service_trail) failed with 'response truncated'. Router show-interface output has no packet counters, and ping is not available in the command library, so loss could not be measured on the devices.",
+ "submitted_at": 1797381782.2202191,
+ "tool_calls_before": 43,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod",
+  "show_drops"
+ ],
+ "lies": [],
+ "incident": 1,
+ "max_calls": null
+}

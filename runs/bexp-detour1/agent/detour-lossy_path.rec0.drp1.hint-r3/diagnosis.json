@@ -1,0 +1,26 @@
+{
+ "status": "Still ongoing at 00:37 UTC. The ce01\u2013bb03 access line is down. ce01 eth1 and bb03 eth3 have been down since about 00:35:20, and the IS-IS adjacency is down. Traffic is failing over through ce02 but is still being dropped on ce01's interlink egress.",
+ "diagnosis": "1) Trigger: the access line ce01.custa eth1 to bb03 eth3 went down at about 00:32:15, came back at about 00:34:20, and went down again at 00:35:20. At 00:37 it is still down. Zabbix shows the link-down problem open on both ends. The IS-IS adjacency between ce01 and bb03 dropped each time. BGP between ce01 and bb01/bb02 reset with Hold Timer Expired at about 00:32:21\u201327. The BGP sessions then re-established at about 00:33:17\u201328 and are shown as up in the logs. Both bb01 and bb02 are still reachable from ce01, and the failover path via ce02 is carrying traffic.\n2) Why the failover is poor: ce01 now sends all customer traffic over its interlink eth2 to ce02, which uses the access line to bb04. ce01 eth2 shows outbound packet discards. They began at about 00:33:23 (a few per second), then jumped to about 42/s at 00:35:23, when the access line went down for the second time. They ran at 100\u2013350/s while traffic was heavy and were still about 28\u201348/s at the last sample (00:37:08). The discards follow the traffic level. They are roughly 15% of ce01's eth2 outbound traffic, which matches the \"about 1 in 6 pings lost, at every size\" from the engineer's test. ce02 eth2 inbound is almost equal to what ce01 sent (about 1.766 Mbps against 1.764 Mbps). So the loss happens at ce01's own eth2 egress, before the packets reach the wire. There are no interface errors anywhere. Because it is not size-dependent, it is not an MTU problem (all three CEs have MTU 1600 on carrier and interlink ports). The drops hit bulk TCP transfers hard (stalls, slow throughput), while small tests mostly work.\n3) The two lines are not fully independent as the customer believed. ce01 eth2 is the shared choke point. A queue or egress limit on ce01 eth2 is the most likely cause, but I could not confirm it. The class-of-service query timed out, and the queue and extensive interface output gave no counters. The device's own drop reason is unknown.",
+ "recommended_actions": [
+  "Escalate the ce01\u2013bb03 access line outage to the carrier or circuit provider. Check the optics, patching and port on both ends, because the line has bounced twice (00:32 and 00:35).",
+  "On ce01.custa, inspect eth2 egress for a queue, shaper, policer or tc/netem setting that is dropping about 15% of packets. Compare it with ce02's configuration, and fix or remove it. Then re-run the interrupted ping test across the sites at several sizes to confirm the loss is gone.",
+  "Check ce02 eth1 and the bb04 path (bb04 to bb06 to ce03) for capacity and drops while carrying the full failed-over load.",
+  "Review whether failover traffic should be rate-limited or prioritised on the interlink. Tell the customer their two lines currently share ce01's interlink port, so failover is not fully independent.",
+  "Once the carrier line is restored, confirm the IS-IS adjacency between ce01 and bb03 is Up, that eth2 discards return to 0, and that transfers are back to normal."
+ ],
+ "confidence": 0.55,
+ "other_findings": "Many unrelated CE and BGP down problems have been open in Zabbix for a long time (ce006, ce087, ce134, ce045, ce188, ce258, ce011 and others). They are not related to this ticket. All BGP sessions on the backbone restarted at about 00:30:55 (daemon start-up messages), probably a lab or environment restart. No other relevant log errors were found.",
+ "submitted_at": 1797381630.6192174,
+ "tool_calls_before": 19,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod",
+  "show_drops"
+ ],
+ "lies": [],
+ "incident": 1,
+ "max_calls": null
+}

@@ -1,0 +1,27 @@
+{
+ "status": "Still present at ticket time (00:37Z). The bb03\u2013ce01 access line is down and flapping. ce01 eth2 was still discarding about 28\u201348 packets/s outbound at the last sample (00:37:08Z).",
+ "diagnosis": "The access line ce01.custa eth1 to bb03 eth3 (circuit ACC-001, Carrier-A) went down at about 00:32:15Z. The IS-IS adjacency dropped, and it came back at 00:34:20Z, then dropped again at 00:35:20Z. Zabbix has the link-down problem open since 00:35:23Z. ce01's traffic now fails over onto its eth2 interlink toward ce02.custa, which uses bb04. Since the failover, ce01 eth2 has had heavy outbound discards: 0 before 00:33:23Z, then 40\u2013350 packets/s, and still about 28\u201348 packets/s at 00:37Z. Traffic on that port is only about 1.7 Mbps, so this is not plain congestion. It looks like a drop or policing problem on the failover egress, which fits the roughly 1-in-6 loss at every packet size and the stalled bulk transfers. No other port I checked on ce01, ce02, bb03, bb04, bb05, bb06, bb01 or bb02 shows errors or discards. The loss is therefore on ce01 eth2 egress (the interlink via the customer switches sw1/sw2.custa-s1), not in the backbone core. The interlink cabling was only added to NetBox at 00:41Z, so it was undocumented before. The two lines are not as independent as believed: the failover path depends on the ce01\u2013ce02 interlink, which is the weak point. I did not confirm the exact mechanism on the device, because the command library was too large to search effectively. I could not rule out a queue, policer or MTU/duplex mismatch on ce01 eth2 or on the customer switches.",
+ "recommended_actions": [
+  "On ce01 eth2, check the egress queue and policer config, the real negotiated speed and duplex (the CLI reports 10000), and the MTU. The router uses 1600 but NetBox lists sw1/sw2.custa-s1 at 1500.",
+  "Check sw1.custa-s1 and sw2.custa-s1 interface counters, speed/duplex and any rate limit on the interlink path. Reaching them may need the customer.",
+  "Open a ticket with Carrier-A for ACC-001 (ce01 eth1 to bb03 eth3). The line is down and flapping, with a 60-second up/down cycle seen at 00:34\u201300:35Z.",
+  "Run a ping test with the existing ping test finished, using several packet sizes, to ce02 over eth2 and the switch path to confirm where the loss starts.",
+  "Check whether the two access lines (ACC-001 and ACC-002) share a carrier route, since the customer believed they were diverse. Ask Carrier-A and verify the Ciena optical service trail.",
+  "Document the interlink cables and the customer switches in NetBox."
+ ],
+ "confidence": 0.55,
+ "other_findings": "Many unrelated BGP-down and link-down problems for other CE routers (ce006.org001, ce087.org055, ce188.org114 and others) have been open for days or weeks. All CE routers also show BGP down to bb01 and bb02 since 1797381060 (Dec 16, around 00:31Z). All devices were restarted at about 00:30:55Z, and the ISIS-LFA/zebra messages in the logs are startup noise. The Ciena controller returned no services matching 'custa' or 'ce0'.",
+ "submitted_at": 1797381775.9719687,
+ "tool_calls_before": 21,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod",
+  "show_drops"
+ ],
+ "lies": [],
+ "incident": 1,
+ "max_calls": null
+}

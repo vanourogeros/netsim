@@ -1,0 +1,26 @@
+{
+ "status": "Still present at 00:37 UTC. ce01.custa eth1 to bb03 eth3 (Carrier-A ACC-001) is still down. The Zabbix problem is open, with 0 bps in and out on both ends. Customer traffic is running on the degraded failover path. ce01's client port now receives about 2 Mbps. Before the outage, ce02 eth1 was receiving about 4.4 Mbps on the same flow, and it now receives about 15 kbps.",
+ "diagnosis": "Carrier-A access line ACC-001 (ce01.custa:eth1 to bb03:eth3) is down. It was unstable before it failed. IS-IS between ce01 and bb03 dropped at 00:32:15, recovered at 00:34:20, then dropped again at 00:35:20 and has stayed down. The BGP sessions on ce01 to bb01 and bb02 hit hold-timer expiry at 00:32:21-24 and re-established. The Zabbix link-down events on bb03 eth3 and ce01 eth1 are at about 00:35:23.\n\nFailover is working but incomplete. ce01 now sends everything over the interlink to ce02, then ce02 eth1 to bb04 eth4. From bb04 the traffic goes bb04 eth2 to bb05, then bb06, then ce03. Throughput on that path is about 1.8 Mbps, down from about 4.4 Mbps before the failure. That fits the customer's slow, stalling transfers.\n\nI found no MTU mismatch, errors or discards on this path. ce01, ce02, bb04 eth4 and bb06 eth4 all have MTU 1600. The bb04 core links are 9100. Zabbix shows 0 errors and 0 discards on bb03, bb04, bb05 and bb06. The IS-IS adjacency bb04 to bb06 is up. The optical TPEs and services I could see are all up.\n\nThe \"different routes\" assumption looks wrong. The failover path is not independent of the failed line. All of ce02's traffic rides a single access line, ce02 to bb04, which is also the only upstream for the interlink. bb04's core links to bb05 (CORE-004) and to bb06 (EAP7/AAM7 #251) are carried on the same optical pair, AAM7-6500-B and EAP7-6500-B. That is a shared-risk path, and bb04 is a single point of failure for the surviving site traffic.\n\nI could not confirm the exact cause of the stalls. The carrier-side reason for the ACC-001 flaps and outage is not visible in our data. I also could not pull bb04's IS-IS route for the ce03 loopback, because the command timed out. The most likely explanation is capacity or loss on the single surviving path, and I have not confirmed it.",
+ "recommended_actions": [
+  "Open a fault with Carrier-A on circuit ACC-001 (ce01.custa:eth1 to bb03:eth3). Tell them the line flapped at 00:32:15 and 00:35:20 UTC and has been down since, and ask for a fibre-route and ETA update.",
+  "Check bb04's IS-IS routes and metrics towards 10.255.1.3 (ce03) and the return path from ce03 to ce01. Find out why traffic goes bb04 to bb05 to bb06 and not straight bb04 to bb06. Retry the route command that timed out.",
+  "Check ce02 eth1 and the bb04 eth4 queues and load. All site A traffic now goes through this one line and may be congested or dropping packets. Run a large-packet ping and an iperf test between ce01 and ce03 to confirm loss or a path MTU problem.",
+  "Check light levels and alarms on the AAM7-6500-B and EAP7-6500-B shelves, and look at the optical path. Confirm whether the two lines and the bb04 core links share fibre or a conduit.",
+  "Tell the customer the two lines are not fully route-diverse. Plan a properly diverse second path, or a second upstream for ce02, once ACC-001 is restored.",
+  "Keep the ticket open until ACC-001 is restored and stays stable. Watch for flapping after it comes back."
+ ],
+ "other_findings": "All the FRR daemons on the backbone and CE routers restarted at about 00:30:54. Many other CE sessions (for example ce006, ce087, ce134, ce045, ce188, ce258) have been down for days to weeks. These are unrelated to this ticket and are probably background noise. Neither the Ciena inventory nor NetBox models the carrier line paths, which is why the line diversity could not be checked directly.",
+ "confidence": 0.5,
+ "submitted_at": 1797381584.1593187,
+ "tool_calls_before": 42,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 1,
+ "max_calls": null
+}

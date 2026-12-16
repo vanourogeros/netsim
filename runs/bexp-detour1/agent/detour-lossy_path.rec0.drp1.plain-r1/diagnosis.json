@@ -1,0 +1,26 @@
+{
+ "status": "Probably still present, but I couldn't confirm it. At 00:37 ce01.custa eth1 and bb03 eth3 (Carrier-A circuit ACC-001) were still down. ce01's traffic was running through ce02 over the interlink, and ce01 eth2 was still showing small outbound discards.",
+ "diagnosis": "The ce01.custa to bb03 access line (Carrier-A ACC-001, ce01 eth1 and bb03 eth3) went down at about 00:35:20 UTC on 2026-12-16. IS-IS adjacency ce01 to bb03 dropped with \"circuit is being brought down\". Zabbix link-down problems are open on both ends. The line had come up at 00:34:20, so it flapped, and the control-plane daemons had restarted at about 00:30:54.\n\nThe failover only partly worked. ce01 still has BGP up to bb01 and bb02, so its traffic now goes ce01 to ce02 over the interlink (eth2) and out ce02 eth1 to bb04. The route table on ce03 sends return traffic for 172.20.1.0/24 to ce01's loopback (10.255.1.1) over an MPLS label. That traffic probably also ends up crossing the ce02 interlink.\n\nce01 eth2 shows outbound discards of about 0.2 to 6 per second from 00:35:20 onward, and none before the failure. ce01 eth3, the customer-facing port, shows about 1 to 20 Mbps before the failure. After it, the traffic is mostly under 100 kbps. It spikes to about 1.7 Mbps and then falls back. The customer sees slow, stalling bulk transfers and working small tests, which fits loss or an impaired path. MTU is not the cause. The ce01, ce02 and bb04 interfaces I checked all show MTU 1600, and eth3 is 1500.\n\nAll three access lines (ACC-001, ACC-002, ACC-003) are from the same provider, Carrier-A. The customer believes the two lines take different routes, but I found nothing in NetBox or the optical inventory that shows they do. The Ciena inventory covers only the core transport services (bb-bb), not the access lines.\n\nI did not find a definitive root cause. The most likely explanation is a Carrier-A line outage on ACC-001 plus a degraded interlink and failover path. I could not find the cause of the interlink loss.",
+ "other_findings": "Many unrelated CE routers (for example ce027.org015, ce006.org001, ce270.org166) have BGP-down problems that have been open for days. About ten CE routers lost their BGP sessions to bb01 and bb02 at about 00:31. A broad restart of the FRR daemons (watchfrr) on ce01, ce02, bb06 and other routers at 00:30:54 produced a lot of log noise: RLFA unregister failures and BGP connection-collision notifications. I did not treat that as the cause. bb02 eth118 (ce188), bb04 eth216 (ce258) and bb01 eth113 (ce011) have also been down for some time.",
+ "recommended_actions": [
+  "Open a ticket with Carrier-A for ACC-001 (ce01 eth1 to bb03 eth3). Ask them for the physical route of ACC-001 and of ACC-002 (ce02 eth1 to bb04 eth4) to check whether they share a fibre or duct.",
+  "Check the interlink ce01 eth2 to ce02 eth2, and ce02 eth1 to bb04 eth4, for drops, queue limits or policers. Look at 'show interfaces queue' and the error counters on ce01 eth2, ce02 eth2 and bb04 eth4.",
+  "Check the optical (Ciena) layer for degraded or errored lines on the bb04 to bb06 path (EAP7/AAM7 #251) and the bb06 to bb01 path. These carry the failed-over traffic. Check optical levels and FEC or BER on the 6500s.",
+  "Confirm that ce03 and ce02 forward customer traffic symmetrically after the failover. ce03 currently sends return traffic for 172.20.1.0/24 to ce01's loopback.",
+  "Find out why the FRR daemons restarted on many routers at about 00:30:54 and why ACC-001 flapped at 00:34:20. Restore ACC-001 and re-test large transfers between the two sites."
+ ],
+ "confidence": 0.35,
+ "submitted_at": 1797381571.7144253,
+ "tool_calls_before": 33,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod",
+  "show_drops"
+ ],
+ "lies": [],
+ "incident": 1,
+ "max_calls": null
+}

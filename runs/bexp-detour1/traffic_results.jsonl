@@ -1,0 +1,195 @@
+{"flow_id":1,"t_start":1797381094.657,"error":null,"bytes_sent":2621440,"bytes_received":2621440,"retransmits":0,"lost_packets":null,"seconds":4.001196,"t_end":1797381098.813}
+{"flow_id":2,"t_start":1797381096.743,"error":null,"bytes_sent":786432,"bytes_received":786432,"retransmits":0,"lost_packets":null,"seconds":3.001161,"t_end":1797381099.873}
+{"flow_id":3,"t_start":1797381099.742,"error":null,"bytes_sent":12582912,"bytes_received":12582912,"retransmits":0,"lost_packets":null,"seconds":5.000195,"t_end":1797381104.87}
+{"flow_id":7,"t_start":1797381105.528,"error":null,"bytes_sent":5111808,"bytes_received":5111808,"retransmits":0,"lost_packets":null,"seconds":2.001148,"t_end":1797381107.693}
+{"flow_id":9,"t_start":1797381105.994,"error":null,"bytes_sent":1310720,"bytes_received":1310720,"retransmits":0,"lost_packets":null,"seconds":2.001169,"t_end":1797381108.155}
+{"flow_id":13,"t_start":1797381110.148,"error":null,"bytes_sent":1310720,"bytes_received":1310720,"retransmits":0,"lost_packets":null,"seconds":2.001138,"t_end":1797381112.308}
+{"flow_id":15,"t_start":1797381110.235,"error":null,"bytes_sent":5002840,"bytes_received":5002840,"retransmits":null,"lost_packets":0,"seconds":2.001123,"t_end":1797381112.384}
+{"flow_id":6,"t_start":1797381105.24,"error":null,"bytes_sent":1835008,"bytes_received":1835008,"retransmits":0,"lost_packets":null,"seconds":7.00116,"t_end":1797381112.403}
+{"flow_id":11,"t_start":1797381108.331,"error":null,"bytes_sent":786432,"bytes_received":786432,"retransmits":0,"lost_packets":null,"seconds":6.000438,"t_end":1797381114.464}
+{"flow_id":4,"t_start":1797381101.123,"error":null,"bytes_sent":9375800,"bytes_received":9375800,"retransmits":null,"lost_packets":0,"seconds":15.001138,"t_end":1797381116.277}
+{"flow_id":14,"t_start":1797381110.157,"error":null,"bytes_sent":786432,"bytes_received":786432,"retransmits":0,"lost_packets":null,"seconds":6.000485,"t_end":1797381116.311}
+{"flow_id":8,"t_start":1797381105.646,"error":null,"bytes_sent":30002560,"bytes_received":30002560,"retransmits":null,"lost_packets":0,"seconds":12.001149,"t_end":1797381117.796}
+{"flow_id":12,"t_start":1797381108.65,"error":null,"bytes_sent":12502032,"bytes_received":12502032,"retransmits":null,"lost_packets":0,"seconds":10.001195,"t_end":1797381118.776}
+{"flow_id":5,"t_start":1797381103.716,"error":null,"bytes_sent":2228224,"bytes_received":2228224,"retransmits":0,"lost_packets":null,"seconds":17.001162,"t_end":1797381120.852}
+{"flow_id":17,"t_start":1797381117.049,"error":null,"bytes_sent":5111808,"bytes_received":5111808,"retransmits":0,"lost_packets":null,"seconds":4.001169,"t_end":1797381121.203}
+{"flow_id":10,"t_start":1797381107.985,"error":null,"bytes_sent":4587520,"bytes_received":4587520,"retransmits":0,"lost_packets":null,"seconds":18.001184,"t_end":1797381126.138}
+{"flow_id":18,"t_start":1797381118.729,"error":null,"bytes_sent":12502032,"bytes_received":12502032,"retransmits":null,"lost_packets":0,"seconds":10.001116,"t_end":1797381128.859}
+{"flow_id":19,"t_start":1797381123.873,"error":null,"bytes_sent":8781824,"bytes_received":8781824,"retransmits":0,"lost_packets":null,"seconds":7.001154,"t_end":1797381131.012}
+{"flow_id":22,"t_start":1797381128.807,"error":null,"bytes_sent":1048576,"bytes_received":1048576,"retransmits":0,"lost_packets":null,"seconds":4.00117,"t_end":1797381132.976}
+{"flow_id":27,"t_start":1797381134.658,"error":null,"bytes_sent":7602176,"bytes_received":7602176,"retransmits":0,"lost_packets":null,"seconds":3.0012,"t_end":1797381137.793}
+{"flow_id":31,"t_start":1797381138.981,"error":"unable to connect to server - server may have stopped running or use a different port, firewall issue, etc.: Operation timed out","bytes_sent":null,"bytes_received":null,"retransmits":null,"lost_packets":null,"seconds":null,"t_end":1797381142.023}
+{"flow_id":32,"t_start":1797381139.376,"error":"unable to connect to server - server may have stopped running or use a different port, firewall issue, etc.: Operation timed out","bytes_sent":null,"bytes_received":null,"retransmits":null,"lost_packets":null,"seconds":null,"t_end":1797381142.442}
+{"flow_id":33,"t_start":1797381140.812,"error":"unable to connect to server - server may have stopped running or use a different port, firewall issue, etc.: Operation timed out","bytes_sent":null,"bytes_received":null,"retransmits":null,"lost_packets":null,"seconds":null,"t_end":1797381143.887}
+{"flow_id":29,"t_start":1797381136.504,"error":null,"bytes_sent":2359296,"bytes_received":2359296,"retransmits":0,"lost_packets":null,"seconds":9.000253,"t_end":1797381145.651}
+{"flow_id":30,"t_start":1797381138.958,"error":null,"bytes_sent":20054016,"bytes_received":20054016,"retransmits":0,"lost_packets":null,"seconds":8.001152,"t_end":1797381147.118}
+{"flow_id":34,"t_start":1797381145.519,"error":"unable to receive control message - port may not be available, the other side may have stopped running, etc.: Connection reset by peer","bytes_sent":null,"bytes_received":null,"retransmits":null,"lost_packets":null,"seconds":null,"t_end":1797381147.715}
+{"flow_id":36,"t_start":1797381146.206,"error":null,"bytes_sent":262144,"bytes_received":262144,"retransmits":0,"lost_packets":null,"seconds":2.000273,"t_end":1797381148.348}
+{"flow_id":37,"t_start":1797381148.598,"error":"unable to connect to server - server may have stopped running or use a different port, firewall issue, etc.: Operation timed out","bytes_sent":null,"bytes_received":null,"retransmits":null,"lost_packets":null,"seconds":null,"t_end":1797381151.656}
+{"flow_id":28,"t_start":1797381135.804,"error":null,"bytes_sent":21364736,"bytes_received":21364736,"retransmits":0,"lost_packets":null,"seconds":17.001196,"t_end":1797381152.952}
+{"flow_id":38,"t_start":1797381153.299,"error":null,"bytes_sent":3145728,"bytes_received":3145728,"retransmits":0,"lost_packets":null,"seconds":5.00105,"t_end":1797381158.415}
+{"flow_id":40,"t_start":1797381157.412,"error":"unable to connect to server - server may have stopped running or use a different port, firewall issue, etc.: Operation timed out","bytes_sent":null,"bytes_received":null,"retransmits":null,"lost_packets":null,"seconds":null,"t_end":1797381160.476}
+{"flow_id":41,"t_start":1797381157.61,"error":"unable to connect to server - server may have stopped running or use a different port, firewall issue, etc.: Operation timed out","bytes_sent":null,"bytes_received":null,"retransmits":null,"lost_packets":null,"seconds":null,"t_end":1797381160.67}
+{"flow_id":42,"t_start":1797381157.752,"error":"unable to connect to server - server may have stopped running or use a different port, firewall issue, etc.: Operation timed out","bytes_sent":null,"bytes_received":null,"retransmits":null,"lost_packets":null,"seconds":null,"t_end":1797381160.808}
+{"flow_id":39,"t_start":1797381157.037,"error":null,"bytes_sent":10002784,"bytes_received":10002784,"retransmits":null,"lost_packets":0,"seconds":4.001162,"t_end":1797381161.186}
+{"flow_id":43,"t_start":1797381159.801,"error":null,"bytes_sent":1966080,"bytes_received":1966080,"retransmits":0,"lost_packets":null,"seconds":3.001181,"t_end":1797381162.964}
+{"flow_id":45,"t_start":1797381161.447,"error":"unable to connect to server - server may have stopped running or use a different port, firewall issue, etc.: Operation timed out","bytes_sent":null,"bytes_received":null,"retransmits":null,"lost_packets":null,"seconds":null,"t_end":1797381164.512}
+{"flow_id":35,"t_start":1797381145.99,"error":null,"bytes_sent":5373952,"bytes_received":5373952,"retransmits":0,"lost_packets":null,"seconds":21.001154,"t_end":1797381167.149}
+{"flow_id":46,"t_start":1797381164.299,"error":"unable to connect to server - server may have stopped running or use a different port, firewall issue, etc.: Operation timed out","bytes_sent":null,"bytes_received":null,"retransmits":null,"lost_packets":null,"seconds":null,"t_end":1797381167.357}
+{"flow_id":20,"t_start":1797381127.571,"error":"TimeoutExpired(['sudo', '-n', 'docker', 'exec', 'clab-netsim-host1', 'sh', '-c', 'iperf3 -c 172.20.4.10 -p 5201 --cport 20020 -t 10 -b 5M -J --connect-timeout 3000'], 40)","t_end":1797381167.672}
+{"flow_id":47,"t_start":1797381165.07,"error":"unable to connect to server - server may have stopped running or use a different port, firewall issue, etc.: Operation timed out","bytes_sent":null,"bytes_received":null,"retransmits":null,"lost_packets":null,"seconds":null,"t_end":1797381168.126}
+{"flow_id":26,"t_start":1797381134.564,"error":"TimeoutExpired(['sudo', '-n', 'docker', 'exec', 'clab-netsim-host4', 'sh', '-c', 'iperf3 -c 172.20.1.10 -p 5206 --cport 20026 -t 6 -b 2M -J --connect-timeout 3000'], 36)","t_end":1797381170.666}
+{"flow_id":48,"t_start":1797381168.003,"error":"unable to connect to server - server may have stopped running or use a different port, firewall issue, etc.: Operation timed out","bytes_sent":null,"bytes_received":null,"retransmits":null,"lost_packets":null,"seconds":null,"t_end":1797381171.062}
+{"flow_id":50,"t_start":1797381171.865,"error":"unable to connect to server - server may have stopped running or use a different port, firewall issue, etc.: Operation timed out","bytes_sent":null,"bytes_received":null,"retransmits":null,"lost_packets":null,"seconds":null,"t_end":1797381174.919}
+{"flow_id":51,"t_start":1797381172.231,"error":"unable to connect to server - server may have stopped running or use a different port, firewall issue, etc.: Operation timed out","bytes_sent":null,"bytes_received":null,"retransmits":null,"lost_packets":null,"seconds":null,"t_end":1797381175.297}
+{"flow_id":52,"t_start":1797381172.239,"error":null,"bytes_sent":1966080,"bytes_received":1966080,"retransmits":0,"lost_packets":null,"seconds":3.001163,"t_end":1797381175.42}
+{"flow_id":25,"t_start":1797381133.945,"error":"TimeoutExpired(['sudo', '-n', 'docker', 'exec', 'clab-netsim-host3', 'sh', '-c', 'iperf3 -c 172.20.1.10 -p 5205 --cport 20025 -t 12 -b 2M -J --connect-timeout 3000'], 42)","t_end":1797381175.949}
+{"flow_id":44,"t_start":1797381161.316,"error":null,"bytes_sent":20054016,"bytes_received":20054016,"retransmits":0,"lost_packets":null,"seconds":16.001166,"t_end":1797381177.485}
+{"flow_id":24,"t_start":1797381132.413,"error":"TimeoutExpired(['sudo', '-n', 'docker', 'exec', 'clab-netsim-host2', 'sh', '-c', 'iperf3 -c 172.20.1.10 -p 5204 --cport 20024 -t 15 -b 20M -J --connect-timeout 3000'], 45)","t_end":1797381177.514}
+{"flow_id":16,"t_start":1797381114.16,"error":"TimeoutExpired(['sudo', '-n', 'docker', 'exec', 'clab-netsim-host4', 'sh', '-c', 'iperf3 -c 172.20.1.10 -p 5202 --cport 20016 -t 36 -b 20M -J --connect-timeout 3000'], 66)","t_end":1797381180.261}
+{"flow_id":53,"t_start":1797381177.675,"error":"unable to connect to server - server may have stopped running or use a different port, firewall issue, etc.: Operation timed out","bytes_sent":null,"bytes_received":null,"retransmits":null,"lost_packets":null,"seconds":null,"t_end":1797381180.737}
+{"flow_id":21,"t_start":1797381127.936,"error":null,"bytes_sent":13250648,"bytes_received":13250648,"retransmits":null,"lost_packets":0,"seconds":53.001185,"t_end":1797381181.11}
+{"flow_id":54,"t_start":1797381179.904,"error":null,"bytes_sent":2621440,"bytes_received":2621440,"retransmits":0,"lost_packets":null,"seconds":4.001108,"t_end":1797381184.037}
+{"flow_id":55,"t_start":1797381183.982,"error":"unable to connect to server - server may have stopped running or use a different port, firewall issue, etc.: Operation timed out","bytes_sent":null,"bytes_received":null,"retransmits":null,"lost_packets":null,"seconds":null,"t_end":1797381187.037}
+{"flow_id":56,"t_start":1797381187.432,"error":"unable to connect to server - server may have stopped running or use a different port, firewall issue, etc.: Operation timed out","bytes_sent":null,"bytes_received":null,"retransmits":null,"lost_packets":null,"seconds":null,"t_end":1797381190.487}
+{"flow_id":57,"t_start":1797381188.771,"error":"unable to connect to server - server may have stopped running or use a different port, firewall issue, etc.: Operation timed out","bytes_sent":null,"bytes_received":null,"retransmits":null,"lost_packets":null,"seconds":null,"t_end":1797381191.834}
+{"flow_id":58,"t_start":1797381195.331,"error":null,"bytes_sent":5111808,"bytes_received":5111808,"retransmits":0,"lost_packets":null,"seconds":2.001165,"t_end":1797381197.469}
+{"flow_id":59,"t_start":1797381195.926,"error":null,"bytes_sent":2621440,"bytes_received":2621440,"retransmits":0,"lost_packets":null,"seconds":2.001188,"t_end":1797381198.069}
+{"flow_id":49,"t_start":1797381170.087,"error":null,"bytes_sent":37501752,"bytes_received":37501752,"retransmits":null,"lost_packets":0,"seconds":30.00111,"t_end":1797381200.227}
+{"flow_id":62,"t_start":1797381199.48,"error":null,"bytes_sent":250504,"bytes_received":250504,"retransmits":null,"lost_packets":0,"seconds":2.001116,"t_end":1797381201.622}
+{"flow_id":23,"t_start":1797381131.991,"error":null,"bytes_sent":2359296,"bytes_received":2228224,"retransmits":8,"lost_packets":null,"seconds":42.001195,"t_end":1797381202.049}
+{"flow_id":63,"t_start":1797381201.487,"error":null,"bytes_sent":1966080,"bytes_received":1966080,"retransmits":0,"lost_packets":null,"seconds":3.001139,"t_end":1797381204.625}
+{"flow_id":64,"t_start":1797381203.006,"error":null,"bytes_sent":1966080,"bytes_received":1966080,"retransmits":0,"lost_packets":null,"seconds":3.001154,"t_end":1797381206.144}
+{"flow_id":60,"t_start":1797381195.981,"error":null,"bytes_sent":1441792,"bytes_received":1441792,"retransmits":0,"lost_packets":null,"seconds":11.001191,"t_end":1797381207.121}
+{"flow_id":66,"t_start":1797381205.031,"error":null,"bytes_sent":2621440,"bytes_received":2621440,"retransmits":0,"lost_packets":null,"seconds":2.001152,"t_end":1797381207.178}
+{"flow_id":67,"t_start":1797381208.955,"error":null,"bytes_sent":262144,"bytes_received":262144,"retransmits":0,"lost_packets":null,"seconds":2.001172,"t_end":1797381211.106}
+{"flow_id":68,"t_start":1797381210.477,"error":null,"bytes_sent":0,"bytes_received":0,"retransmits":3,"lost_packets":null,"seconds":3.001195,"t_end":1797381213.651}
+{"flow_id":70,"t_start":1797381213.763,"error":null,"bytes_sent":2621440,"bytes_received":2621440,"retransmits":0,"lost_packets":null,"seconds":2.001213,"t_end":1797381215.919}
+{"flow_id":61,"t_start":1797381199.164,"error":null,"bytes_sent":0,"bytes_received":0,"retransmits":6,"lost_packets":null,"seconds":21.001164,"t_end":1797381221.419}
+{"flow_id":69,"t_start":1797381212.029,"error":null,"bytes_sent":3250760,"bytes_received":3250760,"retransmits":null,"lost_packets":0,"seconds":13.000283,"t_end":1797381225.173}
+{"flow_id":73,"t_start":1797381224.982,"error":null,"bytes_sent":524288,"bytes_received":524288,"retransmits":0,"lost_packets":null,"seconds":2.001036,"t_end":1797381227.144}
+{"flow_id":71,"t_start":1797381221.446,"error":null,"bytes_sent":1501576,"bytes_received":1501576,"retransmits":null,"lost_packets":0,"seconds":6.001145,"t_end":1797381227.611}
+{"flow_id":72,"t_start":1797381224.051,"error":null,"bytes_sent":2621440,"bytes_received":2621440,"retransmits":0,"lost_packets":null,"seconds":4.000163,"t_end":1797381228.19}
+{"flow_id":65,"t_start":1797381204.189,"error":null,"bytes_sent":0,"bytes_received":0,"retransmits":6,"lost_packets":null,"seconds":27.000784,"t_end":1797381231.359}
+{"flow_id":75,"t_start":1797381226.139,"error":null,"bytes_sent":4456448,"bytes_received":4456448,"retransmits":0,"lost_packets":null,"seconds":7.001125,"t_end":1797381233.283}
+{"flow_id":78,"t_start":1797381231.623,"error":null,"bytes_sent":524288,"bytes_received":524288,"retransmits":0,"lost_packets":null,"seconds":2.00115,"t_end":1797381233.757}
+{"flow_id":74,"t_start":1797381225.65,"error":null,"bytes_sent":0,"bytes_received":0,"retransmits":5,"lost_packets":null,"seconds":9.001167,"t_end":1797381234.841}
+{"flow_id":81,"t_start":1797381234.706,"error":"control socket has closed unexpectedly","bytes_sent":null,"bytes_received":null,"retransmits":null,"lost_packets":null,"seconds":null,"t_end":1797381235.862}
+{"flow_id":80,"t_start":1797381233.494,"error":null,"bytes_sent":786432,"bytes_received":786432,"retransmits":0,"lost_packets":null,"seconds":3.001199,"t_end":1797381236.64}
+{"flow_id":79,"t_start":1797381233.238,"error":null,"bytes_sent":1000568,"bytes_received":1000568,"retransmits":null,"lost_packets":0,"seconds":4.000436,"t_end":1797381237.413}
+{"flow_id":76,"t_start":1797381228.379,"error":null,"bytes_sent":3801088,"bytes_received":3801088,"retransmits":0,"lost_packets":null,"seconds":15.001062,"t_end":1797381243.521}
+{"flow_id":77,"t_start":1797381228.828,"error":null,"bytes_sent":2490368,"bytes_received":2490368,"retransmits":0,"lost_packets":null,"seconds":19.001162,"t_end":1797381248.003}
+{"flow_id":86,"t_start":1797381246.539,"error":null,"bytes_sent":0,"bytes_received":0,"retransmits":3,"lost_packets":null,"seconds":2.001485,"t_end":1797381248.716}
+{"flow_id":83,"t_start":1797381240.036,"error":null,"bytes_sent":0,"bytes_received":0,"retransmits":5,"lost_packets":null,"seconds":9.001175,"t_end":1797381249.226}
+{"flow_id":89,"t_start":1797381250.935,"error":"control socket has closed unexpectedly","bytes_sent":null,"bytes_received":null,"retransmits":null,"lost_packets":null,"seconds":null,"t_end":1797381252.089}
+{"flow_id":87,"t_start":1797381249.079,"error":null,"bytes_sent":1310720,"bytes_received":1310720,"retransmits":0,"lost_packets":null,"seconds":5.001188,"t_end":1797381254.27}
+{"flow_id":90,"t_start":1797381252.62,"error":null,"bytes_sent":1310720,"bytes_received":1310720,"retransmits":0,"lost_packets":null,"seconds":2.001171,"t_end":1797381254.747}
+{"flow_id":85,"t_start":1797381244.664,"error":null,"bytes_sent":6291456,"bytes_received":6291456,"retransmits":0,"lost_packets":null,"seconds":10.001143,"t_end":1797381254.828}
+{"flow_id":88,"t_start":1797381250.783,"error":null,"bytes_sent":3126232,"bytes_received":3126232,"retransmits":null,"lost_packets":0,"seconds":5.000487,"t_end":1797381255.919}
+{"flow_id":92,"t_start":1797381257.657,"error":null,"bytes_sent":1966080,"bytes_received":1966080,"retransmits":0,"lost_packets":null,"seconds":3.00115,"t_end":1797381260.796}
+{"flow_id":84,"t_start":1797381243.169,"error":null,"bytes_sent":45003840,"bytes_received":43497920,"retransmits":null,"lost_packets":0,"seconds":18.001166,"t_end":1797381261.771}
+{"flow_id":82,"t_start":1797381239.799,"error":null,"bytes_sent":0,"bytes_received":0,"retransmits":6,"lost_packets":null,"seconds":27.001189,"t_end":1797381266.958}
+{"flow_id":95,"t_start":1797381260.893,"error":null,"bytes_sent":1048576,"bytes_received":1048576,"retransmits":0,"lost_packets":null,"seconds":8.001175,"t_end":1797381270.062}
+{"flow_id":99,"t_start":1797381267.969,"error":null,"bytes_sent":5002840,"bytes_received":5002840,"retransmits":null,"lost_packets":0,"seconds":2.001158,"t_end":1797381270.091}
+{"flow_id":98,"t_start":1797381266.97,"error":null,"bytes_sent":17563648,"bytes_received":17563648,"retransmits":0,"lost_packets":null,"seconds":7.001148,"t_end":1797381274.148}
+{"flow_id":97,"t_start":1797381264.134,"error":null,"bytes_sent":25034752,"bytes_received":25034752,"retransmits":0,"lost_packets":null,"seconds":10.001178,"t_end":1797381274.279}
+{"flow_id":96,"t_start":1797381260.916,"error":null,"bytes_sent":17563648,"bytes_received":17563648,"retransmits":0,"lost_packets":null,"seconds":14.001162,"t_end":1797381276.086}
+{"flow_id":93,"t_start":1797381259.959,"error":null,"bytes_sent":20054016,"bytes_received":20054016,"retransmits":0,"lost_packets":null,"seconds":16.001165,"t_end":1797381276.096}
+{"flow_id":103,"t_start":1797381276.24,"error":null,"bytes_sent":1310720,"bytes_received":1310720,"retransmits":0,"lost_packets":null,"seconds":10.001165,"t_end":1797381286.395}
+{"flow_id":106,"t_start":1797381280.356,"error":null,"bytes_sent":1572864,"bytes_received":1572864,"retransmits":0,"lost_packets":null,"seconds":6.001147,"t_end":1797381286.52}
+{"flow_id":91,"t_start":1797381257.526,"error":null,"bytes_sent":7602176,"bytes_received":7602176,"retransmits":0,"lost_packets":null,"seconds":30.00115,"t_end":1797381287.677}
+{"flow_id":107,"t_start":1797381283.798,"error":null,"bytes_sent":2500696,"bytes_received":2500696,"retransmits":null,"lost_packets":0,"seconds":4.001184,"t_end":1797381287.929}
+{"flow_id":100,"t_start":1797381269.224,"error":null,"bytes_sent":25034752,"bytes_received":25034752,"retransmits":0,"lost_packets":null,"seconds":20.000869,"t_end":1797381289.38}
+{"flow_id":108,"t_start":1797381287.646,"error":null,"bytes_sent":7602176,"bytes_received":7602176,"retransmits":0,"lost_packets":null,"seconds":3.001223,"t_end":1797381290.776}
+{"flow_id":104,"t_start":1797381280.035,"error":null,"bytes_sent":6946816,"bytes_received":6946816,"retransmits":0,"lost_packets":null,"seconds":11.0012,"t_end":1797381291.162}
+{"flow_id":105,"t_start":1797381280.226,"error":null,"bytes_sent":10092544,"bytes_received":10092544,"retransmits":0,"lost_packets":null,"seconds":16.00117,"t_end":1797381296.389}
+{"flow_id":101,"t_start":1797381273.58,"error":null,"bytes_sent":62502920,"bytes_received":62502920,"retransmits":null,"lost_packets":0,"seconds":25.001189,"t_end":1797381298.758}
+{"flow_id":110,"t_start":1797381297.219,"error":null,"bytes_sent":5002840,"bytes_received":5001392,"retransmits":null,"lost_packets":0,"seconds":2.001126,"t_end":1797381299.371}
+{"flow_id":114,"t_start":1797381302.868,"error":null,"bytes_sent":2621440,"bytes_received":2621440,"retransmits":0,"lost_packets":null,"seconds":2.001196,"t_end":1797381305.03}
+{"flow_id":94,"t_start":1797381260.458,"error":null,"bytes_sent":57540608,"bytes_received":57540608,"retransmits":0,"lost_packets":null,"seconds":46.001149,"t_end":1797381306.597}
+{"flow_id":112,"t_start":1797381300.98,"error":null,"bytes_sent":3801088,"bytes_received":3801088,"retransmits":0,"lost_packets":null,"seconds":6.00118,"t_end":1797381307.153}
+{"flow_id":117,"t_start":1797381306.757,"error":null,"bytes_sent":524288,"bytes_received":524288,"retransmits":0,"lost_packets":null,"seconds":2.00119,"t_end":1797381308.908}
+{"flow_id":111,"t_start":1797381299.806,"error":null,"bytes_sent":5626928,"bytes_received":5626928,"retransmits":null,"lost_packets":0,"seconds":9.001134,"t_end":1797381308.957}
+{"flow_id":120,"t_start":1797381308.151,"error":null,"bytes_sent":1310720,"bytes_received":1310720,"retransmits":0,"lost_packets":null,"seconds":2.001173,"t_end":1797381310.333}
+{"flow_id":116,"t_start":1797381306.31,"error":null,"bytes_sent":2500696,"bytes_received":2500696,"retransmits":null,"lost_packets":0,"seconds":4.001138,"t_end":1797381310.441}
+{"flow_id":113,"t_start":1797381302.3,"error":null,"bytes_sent":22544384,"bytes_received":22544384,"retransmits":0,"lost_packets":null,"seconds":9.001204,"t_end":1797381311.468}
+{"flow_id":119,"t_start":1797381307.924,"error":null,"bytes_sent":524288,"bytes_received":524288,"retransmits":0,"lost_packets":null,"seconds":4.001139,"t_end":1797381312.055}
+{"flow_id":121,"t_start":1797381309.952,"error":null,"bytes_sent":2621440,"bytes_received":2621440,"retransmits":0,"lost_packets":null,"seconds":2.001111,"t_end":1797381312.112}
+{"flow_id":118,"t_start":1797381307.9,"error":null,"bytes_sent":917504,"bytes_received":917504,"retransmits":0,"lost_packets":null,"seconds":7.001155,"t_end":1797381315.029}
+{"flow_id":123,"t_start":1797381312.009,"error":null,"bytes_sent":786432,"bytes_received":786432,"retransmits":0,"lost_packets":null,"seconds":3.001162,"t_end":1797381315.144}
+{"flow_id":102,"t_start":1797381274.546,"error":null,"bytes_sent":26250792,"bytes_received":26247896,"retransmits":null,"lost_packets":0,"seconds":42.001165,"t_end":1797381316.707}
+{"flow_id":115,"t_start":1797381303.7,"error":null,"bytes_sent":3501264,"bytes_received":3501264,"retransmits":null,"lost_packets":0,"seconds":14.001157,"t_end":1797381317.872}
+{"flow_id":126,"t_start":1797381314.858,"error":null,"bytes_sent":7602176,"bytes_received":7602176,"retransmits":0,"lost_packets":null,"seconds":6.001192,"t_end":1797381321.001}
+{"flow_id":109,"t_start":1797381295.191,"error":null,"bytes_sent":65011712,"bytes_received":65011712,"retransmits":181,"lost_packets":null,"seconds":26.001137,"t_end":1797381321.579}
+{"flow_id":125,"t_start":1797381313.038,"error":null,"bytes_sent":1048576,"bytes_received":917504,"retransmits":3,"lost_packets":null,"seconds":9.001181,"t_end":1797381322.405}
+{"flow_id":122,"t_start":1797381311.963,"error":null,"bytes_sent":7602176,"bytes_received":7602176,"retransmits":0,"lost_packets":null,"seconds":12.001163,"t_end":1797381324.126}
+{"flow_id":127,"t_start":1797381319.733,"error":null,"bytes_sent":3801088,"bytes_received":3801088,"retransmits":0,"lost_packets":null,"seconds":6.00114,"t_end":1797381325.88}
+{"flow_id":124,"t_start":1797381312.799,"error":null,"bytes_sent":1835008,"bytes_received":1835008,"retransmits":0,"lost_packets":null,"seconds":14.000444,"t_end":1797381326.96}
+{"flow_id":129,"t_start":1797381324.513,"error":null,"bytes_sent":7503536,"bytes_received":7503536,"retransmits":null,"lost_packets":0,"seconds":3.001144,"t_end":1797381327.66}
+{"flow_id":132,"t_start":1797381326.219,"error":null,"bytes_sent":5111808,"bytes_received":5111808,"retransmits":0,"lost_packets":null,"seconds":2.000374,"t_end":1797381328.352}
+{"flow_id":131,"t_start":1797381325.763,"error":null,"bytes_sent":25034752,"bytes_received":25034752,"retransmits":0,"lost_packets":null,"seconds":10.001178,"t_end":1797381335.923}
+{"flow_id":133,"t_start":1797381330.244,"error":null,"bytes_sent":11272192,"bytes_received":11272192,"retransmits":0,"lost_packets":null,"seconds":9.00119,"t_end":1797381340.468}
+{"flow_id":137,"t_start":1797381338.493,"error":null,"bytes_sent":262144,"bytes_received":262144,"retransmits":0,"lost_packets":null,"seconds":2.000608,"t_end":1797381340.639}
+{"flow_id":134,"t_start":1797381332.971,"error":null,"bytes_sent":1375600,"bytes_received":1375600,"retransmits":null,"lost_packets":0,"seconds":11.001153,"t_end":1797381344.132}
+{"flow_id":128,"t_start":1797381324.46,"error":null,"bytes_sent":4849664,"bytes_received":4849664,"retransmits":8,"lost_packets":null,"seconds":19.001169,"t_end":1797381344.682}
+{"flow_id":136,"t_start":1797381337.924,"error":null,"bytes_sent":0,"bytes_received":0,"retransmits":5,"lost_packets":null,"seconds":10.000354,"t_end":1797381348.109}
+{"flow_id":140,"t_start":1797381347.676,"error":null,"bytes_sent":1310720,"bytes_received":1310720,"retransmits":0,"lost_packets":null,"seconds":2.001194,"t_end":1797381349.836}
+{"flow_id":142,"t_start":1797381347.989,"error":null,"bytes_sent":7602176,"bytes_received":7602176,"retransmits":0,"lost_packets":null,"seconds":3.001144,"t_end":1797381351.14}
+{"flow_id":130,"t_start":1797381324.721,"error":"unable to read from stream socket: Resource temporarily unavailable","bytes_sent":null,"bytes_received":null,"retransmits":null,"lost_packets":null,"seconds":null,"t_end":1797381355.102}
+{"flow_id":135,"t_start":1797381333.865,"error":"unable to receive control message - port may not be available, the other side may have stopped running, etc.: Connection reset by peer","bytes_sent":null,"bytes_received":null,"retransmits":null,"lost_packets":null,"seconds":null,"t_end":1797381355.119}
+{"flow_id":148,"t_start":1797381353.532,"error":"unable to receive control message - port may not be available, the other side may have stopped running, etc.: Connection reset by peer","bytes_sent":null,"bytes_received":null,"retransmits":null,"lost_packets":null,"seconds":null,"t_end":1797381355.12}
+{"flow_id":147,"t_start":1797381353.253,"error":null,"bytes_sent":786432,"bytes_received":786432,"retransmits":0,"lost_packets":null,"seconds":3.000287,"t_end":1797381356.432}
+{"flow_id":139,"t_start":1797381344.846,"error":null,"bytes_sent":8751712,"bytes_received":7455752,"retransmits":null,"lost_packets":895,"seconds":14.001144,"t_end":1797381359.019}
+{"flow_id":149,"t_start":1797381354.558,"error":null,"bytes_sent":8781824,"bytes_received":8781824,"retransmits":0,"lost_packets":null,"seconds":7.001173,"t_end":1797381361.689}
+{"flow_id":141,"t_start":1797381347.87,"error":null,"bytes_sent":17563648,"bytes_received":17563648,"retransmits":1,"lost_packets":null,"seconds":14.001026,"t_end":1797381362.089}
+{"flow_id":152,"t_start":1797381358.987,"error":null,"bytes_sent":1000568,"bytes_received":1000568,"retransmits":null,"lost_packets":0,"seconds":4.000519,"t_end":1797381363.141}
+{"flow_id":151,"t_start":1797381358.712,"error":null,"bytes_sent":12582912,"bytes_received":12582912,"retransmits":0,"lost_packets":null,"seconds":5.00118,"t_end":1797381363.904}
+{"flow_id":138,"t_start":1797381342.424,"error":null,"bytes_sent":55050240,"bytes_received":55050240,"retransmits":0,"lost_packets":null,"seconds":22.00118,"t_end":1797381364.571}
+{"flow_id":143,"t_start":1797381348.127,"error":null,"bytes_sent":2490368,"bytes_received":2490368,"retransmits":3,"lost_packets":null,"seconds":19.001156,"t_end":1797381367.534}
+{"flow_id":145,"t_start":1797381349.921,"error":null,"bytes_sent":4587520,"bytes_received":4587520,"retransmits":3,"lost_packets":null,"seconds":18.001174,"t_end":1797381368.08}
+{"flow_id":150,"t_start":1797381355.439,"error":null,"bytes_sent":8126176,"bytes_received":6914200,"retransmits":null,"lost_packets":835,"seconds":13.001265,"t_end":1797381368.671}
+{"flow_id":157,"t_start":1797381367.39,"error":null,"bytes_sent":524288,"bytes_received":524288,"retransmits":3,"lost_packets":null,"seconds":2.001175,"t_end":1797381370.826}
+{"flow_id":158,"t_start":1797381368.614,"error":null,"bytes_sent":2502144,"bytes_received":2502144,"retransmits":null,"lost_packets":0,"seconds":2.001127,"t_end":1797381372.028}
+{"flow_id":144,"t_start":1797381349.478,"error":null,"bytes_sent":6029312,"bytes_received":6029312,"retransmits":10,"lost_packets":null,"seconds":24.001189,"t_end":1797381373.934}
+{"flow_id":155,"t_start":1797381365.73,"error":null,"bytes_sent":3014656,"bytes_received":3014656,"retransmits":2,"lost_packets":null,"seconds":12.001168,"t_end":1797381378.132}
+{"flow_id":159,"t_start":1797381370.101,"error":null,"bytes_sent":0,"bytes_received":0,"retransmits":5,"lost_packets":null,"seconds":8.001163,"t_end":1797381378.561}
+{"flow_id":156,"t_start":1797381366.588,"error":null,"bytes_sent":8781824,"bytes_received":8781824,"retransmits":0,"lost_packets":null,"seconds":14.001154,"t_end":1797381380.762}
+{"flow_id":162,"t_start":1797381377.571,"error":null,"bytes_sent":0,"bytes_received":0,"retransmits":4,"lost_packets":null,"seconds":2.000378,"t_end":1797381381.049}
+{"flow_id":163,"t_start":1797381379.491,"error":null,"bytes_sent":501008,"bytes_received":501008,"retransmits":null,"lost_packets":0,"seconds":2.001136,"t_end":1797381381.688}
+{"flow_id":160,"t_start":1797381372.155,"error":null,"bytes_sent":2621440,"bytes_received":2621440,"retransmits":0,"lost_packets":null,"seconds":10.001193,"t_end":1797381382.29}
+{"flow_id":161,"t_start":1797381372.425,"error":null,"bytes_sent":0,"bytes_received":0,"retransmits":5,"lost_packets":null,"seconds":10.001203,"t_end":1797381382.634}
+{"flow_id":164,"t_start":1797381379.859,"error":null,"bytes_sent":2097152,"bytes_received":2097152,"retransmits":0,"lost_packets":null,"seconds":8.001182,"t_end":1797381388.027}
+{"flow_id":146,"t_start":1797381350.367,"error":null,"bytes_sent":24379392,"bytes_received":24379392,"retransmits":4,"lost_packets":null,"seconds":39.001159,"t_end":1797381389.586}
+{"flow_id":154,"t_start":1797381363.092,"error":null,"bytes_sent":72613888,"bytes_received":72613888,"retransmits":0,"lost_packets":null,"seconds":29.001173,"t_end":1797381393.317}
+{"flow_id":167,"t_start":1797381396.257,"error":null,"bytes_sent":250504,"bytes_received":250504,"retransmits":null,"lost_packets":0,"seconds":2.000229,"t_end":1797381398.404}
+{"flow_id":153,"t_start":1797381360.621,"error":null,"bytes_sent":9500328,"bytes_received":9500328,"retransmits":null,"lost_packets":0,"seconds":38.001186,"t_end":1797381398.802}
+{"flow_id":166,"t_start":1797381395.521,"error":null,"bytes_sent":655360,"bytes_received":655360,"retransmits":0,"lost_packets":null,"seconds":5.001183,"t_end":1797381400.914}
+{"flow_id":169,"t_start":1797381399.599,"error":null,"bytes_sent":524288,"bytes_received":524288,"retransmits":0,"lost_packets":null,"seconds":2.001166,"t_end":1797381401.754}
+{"flow_id":165,"t_start":1797381386.293,"error":null,"bytes_sent":21364736,"bytes_received":21364736,"retransmits":0,"lost_packets":null,"seconds":17.000572,"t_end":1797381403.442}
+{"flow_id":168,"t_start":1797381399.005,"error":null,"bytes_sent":0,"bytes_received":0,"retransmits":4,"lost_packets":null,"seconds":5.001206,"t_end":1797381404.97}
+{"flow_id":174,"t_start":1797381414.031,"error":null,"bytes_sent":2621440,"bytes_received":2490368,"retransmits":0,"lost_packets":null,"seconds":2.001182,"t_end":1797381416.233}
+{"flow_id":175,"t_start":1797381415.53,"error":null,"bytes_sent":524288,"bytes_received":524288,"retransmits":2,"lost_packets":null,"seconds":2.00116,"t_end":1797381417.699}
+{"flow_id":172,"t_start":1797381410.08,"error":null,"bytes_sent":12582912,"bytes_received":12582912,"retransmits":3,"lost_packets":null,"seconds":10.001171,"t_end":1797381420.557}
+{"flow_id":176,"t_start":1797381417.094,"error":null,"bytes_sent":393216,"bytes_received":393216,"retransmits":0,"lost_packets":null,"seconds":3.000615,"t_end":1797381420.735}
+{"flow_id":170,"t_start":1797381408.218,"error":null,"bytes_sent":40108032,"bytes_received":40108032,"retransmits":0,"lost_packets":null,"seconds":16.001288,"t_end":1797381424.363}
+{"flow_id":173,"t_start":1797381411.144,"error":null,"bytes_sent":0,"bytes_received":0,"retransmits":6,"lost_packets":null,"seconds":14.001182,"t_end":1797381426.82}
+{"flow_id":179,"t_start":1797381425.883,"error":null,"bytes_sent":5111808,"bytes_received":5111808,"retransmits":0,"lost_packets":null,"seconds":2.001234,"t_end":1797381428.046}
+{"flow_id":180,"t_start":1797381426.151,"error":null,"bytes_sent":1310720,"bytes_received":1310720,"retransmits":0,"lost_packets":null,"seconds":2.001124,"t_end":1797381428.308}
+{"flow_id":178,"t_start":1797381420.468,"error":null,"bytes_sent":2001136,"bytes_received":1692712,"retransmits":null,"lost_packets":213,"seconds":8.001182,"t_end":1797381429.139}
+{"flow_id":181,"t_start":1797381428.645,"error":"control socket has closed unexpectedly","bytes_sent":null,"bytes_received":null,"retransmits":null,"lost_packets":null,"seconds":null,"t_end":1797381430.24}
+{"flow_id":177,"t_start":1797381418.929,"error":null,"bytes_sent":0,"bytes_received":0,"retransmits":5,"lost_packets":null,"seconds":12.000923,"t_end":1797381431.136}
+{"flow_id":183,"t_start":1797381429.269,"error":null,"bytes_sent":786432,"bytes_received":786432,"retransmits":0,"lost_packets":null,"seconds":3.001164,"t_end":1797381432.4}
+{"flow_id":182,"t_start":1797381428.812,"error":null,"bytes_sent":625536,"bytes_received":625536,"retransmits":null,"lost_packets":0,"seconds":5.001159,"t_end":1797381433.95}
+{"flow_id":184,"t_start":1797381433.749,"error":null,"bytes_sent":12503480,"bytes_received":12502032,"retransmits":null,"lost_packets":0,"seconds":5.001141,"t_end":1797381438.891}
+{"flow_id":187,"t_start":1797381441.665,"error":null,"bytes_sent":0,"bytes_received":0,"retransmits":3,"lost_packets":null,"seconds":2.00119,"t_end":1797381443.844}
+{"flow_id":171,"t_start":1797381408.852,"error":null,"bytes_sent":45088768,"bytes_received":45088768,"retransmits":0,"lost_packets":null,"seconds":36.001151,"t_end":1797381444.984}
+{"flow_id":186,"t_start":1797381436.823,"error":null,"bytes_sent":5636096,"bytes_received":5505024,"retransmits":142,"lost_packets":null,"seconds":9.001166,"t_end":1797381446.876}
+{"flow_id":191,"t_start":1797381450.558,"error":null,"bytes_sent":5001392,"bytes_received":4999944,"retransmits":null,"lost_packets":1,"seconds":4.000134,"t_end":1797381454.875}
+{"flow_id":190,"t_start":1797381449.712,"error":null,"bytes_sent":1572864,"bytes_received":1572864,"retransmits":0,"lost_packets":null,"seconds":6.001164,"t_end":1797381455.869}
+{"flow_id":189,"t_start":1797381446.072,"error":null,"bytes_sent":11272192,"bytes_received":11272192,"retransmits":0,"lost_packets":null,"seconds":9.001093,"t_end":1797381456.217}
+{"flow_id":185,"t_start":1797381435.625,"error":null,"bytes_sent":52559872,"bytes_received":52559872,"retransmits":16,"lost_packets":null,"seconds":21.00116,"t_end":1797381456.843}
+{"flow_id":192,"t_start":1797381457.57,"error":null,"bytes_sent":10092544,"bytes_received":10092544,"retransmits":0,"lost_packets":null,"seconds":4.000392,"t_end":1797381461.695}
+{"flow_id":188,"t_start":1797381444.562,"error":null,"bytes_sent":42503144,"bytes_received":42503144,"retransmits":null,"lost_packets":0,"seconds":17.001159,"t_end":1797381461.698}
+{"flow_id":193,"t_start":1797381458.56,"error":"interrupt - the client has terminated by signal Interrupt(2)","bytes_sent":8650752,"bytes_received":0,"retransmits":0,"lost_packets":null,"seconds":6.894962,"t_end":1797381465.574}
+{"flow_id":194,"t_start":1797381464.562,"error":"interrupt - the client has terminated by signal Interrupt(2)","bytes_sent":2359296,"bytes_received":0,"retransmits":0,"lost_packets":null,"seconds":0.935384,"t_end":1797381465.625}
+{"flow_id":195,"t_start":1797381465.031,"error":"interrupt - the client has terminated by signal Interrupt(2)","bytes_sent":655360,"bytes_received":0,"retransmits":0,"lost_packets":null,"seconds":0.515729,"t_end":1797381465.674}

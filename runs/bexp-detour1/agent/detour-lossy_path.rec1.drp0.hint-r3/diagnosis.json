@@ -1,0 +1,26 @@
+{
+ "status": "Probably still ongoing, but not confirmed. ce01.custa eth1 (bb03 eth3) was still down at the snapshot (Zabbix ifOperStatus=2, no traffic). The loss on the failover path was not reproduced or located.",
+ "diagnosis": "Confirmed: the Carrier-A access line ACC-001 (ce01.custa eth1 <-> bb03 eth3) went down at about 00:32-00:35 UTC on 2026-12-16. Zabbix shows link-down problems on bb03 eth3 and ce01 eth1, both opened at epoch 1797381323. bb03 logged the IS-IS adjacency to ce01 going Up->Down, with \"Network is down\" on eth3. The line flapped before that: the adjacency came up at 00:34:20 and dropped again at 00:35:20. ce01's BGP sessions to bb01 and bb02 went down on a Hold Timer Expired at about 00:32 and re-established at about 00:33 over another path. ce01 now reaches the network through its interlink to ce02 (eth2, about 2 Mbit/s in and out) and then ce02's line ACC-002 to bb04 eth4. Failover therefore exists. The customer's symptom (slow transfers that stall, small tests mostly OK, about 1 in 6 pings lost at every packet size) points to random packet loss somewhere on that failover path. It is not an MTU problem, because loss is the same at all sizes. I did NOT find the lossy hop. Interface errors and discards on bb04 (eth1-4) and bb05 (eth1-2) are 0. The Ciena optical services I could query (bb02-bb03 and bb06-bb01 10GE) and the TPEs on shelf AAM7-6500-B (bb04 eth2 and eth3 client ports and both OTU2 line ports) all report up. The two bb04 core-facing client ports (towards bb05 and bb06) terminate on the same optical shelf, AAM7-6500-B. That may explain \"different routes\" lines sharing a failure domain, but I have no evidence of a fault there. The Ciena service trail calls failed with \"response truncated\". Not examined: bb06, bb01, bb02 and bb03 core counters, ce02 and ce03 counters, and live pings or traceroutes. I could not run them with the available command library. Confidence in the root cause is low.",
+ "recommended_actions": [
+  "Escalate to Carrier-A to repair ACC-001 (ce01 eth1 <-> bb03 eth3). The line flapped at about 00:34-00:35 UTC and is still down.",
+  "Finish the interrupted ping test between the customer sites, e.g. ce01 to ce03 and ce02 to ce03. Run it hop by hop to find the lossy segment: ce02 -> bb04 -> bb05/bb06 -> bb06 -> ce03.",
+  "Pull per-port counters and optical PM (BER, FEC, errored seconds, light levels) for the core links on shelf AAM7-6500-B (OTU2 lines LINE-1-2-1 and LINE-1-4-1) and for the other 6500 shelves. Check whether the bb04-bb05 and bb04-bb06 links share a line or fibre route.",
+  "Check bb06 eth4 and ce03 eth1 (ACC-003) and the ce01-ce02 interlink for drops. The customer reports 1 in 6 loss at all packet sizes.",
+  "Retry the Ciena get_service_trail calls with smaller scope, and verify route diversity of ACC-001, ACC-002 and ACC-003 against the carrier's records.",
+  "Once ACC-001 is restored, re-test inter-site loss and BGP/IS-IS convergence on ce01."
+ ],
+ "other_findings": "A large number of older, unresolved Zabbix BGP-down problems exist for unrelated CEs (ce006.org001, ce087.org055, ce134.org079, ce045.org027, ce188.org114, ce258.org156, ce011.org004 and others). Many CEs also show BGP down to bb01/bb02 since about epoch 1797381060. They look unrelated to this customer. NetBox changelog: an admin changed the documented ce01-ce02 interlink cabling to go via the customer switches sw1/sw2.custa-s1 at 00:41 UTC, after the ticket was opened. The documentation may not match the live topology, so verify the cabling. ce01 eth2 is labelled in Zabbix as \"interlink to ce02\" and ce01 eth3 as \"client to client\". All bb IS-IS and BGP sessions were restarted at about 00:31 UTC, which looks like a lab or device restart.",
+ "confidence": 0.3,
+ "submitted_at": 1797381729.3951054,
+ "tool_calls_before": 29,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 1,
+ "max_calls": null
+}

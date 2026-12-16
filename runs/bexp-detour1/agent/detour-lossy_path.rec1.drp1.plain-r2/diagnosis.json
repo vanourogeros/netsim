@@ -1,0 +1,26 @@
+{
+ "status": "The problem is still present. ce01.custa eth1 (access to bb03, ACC-001) was still down at pickup, with line protocol down since 00:35:20. Zabbix shows the interface at status 2 and the \"Link down\" trigger still open. ce01 is running only on the interlink to ce02, and that path still shows outbound discards.",
+ "diagnosis": "The Carrier-A access line ACC-001 (ce01.custa eth1 <-> bb03 eth3) went down at about 00:35 UTC on 2026-12-16. Zabbix first flagged it at 1797381323, which is about 00:35:23 UTC. Before that it flapped: IS-IS to bb03 dropped at 00:32:15, came back at 00:34:20, and dropped again at 00:35:20. The FRR daemons on ce01, ce02 and bb06 had also restarted at about 00:30:54, and BGP re-established afterwards.\n\nAll of ce01's traffic now leaves through the interlink (eth2) to ce02, and from there over ACC-002 (ce02 eth1 <-> bb04 eth4). ce01 eth2 outbound discards rose from 0 to 50\u2013350 per second right after the failure (for example 42/s at 00:35:23, 350/s at about 00:36:03, and still 28\u201350/s at pickup). Bits sent on that interface peaked at about 7 Mbps.\n\nI think this explains the symptom. Small tests pass, but bulk transfers lose packets, so TCP throughput collapses and sessions stall. The failover is incomplete. Everything is squeezed through one interlink and one remaining access line, and the interlink is dropping packets on egress.\n\nThe ticket says the two lines were believed to take different routes. I could not confirm that. The Ciena optical services I could see are all up. I found no records for the customer access circuits, and none for bb03's access port. NetBox has no circuit terminations or cables for these circuits. Because of this, I can't tell whether the carrier outage is a fibre cut or a shared-path failure.\n\nWhat I could rule out: MTU is 1600 on ce01 eth1/eth2 and ce02 eth1/eth2, so there is no MTU mismatch. There are no interface errors on ce01/ce02. The core links from bb04 and bb03 are up, and ce02 eth1 is up.",
+ "other_findings": "Many unrelated problems are open and are not part of this ticket. They include BGP sessions down for ce006.org001, ce087.org055 and others, and several ce*.org* access links down. There were also mass BGP session drops on the CE routers at about 1797381060 (00:31 UTC), which coincide with the FRR restart on the custa devices and bb06. ce03.custa and bb06 looked healthy. Interlink egress discards on ce01 are the only drop counters I found elevated. I didn't scan the backbone-wide discard counters, because that query was too large to read.",
+ "recommended_actions": [
+  "Open or escalate a fault with Carrier-A for ACC-001 (ce01.custa eth1 <-> bb03 eth3), which is flapping and then down since about 00:35 UTC. Ask for the physical route and whether it shares a duct or path with ACC-002.",
+  "Check the ce01 eth2 and ce02 eth2 interlink and ce02 eth1 queue and shaper settings. Look at the QoS/policer config to see why bulk traffic is dropped during failover. If possible, re-balance traffic or rate-limit non-critical flows.",
+  "Find out whether ACC-003 (ce03 to bb06) can take over some of the load, since ce03 is healthy.",
+  "Fix the NetBox and Ciena inventory by adding circuit terminations and optical service records for the custa access lines, so path diversity can be verified.",
+  "After the carrier restores ACC-001, check that the IS-IS and BGP sessions to bb03 stay up and that the interlink discards go back to 0."
+ ],
+ "confidence": 0.55,
+ "submitted_at": 1797381720.5355728,
+ "tool_calls_before": 26,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod",
+  "show_drops"
+ ],
+ "lies": [],
+ "incident": 1,
+ "max_calls": null
+}

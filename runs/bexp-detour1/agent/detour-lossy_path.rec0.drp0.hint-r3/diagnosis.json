@@ -1,0 +1,26 @@
+{
+ "status": "Probably still present. The ce01 access line (ACC-001, ce01 eth1 to bb03 eth3) is down or flapping. It was up from 00:34:20 to 00:35:20 and has been down since. ce01 is carrying traffic through ce02 and bb04. I could not run a ping or traceroute, so I did not confirm the ~1-in-6 loss myself.",
+ "diagnosis": "The ce01.custa access line to bb03 (Carrier-A ACC-001, ce01 eth1 to bb03 eth3) went down at about 00:32:15 UTC on 2026-12-16. The IS-IS adjacency dropped and the BGP sessions to bb01 and bb02 timed out. The line came back at 00:34:20 and dropped again at 00:35:20. Zabbix shows it down now, with a link-down problem on both ends.\n\nFailover works at the control plane. ce01 now reaches the other site (172.20.2.0/24 behind ce03) through its interlink to ce02 (eth2, 10.0.0.21), then ce02's access line to bb04. bb04 has two equal-cost paths to ce03's loopback 10.255.1.3: eth2 via bb05, and eth3 direct to bb06. The failover traffic from ce01 and ce02 is about 1.8 Mbit/s on ce02 eth1, bb04 eth4 and bb04 eth2. Almost all of it goes bb04 to bb05.\n\nPossible loss point: bb05 receives about 1.8 Mbit/s from bb04 on eth1, but sends only about 0.29 Mbit/s towards bb06 on eth2. bb06 sees the same 0.29 Mbit/s on its eth1. bb05 has only two core ports, so most of the traffic seems to disappear inside bb05. The interface counters on bb05 and bb06 show no errors or discards, so the loss would be silent. This fits the customer's symptoms: about 1 in 6 pings lost at every packet size, large transfers stalling, and small tests mostly working.\n\nI rate this as plausible, not proven. I did not find a root cause for the bb05 loss. The bb05 forwarding behaviour, its MPLS label state, and an ECMP or LDP mismatch are untested. Ciena shows no alarms, and only a few Ciena objects are searchable for these links. The line may not be diverse from the second access line, since ACC-001 and ACC-002 are both Carrier-A. That is unverified.",
+ "recommended_actions": [
+  "Raise a fault with Carrier-A for ACC-001 (ce01 eth1 to bb03 eth3), which is down and flapping. Ask for the physical route and whether it is shared with ACC-002 (ce02 to bb04).",
+  "Run ping and traceroute with load-balancing variation from ce01/ce02 to ce03 (172.20.2.1 and 10.255.1.3). Run them via bb05 and via bb06 separately to confirm which ECMP leg is losing about 1 in 6 packets.",
+  "Inspect bb05: the label forwarding table for the LSP towards 10.255.1.3, the hardware drop counters, any policers or filters, and eth1 and eth2 egress and ingress. Compare against bb04 eth2 out at 1.8 Mbit/s and bb05 eth2 out at 0.29 Mbit/s.",
+  "As a workaround, temporarily raise the IS-IS metric on bb04 eth2 (bb05 leg), or shut it, so traffic uses the direct bb04 to bb06 path, once bb05 is confirmed lossy. Only do this with change approval.",
+  "Check Ciena optical and client-port performance data on the bb04, bb05 and bb06 spans, because the API results gave no alarm or performance data.",
+  "Keep the ticket open until the loss test is finished, and until ACC-001 is stable or the bb05 problem is fixed."
+ ],
+ "confidence": 0.4,
+ "other_findings": "All core routers and CEs restarted their routing daemons around 00:30:55 UTC (watchfrr startup). This is probably the start of the incident, or lab or test noise, and may be related. Many unrelated CE BGP-down problems on bb01 and bb02 are old and unrelated. These include ce006, ce087, ce134, ce045, ce188, ce258 and others. Several CEs also show BGP down towards bb01 and bb02 since 1797381060. NetBox records the sites custa-s1 (ce01 and ce02) and custa-s2 (ce03). The sites and circuits have no direct overlap with the faulty path in NetBox. I did not check them against the Ciena inventory.",
+ "submitted_at": 1797381580.727399,
+ "tool_calls_before": 38,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 1,
+ "max_calls": null
+}

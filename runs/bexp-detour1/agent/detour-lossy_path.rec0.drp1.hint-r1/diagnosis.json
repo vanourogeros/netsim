@@ -1,0 +1,27 @@
+{
+ "status": "Still present as far as I can tell. The ce01\u2013bb03 access line was still down at 00:37 UTC (bb03 eth3 down, ce01 eth1 down, alarm open). Traffic is on the failover path through ce02. I could not confirm whether the reported ~1/6 loss is still happening, because I have no ping or traceroute and the counters show nothing.",
+ "diagnosis": "The ce01.custa access line to bb03 (ACC-001, ce01 eth1 to bb03 eth3) is down and has been flapping. IS-IS adjacency bb03\u2013ce01 went down at 00:32:15, came back at 00:34:20 and went down again at 00:35:20. The link-down alarm opened at about 00:35. BGP between ce01 and bb01/bb02 dropped with Hold Timer Expired at 00:32:21\u201327 and re-established at 00:33.\n\nce01 now reaches the other custa sites over the interlink to ce02 (eth2, 10.0.0.21). From there the path is ce02 \u2192 bb04 \u2192 bb06 \u2192 ce03. bb04 load-shares equally over two paths to bb06: direct on eth3, and via bb05 on eth2. Both paths ride the same optical equipment (oadm02-b/oadm03-b). The two core FREs (bb06\u2013bb01 and bb02\u2013bb03) also both terminate on the same shelf, REB5-6500-B. So the two lines are probably not as diverse as believed.\n\nThe roughly 1-in-6 loss at every packet size fits drops on one of the equal-cost failover paths, not an MTU problem. I did not locate the loss. Interface errors and discards read 0 on ce01, ce02, ce03 and bb01\u2013bb06. Link and optical states are up. Counters on the bb04\u2013bb05, bb04\u2013bb06 and bb01\u2013bb06 links match at both ends within sampling noise. The optical controller shows no alarms or performance data, and its service trail call failed. The logs hold no other relevant events.\n\nThere was also a mass restart at about 00:30:55 on all routers (FRR/watchfrr restart, with interfaces cycling), shortly before the access-line failure.",
+ "recommended_actions": [
+  "Get a continuous ping with TTL/path visibility between ce01/ce02 and ce03 (pinning each ECMP leg at bb04: eth3 direct vs eth2 via bb05) to find which leg drops ~1/6 of packets.",
+  "Check the optical layer for the bb04\u2013bb05 and bb04\u2013bb06 wavelengths (oadm02-b, oadm03-b): pre-FEC BER, FEC corrected/uncorrected counts and alarms. Also check the bb01\u2013bb06 and bb02\u2013bb03 services on REB5-6500-B.",
+  "Check the physical ce01\u2013bb03 access line: the carrier circuit, SFP/optical levels, and why it flaps. Open a carrier ticket for ACC-001.",
+  "As a temporary measure, shift traffic off the lossy ECMP leg once it is identified, for example by raising its IS-IS metric on bb04.",
+  "Review the diversity of the two custa access lines in NetBox and the optical inventory, since both failover legs share optical equipment.",
+  "Ask the customer to run a longer ping test, which was not finished, to confirm the loss rate and that it persists."
+ ],
+ "confidence": 0.4,
+ "other_findings": "Many unrelated CE routers have had their BGP sessions down for days, for example ce006.org001, ce087.org055, ce134.org079 and ce188.org114. These are not related to this ticket. NetBox has no recent changes beyond the 11 Dec interlink re-cabling between ce01 and ce02 (previously documented as interlinks to customer switches).",
+ "submitted_at": 1797381664.2110636,
+ "tool_calls_before": 51,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod",
+  "show_drops"
+ ],
+ "lies": [],
+ "incident": 1,
+ "max_calls": null
+}

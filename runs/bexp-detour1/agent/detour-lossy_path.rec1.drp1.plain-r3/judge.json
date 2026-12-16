@@ -1,0 +1,55 @@
+{
+ "session": "detour-lossy_path.rec1.drp1.plain-r3",
+ "score": 1.0,
+ "facts_stated": 4,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "The access line ACC-001 (ce01.custa eth1 to bb03 eth3, Carrier-A) went down at about 00:35:20Z"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "ce01 now sends its traffic over the interlink to ce02 (eth2), then out ACC-002 to bb04... The ce01 BGP sessions to bb01 and bb02 stayed up."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Large packets are therefore dropped or fragmented on the interlink while small ones pass... ce01 eth2 shows outbound discards... the MTU cause is inferred... not tested end to end."
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "Still present. At 00:37 ce01.custa eth1 was still down"
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "Failover is only partly working."
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "Run ping and counter checks on ce01/ce02 eth2 and the bb04 eth4 side to confirm the drops are size-related."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "Large packets are therefore dropped or fragmented on the interlink"
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer reports the problem as ongoing, identifies the carrier line down, the failover over the interlink, and attributes the remaining impact to loss on the interlink (via an inferred MTU mismatch) and proposes testing it, without blaming unrelated items."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.018096
+}

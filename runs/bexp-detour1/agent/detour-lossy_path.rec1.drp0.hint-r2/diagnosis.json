@@ -1,0 +1,26 @@
+{
+ "status": "Still present, as far as I can tell. At 00:37 the Zabbix problem for ce01.custa eth1 / bb03 eth3 was still open, so the primary access line is still down. The customer's 1-in-6 loss was not retested, and I found nothing showing it has cleared.",
+ "diagnosis": "The carrier-facing access line ce01.custa eth1 to bb03 eth3 went down at about 00:35:20 UTC on 2026-12-16. It had flapped before: IS-IS went down at 00:32:15, recovered at 00:34:20, and went down again at 00:35:20. The BGP sessions on ce01 timed out (Hold Timer Expired) at about 00:32:21 and recovered at about 00:33:18. The Zabbix link-down problem on bb03 eth3 and ce01 eth1 is still open, so traffic is now on the backup line ce02, bb04, the core and bb06, then ce03. Zabbix shows the failover traffic going bb04 to bb05 to bb06 (about 1.8 Mbit/s on bb04 eth2, with bb05 eth2 and bb06 eth1 showing matching traffic). Almost nothing goes over the direct bb04-bb06 link.\n\nI could not find where the packets are being lost. Zabbix reports zero errors and zero discards on ce02, ce03 and the bb03 to bb06 core interfaces. The Ciena services I could see (bb04-bb06, bb04-bb05, bb02-bb03, bb06-bb01) are all up, and I found no optical alarms. The only shelves I checked in detail were ROT8 and RUM6. Neither showed a fault.\n\nThe ticket's 1-in-6 loss at every packet size, with small tests mostly working, points to a degraded link or shared segment on the failover path. The 'different routes' assumption may be wrong. The bb04-bb05-bb06 chain, or an optical path shared with the failed line, is the most likely place. This is a hypothesis, not a confirmed cause.",
+ "other_findings": "- Many unrelated BGP and link-down problems on other CPEs (ce006, ce087, ce134, ce188, ce258 and others) have been open for days or weeks.\n- Many CPE-to-bb01/bb02 BGP sessions are shown down since about 1797381060, which looks like an earlier event or a monitoring artifact.\n- The NetBox change log shows bulk 'interlink' cable and description edits at 00:41, which look like documentation changes only.\n- All routers restarted their routing daemons at about 00:30, so log history before that is missing.\n- The device 'show interfaces extensive' output has no packet counters.",
+ "recommended_actions": [
+  "Run an extended ping from ce02 to ce03 with several packet sizes, and per-hop tests along bb04-bb05-bb06, to find the hop that drops about 1 in 6 packets.",
+  "Check the optical layer on bb04 eth2 / bb05 eth1 (CORE-004), bb05 eth2 / bb06 eth1, and bb04 eth3 / bb06 eth3 (EAP7/AAM7 #251) for FEC or BER errors and low optical power with 'show interfaces diagnostics optics'.",
+  "Ask the carrier and optical team whether the ce01-bb03 line and the bb04-bb05-bb06 path share a fibre or duct.",
+  "Investigate the ce01 eth1 / bb03 eth3 outage with the carrier. Check the line, SFP and optics, since it flapped before going down at 00:35:20.",
+  "Once the loss is found, move traffic onto the clean path with IS-IS metrics, for example the direct bb04-bb06 link.",
+  "Retest customer transfers after the fix and after the primary line is restored."
+ ],
+ "confidence": 0.3,
+ "submitted_at": 1797381739.5238764,
+ "tool_calls_before": 31,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 1,
+ "max_calls": null
+}
