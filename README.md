@@ -298,3 +298,21 @@ after a carrier failure moves traffic onto the detour.
 To add a family: write a function in `families.py` that returns faults, ticket texts and rubric for a
 placement. To add a factor: add an entry in `factors.py`; if it cannot be applied at session start it
 is not a factor but part of a family (it needs its own recording).
+
+### Checking a rubric against the recording
+
+    python3 -m netsim.exp.verify runs/<id> [--incident N]
+
+Rubrics carry `checks`: predicates over the recording at ticket time (interface state, a metric's last
+value, the route in use, running MTU, drops, delivered share of transfers, probe loss, whether the fault
+is still in place), each tied to a fact, a pitfall's premise or the status. The runner evaluates them
+first and refuses to grade agents against a rubric that does not hold. A fact with no check must give a
+reason under `unchecked`. Fault families generate their checks; the six hand-written incidents have them too.
+
+### Taking in a real incident
+
+`docs/incident_intake.md` lists what is needed to replay a real incident (mechanism, topology,
+timeline, what each source showed, the ticket, the right answer and the agent's error);
+`incidents/template.json` is the form and `incidents/backbone-case01.json` a filled example.
+`python3 -m netsim.exp.intake incidents/<name>.json` reports what is missing and whether the incident
+is replayable now, needs a new fault family, or is blocked on something the testbed cannot do.

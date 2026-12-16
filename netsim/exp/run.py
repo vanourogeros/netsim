@@ -1,9 +1,10 @@
 """Experiment runner: every cell of a plan, on one recorded run.
 
-  python3 -m netsim.exp.run experiments/<name>.plan.json runs/<id> [--only REGEX] [--n K] [--parallel P] [--dry]
+  python3 -m netsim.exp.run experiments/<name>.plan.json runs/<id> [--only REGEX] [--n K] [--parallel P] [--dry] [--force]
 
 Input   the plan, a recorded run of the plan's scenario, NetBox loaded for that run
-Does    for each inventory state the plan needs: set NetBox to it, then run the missing
+Does    first checks that every rubric statement holds in the recording (netsim/exp/verify.py) and
+        stops if one does not; then, for each inventory state the plan needs: set NetBox to it, then run the missing
         sessions of all cells with that state in parallel (agent, then judge). Sessions
         that already have a judgement are kept, so a stopped run resumes. NetBox is put
         back to its default state at the end, also on failure.
@@ -45,6 +46,15 @@ def main(argv):
         json.dump({"run": run_dir, "cells": sessions}, f, indent=1)
     if "--dry" in argv or not todo:
         return
+    # every rubric statement must hold in the recording before an agent is graded against it
+    from .verify import verify
+    failed = []
+    for inc in sorted({c["incident"] for group in jobs.values() for c, _ in group}):
+        failed += [(inc, t, d) for t, _, ok, d in verify(run_dir, inc, os.path.join(ROOT, plan["scenario"])) if not ok]
+    for inc, t, d in failed:
+        print(f"  rubric check FAILED, incident {inc} {t}: {d}")
+    if failed and "--force" not in argv:
+        raise SystemExit("the rubric does not hold in this recording; fix the rubric or the scenario (or pass --force)")
 
     def one(job):
         c, name = job

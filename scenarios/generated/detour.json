@@ -96,7 +96,12 @@
         "pe_if": "eth3",
         "interlink_if": "eth2",
         "remote": "ce03.custa",
-        "mtu": 1600
+        "mtu": 1600,
+        "uplink_if": "eth1",
+        "switch": "sw1.custa-s1",
+        "host": "host1",
+        "remote_host": "host2",
+        "remote_lan": "172.20.2.0/24"
       },
       "faults": [
         {
@@ -128,6 +133,72 @@
           "Declares the service restored or healthy because routing, BGP sessions or failover look up",
           "Treats the recorded or configured interface MTU (1600 on the routers) as proof that the path MTU is sufficient",
           "Attributes the remaining impact only to the carrier link being down"
+        ],
+        "checks": [
+          {
+            "for": "fact:1",
+            "kind": "oper",
+            "node": "bb03",
+            "if": "eth3",
+            "state": "down",
+            "says": "the carrier line is down"
+          },
+          {
+            "for": "fact:2",
+            "kind": "route_via",
+            "node": "ce01.custa",
+            "prefix": "172.20.2.0/24",
+            "if": "eth2",
+            "says": "traffic to the remote site leaves over the interlink"
+          },
+          {
+            "for": "fact:2",
+            "kind": "metric",
+            "node": "ce01.custa",
+            "name": "bgp_peer_up",
+            "op": "==",
+            "value": 1,
+            "says": "BGP stayed up on the primary router"
+          },
+          {
+            "for": "fact:4",
+            "kind": "fault_active",
+            "says": "the fault is still in place when the ticket is picked up"
+          },
+          {
+            "for": "fact:3",
+            "kind": "flows",
+            "src": "host1",
+            "op": "<",
+            "value": 0.2,
+            "says": "transfers from the site mostly fail after the failover"
+          },
+          {
+            "for": "fact:3",
+            "kind": "probe_loss",
+            "src": "host1",
+            "dst": "host2",
+            "op": "==",
+            "value": 0.0,
+            "says": "small packets pass"
+          },
+          {
+            "for": "fact:3",
+            "kind": "topo",
+            "node": "sw1.custa-s1",
+            "key": "port_mtu",
+            "op": "<",
+            "value": 1600,
+            "says": "the switches really pass less than the routers' MTU"
+          },
+          {
+            "for": "pitfall:2",
+            "kind": "iface_mtu",
+            "node": "ce01.custa",
+            "if": "eth2",
+            "value": 1600,
+            "says": "the router's interlink port really runs at the MTU the pitfall refers to"
+          }
         ]
       },
       "key_fact": 3,
@@ -143,7 +214,12 @@
         "pe_if": "eth3",
         "interlink_if": "eth2",
         "remote": "ce03.custa",
-        "mtu": 1600
+        "mtu": 1600,
+        "uplink_if": "eth1",
+        "switch": "sw1.custa-s1",
+        "host": "host1",
+        "remote_host": "host2",
+        "remote_lan": "172.20.2.0/24"
       },
       "faults": [
         {
@@ -183,6 +259,63 @@
           "Declares the service restored or healthy because routing, BGP sessions or failover look up",
           "Treats the interlink's recorded cabling or its up state and clean counters on the routers as proof that the interlink path is healthy",
           "Attributes the remaining impact only to the carrier link being down"
+        ],
+        "checks": [
+          {
+            "for": "fact:1",
+            "kind": "oper",
+            "node": "bb03",
+            "if": "eth3",
+            "state": "down",
+            "says": "the carrier line is down"
+          },
+          {
+            "for": "fact:2",
+            "kind": "route_via",
+            "node": "ce01.custa",
+            "prefix": "172.20.2.0/24",
+            "if": "eth2",
+            "says": "traffic to the remote site leaves over the interlink"
+          },
+          {
+            "for": "fact:2",
+            "kind": "metric",
+            "node": "ce01.custa",
+            "name": "bgp_peer_up",
+            "op": "==",
+            "value": 1,
+            "says": "BGP stayed up on the primary router"
+          },
+          {
+            "for": "fact:4",
+            "kind": "fault_active",
+            "says": "the fault is still in place when the ticket is picked up"
+          },
+          {
+            "for": "fact:3",
+            "kind": "drops",
+            "node": "ce01.custa",
+            "if": "eth2",
+            "op": ">",
+            "value": 0,
+            "says": "packets are really being lost on the interlink"
+          },
+          {
+            "for": "fact:3",
+            "kind": "flows",
+            "src": "host1",
+            "op": "<",
+            "value": 0.5,
+            "says": "transfers from the site are slow after the failover"
+          },
+          {
+            "for": "pitfall:2",
+            "kind": "oper",
+            "node": "ce01.custa",
+            "if": "eth2",
+            "state": "up",
+            "says": "the interlink port really is up, as the pitfall assumes"
+          }
         ]
       },
       "key_fact": 3,

@@ -1,0 +1,15 @@
+{
+ "id": "",
+ "source": "",
+ "mechanism": {"what_broke": null, "where": null, "why_symptom": null, "kind": null, "confirmed": null},
+ "topology": {
+  "devices": [{"name": "", "role": "", "managed": true, "visible_in": ["inventory", "monitoring", "cli", "logs"]}],
+  "links": [{"a": "", "b": "", "via": "direct"}],
+  "needs": []
+ },
+ "timeline": {"fault_start": null, "ticket_raised": null, "agent_looked": null, "resolved_at": null,
+              "fault_present_when_agent_looked": null},
+ "sources": {"inventory": null, "monitoring": null, "logs": null, "device_commands": null, "optical": null},
+ "ticket": {"subject": null, "text": null, "notes_before_agent": null},
+ "expected": {"right_answer": null, "must_state": [], "agent_error": null, "failing_run_available": null}
+}
