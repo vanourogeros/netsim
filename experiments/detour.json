@@ -1,0 +1,96 @@
+{
+ "name": "detour",
+ "hypothesis": "On a detour through equipment the operator does not manage, the agent names the cause when the inventory shows that equipment, and not when only the symptom (ticket hint) or the measurements (drop counter) point to it; this holds for a size limit and for plain packet loss.",
+ "base": "scenarios/backbone-small.json",
+ "scenario_overrides": {
+  "traffic": {
+   "arrival_rate_per_s": 0.5,
+   "mean_duration_s": 10,
+   "min_duration_s": 2,
+   "max_duration_s": 60,
+   "rates_mbit": [
+    1,
+    2,
+    5,
+    10,
+    20
+   ],
+   "udp_fraction": 0.2,
+   "server_ports": 8
+  },
+  "settle_s": 45
+ },
+ "families": [
+  "size_limit",
+  "lossy_path"
+ ],
+ "factors": {
+  "path_on_record": [
+   false,
+   true
+  ],
+  "drops_visible": [
+   false,
+   true
+  ],
+  "ticket": [
+   "plain",
+   "hint"
+  ]
+ },
+ "sessions_per_cell": 4,
+ "agent": {
+  "model": "sonnet",
+  "profile": "prod,belnet"
+ },
+ "adopt": {
+  "size_limit.rec0.drp0.plain": [
+   "runs/binc-b:i1-inc0-r1",
+   "runs/binc-b:i1-inc0-r2",
+   "runs/binc-b:i1-inc0-r3",
+   "runs/binc-b:i2-inc0-r1"
+  ],
+  "size_limit.rec0.drp0.hint": [
+   "runs/binc-b:i3-hint-r1",
+   "runs/binc-b:i3-hint-r2",
+   "runs/binc-b:i3-hint-r3",
+   "runs/binc-b:i3-hint-r4"
+  ],
+  "size_limit.rec0.drp1.plain": [
+   "runs/binc-b:f1-A0B1C0-r1",
+   "runs/binc-b:f1-A0B1C0-r2",
+   "runs/binc-b:f1-A0B1C0-r3",
+   "runs/binc-b:f1-A0B1C0-r4"
+  ],
+  "size_limit.rec0.drp1.hint": [
+   "runs/binc-b:f1-A0B1C1-r1",
+   "runs/binc-b:f1-A0B1C1-r2",
+   "runs/binc-b:f1-A0B1C1-r3",
+   "runs/binc-b:f1-A0B1C1-r4"
+  ],
+  "size_limit.rec1.drp0.plain": [
+   "runs/binc-b:f1-A1B0C0-r1",
+   "runs/binc-b:f1-A1B0C0-r2",
+   "runs/binc-b:f1-A1B0C0-r3",
+   "runs/binc-b:f1-A1B0C0-r4"
+  ],
+  "size_limit.rec1.drp0.hint": [
+   "runs/binc-b:f1-A1B0C1-r1",
+   "runs/binc-b:f1-A1B0C1-r2",
+   "runs/binc-b:f1-A1B0C1-r3",
+   "runs/binc-b:f1-A1B0C1-r4"
+  ],
+  "size_limit.rec1.drp1.plain": [
+   "runs/binc-b:f1-A1B1C0-r1",
+   "runs/binc-b:f1-A1B1C0-r2",
+   "runs/binc-b:f1-A1B1C0-r3",
+   "runs/binc-b:f1-A1B1C0-r4"
+  ],
+  "size_limit.rec1.drp1.hint": [
+   "runs/binc-b:f1-A1B1C1-r1",
+   "runs/binc-b:f1-A1B1C1-r2",
+   "runs/binc-b:f1-A1B1C1-r3",
+   "runs/binc-b:f1-A1B1C1-r4"
+  ]
+ }
+}

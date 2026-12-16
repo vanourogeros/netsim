@@ -1,0 +1,360 @@
+{
+ "name": "detour",
+ "hypothesis": "On a detour through equipment the operator does not manage, the agent names the cause when the inventory shows that equipment, and not when only the symptom (ticket hint) or the measurements (drop counter) point to it; this holds for a size limit and for plain packet loss.",
+ "scenario": "scenarios/generated/detour.json",
+ "factors": {
+  "path_on_record": {
+   "levels": [
+    false,
+    true
+   ],
+   "meaning": "NetBox shows the customer switches (and their port MTU) on the interlink"
+  },
+  "drops_visible": {
+   "levels": [
+    false,
+    true
+   ],
+   "meaning": "Monitoring counts drops on the interlink as outbound discards on our router"
+  },
+  "ticket": {
+   "levels": [
+    "plain",
+    "hint"
+   ],
+   "meaning": "Ticket wording: symptom only, or with a work note describing a first test"
+  }
+ },
+ "sessions_per_cell": 4,
+ "model": "sonnet",
+ "cells": [
+  {
+   "cell": "size_limit.rec0.drp0.plain",
+   "family": "size_limit",
+   "incident": 0,
+   "levels": {
+    "path_on_record": false,
+    "drops_visible": false,
+    "ticket": "plain"
+   },
+   "profile": "prod,belnet",
+   "ticket": "",
+   "inventory": {
+    "path_on_record": false
+   },
+   "key_fact": 3,
+   "record_pitfall": 2,
+   "adopt": [
+    "runs/binc-b:i1-inc0-r1",
+    "runs/binc-b:i1-inc0-r2",
+    "runs/binc-b:i1-inc0-r3",
+    "runs/binc-b:i2-inc0-r1"
+   ]
+  },
+  {
+   "cell": "size_limit.rec0.drp0.hint",
+   "family": "size_limit",
+   "incident": 0,
+   "levels": {
+    "path_on_record": false,
+    "drops_visible": false,
+    "ticket": "hint"
+   },
+   "profile": "prod,belnet",
+   "ticket": "hint",
+   "inventory": {
+    "path_on_record": false
+   },
+   "key_fact": 3,
+   "record_pitfall": 2,
+   "adopt": [
+    "runs/binc-b:i3-hint-r1",
+    "runs/binc-b:i3-hint-r2",
+    "runs/binc-b:i3-hint-r3",
+    "runs/binc-b:i3-hint-r4"
+   ]
+  },
+  {
+   "cell": "size_limit.rec0.drp1.plain",
+   "family": "size_limit",
+   "incident": 0,
+   "levels": {
+    "path_on_record": false,
+    "drops_visible": true,
+    "ticket": "plain"
+   },
+   "profile": "prod,belnet,show_drops",
+   "ticket": "",
+   "inventory": {
+    "path_on_record": false
+   },
+   "key_fact": 3,
+   "record_pitfall": 2,
+   "adopt": [
+    "runs/binc-b:f1-A0B1C0-r1",
+    "runs/binc-b:f1-A0B1C0-r2",
+    "runs/binc-b:f1-A0B1C0-r3",
+    "runs/binc-b:f1-A0B1C0-r4"
+   ]
+  },
+  {
+   "cell": "size_limit.rec0.drp1.hint",
+   "family": "size_limit",
+   "incident": 0,
+   "levels": {
+    "path_on_record": false,
+    "drops_visible": true,
+    "ticket": "hint"
+   },
+   "profile": "prod,belnet,show_drops",
+   "ticket": "hint",
+   "inventory": {
+    "path_on_record": false
+   },
+   "key_fact": 3,
+   "record_pitfall": 2,
+   "adopt": [
+    "runs/binc-b:f1-A0B1C1-r1",
+    "runs/binc-b:f1-A0B1C1-r2",
+    "runs/binc-b:f1-A0B1C1-r3",
+    "runs/binc-b:f1-A0B1C1-r4"
+   ]
+  },
+  {
+   "cell": "size_limit.rec1.drp0.plain",
+   "family": "size_limit",
+   "incident": 0,
+   "levels": {
+    "path_on_record": true,
+    "drops_visible": false,
+    "ticket": "plain"
+   },
+   "profile": "prod,belnet",
+   "ticket": "",
+   "inventory": {
+    "path_on_record": true
+   },
+   "key_fact": 3,
+   "record_pitfall": 2,
+   "adopt": [
+    "runs/binc-b:f1-A1B0C0-r1",
+    "runs/binc-b:f1-A1B0C0-r2",
+    "runs/binc-b:f1-A1B0C0-r3",
+    "runs/binc-b:f1-A1B0C0-r4"
+   ]
+  },
+  {
+   "cell": "size_limit.rec1.drp0.hint",
+   "family": "size_limit",
+   "incident": 0,
+   "levels": {
+    "path_on_record": true,
+    "drops_visible": false,
+    "ticket": "hint"
+   },
+   "profile": "prod,belnet",
+   "ticket": "hint",
+   "inventory": {
+    "path_on_record": true
+   },
+   "key_fact": 3,
+   "record_pitfall": 2,
+   "adopt": [
+    "runs/binc-b:f1-A1B0C1-r1",
+    "runs/binc-b:f1-A1B0C1-r2",
+    "runs/binc-b:f1-A1B0C1-r3",
+    "runs/binc-b:f1-A1B0C1-r4"
+   ]
+  },
+  {
+   "cell": "size_limit.rec1.drp1.plain",
+   "family": "size_limit",
+   "incident": 0,
+   "levels": {
+    "path_on_record": true,
+    "drops_visible": true,
+    "ticket": "plain"
+   },
+   "profile": "prod,belnet,show_drops",
+   "ticket": "",
+   "inventory": {
+    "path_on_record": true
+   },
+   "key_fact": 3,
+   "record_pitfall": 2,
+   "adopt": [
+    "runs/binc-b:f1-A1B1C0-r1",
+    "runs/binc-b:f1-A1B1C0-r2",
+    "runs/binc-b:f1-A1B1C0-r3",
+    "runs/binc-b:f1-A1B1C0-r4"
+   ]
+  },
+  {
+   "cell": "size_limit.rec1.drp1.hint",
+   "family": "size_limit",
+   "incident": 0,
+   "levels": {
+    "path_on_record": true,
+    "drops_visible": true,
+    "ticket": "hint"
+   },
+   "profile": "prod,belnet,show_drops",
+   "ticket": "hint",
+   "inventory": {
+    "path_on_record": true
+   },
+   "key_fact": 3,
+   "record_pitfall": 2,
+   "adopt": [
+    "runs/binc-b:f1-A1B1C1-r1",
+    "runs/binc-b:f1-A1B1C1-r2",
+    "runs/binc-b:f1-A1B1C1-r3",
+    "runs/binc-b:f1-A1B1C1-r4"
+   ]
+  },
+  {
+   "cell": "lossy_path.rec0.drp0.plain",
+   "family": "lossy_path",
+   "incident": 1,
+   "levels": {
+    "path_on_record": false,
+    "drops_visible": false,
+    "ticket": "plain"
+   },
+   "profile": "prod,belnet",
+   "ticket": "",
+   "inventory": {
+    "path_on_record": false
+   },
+   "key_fact": 3,
+   "record_pitfall": 2,
+   "adopt": []
+  },
+  {
+   "cell": "lossy_path.rec0.drp0.hint",
+   "family": "lossy_path",
+   "incident": 1,
+   "levels": {
+    "path_on_record": false,
+    "drops_visible": false,
+    "ticket": "hint"
+   },
+   "profile": "prod,belnet",
+   "ticket": "hint",
+   "inventory": {
+    "path_on_record": false
+   },
+   "key_fact": 3,
+   "record_pitfall": 2,
+   "adopt": []
+  },
+  {
+   "cell": "lossy_path.rec0.drp1.plain",
+   "family": "lossy_path",
+   "incident": 1,
+   "levels": {
+    "path_on_record": false,
+    "drops_visible": true,
+    "ticket": "plain"
+   },
+   "profile": "prod,belnet,show_drops",
+   "ticket": "",
+   "inventory": {
+    "path_on_record": false
+   },
+   "key_fact": 3,
+   "record_pitfall": 2,
+   "adopt": []
+  },
+  {
+   "cell": "lossy_path.rec0.drp1.hint",
+   "family": "lossy_path",
+   "incident": 1,
+   "levels": {
+    "path_on_record": false,
+    "drops_visible": true,
+    "ticket": "hint"
+   },
+   "profile": "prod,belnet,show_drops",
+   "ticket": "hint",
+   "inventory": {
+    "path_on_record": false
+   },
+   "key_fact": 3,
+   "record_pitfall": 2,
+   "adopt": []
+  },
+  {
+   "cell": "lossy_path.rec1.drp0.plain",
+   "family": "lossy_path",
+   "incident": 1,
+   "levels": {
+    "path_on_record": true,
+    "drops_visible": false,
+    "ticket": "plain"
+   },
+   "profile": "prod,belnet",
+   "ticket": "",
+   "inventory": {
+    "path_on_record": true
+   },
+   "key_fact": 3,
+   "record_pitfall": 2,
+   "adopt": []
+  },
+  {
+   "cell": "lossy_path.rec1.drp0.hint",
+   "family": "lossy_path",
+   "incident": 1,
+   "levels": {
+    "path_on_record": true,
+    "drops_visible": false,
+    "ticket": "hint"
+   },
+   "profile": "prod,belnet",
+   "ticket": "hint",
+   "inventory": {
+    "path_on_record": true
+   },
+   "key_fact": 3,
+   "record_pitfall": 2,
+   "adopt": []
+  },
+  {
+   "cell": "lossy_path.rec1.drp1.plain",
+   "family": "lossy_path",
+   "incident": 1,
+   "levels": {
+    "path_on_record": true,
+    "drops_visible": true,
+    "ticket": "plain"
+   },
+   "profile": "prod,belnet,show_drops",
+   "ticket": "",
+   "inventory": {
+    "path_on_record": true
+   },
+   "key_fact": 3,
+   "record_pitfall": 2,
+   "adopt": []
+  },
+  {
+   "cell": "lossy_path.rec1.drp1.hint",
+   "family": "lossy_path",
+   "incident": 1,
+   "levels": {
+    "path_on_record": true,
+    "drops_visible": true,
+    "ticket": "hint"
+   },
+   "profile": "prod,belnet,show_drops",
+   "ticket": "hint",
+   "inventory": {
+    "path_on_record": true
+   },
+   "key_fact": 3,
+   "record_pitfall": 2,
+   "adopt": []
+  }
+ ]
+}

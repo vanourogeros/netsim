@@ -262,3 +262,39 @@ run are written to `runs/<id>/ground_truth/sim_timeline.json` and given to the j
 5. Record, check, run agents, judge:
    `./lab up ... --wait`, `scripts/incident_report.py`, `scripts/run_agent.sh` (judges automatically),
    `scripts/timing_report.py runs/<id>` for time and cost.
+
+## Experiments: what makes an incident hard
+
+`netsim/exp/` turns "try a variant and see" into a fixed procedure. A task is described by the same
+fields every time; an experiment crosses chosen values of those fields and reports the effect of each.
+
+**A task** = network x fault family x factor levels x agent. Everything else is derived.
+
+| Component | File | Input | Output |
+|---|---|---|---|
+| Fault family | `netsim/exp/families.py` | a placement (site, routers) on a network | faults, ticket at each wording level, grading rubric, which fact is "the cause" and which pitfall is "trusted the record" |
+| Factor | `netsim/exp/factors.py` | a level (e.g. path on record: yes/no) | one change to what the agent is given, applied at session start on the same recording |
+| Generator | `python3 -m netsim.exp.plan experiments/<name>.json` | the experiment spec | `scenarios/generated/<name>.json` (one incident per family) and `experiments/<name>.plan.json` (every cell) |
+| Recorder | `./lab up --scenario scenarios/generated/<name>.json --wait --run-id <id>` | the generated scenario | `runs/<id>/`: telemetry, snapshots, ground truth |
+| Runner | `python3 -m netsim.exp.run experiments/<name>.plan.json runs/<id>` | plan, recorded run, NetBox loaded for it | one judged agent session per cell and replicate; resumable |
+| Report | `python3 -m netsim.exp.report experiments/<name>.plan.json` | plan and sessions | per cell: fully right, named the cause, trusted the record, calls, cost; per factor level: share fully right with a 95% interval; `experiments/<name>.results.json` |
+
+The spec (`experiments/detour.json` is the first) holds: `base` network, `families`, `factors` with the
+levels to cross, `sessions_per_cell`, `agent` (model, tool profile), the `hypothesis` stated before
+running, and optionally `adopt` (earlier sessions that belong to a cell).
+
+Factors today (all switch on the same recording, so cells differ in exactly one thing):
+
+| Factor | Levels | What changes |
+|---|---|---|
+| `path_on_record` | no / yes | NetBox shows one cable between the operator's routers, or the customer switches in between with their port MTU (`netsim.netbox.reveal`) |
+| `drops_visible` | no / yes | packets dropped inside the customer's equipment are absent from monitoring, or counted as outbound discards on the sending router (profile `show_drops`) |
+| `ticket` | plain / hint | symptom only, or with an engineer's work note describing a first test |
+
+Fault families today: `size_limit` (the detour passes only frames up to 1500 bytes) and `lossy_path`
+(the detour drops a share of all packets). Both happen inside equipment the operator does not manage,
+after a carrier failure moves traffic onto the detour.
+
+To add a family: write a function in `families.py` that returns faults, ticket texts and rubric for a
+placement. To add a factor: add an entry in `factors.py`; if it cannot be applied at session start it
+is not a factor but part of a family (it needs its own recording).
