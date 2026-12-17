@@ -27,6 +27,8 @@ REQUIRED = {
     "sources": ["inventory", "monitoring", "logs", "device_commands"],
     "ticket": ["subject", "text"],
     "expected": ["right_answer", "agent_error", "failing_run_available"],
+    "difficulty": ["direct_source", "contradicting_record", "ticket_named", "in_scope_count", "lookalikes",
+                   "lookups_and_systems", "fault_present", "prior_hint"],
 }
 
 
@@ -70,7 +72,7 @@ def main(path):
     d = json.load(open(path))
     missing, verdict, notes = check(d)
     print(f"{d.get('id') or path}")
-    for sec in ("mechanism", "topology", "timeline", "sources", "ticket", "expected"):
+    for sec in ("mechanism", "topology", "timeline", "sources", "ticket", "expected", "difficulty"):
         m = missing.get(sec, [])
         print(f"  {sec:<10} {'complete' if not m else 'missing: ' + ', '.join(m)}")
     print(f"  verdict    {verdict}")

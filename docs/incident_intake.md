@@ -53,6 +53,21 @@ only if we guess a cause, and then the "right answer" is our guess.
 - `agent_error`: where the agent went wrong, in one or two sentences.
 - `failing_run_available`: do we have the trace of the run that failed (not a later rerun)?
 
+## 7. Difficulty: where this incident sits on the dimensions we test
+
+One line each; `null` if unknown. These are the questions of the dimension register
+(`python3 -m netsim.exp.dimensions`).
+
+- `direct_source`: which tool, if any, would have shown the nature of the cause outright?
+- `contradicting_record`: did anything on record look like evidence against the true cause?
+- `ticket_named`: what did the ticket name: a device, a customer, a service, nothing?
+- `in_scope_count`: roughly how many devices, links or services does that leave in scope?
+- `lookalikes`: how many other things showed the same kind of symptom at the time?
+- `lookups_and_systems`: how many lookups from the ticket to the evidence, across which systems?
+- `fault_present`: was it still happening when investigated?
+- `tool_obstacles`: denied commands, missing history, timeouts that got in the way.
+- `prior_hint`: did the ticket already carry someone's partial finding?
+
 ## What the testbed can reproduce today
 
 Fault kinds (`mechanism.kind`): `link_down`, `packet_loss`, `delay`, `rate_limit`, `mtu_change`

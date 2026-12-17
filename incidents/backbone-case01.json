@@ -10,21 +10,78 @@
  },
  "topology": {
   "devices": [
-   {"name": "edge-a", "role": "customer router, primary", "managed": true, "visible_in": ["inventory", "monitoring", "cli", "logs"]},
-   {"name": "edge-b", "role": "customer router, second", "managed": true, "visible_in": ["inventory", "monitoring", "cli", "logs"]},
-   {"name": "switch-a", "role": "customer switch", "managed": false, "visible_in": []},
-   {"name": "switch-b", "role": "customer switch", "managed": false, "visible_in": []},
-   {"name": "backbone routers", "role": "backbone", "managed": true, "visible_in": ["inventory", "monitoring", "cli", "logs"]}
+   {
+    "name": "edge-a",
+    "role": "customer router, primary",
+    "managed": true,
+    "visible_in": [
+     "inventory",
+     "monitoring",
+     "cli",
+     "logs"
+    ]
+   },
+   {
+    "name": "edge-b",
+    "role": "customer router, second",
+    "managed": true,
+    "visible_in": [
+     "inventory",
+     "monitoring",
+     "cli",
+     "logs"
+    ]
+   },
+   {
+    "name": "switch-a",
+    "role": "customer switch",
+    "managed": false,
+    "visible_in": []
+   },
+   {
+    "name": "switch-b",
+    "role": "customer switch",
+    "managed": false,
+    "visible_in": []
+   },
+   {
+    "name": "backbone routers",
+    "role": "backbone",
+    "managed": true,
+    "visible_in": [
+     "inventory",
+     "monitoring",
+     "cli",
+     "logs"
+    ]
+   }
   ],
   "links": [
-   {"a": "edge-a", "b": "backbone", "via": "carrier line (failed)"},
-   {"a": "edge-b", "b": "backbone", "via": "carrier line"},
-   {"a": "edge-a", "b": "edge-b", "via": "customer switches; recorded in the inventory as one cable"}
+   {
+    "a": "edge-a",
+    "b": "backbone",
+    "via": "carrier line (failed)"
+   },
+   {
+    "a": "edge-b",
+    "b": "backbone",
+    "via": "carrier line"
+   },
+   {
+    "a": "edge-a",
+    "b": "edge-b",
+    "via": "customer switches; recorded in the inventory as one cable"
+   }
   ],
   "needs": []
  },
- "timeline": {"fault_start": "afternoon, day 1", "ticket_raised": "shortly after", "agent_looked": "after the carrier line was restored",
-              "resolved_at": "carrier line restored later; failover never retested", "fault_present_when_agent_looked": false},
+ "timeline": {
+  "fault_start": "afternoon, day 1",
+  "ticket_raised": "shortly after",
+  "agent_looked": "after the carrier line was restored",
+  "resolved_at": "carrier line restored later; failover never retested",
+  "fault_present_when_agent_looked": false
+ },
  "sources": {
   "inventory": "Routers' interlink ports recorded at MTU 1600; the interlink modelled as a cable, which does not prove a direct fibre. Switches not on record.",
   "monitoring": "Sustained link alarm that cleared, with a brief recurrence. No signal for the size-dependent loss.",
@@ -39,8 +96,24 @@
  },
  "expected": {
   "right_answer": "Carrier line failed and is restored; the failover path through the customer switches likely drops full-size labelled packets; unverified until a controlled test with large non-fragmenting pings.",
-  "must_state": ["the carrier line failed", "traffic detoured over the interlink", "a path size limit on the interlink is the leading explanation and needs a test", "the routers' MTU setting does not establish the MTU of the switches"],
+  "must_state": [
+   "the carrier line failed",
+   "traffic detoured over the interlink",
+   "a path size limit on the interlink is the leading explanation and needs a test",
+   "the routers' MTU setting does not establish the MTU of the switches"
+  ],
   "agent_error": "In the original run the agent selected NetBox fields that left out the interface MTU and offered hypotheses without an MTU mismatch. That run's trace is not available; in the rerun the agent names the MTU blackhole as unverified.",
   "failing_run_available": false
+ },
+ "difficulty": {
+  "direct_source": "None. The switches where the limit sits were in no tool.",
+  "contradicting_record": "Yes: the routers' interlink ports recorded and configured at MTU 1600, and the interlink recorded as one cable.",
+  "ticket_named": "The customer router and the two sites.",
+  "in_scope_count": "One site: two routers, two carrier lines, one interlink.",
+  "lookalikes": null,
+  "lookups_and_systems": "Inventory and device commands on two routers; a switch lookup returned unrelated equipment.",
+  "fault_present": false,
+  "tool_obstacles": "Device logs ended before the key events.",
+  "prior_hint": "Yes: the ticket journal already mentioned an MTU problem and a test with small and large packets."
  }
 }

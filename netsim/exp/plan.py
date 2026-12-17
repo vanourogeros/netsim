@@ -35,6 +35,10 @@ def build(spec):
         raise SystemExit("the base network has no site with two routers joined through customer switches")
     sc["incidents"] = [FAMILIES[f](dict(sites[0])) for f in spec["families"]]
     names = list(spec["factors"])
+    from .dimensions import dimension_of
+    unregistered = [n for n in names if not dimension_of(n)]
+    if unregistered:                  # nothing is varied that was not written down first
+        raise SystemExit(f"factors {unregistered} belong to no registered dimension; add them to netsim/exp/dimensions.py first")
     for n in names:
         bad = [v for v in spec["factors"][n] if v not in FACTORS[n]["levels"]]
         if bad:
