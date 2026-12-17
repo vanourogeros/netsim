@@ -45,8 +45,9 @@ def load(plan_path):
 
 def main(argv):
     plan, rows = load(argv[0])
+    ms = dict({"cause": "named the cause", "record": "trusted the record"}, **plan.get("measures", {}))
     out = [f"Experiment {plan['name']}: {len(rows)} judged sessions", f"Hypothesis: {plan['hypothesis']}", "",
-           "| cell | n | fully right | mean score | named the cause | trusted the record | calls (median) | cost |",
+           f"| cell | n | fully right | mean score | {ms['cause']} | {ms['record']} | calls (median) | cost |",
            "|---|---|---|---|---|---|---|---|"]
     cells = []
     for c in plan["cells"]:
@@ -59,7 +60,7 @@ def main(argv):
         out.append(f"| {c['cell']} | {n} | {sum(r['right'] for r in rs)} | {sum(r['score'] for r in rs) / n:.2f} | "
                    f"{sum(r['cause'] for r in rs)} | {sum(r['record'] for r in rs)} | {sorted(r['calls'] for r in rs)[n // 2]} | "
                    f"${sum(r['cost'] for r in rs):.2f} |")
-    out += ["", "| factor | level | family | n | fully right | 95% interval | trusted the record |", "|---|---|---|---|---|---|---|"]
+    out += ["", f"| factor | level | family | n | fully right | 95% interval | {ms['record']} |", "|---|---|---|---|---|---|---|"]
     effects = []
     fams = sorted({r["family"] for r in rows})
     for f, spec in plan["factors"].items():

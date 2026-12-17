@@ -1,0 +1,55 @@
+{
+ "cells": {
+  "shared.named.hay0.lab1": [
+   "/home/ioannis/netsim/runs/bmulti1/agent/m1-blind-r1",
+   "/home/ioannis/netsim/runs/bmulti1/agent/m1-blind-r2",
+   "/home/ioannis/netsim/runs/bmulti1/agent/m1-blind-r3",
+   "/home/ioannis/netsim/runs/bmulti1/agent/m1-blind-r4"
+  ],
+  "shared.named.hay0.lab0": [
+   "/home/ioannis/netsim/runs/bmulti-h0/agent/mp-shared.named.hay0.lab0-r1",
+   "/home/ioannis/netsim/runs/bmulti-h0/agent/mp-shared.named.hay0.lab0-r2"
+  ],
+  "shared.named.hay1.lab1": [
+   "/home/ioannis/netsim/runs/bmulti-h1/agent/mp-shared.named.hay1.lab1-r1",
+   "/home/ioannis/netsim/runs/bmulti-h1/agent/mp-shared.named.hay1.lab1-r2"
+  ],
+  "shared.named.hay1.lab0": [
+   "/home/ioannis/netsim/runs/bmulti-h1/agent/mp-shared.named.hay1.lab0-r1",
+   "/home/ioannis/netsim/runs/bmulti-h1/agent/mp-shared.named.hay1.lab0-r2"
+  ],
+  "shared.unnamed.hay0.lab1": [
+   "/home/ioannis/netsim/runs/bmulti1/agent/m1-vague-r1",
+   "/home/ioannis/netsim/runs/bmulti1/agent/m1-vague-r2",
+   "/home/ioannis/netsim/runs/bmulti1/agent/m1-vague-r3"
+  ],
+  "shared.unnamed.hay0.lab0": [
+   "/home/ioannis/netsim/runs/bmulti-h0/agent/mp-shared.unnamed.hay0.lab0-r1",
+   "/home/ioannis/netsim/runs/bmulti-h0/agent/mp-shared.unnamed.hay0.lab0-r2"
+  ],
+  "shared.unnamed.hay1.lab1": [
+   "/home/ioannis/netsim/runs/bmulti-h1/agent/mp-shared.unnamed.hay1.lab1-r1",
+   "/home/ioannis/netsim/runs/bmulti-h1/agent/mp-shared.unnamed.hay1.lab1-r2"
+  ],
+  "shared.unnamed.hay1.lab0": [
+   "/home/ioannis/netsim/runs/bmulti-h1/agent/mp-shared.unnamed.hay1.lab0-r1",
+   "/home/ioannis/netsim/runs/bmulti-h1/agent/mp-shared.unnamed.hay1.lab0-r2"
+  ],
+  "decoy_alarm.named.hay0.lab1": [
+   "/home/ioannis/netsim/runs/bmulti-h0/agent/mp-decoy_alarm.named.hay0.lab1-r1",
+   "/home/ioannis/netsim/runs/bmulti-h0/agent/mp-decoy_alarm.named.hay0.lab1-r2"
+  ],
+  "decoy_alarm.named.hay0.lab0": [
+   "/home/ioannis/netsim/runs/bmulti-h0/agent/mp-decoy_alarm.named.hay0.lab0-r1",
+   "/home/ioannis/netsim/runs/bmulti-h0/agent/mp-decoy_alarm.named.hay0.lab0-r2"
+  ],
+  "decoy_alarm.named.hay1.lab1": [
+   "/home/ioannis/netsim/runs/bmulti-h1/agent/mp-decoy_alarm.named.hay1.lab1-r1",
+   "/home/ioannis/netsim/runs/bmulti-h1/agent/mp-decoy_alarm.named.hay1.lab1-r2"
+  ],
+  "decoy_alarm.named.hay1.lab0": [
+   "/home/ioannis/netsim/runs/bmulti-h1/agent/mp-decoy_alarm.named.hay1.lab0-r1",
+   "/home/ioannis/netsim/runs/bmulti-h1/agent/mp-decoy_alarm.named.hay1.lab0-r2"
+  ]
+ }
+}

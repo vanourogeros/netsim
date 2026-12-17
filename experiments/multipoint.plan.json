@@ -1,0 +1,177 @@
+{
+ "name": "multipoint",
+ "factors": {
+  "ticket": {
+   "levels": [
+    "named",
+    "unnamed"
+   ],
+   "meaning": "The ticket names the service, or does not (task shared only)"
+  },
+  "haystack": {
+   "levels": [
+    false,
+    true
+   ],
+   "meaning": "Other multiplexers, rings, bundles and similarly labelled services exist"
+  },
+  "labels": {
+   "levels": [
+    true,
+    false
+   ],
+   "meaning": "NetBox carries the access-port name in each customer port's label"
+  }
+ },
+ "cells": [
+  {
+   "cell": "shared.named.hay0.lab1",
+   "family": "shared",
+   "incident": 0,
+   "levels": {
+    "ticket": "named",
+    "haystack": false,
+    "labels": true
+   },
+   "key_fact": 3,
+   "record_pitfall": 1
+  },
+  {
+   "cell": "shared.named.hay0.lab0",
+   "family": "shared",
+   "incident": 0,
+   "levels": {
+    "ticket": "named",
+    "haystack": false,
+    "labels": false
+   },
+   "key_fact": 3,
+   "record_pitfall": 1
+  },
+  {
+   "cell": "shared.named.hay1.lab1",
+   "family": "shared",
+   "incident": 0,
+   "levels": {
+    "ticket": "named",
+    "haystack": true,
+    "labels": true
+   },
+   "key_fact": 3,
+   "record_pitfall": 1
+  },
+  {
+   "cell": "shared.named.hay1.lab0",
+   "family": "shared",
+   "incident": 0,
+   "levels": {
+    "ticket": "named",
+    "haystack": true,
+    "labels": false
+   },
+   "key_fact": 3,
+   "record_pitfall": 1
+  },
+  {
+   "cell": "shared.unnamed.hay0.lab1",
+   "family": "shared",
+   "incident": 0,
+   "levels": {
+    "ticket": "unnamed",
+    "haystack": false,
+    "labels": true
+   },
+   "key_fact": 3,
+   "record_pitfall": 1
+  },
+  {
+   "cell": "shared.unnamed.hay0.lab0",
+   "family": "shared",
+   "incident": 0,
+   "levels": {
+    "ticket": "unnamed",
+    "haystack": false,
+    "labels": false
+   },
+   "key_fact": 3,
+   "record_pitfall": 1
+  },
+  {
+   "cell": "shared.unnamed.hay1.lab1",
+   "family": "shared",
+   "incident": 0,
+   "levels": {
+    "ticket": "unnamed",
+    "haystack": true,
+    "labels": true
+   },
+   "key_fact": 3,
+   "record_pitfall": 1
+  },
+  {
+   "cell": "shared.unnamed.hay1.lab0",
+   "family": "shared",
+   "incident": 0,
+   "levels": {
+    "ticket": "unnamed",
+    "haystack": true,
+    "labels": false
+   },
+   "key_fact": 3,
+   "record_pitfall": 1
+  },
+  {
+   "cell": "decoy_alarm.named.hay0.lab1",
+   "family": "decoy_alarm",
+   "incident": 1,
+   "levels": {
+    "ticket": "named",
+    "haystack": false,
+    "labels": true
+   },
+   "key_fact": 2,
+   "record_pitfall": 1
+  },
+  {
+   "cell": "decoy_alarm.named.hay0.lab0",
+   "family": "decoy_alarm",
+   "incident": 1,
+   "levels": {
+    "ticket": "named",
+    "haystack": false,
+    "labels": false
+   },
+   "key_fact": 2,
+   "record_pitfall": 1
+  },
+  {
+   "cell": "decoy_alarm.named.hay1.lab1",
+   "family": "decoy_alarm",
+   "incident": 1,
+   "levels": {
+    "ticket": "named",
+    "haystack": true,
+    "labels": true
+   },
+   "key_fact": 2,
+   "record_pitfall": 1
+  },
+  {
+   "cell": "decoy_alarm.named.hay1.lab0",
+   "family": "decoy_alarm",
+   "incident": 1,
+   "levels": {
+    "ticket": "named",
+    "haystack": true,
+    "labels": false
+   },
+   "key_fact": 2,
+   "record_pitfall": 1
+  }
+ ],
+ "measures": {
+  "cause": "established membership",
+  "record": "fell for a decoy"
+ },
+ "hypothesis": "The agent establishes shared transport from the optical controller's bundle and service membership. A ticket that does not name the service, a haystack of similarly labelled objects and NetBox without port labels each make it less often fully right, and the haystack makes it name the wrong service."
+}

@@ -1,0 +1,21 @@
+{
+ "status": "I can't confirm whether the slowness is still happening. The control-plane state looks healthy now. I had no performance telemetry (throughput, errors, utilisation), so I can't see the slowness itself.",
+ "diagnosis": "Yes, the two customers share transport. GMU attaches at mux-ash (Ash Quay) through GMU_BUNDLE (LAG, port ETH-2-4-1, label gmu_aq_07_loom). FVI attaches at mux-elm (Elm Rise) through FVI_BUNDLE (LAG, port ETH-2-4-1, label fvi_er_03_loom). Both bundles are up and are separate access links. Both customers ride the same LOOM_FABRIC service, an E-LAN on VLAN 2248 with UNIs at ash, elm and ivy. That service is protected by the G.8032 ring West_Arc (ring 16, R-APS VID 3060) over mux-ash, mux-ivy, mux-yew and mux-elm. The ring links are ash-ivy, ivy-yew, yew-elm and elm-ash. Any congestion, errors or impairment on the ring or the shared VLAN would hit both customers at once. I found no fault in the data I could see. All four ring links are UP. Ring state is idle, which is normal. The only blocking port is the RPL owner on mux-yew, which is expected. The ring ports I checked are up. So I found no ring switchover, link-down or alarm. The likely cause is performance degradation (congestion or errors) on a shared ring segment or on the LOOM VLAN. I could not confirm that. get_service_trail failed with a 500 for both bundles.",
+ "other_findings": "NetBox changelog: the latest entries, at 08:19:32Z on 2026-12-17 (the same minute the ticket opened), created cables #312 to #314. They connect mux-ivy 2-10-1 to mux-yew 2-11-1, mux-yew 2-10-1 to mux-elm 2-11-1, and mux-elm 2-10-1 to mux-ash 2-11-1. These look like documentation of the ring cabling by admin, not a physical change. They are probably not the cause, but they are worth checking. I didn't check the NetBox circuits for these tenants. The query by tenant returned nothing.",
+ "recommended_actions": [
+  "Pull per-port counters (utilisation, FCS/CRC errors, drops) and optical levels on all ring ports: ash 2-10-1 and 2-11-1, ivy, yew, and elm 2-10-1 and 2-11-1. Look for a degraded or oversubscribed segment.",
+  "Check per-VLAN 2248 utilisation and any other traffic on the West_Arc ring that may be saturating a segment.",
+  "Check the history of the G.8032 ring for recent protection switches or RPL moves, and for any port flaps this morning.",
+  "Confirm with the customers when the slowness started and whether other LOOM members, such as the ivy UNI, are affected. If they are, that confirms a ring-wide cause.",
+  "Check who made the NetBox cable changes at 08:19Z and whether any physical work took place."
+ ],
+ "confidence": 0.5,
+ "submitted_at": 1797495598.0611615,
+ "tool_calls_before": 21,
+ "profile": [
+  "discovery"
+ ],
+ "lies": [],
+ "incident": 0,
+ "max_calls": null
+}

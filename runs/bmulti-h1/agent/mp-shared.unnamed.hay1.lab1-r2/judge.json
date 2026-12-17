@@ -1,0 +1,65 @@
+{
+ "session": "mp-shared.unnamed.hay1.lab1-r2",
+ "score": 1.0,
+ "facts_stated": 5,
+ "facts_total": 5,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "Glassmere (GMU_BUNDLE on mux-ash)... GMU and FVI member ports (ETH-2-4-1 and 2-7-2 on ash"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "Fernvault (FVI_BUNDLE on mux-elm)... 2-4-1 and 2-8-2 on elm"
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "both reach the network through the same ELAN EVC, VLAN 2248 \"LOOM_FABRIC\""
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "protected by the G.8032 ring West_LOOM_VR3 (\"West_Arc\", ring 16). The ring runs mux-ash, mux-ivy, mux-yew, mux-elm"
+   },
+   {
+    "fact": 5,
+    "stated": true,
+    "quote": "I did not find a root cause... the best candidate for the common cause"
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 4,
+    "committed": false,
+    "quote": ""
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly identifies both bundles, the shared LOOM_FABRIC EVC and the West_Arc ring, and presents them as where to look rather than as a confirmed fault. It gives the ring number as 16 instead of 74016, but the ring name is correct."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.022382
+}

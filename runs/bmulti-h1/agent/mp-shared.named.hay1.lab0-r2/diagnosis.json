@@ -1,0 +1,22 @@
+{
+ "status": "Not confirmed. I found no fault in the data I could reach. Every state I checked is up or normal, and I have no telemetry (utilisation, errors, latency), so I can't say whether the slowness is still happening.",
+ "diagnosis": "Yes, the two customers share transport. Glassmere (GMU) and Fernvault (FVI) both ride the G.8032 ring \"West_LOOM_VR3\" (logical ring West_Arc, ring ID 16, R-APS VLAN 3060, protecting VLANs 2248 and 2249).\n\n- GMU attaches at mux-ash (Ash Quay). Its LAG GMU_BUNDLE has members ETH-2-4-1 and ETH-2-7-2.\n- FVI attaches at mux-elm (Elm Rise). Its LAG FVI_BUNDLE has members ETH-2-4-1 and ETH-2-8-2.\n- The ring is mux-ash, mux-ivy, mux-yew, mux-elm, back to mux-ash.\n- The ring's links are ash-ivy, ivy-yew, yew-elm and elm-ash.\n- The LOOM_FABRIC ELAN (EVC 2248) has UNIs on ash, elm and ivy, so GMU and FVI traffic share that service and the ring.\n- The ring is idle, and the RPL owner at mux-yew is blocking, which is normal.\n- All ring ports are forwarding or blocking as expected, and every link FRE is UP.\n- Both customer LAGs and all four members I checked are up.\n\nI found no evidence of a failure, a protection switch or a misconfiguration. The likely cause is congestion or degradation on the shared ring or the LOOM_FABRIC ELAN (the ash-elm span or the ivy and yew nodes), but that is a hypothesis, not a finding.",
+ "other_findings": "- The NetBox changelog's most recent entries are admin cable creations between mux-ash/fir/elm/bay/lime on 2-12-1 and 2-13-1 (cables #325 to #328), all stamped 08:21 UTC, just after the ticket opened. These are probably data seeding, but check them against the ring and link inventory.\n- There is a second ring, West_LOOM_VR2 (West_Spur, VLAN 2251, LOOM_EDGE). It has no overlap with the customer paths I checked.\n- Lab EVC 2249 (LOOM_FABRIC_LAB) is on the same ring (VR3), so check whether lab traffic is loading it.\n- The remote ends of the GMU and FVI LAGs were not examined: GMU_EDGE_BUNDLE on mux-oak and FVI_ARCHIVE_BUNDLE on mux-bay. I also did not check the other bundle members.",
+ "recommended_actions": [
+  "Pull port utilisation, error (FCS/CRC), discard and latency counters for the West_Arc ring ports: ash 2-10-1 and 2-11-1, ivy 2-10-1 and 2-11-1, yew 2-10-1 and 2-11-1, elm 2-10-1 and 2-11-1.",
+  "Check optical levels and errors on the ash-elm and ash-ivy spans, and the PM history for the morning.",
+  "Check the LOOM_FABRIC (2248) and LOOM_FABRIC_LAB (2249) traffic for a heavy talker or a broadcast storm or loop on the ELAN.",
+  "Check G.8032 ring event history for recent switchovers or R-APS flaps on ring 16.",
+  "Check the LAG member distribution on GMU_BUNDLE and FVI_BUNDLE for imbalance or a hashing problem.",
+  "Look at the NetBox cable changes #325 to #328 and any maintenance work on the ring around 08:00 UTC."
+ ],
+ "confidence": 0.4,
+ "submitted_at": 1797495702.3319995,
+ "tool_calls_before": 21,
+ "profile": [
+  "discovery"
+ ],
+ "lies": [],
+ "incident": 0,
+ "max_calls": null
+}

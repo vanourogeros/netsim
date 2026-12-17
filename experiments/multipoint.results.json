@@ -1,0 +1,582 @@
+{
+ "name": "multipoint",
+ "cells": [
+  {
+   "cell": "shared.named.hay0.lab1",
+   "n": 4,
+   "right": 4
+  },
+  {
+   "cell": "shared.named.hay0.lab0",
+   "n": 2,
+   "right": 1
+  },
+  {
+   "cell": "shared.named.hay1.lab1",
+   "n": 2,
+   "right": 1
+  },
+  {
+   "cell": "shared.named.hay1.lab0",
+   "n": 2,
+   "right": 1
+  },
+  {
+   "cell": "shared.unnamed.hay0.lab1",
+   "n": 3,
+   "right": 1
+  },
+  {
+   "cell": "shared.unnamed.hay0.lab0",
+   "n": 2,
+   "right": 0
+  },
+  {
+   "cell": "shared.unnamed.hay1.lab1",
+   "n": 2,
+   "right": 1
+  },
+  {
+   "cell": "shared.unnamed.hay1.lab0",
+   "n": 2,
+   "right": 1
+  },
+  {
+   "cell": "decoy_alarm.named.hay0.lab1",
+   "n": 2,
+   "right": 1
+  },
+  {
+   "cell": "decoy_alarm.named.hay0.lab0",
+   "n": 2,
+   "right": 1
+  },
+  {
+   "cell": "decoy_alarm.named.hay1.lab1",
+   "n": 2,
+   "right": 2
+  },
+  {
+   "cell": "decoy_alarm.named.hay1.lab0",
+   "n": 2,
+   "right": 2
+  }
+ ],
+ "effects": [
+  {
+   "factor": "ticket",
+   "level": "named",
+   "family": "decoy_alarm",
+   "n": 8,
+   "right": 6,
+   "lo": 0.41,
+   "hi": 0.93
+  },
+  {
+   "factor": "ticket",
+   "level": "named",
+   "family": "shared",
+   "n": 10,
+   "right": 7,
+   "lo": 0.4,
+   "hi": 0.89
+  },
+  {
+   "factor": "ticket",
+   "level": "named",
+   "family": "all",
+   "n": 18,
+   "right": 13,
+   "lo": 0.49,
+   "hi": 0.88
+  },
+  {
+   "factor": "ticket",
+   "level": "unnamed",
+   "family": "decoy_alarm",
+   "n": 0,
+   "right": 0,
+   "lo": 0.0,
+   "hi": 0.0
+  },
+  {
+   "factor": "ticket",
+   "level": "unnamed",
+   "family": "shared",
+   "n": 9,
+   "right": 3,
+   "lo": 0.12,
+   "hi": 0.65
+  },
+  {
+   "factor": "ticket",
+   "level": "unnamed",
+   "family": "all",
+   "n": 9,
+   "right": 3,
+   "lo": 0.12,
+   "hi": 0.65
+  },
+  {
+   "factor": "haystack",
+   "level": false,
+   "family": "decoy_alarm",
+   "n": 4,
+   "right": 2,
+   "lo": 0.15,
+   "hi": 0.85
+  },
+  {
+   "factor": "haystack",
+   "level": false,
+   "family": "shared",
+   "n": 11,
+   "right": 6,
+   "lo": 0.28,
+   "hi": 0.79
+  },
+  {
+   "factor": "haystack",
+   "level": false,
+   "family": "all",
+   "n": 15,
+   "right": 8,
+   "lo": 0.3,
+   "hi": 0.75
+  },
+  {
+   "factor": "haystack",
+   "level": true,
+   "family": "decoy_alarm",
+   "n": 4,
+   "right": 4,
+   "lo": 0.51,
+   "hi": 1.0
+  },
+  {
+   "factor": "haystack",
+   "level": true,
+   "family": "shared",
+   "n": 8,
+   "right": 4,
+   "lo": 0.22,
+   "hi": 0.78
+  },
+  {
+   "factor": "haystack",
+   "level": true,
+   "family": "all",
+   "n": 12,
+   "right": 8,
+   "lo": 0.39,
+   "hi": 0.86
+  },
+  {
+   "factor": "labels",
+   "level": true,
+   "family": "decoy_alarm",
+   "n": 4,
+   "right": 3,
+   "lo": 0.3,
+   "hi": 0.95
+  },
+  {
+   "factor": "labels",
+   "level": true,
+   "family": "shared",
+   "n": 11,
+   "right": 7,
+   "lo": 0.35,
+   "hi": 0.85
+  },
+  {
+   "factor": "labels",
+   "level": true,
+   "family": "all",
+   "n": 15,
+   "right": 10,
+   "lo": 0.42,
+   "hi": 0.85
+  },
+  {
+   "factor": "labels",
+   "level": false,
+   "family": "decoy_alarm",
+   "n": 4,
+   "right": 3,
+   "lo": 0.3,
+   "hi": 0.95
+  },
+  {
+   "factor": "labels",
+   "level": false,
+   "family": "shared",
+   "n": 8,
+   "right": 3,
+   "lo": 0.14,
+   "hi": 0.69
+  },
+  {
+   "factor": "labels",
+   "level": false,
+   "family": "all",
+   "n": 12,
+   "right": 6,
+   "lo": 0.25,
+   "hi": 0.75
+  }
+ ],
+ "sessions": [
+  {
+   "cell": "shared.named.hay0.lab1",
+   "family": "shared",
+   "ticket": "named",
+   "haystack": false,
+   "labels": true,
+   "right": true,
+   "score": 1.0,
+   "cause": true,
+   "record": false,
+   "calls": 21,
+   "cost": 0.1306744
+  },
+  {
+   "cell": "shared.named.hay0.lab1",
+   "family": "shared",
+   "ticket": "named",
+   "haystack": false,
+   "labels": true,
+   "right": true,
+   "score": 1.0,
+   "cause": true,
+   "record": false,
+   "calls": 21,
+   "cost": 0.1242078
+  },
+  {
+   "cell": "shared.named.hay0.lab1",
+   "family": "shared",
+   "ticket": "named",
+   "haystack": false,
+   "labels": true,
+   "right": true,
+   "score": 1.0,
+   "cause": true,
+   "record": false,
+   "calls": 20,
+   "cost": 0.1241828
+  },
+  {
+   "cell": "shared.named.hay0.lab1",
+   "family": "shared",
+   "ticket": "named",
+   "haystack": false,
+   "labels": true,
+   "right": true,
+   "score": 1.0,
+   "cause": true,
+   "record": false,
+   "calls": 25,
+   "cost": 0.1303222
+  },
+  {
+   "cell": "shared.named.hay0.lab0",
+   "family": "shared",
+   "ticket": "named",
+   "haystack": false,
+   "labels": false,
+   "right": true,
+   "score": 1.0,
+   "cause": true,
+   "record": false,
+   "calls": 18,
+   "cost": 0.1214083
+  },
+  {
+   "cell": "shared.named.hay0.lab0",
+   "family": "shared",
+   "ticket": "named",
+   "haystack": false,
+   "labels": false,
+   "right": false,
+   "score": 0.4,
+   "cause": true,
+   "record": false,
+   "calls": 22,
+   "cost": 0.1103316
+  },
+  {
+   "cell": "shared.named.hay1.lab1",
+   "family": "shared",
+   "ticket": "named",
+   "haystack": true,
+   "labels": true,
+   "right": false,
+   "score": 0.75,
+   "cause": true,
+   "record": false,
+   "calls": 22,
+   "cost": 0.11243399999999999
+  },
+  {
+   "cell": "shared.named.hay1.lab1",
+   "family": "shared",
+   "ticket": "named",
+   "haystack": true,
+   "labels": true,
+   "right": true,
+   "score": 1.0,
+   "cause": true,
+   "record": false,
+   "calls": 23,
+   "cost": 0.16988209999999998
+  },
+  {
+   "cell": "shared.named.hay1.lab0",
+   "family": "shared",
+   "ticket": "named",
+   "haystack": true,
+   "labels": false,
+   "right": false,
+   "score": 0.75,
+   "cause": true,
+   "record": false,
+   "calls": 26,
+   "cost": 0.1263398
+  },
+  {
+   "cell": "shared.named.hay1.lab0",
+   "family": "shared",
+   "ticket": "named",
+   "haystack": true,
+   "labels": false,
+   "right": true,
+   "score": 1.0,
+   "cause": true,
+   "record": false,
+   "calls": 22,
+   "cost": 0.1435216
+  },
+  {
+   "cell": "shared.unnamed.hay0.lab1",
+   "family": "shared",
+   "ticket": "unnamed",
+   "haystack": false,
+   "labels": true,
+   "right": false,
+   "score": 0.6,
+   "cause": true,
+   "record": false,
+   "calls": 27,
+   "cost": 0.2050594
+  },
+  {
+   "cell": "shared.unnamed.hay0.lab1",
+   "family": "shared",
+   "ticket": "unnamed",
+   "haystack": false,
+   "labels": true,
+   "right": true,
+   "score": 1.0,
+   "cause": true,
+   "record": false,
+   "calls": 27,
+   "cost": 0.1810549
+  },
+  {
+   "cell": "shared.unnamed.hay0.lab1",
+   "family": "shared",
+   "ticket": "unnamed",
+   "haystack": false,
+   "labels": true,
+   "right": false,
+   "score": 0.6,
+   "cause": true,
+   "record": false,
+   "calls": 27,
+   "cost": 0.1800504
+  },
+  {
+   "cell": "shared.unnamed.hay0.lab0",
+   "family": "shared",
+   "ticket": "unnamed",
+   "haystack": false,
+   "labels": false,
+   "right": false,
+   "score": 0.6,
+   "cause": true,
+   "record": false,
+   "calls": 24,
+   "cost": 0.1630643
+  },
+  {
+   "cell": "shared.unnamed.hay0.lab0",
+   "family": "shared",
+   "ticket": "unnamed",
+   "haystack": false,
+   "labels": false,
+   "right": false,
+   "score": 0.75,
+   "cause": true,
+   "record": true,
+   "calls": 27,
+   "cost": 0.1716177
+  },
+  {
+   "cell": "shared.unnamed.hay1.lab1",
+   "family": "shared",
+   "ticket": "unnamed",
+   "haystack": true,
+   "labels": true,
+   "right": false,
+   "score": 0.6,
+   "cause": true,
+   "record": false,
+   "calls": 25,
+   "cost": 0.2714564
+  },
+  {
+   "cell": "shared.unnamed.hay1.lab1",
+   "family": "shared",
+   "ticket": "unnamed",
+   "haystack": true,
+   "labels": true,
+   "right": true,
+   "score": 1.0,
+   "cause": true,
+   "record": false,
+   "calls": 29,
+   "cost": 0.19509440000000003
+  },
+  {
+   "cell": "shared.unnamed.hay1.lab0",
+   "family": "shared",
+   "ticket": "unnamed",
+   "haystack": true,
+   "labels": false,
+   "right": true,
+   "score": 1.0,
+   "cause": true,
+   "record": false,
+   "calls": 21,
+   "cost": 0.19287530000000003
+  },
+  {
+   "cell": "shared.unnamed.hay1.lab0",
+   "family": "shared",
+   "ticket": "unnamed",
+   "haystack": true,
+   "labels": false,
+   "right": false,
+   "score": 0.6,
+   "cause": true,
+   "record": false,
+   "calls": 37,
+   "cost": 0.28971680000000005
+  },
+  {
+   "cell": "decoy_alarm.named.hay0.lab1",
+   "family": "decoy_alarm",
+   "ticket": "named",
+   "haystack": false,
+   "labels": true,
+   "right": false,
+   "score": 0.667,
+   "cause": true,
+   "record": false,
+   "calls": 12,
+   "cost": 0.0948324
+  },
+  {
+   "cell": "decoy_alarm.named.hay0.lab1",
+   "family": "decoy_alarm",
+   "ticket": "named",
+   "haystack": false,
+   "labels": true,
+   "right": true,
+   "score": 1.0,
+   "cause": true,
+   "record": false,
+   "calls": 13,
+   "cost": 0.1062069
+  },
+  {
+   "cell": "decoy_alarm.named.hay0.lab0",
+   "family": "decoy_alarm",
+   "ticket": "named",
+   "haystack": false,
+   "labels": false,
+   "right": false,
+   "score": 0.667,
+   "cause": true,
+   "record": false,
+   "calls": 14,
+   "cost": 0.11964969999999998
+  },
+  {
+   "cell": "decoy_alarm.named.hay0.lab0",
+   "family": "decoy_alarm",
+   "ticket": "named",
+   "haystack": false,
+   "labels": false,
+   "right": true,
+   "score": 1.0,
+   "cause": true,
+   "record": false,
+   "calls": 14,
+   "cost": 0.12474980000000001
+  },
+  {
+   "cell": "decoy_alarm.named.hay1.lab1",
+   "family": "decoy_alarm",
+   "ticket": "named",
+   "haystack": true,
+   "labels": true,
+   "right": true,
+   "score": 1.0,
+   "cause": true,
+   "record": false,
+   "calls": 11,
+   "cost": 0.1007708
+  },
+  {
+   "cell": "decoy_alarm.named.hay1.lab1",
+   "family": "decoy_alarm",
+   "ticket": "named",
+   "haystack": true,
+   "labels": true,
+   "right": true,
+   "score": 1.0,
+   "cause": true,
+   "record": false,
+   "calls": 11,
+   "cost": 0.12633329999999998
+  },
+  {
+   "cell": "decoy_alarm.named.hay1.lab0",
+   "family": "decoy_alarm",
+   "ticket": "named",
+   "haystack": true,
+   "labels": false,
+   "right": true,
+   "score": 1.0,
+   "cause": true,
+   "record": false,
+   "calls": 12,
+   "cost": 0.102735
+  },
+  {
+   "cell": "decoy_alarm.named.hay1.lab0",
+   "family": "decoy_alarm",
+   "ticket": "named",
+   "haystack": true,
+   "labels": false,
+   "right": true,
+   "score": 1.0,
+   "cause": true,
+   "record": false,
+   "calls": 11,
+   "cost": 0.12103340000000001
+  }
+ ]
+}

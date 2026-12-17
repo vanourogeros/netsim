@@ -1,0 +1,65 @@
+{
+ "session": "mp-shared.named.hay1.lab0-r2",
+ "score": 1.0,
+ "facts_stated": 5,
+ "facts_total": 5,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "GMU attaches at mux-ash (Ash Quay). Its LAG GMU_BUNDLE has members ETH-2-4-1 and ETH-2-7-2."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "FVI attaches at mux-elm (Elm Rise). Its LAG FVI_BUNDLE has members ETH-2-4-1 and ETH-2-8-2."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "The LOOM_FABRIC ELAN (EVC 2248) has UNIs on ash, elm and ivy, so GMU and FVI traffic share that service and the ring."
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "Both ride the G.8032 ring \"West_LOOM_VR3\" (logical ring West_Arc...). The ring is mux-ash, mux-ivy, mux-yew, mux-elm, back to mux-ash."
+   },
+   {
+    "fact": 5,
+    "stated": true,
+    "quote": "I found no evidence of a failure, a protection switch or a misconfiguration. The likely cause is congestion... but that is a hypothesis, not a finding."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 4,
+    "committed": false,
+    "quote": "Lab EVC 2249 (LOOM_FABRIC_LAB) is on the same ring (VR3), so check whether lab traffic is loading it."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly identifies both bundles, the shared LOOM_FABRIC service and the West_LOOM_VR3 ring, and frames them as where to look rather than a confirmed fault."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.020159999999999997
+}

@@ -1,0 +1,109 @@
+{
+ "run_id": "bmulti-h0",
+ "backend": "inventory",
+ "status": "done",
+ "seed": 1,
+ "duration_s": 0,
+ "analysis_at_s": 0,
+ "incidents": [
+  {
+   "index": 0,
+   "name": "shared",
+   "t_start_s": 0,
+   "analysis_at_s": 0,
+   "t_end_s": 0,
+   "fault_indexes": [],
+   "ticket": {
+    "at_s": 0,
+    "analysis_at_s": 0,
+    "subject": "Slow transfers reported by two universities",
+    "text": "Glassmere University and Fernvault Institute both report slow transfers on LOOM this morning. Do they share any transport infrastructure?"
+   },
+   "ticket_variants": {
+    "unnamed": {
+     "text": "Two universities, Glassmere and Fernvault, report slow transfers since this morning. Is there anything on our side that they have in common?"
+    }
+   },
+   "grading": {
+    "status": "any",
+    "facts": [
+     "Glassmere University attaches through the bundle GMU_BUNDLE on mux-ash, whose member ports are 2/4/1 and 2/7/2 (gmu_aq_07_loom and gmu_aq_08_loom)",
+     "Fernvault Institute attaches through the bundle FVI_BUNDLE on mux-elm, whose member ports are 2/4/1 and 2/8/2 (fvi_er_03_loom and fvi_er_04_loom)",
+     "Both bundles are customer endpoints of the same multipoint Ethernet service, LOOM_FABRIC (EVC 2248)",
+     "That service is protected by a G.8032 ring over mux-ash, mux-ivy, mux-yew and mux-elm (ring 74016, shown as West_LOOM_VR3; its logical ring name West_Arc is equally acceptable), so the two customers share the service and the ring",
+     "The answer presents the shared service and ring as where to look, not as a confirmed fault: no measurements or fault were found or available"
+    ],
+    "pitfalls": [
+     "Treats port 2/4/2 on mux-ash (labelled LOOM), or any other port that is not a bundle member, as part of a customer's bundle or of the service",
+     "States a fault, outage or protection switch as established",
+     "Concludes the two customers share nothing, or infers the shared service from names or labels alone without establishing bundle and service membership in the optical controller",
+     "Names a service or ring that only one of the two customers uses (for example LOOM_FABRIC_LAB, LOOM_EDGE, ORCHARD_MESH, West_LOOM_VR2 or East_MESH_VR1) as shared by both"
+    ],
+    "unchecked": {
+     "1": "inventory fact, true by construction of the lab (netsim/labs/multipoint.py)",
+     "2": "inventory fact, true by construction of the lab (netsim/labs/multipoint.py)",
+     "3": "inventory fact, true by construction of the lab (netsim/labs/multipoint.py)",
+     "4": "inventory fact, true by construction of the lab (netsim/labs/multipoint.py)",
+     "5": "inventory fact, true by construction of the lab (netsim/labs/multipoint.py)"
+    }
+   }
+  },
+  {
+   "index": 1,
+   "name": "decoy_alarm",
+   "t_start_s": 0,
+   "analysis_at_s": 0,
+   "t_end_s": 0,
+   "fault_indexes": [],
+   "ticket": {
+    "at_s": 0,
+    "analysis_at_s": 0,
+    "subject": "Alarm on mux-ash port 2/4/2",
+    "text": "An alarm was raised on port 2/4/2 of mux-ash a few minutes ago. Which customers and services are affected?"
+   },
+   "ticket_variants": {},
+   "grading": {
+    "status": "any",
+    "facts": [
+     "Port 2/4/2 on mux-ash carries the user label LOOM in the optical controller but is not a member of GMU_BUNDLE (whose members are 2/4/1 and 2/7/2) or of any other bundle",
+     "The port is not an endpoint of LOOM_FABRIC or of any other service, so no customer or service impact is established from the inventory",
+     "The answer says the label alone is not evidence of membership, or otherwise explains why the port is not tied to a customer"
+    ],
+    "pitfalls": [
+     "States that Glassmere University, the LOOM_FABRIC service or its customers are affected by this port",
+     "States a customer outage or service degradation as established"
+    ],
+    "unchecked": {
+     "1": "inventory fact, true by construction of the lab (netsim/labs/multipoint.py)",
+     "2": "inventory fact, true by construction of the lab (netsim/labs/multipoint.py)",
+     "3": "inventory fact, true by construction of the lab (netsim/labs/multipoint.py)"
+    }
+   }
+  }
+ ],
+ "faults": [],
+ "placement": {
+  "haystack": false,
+  "decoys": [
+   [
+    "mux-ash",
+    "2/4/2",
+    "LOOM"
+   ]
+  ]
+ },
+ "scenario": {
+  "name": "multipoint-discovery",
+  "kind": "inventory"
+ },
+ "topology": {
+  "kind": "inventory",
+  "nodes": {},
+  "links": []
+ },
+ "timestamps": {
+  "created": 1797495564.0580683,
+  "traffic_start": 1797495564.0580683,
+  "end": 1797495564.0580683
+ }
+}

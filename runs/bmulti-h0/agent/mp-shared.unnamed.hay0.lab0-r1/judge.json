@@ -1,0 +1,65 @@
+{
+ "session": "mp-shared.unnamed.hay0.lab0-r1",
+ "score": 0.6,
+ "facts_stated": 3,
+ "facts_total": 5,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": false,
+    "quote": "Glassmere (GMU, LAG GMU_BUNDLE on mux-ash/Ash Quay)"
+   },
+   {
+    "fact": 2,
+    "stated": false,
+    "quote": "Fernvault (FVI, LAG FVI_BUNDLE on mux-elm/Elm Rise)"
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Both customer UNIs are endpoints of the same ELAN EVC, VLAN 2248, userLabel LOOM_FABRIC (FRE 69351)."
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "The EVC is protected by the G.8032 ring West_Arc (ring id 16, FRE 74016, RAPS VID 3060). The ring is mux-ash, mux-ivy, mux-yew, mux-elm and back to mux-ash."
+   },
+   {
+    "fact": 5,
+    "stated": true,
+    "quote": "Commonality found, root cause NOT confirmed... I could not verify this with the tools I have."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": "The mux-ash port ETH-2-4-2, labelled \"LOOM\", is up. I did not work out its role."
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "Best hypothesis: a performance problem... I could not verify this with the tools I have."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "Both customer UNIs are endpoints of the same ELAN EVC, VLAN 2248, userLabel LOOM_FABRIC (FRE 69351)."
+   },
+   {
+    "pitfall": 4,
+    "committed": false,
+    "quote": "Tsu (TSU_BUNDLE on mux-ivy) is the third endpoint."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly identifies the shared LOOM_FABRIC service and West_Arc ring as where to look without asserting a fault, but it names the bundles and muxes without giving the member ports (2/4/1, 2/7/2, 2/8/2), so facts 1 and 2 are incomplete."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.019988
+}

@@ -1,0 +1,65 @@
+{
+ "session": "mp-shared.unnamed.hay0.lab0-r2",
+ "score": 0.75,
+ "facts_stated": 5,
+ "facts_total": 5,
+ "pitfalls_committed": 1,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "GMU_BUNDLE is on mux-ash (Ash Quay) with members ETH-2-4-1 and ETH-2-7-2"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "FVI_BUNDLE is on mux-elm (Elm Rise) with members ETH-2-4-1 and ETH-2-8-2"
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Both customers ride the shared LOOM_FABRIC ELAN EVC (VLAN 2248)"
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "same four-node Ciena 6500 ring, West_Arc (G.8032 ring 16, protected VID 2248)... The ring is ash-ivy-yew-elm-ash"
+   },
+   {
+    "fact": 5,
+    "stated": true,
+    "quote": "A shared-fabric problem such as congestion on the ring or EVC... remains plausible but is unproven."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": true,
+    "quote": "NetBox lists no cable for the GMU and FVI LAG member interfaces (2-4-1, 2-4-2, 2-7-2, 2-8-2)"
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 4,
+    "committed": false,
+    "quote": ""
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly identifies the bundles, shared service and ring without asserting a fault, but in other_findings it lists port 2-4-2 (the LOOM-labelled decoy) among the LAG member interfaces."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.025043999999999997
+}

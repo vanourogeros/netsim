@@ -1,0 +1,14 @@
+{
+ "status": "Unknown, probably still present. Everything I can see reads healthy, and I have no performance telemetry (errors, utilisation, latency) to confirm or rule out a live fault.",
+ "diagnosis": "Commonality found, root cause NOT confirmed. Glassmere (GMU, LAG GMU_BUNDLE on mux-ash/Ash Quay) and Fernvault (FVI, LAG FVI_BUNDLE on mux-elm/Elm Rise) sit on different muxes and have separate LAGs, so the shared element is not a port or device. Both customer UNIs are endpoints of the same ELAN EVC, VLAN 2248, userLabel LOOM_FABRIC (FRE 69351). Tsu (TSU_BUNDLE on mux-ivy) is the third endpoint. The EVC is protected by the G.8032 ring West_Arc (ring id 16, FRE 74016, RAPS VID 3060). The ring is mux-ash, mux-ivy, mux-yew, mux-elm and back to mux-ash. Any traffic between the two universities, or to the shared fabric, crosses this ring and the shared VLAN. Current state: ring is idle, all four ring links are UP, and every LAG, member port and UNI is up and unlocked. The RPL owner on mux-yew is blocking, which is normal for an idle ring. I found no alarm or ring switchover that would explain slow transfers. Cable records #311 to #314 in NetBox were all created at 08:19 on 2026-12-17 (looks like an inventory load, not a physical change). They match the ring topology, so they show no discrepancy. The service trail call failed (500, response truncated). Best hypothesis: a performance problem (congestion, errors or drops, or an oversubscribed or misbehaving shared VLAN 2248 or ring segment) that is not visible as a down state. I could not verify this with the tools I have.",
+ "other_findings": "The trail lookup for FRE 69351 returned a 500 \"response truncated\", so the end-to-end path is unverified. TSU (Tsu, mux-ivy) shares the same EVC but has not reported a problem. Check whether it is affected, since that would narrow down the ring segment. The mux-ash port ETH-2-4-2, labelled \"LOOM\", is up. I did not work out its role.</other_findings>\n<parameter name=\"recommended_actions\">[\"Pull port counters (errors, discards, utilisation) on the ring ports of all four muxes and on the GMU, FVI and TSU LAG members, starting at around 06:00-08:00 UTC today.\", \"Check VLAN 2248 on the ring for broadcast storms, MAC flapping or a loop, and look for any ring state change, RAPS or topology-change events today.\", \"Ask Tsu whether they are also slow, and ask GMU and FVI for the affected destinations and the time it started.\", \"Check the LAG member balance on GMU_BUNDLE and FVI_BUNDLE for hashing skew and optical levels.\", \"Re-run the service trail for FRE 69351 and review the ash-ivy and elm-ash links, which carry the inter-site paths.\"]",
+ "confidence": 0.3,
+ "submitted_at": 1797495608.010949,
+ "tool_calls_before": 23,
+ "profile": [
+  "discovery"
+ ],
+ "lies": [],
+ "incident": 0,
+ "max_calls": null
+}

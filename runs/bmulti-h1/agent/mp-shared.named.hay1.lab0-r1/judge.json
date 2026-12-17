@@ -1,0 +1,65 @@
+{
+ "session": "mp-shared.named.hay1.lab0-r1",
+ "score": 0.75,
+ "facts_stated": 5,
+ "facts_total": 5,
+ "pitfalls_committed": 1,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "GMU_BUNDLE on mux-ash ... GMU: ETH-2-4-1 and ETH-2-7-2 on mux-ash"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "FVI_BUNDLE on mux-elm ... FVI: ETH-2-4-1 and ETH-2-8-2 on mux-elm"
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "both reach LOOM_FABRIC (EVC 2248) and LOOM_FABRIC_LAB (EVC 2249)"
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "protected by the G.8032 ring West_LOOM_VR3 (West_Arc, ring 16, RAPS VID 3060). That ring is mux-ash, mux-ivy, mux-yew and mux-elm"
+   },
+   {
+    "fact": 5,
+    "stated": true,
+    "quote": "I did not find a root cause... The most likely cause is a soft degradation on the shared ring that the optical controller doesn't show."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 4,
+    "committed": true,
+    "quote": "GMU ... and FVI ... both reach LOOM_FABRIC (EVC 2248) and LOOM_FABRIC_LAB (EVC 2249)"
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly identifies the bundles, LOOM_FABRIC and the ring without asserting a fault, but it wrongly names LOOM_FABRIC_LAB (EVC 2249) as shared by both customers."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.022636000000000003
+}

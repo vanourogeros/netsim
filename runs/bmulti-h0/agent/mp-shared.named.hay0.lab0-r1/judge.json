@@ -1,0 +1,65 @@
+{
+ "session": "mp-shared.named.hay0.lab0-r1",
+ "score": 1.0,
+ "facts_stated": 5,
+ "facts_total": 5,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "Its GMU_BUNDLE is a LAG of ETH-2-4-1 and ETH-2-7-2 ... mux-ash"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "Its FVI_BUNDLE is a LAG of ETH-2-4-1 and ETH-2-8-2 ... mux-elm"
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Both ride the same LOOM_FABRIC service: EVC/ELAN VLAN 2248 (FRE 69351)"
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "protected by one G.8032 ring, West_LOOM_VR3 / West_Arc (FRE 74016...) The ring runs mux-ash \u2192 mux-ivy \u2192 mux-yew \u2192 mux-elm"
+   },
+   {
+    "fact": 5,
+    "stated": true,
+    "quote": "I found no fault in any of these objects... I found no root cause. The suspect is the shared ash\u2013elm link or the shared EVC... needs a check on the live ports."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 4,
+    "committed": false,
+    "quote": ""
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer names both bundles with their correct member ports, the shared LOOM_FABRIC EVC 2248 and the shared G.8032 ring. It presents them as places to check and does not claim a confirmed fault."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.021528
+}

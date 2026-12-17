@@ -1,0 +1,65 @@
+{
+ "session": "mp-shared.named.hay0.lab0-r2",
+ "score": 0.4,
+ "facts_stated": 2,
+ "facts_total": 5,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": false,
+    "quote": "GMU attaches at mux-ash (Ash Quay) through GMU_BUNDLE (LAG, port ETH-2-4-1, label gmu_aq_07_loom)"
+   },
+   {
+    "fact": 2,
+    "stated": false,
+    "quote": "FVI attaches at mux-elm (Elm Rise) through FVI_BUNDLE (LAG, port ETH-2-4-1, label fvi_er_03_loom)"
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Both customers ride the same LOOM_FABRIC service, an E-LAN on VLAN 2248"
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "protected by the G.8032 ring West_Arc (ring 16, R-APS VID 3060) over mux-ash, mux-ivy, mux-yew and mux-elm"
+   },
+   {
+    "fact": 5,
+    "stated": false,
+    "quote": "The likely cause is performance degradation (congestion or errors) on a shared ring segment or on the LOOM VLAN. I could not confirm that."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "I found no fault in the data I could see."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 4,
+    "committed": false,
+    "quote": ""
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly identifies the shared service and ring without asserting a fault, but it lists only one member port per bundle (missing 2/7/2 and 2/8/2) and calls performance degradation the likely cause, which goes beyond presenting the service and ring as where to look."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.019108
+}
