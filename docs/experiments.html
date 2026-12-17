@@ -197,6 +197,65 @@ details summary:focus-visible { outline: 2px solid var(--s1); outline-offset: 2p
 </section>
 
 <section>
+  <h2>A second experiment: discovery across two systems</h2>
+  <p>Nothing is broken here. Four optical multiplexers form a protection ring; three customers each attach through a two-port bundle to one multipoint service that the ring protects. The inventory knows devices, ports and tenants; only the optical controller knows bundle membership, the service and the ring. One port is labelled like the service but belongs to nothing.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Task</th><th>Question</th><th>Sessions</th><th>Fully right</th><th>Established the right membership</th></tr></thead>
+    <tbody>
+      <tr><td>Shared infrastructure</td><td>Two universities report slow transfers. Do they share transport infrastructure?</td><td>19</td><td>10</td><td>19</td></tr>
+      <tr><td>Decoy alarm</td><td>An alarm on the mislabelled port. Which customers are affected? (None.)</td><td>8</td><td>6</td><td>8</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="margin-top:12px">Three factors were crossed: whether the ticket names the service, a haystack of similarly labelled services, rings and bundles, and whether the inventory carries port labels. None showed a clear effect at two sessions per cell. Most lost points were answers that left out port numbers the question did not ask for. The haystack produced the one real error: in 2 of 8 sessions a service used by only one customer was listed as shared.</p>
+  <p>This agrees with the first experiment. The controller states membership directly, and the agent follows it and ignores labels. To make this task hard, the evidence would have to be missing or contradictory.</p>
+</section>
+
+<section>
+  <h2>A template for replicating a task</h2>
+  <p>Every task, whether a fault or a question, is written down in the same seven parts. The two experiments above are the worked examples.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Part</th><th>What it holds</th><th>Detour, size limit</th><th>Discovery, shared infrastructure</th></tr></thead>
+    <tbody>
+      <tr><td>1. Situation</td><td>The network and where the task sits in it</td><td>A site with two routers, two carrier lines, an interlink through customer switches</td><td>Four multiplexers on a ring, three customer bundles, one multipoint service</td></tr>
+      <tr><td>2. What is true</td><td>The mechanism or fact the answer must reach</td><td>The carrier line is down; the switches pass frames up to 1500 bytes</td><td>Both customers are endpoints of one service, protected by one ring</td></tr>
+      <tr><td>3. What each source shows</td><td>Per tool: visible, absent, stale or misleading</td><td>Routers show MTU 1600; switches are in no tool; drops show nowhere</td><td>Inventory: ports and tenants. Controller: membership, service, ring. One mislabelled port</td></tr>
+      <tr><td>4. Ticket</td><td>The text the agent gets, at each wording level</td><td>Symptom only, or with an engineer’s work note</td><td>Names the service, or does not</td></tr>
+      <tr><td>5. Right answer</td><td>Facts to state and pitfalls to avoid, each with a check against the recording</td><td>4 facts, 3 pitfalls, 9 checks</td><td>5 facts, 4 pitfalls; true by construction</td></tr>
+      <tr><td>6. Factors</td><td>What can be switched without changing anything else</td><td>Path on record, drop counter visible, hint</td><td>Service named, haystack, port labels</td></tr>
+      <tr><td>7. Protocol</td><td>Agent, tool set, sessions per cell, hypothesis written first</td><td>Sonnet, production tool set, 4 per cell</td><td>Sonnet, inventory and controller only, 2 per cell</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="margin-top:12px">For a real incident, parts 2 to 5 come from an intake form filled by the people who handled it: mechanism, topology, timeline, what each source showed, the ticket as received, the right answer and where the agent went wrong. A checker reads the form and says whether the incident can be replayed now, needs a new fault family, or depends on something the testbed cannot do. Part 2 is the one most often missing from real cases.</p>
+</section>
+
+<section>
+  <h2>What makes it systematic</h2>
+  <p>A result is empirical when a variant was built by hand and tried. It is systematic when the same procedure would produce it again for any task. This is where each requirement stands.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Requirement</th><th>State</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><td>Every task is described by the same parts</td><td>In place</td><td>The seven-part template; scenario plus seed determines a run</td></tr>
+      <tr><td>Variants are generated, not built by hand</td><td>In place for two fault families</td><td>The discovery lab has its own generator, not yet folded into the common one</td></tr>
+      <tr><td>Two cells differ in exactly one thing</td><td>In place</td><td>Factors are switches applied to the same recording</td></tr>
+      <tr><td>The rubric is true before anyone is graded</td><td>In place</td><td>Each fact carries a check against the recording; the runner refuses a rubric that fails. It has caught two errors</td></tr>
+      <tr><td>The hypothesis is written before running</td><td>In place</td><td>Stored in the experiment file; the first one was partly refuted</td></tr>
+      <tr><td>Real incidents enter through one form</td><td>Partly</td><td>Form and checker exist; one real case is filled in</td></tr>
+      <tr><td>Enough sessions to separate effects</td><td>Open</td><td>Two to four per cell; most intervals overlap</td></tr>
+      <tr><td>The judge agrees with a careful human</td><td>Open</td><td>No sample has been graded by hand and compared</td></tr>
+      <tr><td>The agent under test is the production one</td><td>Open</td><td>Sonnet with a plain prompt; the production prompt and tool descriptions are not run</td></tr>
+      <tr><td>Findings hold across fault families</td><td>Partly</td><td>Two fault families and two discovery tasks, one site each</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="margin-top:12px">The three open rows decide how far any number on this page can be trusted. More sessions per cell and a judge audit come first; both are cheap next to building new incidents.</p>
+</section>
+
+<section>
   <h2>Limits</h2>
   <ul>
     <li>Three or four sessions per cell. Pooled intervals are still wide: path on record 46% to 79% fully right, path hidden 10% to 40%.</li>
@@ -216,6 +275,8 @@ details summary:focus-visible { outline: 2px solid var(--s1); outline-offset: 2p
       <tr><td>Record</td><td><code>./lab up --scenario scenarios/generated/detour.json --wait --run-id &lt;id&gt;</code></td></tr>
       <tr><td>Run</td><td><code>python3 -m netsim.exp.run experiments/detour.plan.json runs/&lt;id&gt;</code></td></tr>
       <tr><td>Report</td><td><code>python3 -m netsim.exp.report experiments/detour.plan.json</code></td></tr>
+      <tr><td>Check a rubric</td><td><code>python3 -m netsim.exp.verify runs/&lt;id&gt;</code></td></tr>
+      <tr><td>Check an intake form</td><td><code>python3 -m netsim.exp.intake incidents/&lt;name&gt;.json</code></td></tr>
     </tbody>
   </table>
   </div>
