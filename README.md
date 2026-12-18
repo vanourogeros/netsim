@@ -1,9 +1,78 @@
 # netsim
 
-Emulation oracle N: a containerlab/FRR Clos with collectors, background traffic and ground truth.
-The cheap model N̂ will emit the same telemetry schema (`netsim/schema.py`).
+A testbed for network troubleshooting agents. It answers one question in a repeatable way:
+**what makes an incident hard for an agent to diagnose?**
 
-## Use
+An incident is run once on real routing software in containers and recorded. Agents then
+investigate that recording through the same kinds of tools a production agent has (NetBox,
+monitoring, logs by SQL, guarded device commands, an optical controller), and a judge grades
+each diagnosis. An experiment changes one thing at a time about what the agent can see.
+
+## Start here
+
+Replay a recorded incident with an agent (no lab needed):
+
+    scripts/netbox-up.sh reset && scripts/clickhouse-up.sh        # once: NetBox and ClickHouse on localhost
+    python3 -m netsim.netbox.populate runs/binc-b                 # once per network (about 5 min)
+    PROFILE=prod,belnet INCIDENT=0 scripts/run_agent.sh runs/binc-b sonnet my-first-session
+    cat runs/binc-b/agent/my-first-session/judge.json
+
+Record a new run (needs Docker and containerlab; `scripts/install-deps.sh`):
+
+    ./lab up --scenario scenarios/backbone-incidents.json --wait --run-id my-run
+    scripts/incident_report.py runs/my-run
+
+Run a whole experiment and read it:
+
+    python3 -m netsim.exp.plan experiments/detour.json
+    python3 -m netsim.exp.run experiments/detour.plan.json runs/bexp-detour1
+    python3 -m netsim.exp.report experiments/detour.plan.json
+    python3 -m netsim.exp.ledger collect && python3 -m netsim.exp.ledger history
+
+Agent sessions use the `claude` command line and cost roughly $0.15 to $0.75 each.
+
+## Repository map
+
+| Path | What is in it |
+|---|---|
+| `lab` | Command to bring the emulated network up and down and record a run |
+| `netsim/emu/` | The emulated layer: topologies, fault injection, collectors, traffic |
+| `netsim/sim/` | The simulated layer: surroundings computed from one event timeline, record-only inventory |
+| `netsim/agent/` | The tool layer the agent talks to (MCP server), the facades for monitoring, logs, device commands and the optical controller, and the judge |
+| `netsim/netbox/` | Loading and adjusting NetBox |
+| `netsim/exp/` | Experiments: fault families, factors, dimension register, generator, runner, report, rubric checks, intake and network checkers, results ledger |
+| `netsim/labs/` | Self-contained labs that need no emulation (the multipoint discovery lab) |
+| `scenarios/` | Scenario files: a network, faults, ticket and grading criteria. `generated/` is written by the experiment generator |
+| `networks/` | Network specifications: `template.json` and one file per network |
+| `incidents/` | Incident specifications: `template.json` and filled cases |
+| `experiments/` | Experiment files, their plans, session lists and results |
+| `results/` | The ledger (one row per judged session), rubric wordings, coded failure modes; older matrix results |
+| `runs/` | Recorded runs with their agent sessions; `runs/README.md` lists them |
+| `scripts/` | Helpers; `scripts/README.md` lists them |
+| `docs/` | Specification guides and the pages published from this work; `docs/README.md` |
+| `data/` | Partner material. Only the device-command ledger is in the repository; see `data/README.md` |
+| `tests/check_offline.py` | Checks every scenario and the timeline without a lab; run before committing |
+| `CLAUDE.md` | Working rules for the coding assistant used on this project |
+
+## How the pieces fit
+
+Three layers sit behind one tool layer, and the agent cannot tell which one answered:
+
+- **Emulated**: real routers in containers, real traffic, a fault injected once. Used for anything
+  whose behaviour cannot be predicted by hand. Recorded to `runs/<id>/`.
+- **Simulated**: computed answers for devices that are not running, all derived from one event
+  timeline so that both ends of a line and all tools agree.
+- **Recorded only**: static records in NetBox and the optical controller.
+
+The workflow on top: describe a network and an incident (`networks/`, `incidents/`), place the
+case on the registered difficulty dimensions (`python3 -m netsim.exp.dimensions`), generate an
+experiment that varies one thing at a time (`experiments/`), run it, and read the ledger.
+
+Sections below are reference, in the order the testbed grew: the lab, faults, the agent harness,
+the simulated estate, NetBox, replicated incidents, the backbone tool surface, multi-incident
+runs, the shared timeline, writing an incident, and experiments.
+
+## The lab
 
     scripts/install-deps.sh                  # once: docker + containerlab (needs sudo)
     ./lab up                                 # deploy, start collectors and traffic, return
