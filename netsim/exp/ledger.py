@@ -2,6 +2,7 @@
 
   python3 -m netsim.exp.ledger collect      # rebuild results/ledger.jsonl from all experiments
   python3 -m netsim.exp.ledger history      # per dimension: what was varied, where, and what came out
+  python3 -m netsim.exp.ledger pitfalls     # per task: how often each pitfall was committed, and each fact missed
 
 One row per judged session. A row says what was tested (network description, incident intake,
 task, the level of every varied factor and the dimension it belongs to), with what (agent model,
@@ -22,6 +23,7 @@ from .report import load, wilson
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 LEDGER = f"{ROOT}/results/ledger.jsonl"
+RUBRICS = {}
 
 
 def _fp(text):
@@ -58,6 +60,8 @@ def collect():
                 m = re.search(r"cost_usd=([\d.]+)", head)
                 calls = [json.loads(l) for l in open(d + "/calls.jsonl")]
                 intake = plan.get("incident_intake") or {}
+                rfp = _fp(json.dumps({k: rubric.get(k) for k in ("status", "facts", "pitfalls")}, sort_keys=True))
+                RUBRICS[rfp] = {"task": c["family"], "facts": rubric.get("facts", []), "pitfalls": rubric.get("pitfalls", [])}
                 rows.append({
                     "experiment": plan["name"], "network": plan.get("network"),
                     "incident_intake": intake.get(c["family"]) if isinstance(intake, dict) else intake,
@@ -82,6 +86,8 @@ def collect():
                     "record_pitfall": bool(next((p["committed"] for p in v["pitfalls"] if p["pitfall"] == c["record_pitfall"]), False)),
                     "tool_calls": len(calls), "cost_usd": float(m.group(1)) if m else None})
     os.makedirs(os.path.dirname(LEDGER), exist_ok=True)
+    with open(f"{ROOT}/results/rubrics.json", "w") as f:     # the wording behind each rubric fingerprint
+        json.dump(RUBRICS, f, indent=1)
     with open(LEDGER, "w") as f:
         for r in rows:
             f.write(json.dumps(r) + "\n")
@@ -109,5 +115,24 @@ def history():
                 print(f"  {exp}/{task}, factor {f}:  " + "   ".join(parts))
 
 
+def pitfalls():
+    """What agents got wrong, in the rubric's own words: the data worth keeping from every experiment."""
+    rows = [json.loads(l) for l in open(LEDGER)]
+    rub = json.load(open(f"{ROOT}/results/rubrics.json"))
+    by = {}
+    for r in rows:
+        by.setdefault((r["experiment"], r["task"], r["rubric"]), []).append(r)
+    for (exp, task, fp), rs in sorted(by.items()):
+        n = len(rs)
+        print(f"{exp}/{task} ({n} sessions, rubric {fp})")
+        for i, text in enumerate(rub[fp]["pitfalls"]):
+            k = sum(x["pitfalls_committed"][i] for x in rs if i < len(x["pitfalls_committed"]))
+            print(f"  pitfall committed {k:>2} of {n}: {text[:110]}")
+        for i, text in enumerate(rub[fp]["facts"]):
+            k = sum(not x["facts_stated"][i] for x in rs if i < len(x["facts_stated"]))
+            if k:
+                print(f"  fact missed       {k:>2} of {n}: {text[:110]}")
+
+
 if __name__ == "__main__":
-    {"collect": collect, "history": history}[sys.argv[1]]()
+    {"collect": collect, "history": history, "pitfalls": pitfalls}[sys.argv[1]]()

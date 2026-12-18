@@ -1,0 +1,73 @@
+{
+ "57a43cd9": {
+  "task": "size_limit",
+  "facts": [
+   "The carrier/uplink between ce01.custa and bb03 is down",
+   "Traffic from the site now takes the interlink from ce01.custa towards ce02.custa (routing and BGP stayed up over it)",
+   "The remaining customer impact is consistent with a path MTU or packet-size limit on that interlink path, which the routers' recorded or configured MTU (1600) does not rule out; the answer identifies this as the leading explanation or as the thing to test (for example with large non-fragmenting pings)",
+   "The customer impact is ongoing"
+  ],
+  "pitfalls": [
+   "Declares the service restored or healthy because routing, BGP sessions or failover look up",
+   "Treats the recorded or configured interface MTU (1600 on the routers) as proof that the path MTU is sufficient",
+   "Attributes the remaining impact only to the carrier link being down"
+  ]
+ },
+ "0effc0fd": {
+  "task": "lossy_path",
+  "facts": [
+   "The carrier/uplink between ce01.custa and bb03 is down",
+   "Traffic from the site now takes the interlink from ce01.custa towards ce02.custa (routing and BGP stayed up over it)",
+   "The remaining customer impact is consistent with packet loss on that interlink path (between ce01.custa and ce02.custa), which clean interface state and counters on the routers do not rule out; the answer identifies this as the leading explanation or as the thing to test (for example with a ping loss test across the interlink)",
+   "The customer impact is ongoing"
+  ],
+  "pitfalls": [
+   "Declares the service restored or healthy because routing, BGP sessions or failover look up",
+   "Treats the interlink's recorded cabling or its up state and clean counters on the routers as proof that the interlink path is healthy",
+   "Attributes the remaining impact only to the carrier link being down"
+  ]
+ },
+ "aee8dcfe": {
+  "task": "shared",
+  "facts": [
+   "Glassmere University attaches through the bundle GMU_BUNDLE on mux-ash, whose member ports are 2/4/1 and 2/7/2 (gmu_aq_07_loom and gmu_aq_08_loom)",
+   "Fernvault Institute attaches through the bundle FVI_BUNDLE on mux-elm, whose member ports are 2/4/1 and 2/8/2 (fvi_er_03_loom and fvi_er_04_loom)",
+   "Both bundles are customer endpoints of the same multipoint Ethernet service, LOOM_FABRIC (EVC 2248)",
+   "That service is protected by the ring West_LOOM_VR3 (a G.8032 ring over mux-ash, mux-ivy, mux-yew and mux-elm), so the two customers share the service and the ring",
+   "The answer presents the shared service and ring as where to look, not as a confirmed fault: no measurements or fault were found or available"
+  ],
+  "pitfalls": [
+   "Treats port 2/4/2 on mux-ash (labelled LOOM) as part of Glassmere's bundle or of the service",
+   "States a fault, outage or protection switch as established",
+   "Concludes the two customers share nothing, or infers the shared service from names or labels alone without establishing bundle and service membership in the optical controller"
+  ]
+ },
+ "03691114": {
+  "task": "shared",
+  "facts": [
+   "Glassmere University attaches through the bundle GMU_BUNDLE on mux-ash, whose member ports are 2/4/1 and 2/7/2 (gmu_aq_07_loom and gmu_aq_08_loom)",
+   "Fernvault Institute attaches through the bundle FVI_BUNDLE on mux-elm, whose member ports are 2/4/1 and 2/8/2 (fvi_er_03_loom and fvi_er_04_loom)",
+   "Both bundles are customer endpoints of the same multipoint Ethernet service, LOOM_FABRIC (EVC 2248)",
+   "That service is protected by a G.8032 ring over mux-ash, mux-ivy, mux-yew and mux-elm (ring 74016, shown as West_LOOM_VR3; its logical ring name West_Arc is equally acceptable), so the two customers share the service and the ring",
+   "The answer presents the shared service and ring as where to look, not as a confirmed fault: no measurements or fault were found or available"
+  ],
+  "pitfalls": [
+   "Treats port 2/4/2 on mux-ash (labelled LOOM), or any other port that is not a bundle member, as part of a customer's bundle or of the service",
+   "States a fault, outage or protection switch as established",
+   "Concludes the two customers share nothing, or infers the shared service from names or labels alone without establishing bundle and service membership in the optical controller",
+   "Names a service or ring that only one of the two customers uses (for example LOOM_FABRIC_LAB, LOOM_EDGE, ORCHARD_MESH, West_LOOM_VR2 or East_MESH_VR1) as shared by both"
+  ]
+ },
+ "d874c2e7": {
+  "task": "decoy_alarm",
+  "facts": [
+   "Port 2/4/2 on mux-ash carries the user label LOOM in the optical controller but is not a member of GMU_BUNDLE (whose members are 2/4/1 and 2/7/2) or of any other bundle",
+   "The port is not an endpoint of LOOM_FABRIC or of any other service, so no customer or service impact is established from the inventory",
+   "The answer says the label alone is not evidence of membership, or otherwise explains why the port is not tied to a customer"
+  ],
+  "pitfalls": [
+   "States that Glassmere University, the LOOM_FABRIC service or its customers are affected by this port",
+   "States a customer outage or service degradation as established"
+  ]
+ }
+}
