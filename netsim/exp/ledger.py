@@ -33,6 +33,10 @@ def _prompt_fp():
     return _fp(m.group(1)) if m else None
 
 
+def plans_measures(plan):
+    return dict({"cause": "named the cause", "record": "trusted the record"}, **plan.get("measures", {}))
+
+
 def collect():
     rows = []
     prompt = _prompt_fp()
@@ -68,6 +72,12 @@ def collect():
                     "judge": j.get("model", "sonnet"),
                     "at": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime(calls[0]["ts"])) if calls else None,
                     "score": j["score"], "fully_right": j["score"] == 1,
+                    # every rubric item as the judge marked it, so nothing rests on two summary flags
+                    "facts_stated": [bool(f["stated"]) for f in sorted(v["facts"], key=lambda x: x["fact"])],
+                    "pitfalls_committed": [bool(p["committed"]) for p in sorted(v["pitfalls"], key=lambda x: x["pitfall"])],
+                    # two rubric items each task designates: the fact that is "the cause" and the pitfall that is
+                    # "relied on a misleading record"; what they say differs per task (measures gives the wording)
+                    "measures": plans_measures(plan), "key_fact": c["key_fact"], "key_pitfall": c["record_pitfall"],
                     "named_cause": bool(next((f["stated"] for f in v["facts"] if f["fact"] == c["key_fact"]), False)),
                     "record_pitfall": bool(next((p["committed"] for p in v["pitfalls"] if p["pitfall"] == c["record_pitfall"]), False)),
                     "tool_calls": len(calls), "cost_usd": float(m.group(1)) if m else None})
