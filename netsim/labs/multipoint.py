@@ -299,9 +299,9 @@ def netbox(mode, *flags):
           f"port labels {'on' if labels else 'off'}, haystack {'on' if haystack else 'off'}")
 
 
-FACTORS = {"ticket": {"levels": ["named", "unnamed"], "meaning": "The ticket names the service, or does not (task shared only)"},
-           "haystack": {"levels": [False, True], "meaning": "Other multiplexers, rings, bundles and similarly labelled services exist"},
-           "labels": {"levels": [True, False], "meaning": "NetBox carries the access-port name in each customer port's label"}}
+FACTORS = {"ticket": {"levels": ["named", "unnamed"], "dimension": "search_candidates", "meaning": "The ticket names the service, or does not (task shared only)"},
+           "haystack": {"levels": [False, True], "dimension": "search_lookalikes", "meaning": "Other multiplexers, rings, bundles and similarly labelled services exist"},
+           "labels": {"levels": [True, False], "dimension": "search_depth", "meaning": "NetBox carries the access-port name in each customer port's label"}}
 ADOPT = {"shared.named.hay0.lab1": [f"runs/bmulti1/agent/m1-blind-r{k}" for k in (1, 2, 3, 4)],
          "shared.unnamed.hay0.lab1": [f"runs/bmulti1/agent/m1-vague-r{k}" for k in (1, 2, 3)]}
 
@@ -315,7 +315,8 @@ def plan():
                     cells.append({"cell": f"{t['name']}.{ticket}.hay{int(hay)}.lab{int(lab)}", "family": t["name"], "incident": i,
                                   "levels": {"ticket": ticket, "haystack": hay, "labels": lab},
                                   "key_fact": t["key_fact"], "record_pitfall": t["record_pitfall"]})
-    return {"name": "multipoint", "factors": FACTORS, "cells": cells,
+    return {"name": "multipoint", "network": "networks/backbone.json", "incident_intake": None, "model": "sonnet",
+            "factors": FACTORS, "cells": cells,
             "measures": {"cause": "established membership", "record": "fell for a decoy"},
             "hypothesis": "The agent establishes shared transport from the optical controller's bundle and service membership. "
                           "A ticket that does not name the service, a haystack of similarly labelled objects and NetBox without "

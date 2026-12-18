@@ -92,5 +92,9 @@
    "runs/binc-b:f1-A1B1C1-r3",
    "runs/binc-b:f1-A1B1C1-r4"
   ]
+ },
+ "network": "networks/backbone.json",
+ "incident_intake": {
+  "size_limit": "incidents/backbone-case01.json"
  }
 }

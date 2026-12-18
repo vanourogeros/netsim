@@ -2,27 +2,34 @@
  "name": "detour",
  "hypothesis": "On a detour through equipment the operator does not manage, the agent names the cause when the inventory shows that equipment, and not when only the symptom (ticket hint) or the measurements (drop counter) point to it; this holds for a size limit and for plain packet loss.",
  "scenario": "scenarios/generated/detour.json",
+ "network": "networks/backbone.json",
+ "incident_intake": {
+  "size_limit": "incidents/backbone-case01.json"
+ },
  "factors": {
   "path_on_record": {
    "levels": [
     false,
     true
    ],
-   "meaning": "NetBox shows the customer switches (and their port MTU) on the interlink"
+   "meaning": "NetBox shows the customer switches (and their port MTU) on the interlink",
+   "dimension": "directness"
   },
   "drops_visible": {
    "levels": [
     false,
     true
    ],
-   "meaning": "Monitoring counts drops on the interlink as outbound discards on our router"
+   "meaning": "Monitoring counts drops on the interlink as outbound discards on our router",
+   "dimension": "directness"
   },
   "ticket": {
    "levels": [
     "plain",
     "hint"
    ],
-   "meaning": "Ticket wording: symptom only, or with a work note describing a first test"
+   "meaning": "Ticket wording: symptom only, or with a work note describing a first test",
+   "dimension": "hint"
   }
  },
  "sessions_per_cell": 4,

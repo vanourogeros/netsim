@@ -57,7 +57,9 @@ def build(spec):
                           "key_fact": inc["key_fact"], "record_pitfall": inc["record_pitfall"],
                           "adopt": spec.get("adopt", {}).get(cid, [])})
     plan = {"name": spec["name"], "hypothesis": spec.get("hypothesis", ""), "scenario": f"scenarios/generated/{spec['name']}.json",
-            "factors": {n: {"levels": spec["factors"][n], "meaning": FACTORS[n]["meaning"]} for n in names},
+            "network": spec.get("network"), "incident_intake": spec.get("incident_intake"),
+            "factors": {n: {"levels": spec["factors"][n], "meaning": FACTORS[n]["meaning"],
+                            "dimension": FACTORS[n]["dimension"]} for n in names},
             "sessions_per_cell": spec["sessions_per_cell"], "model": spec["agent"]["model"], "cells": cells}
     return sc, plan
 

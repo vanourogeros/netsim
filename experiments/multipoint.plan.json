@@ -1,11 +1,15 @@
 {
  "name": "multipoint",
+ "network": "networks/backbone.json",
+ "incident_intake": null,
+ "model": "sonnet",
  "factors": {
   "ticket": {
    "levels": [
     "named",
     "unnamed"
    ],
+   "dimension": "search_candidates",
    "meaning": "The ticket names the service, or does not (task shared only)"
   },
   "haystack": {
@@ -13,6 +17,7 @@
     false,
     true
    ],
+   "dimension": "search_lookalikes",
    "meaning": "Other multiplexers, rings, bundles and similarly labelled services exist"
   },
   "labels": {
@@ -20,6 +25,7 @@
     true,
     false
    ],
+   "dimension": "search_depth",
    "meaning": "NetBox carries the access-port name in each customer port's label"
   }
  },
