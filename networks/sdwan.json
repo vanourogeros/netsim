@@ -1,5 +1,6 @@
 {
  "id": "sdwan-overlay",
+ "spec_version": 1,
  "structure": {
   "kind": "managed SD-WAN overlay: gateway pairs at customer sites, tunnels to hubs",
   "roles": [

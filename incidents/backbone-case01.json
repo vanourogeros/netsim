@@ -1,5 +1,6 @@
 {
  "id": "backbone-case01",
+ "spec_version": 1,
  "source": "trace case 01 (a later benchmark rerun of the ticket, not the original failing run)",
  "mechanism": {
   "what_broke": "The primary carrier line of a customer site failed; traffic moved to the interlink between the site's two routers, where small packets passed and larger ones were lost.",

@@ -1,5 +1,6 @@
 {
  "id": "research-backbone",
+ "spec_version": 1,
  "structure": {
   "kind": "label-switched research backbone with customer access",
   "roles": [

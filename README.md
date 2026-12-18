@@ -114,6 +114,12 @@ something the testbed cannot do. Filled example: `incidents/backbone-case01.json
 | `expected` | `right_answer`, `must_state`, `agent_error`, `failing_run_available` |
 | `difficulty` | One line per dimension: `direct_source`, `contradicting_record`, `ticket_named`, `in_scope_count`, `lookalikes`, `lookups_and_systems`, `fault_present`, `tool_obstacles`, `prior_hint` |
 
+The format is expected to change as more incidents come in. Each file carries `spec_version`.
+Adding an optional field does not change the version: an older file simply leaves it open. Renaming
+or removing a field raises the version and needs the older files migrated. The checkers report a
+file's version and any field the current template does not know, and the results ledger stores a
+fingerprint of the specification files each result came from.
+
 The difficulty dimensions themselves are registered in `netsim/exp/dimensions.py`
 (`python3 -m netsim.exp.dimensions` prints them); an experiment may only vary a registered one.
 

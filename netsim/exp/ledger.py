@@ -31,6 +31,12 @@ def _fp(text):
     return hashlib.blake2b(text.encode(), digest_size=4).hexdigest()
 
 
+def _file_fp(rel):
+    """Fingerprint of a specification file as it is now, so a later edit shows up as a different value."""
+    path = os.path.join(ROOT, rel) if rel else None
+    return _fp(open(path).read()) if path and os.path.exists(path) else None
+
+
 def _prompt_fp():
     m = re.search(r'SYSTEM="(.*?)"\n', open(f"{ROOT}/scripts/run_agent.sh").read(), re.S)
     return _fp(m.group(1)) if m else None
@@ -65,6 +71,8 @@ def collect():
                 RUBRICS[rfp] = {"task": c["family"], "facts": rubric.get("facts", []), "pitfalls": rubric.get("pitfalls", [])}
                 rows.append({
                     "experiment": plan["name"], "network": plan.get("network"),
+                    "network_spec": _file_fp(plan.get("network")),
+                    "incident_spec": _file_fp(intake.get(c["family"]) if isinstance(intake, dict) else intake),
                     "incident_intake": intake.get(c["family"]) if isinstance(intake, dict) else intake,
                     "task": c["family"], "cell": c["cell"],
                     "factors": c["levels"],
