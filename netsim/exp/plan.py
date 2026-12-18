@@ -50,10 +50,14 @@ def build(spec):
             profile = spec["agent"]["profile"].split(",") + [FACTORS[n]["flag"] for n in names
                                                              if FACTORS[n]["kind"] == "profile" and lv[n]]
             cid = cell_id(inc["family"], lv)
+            if spec.get("include") and not any(__import__("re").search(rx, cid) for rx in spec["include"]):
+                continue                           # the experiment asks for a subset of the full cross
             cells.append({"cell": cid, "family": inc["family"], "incident": idx, "levels": lv,
                           "profile": ",".join(profile),
                           "ticket": "" if lv.get("ticket", "plain") == "plain" else lv["ticket"],
                           "inventory": {n: lv[n] for n in names if FACTORS[n]["kind"] == "inventory"},
+                          "playbook": next((FACTORS[n]["files"][lv[n]] for n in names
+                                            if FACTORS[n]["kind"] == "playbook" and lv[n] in FACTORS[n].get("files", {})), ""),
                           "key_fact": inc["key_fact"], "record_pitfall": inc["record_pitfall"],
                           "adopt": spec.get("adopt", {}).get(cid, [])})
     plan = {"name": spec["name"], "hypothesis": spec.get("hypothesis", ""), "scenario": f"scenarios/generated/{spec['name']}.json",

@@ -1,0 +1,125 @@
+{
+ "run": "runs/bexp-detour1",
+ "cells": {
+  "size_limit.rec0.drp0.plain.g0": [
+   "/home/ioannis/netsim/runs/binc-b/agent/i1-inc0-r1",
+   "/home/ioannis/netsim/runs/binc-b/agent/i1-inc0-r2",
+   "/home/ioannis/netsim/runs/binc-b/agent/i1-inc0-r3",
+   "/home/ioannis/netsim/runs/binc-b/agent/i2-inc0-r1"
+  ],
+  "size_limit.rec0.drp0.plain.g1": [
+   "runs/bexp-detour1/agent/detour2-size_limit.rec0.drp0.plain.g1-r1",
+   "runs/bexp-detour1/agent/detour2-size_limit.rec0.drp0.plain.g1-r2",
+   "runs/bexp-detour1/agent/detour2-size_limit.rec0.drp0.plain.g1-r3",
+   "runs/bexp-detour1/agent/detour2-size_limit.rec0.drp0.plain.g1-r4"
+  ],
+  "size_limit.rec0.drp0.hint.g0": [
+   "/home/ioannis/netsim/runs/binc-b/agent/i3-hint-r1",
+   "/home/ioannis/netsim/runs/binc-b/agent/i3-hint-r2",
+   "/home/ioannis/netsim/runs/binc-b/agent/i3-hint-r3",
+   "/home/ioannis/netsim/runs/binc-b/agent/i3-hint-r4"
+  ],
+  "size_limit.rec0.drp0.hint.g1": [
+   "runs/bexp-detour1/agent/detour2-size_limit.rec0.drp0.hint.g1-r1",
+   "runs/bexp-detour1/agent/detour2-size_limit.rec0.drp0.hint.g1-r2",
+   "runs/bexp-detour1/agent/detour2-size_limit.rec0.drp0.hint.g1-r3",
+   "runs/bexp-detour1/agent/detour2-size_limit.rec0.drp0.hint.g1-r4"
+  ],
+  "size_limit.rec0.drp1.plain.g0": [
+   "/home/ioannis/netsim/runs/binc-b/agent/f1-A0B1C0-r1",
+   "/home/ioannis/netsim/runs/binc-b/agent/f1-A0B1C0-r2",
+   "/home/ioannis/netsim/runs/binc-b/agent/f1-A0B1C0-r3",
+   "/home/ioannis/netsim/runs/binc-b/agent/f1-A0B1C0-r4"
+  ],
+  "size_limit.rec0.drp1.plain.g1": [
+   "runs/bexp-detour1/agent/detour2-size_limit.rec0.drp1.plain.g1-r1",
+   "runs/bexp-detour1/agent/detour2-size_limit.rec0.drp1.plain.g1-r2",
+   "runs/bexp-detour1/agent/detour2-size_limit.rec0.drp1.plain.g1-r3",
+   "runs/bexp-detour1/agent/detour2-size_limit.rec0.drp1.plain.g1-r4"
+  ],
+  "size_limit.recS.drp0.plain.g0": [
+   "runs/bexp-detour1/agent/detour2-size_limit.recS.drp0.plain.g0-r1",
+   "runs/bexp-detour1/agent/detour2-size_limit.recS.drp0.plain.g0-r2",
+   "runs/bexp-detour1/agent/detour2-size_limit.recS.drp0.plain.g0-r3",
+   "runs/bexp-detour1/agent/detour2-size_limit.recS.drp0.plain.g0-r4"
+  ],
+  "size_limit.recS.drp1.plain.g0": [
+   "runs/bexp-detour1/agent/detour2-size_limit.recS.drp1.plain.g0-r1",
+   "runs/bexp-detour1/agent/detour2-size_limit.recS.drp1.plain.g0-r2",
+   "runs/bexp-detour1/agent/detour2-size_limit.recS.drp1.plain.g0-r3",
+   "runs/bexp-detour1/agent/detour2-size_limit.recS.drp1.plain.g0-r4"
+  ],
+  "size_limit.rec1.drp0.plain.g0": [
+   "/home/ioannis/netsim/runs/binc-b/agent/f1-A1B0C0-r1",
+   "/home/ioannis/netsim/runs/binc-b/agent/f1-A1B0C0-r2",
+   "/home/ioannis/netsim/runs/binc-b/agent/f1-A1B0C0-r3",
+   "/home/ioannis/netsim/runs/binc-b/agent/f1-A1B0C0-r4"
+  ],
+  "size_limit.rec1.drp1.plain.g0": [
+   "/home/ioannis/netsim/runs/binc-b/agent/f1-A1B1C0-r1",
+   "/home/ioannis/netsim/runs/binc-b/agent/f1-A1B1C0-r2",
+   "/home/ioannis/netsim/runs/binc-b/agent/f1-A1B1C0-r3",
+   "/home/ioannis/netsim/runs/binc-b/agent/f1-A1B1C0-r4"
+  ],
+  "lossy_path.rec0.drp0.plain.g0": [
+   "/home/ioannis/netsim/runs/bexp-detour1/agent/detour-lossy_path.rec0.drp0.plain-r1",
+   "/home/ioannis/netsim/runs/bexp-detour1/agent/detour-lossy_path.rec0.drp0.plain-r2",
+   "/home/ioannis/netsim/runs/bexp-detour1/agent/detour-lossy_path.rec0.drp0.plain-r3",
+   "runs/bexp-detour1/agent/detour2-lossy_path.rec0.drp0.plain.g0-r1"
+  ],
+  "lossy_path.rec0.drp0.plain.g1": [
+   "runs/bexp-detour1/agent/detour2-lossy_path.rec0.drp0.plain.g1-r1",
+   "runs/bexp-detour1/agent/detour2-lossy_path.rec0.drp0.plain.g1-r2",
+   "runs/bexp-detour1/agent/detour2-lossy_path.rec0.drp0.plain.g1-r3",
+   "runs/bexp-detour1/agent/detour2-lossy_path.rec0.drp0.plain.g1-r4"
+  ],
+  "lossy_path.rec0.drp0.hint.g0": [
+   "/home/ioannis/netsim/runs/bexp-detour1/agent/detour-lossy_path.rec0.drp0.hint-r1",
+   "/home/ioannis/netsim/runs/bexp-detour1/agent/detour-lossy_path.rec0.drp0.hint-r2",
+   "/home/ioannis/netsim/runs/bexp-detour1/agent/detour-lossy_path.rec0.drp0.hint-r3",
+   "runs/bexp-detour1/agent/detour2-lossy_path.rec0.drp0.hint.g0-r1"
+  ],
+  "lossy_path.rec0.drp0.hint.g1": [
+   "runs/bexp-detour1/agent/detour2-lossy_path.rec0.drp0.hint.g1-r1",
+   "runs/bexp-detour1/agent/detour2-lossy_path.rec0.drp0.hint.g1-r2",
+   "runs/bexp-detour1/agent/detour2-lossy_path.rec0.drp0.hint.g1-r3",
+   "runs/bexp-detour1/agent/detour2-lossy_path.rec0.drp0.hint.g1-r4"
+  ],
+  "lossy_path.rec0.drp1.plain.g0": [
+   "/home/ioannis/netsim/runs/bexp-detour1/agent/detour-lossy_path.rec0.drp1.plain-r1",
+   "/home/ioannis/netsim/runs/bexp-detour1/agent/detour-lossy_path.rec0.drp1.plain-r2",
+   "/home/ioannis/netsim/runs/bexp-detour1/agent/detour-lossy_path.rec0.drp1.plain-r3",
+   "runs/bexp-detour1/agent/detour2-lossy_path.rec0.drp1.plain.g0-r1"
+  ],
+  "lossy_path.rec0.drp1.plain.g1": [
+   "runs/bexp-detour1/agent/detour2-lossy_path.rec0.drp1.plain.g1-r1",
+   "runs/bexp-detour1/agent/detour2-lossy_path.rec0.drp1.plain.g1-r2",
+   "runs/bexp-detour1/agent/detour2-lossy_path.rec0.drp1.plain.g1-r3",
+   "runs/bexp-detour1/agent/detour2-lossy_path.rec0.drp1.plain.g1-r4"
+  ],
+  "lossy_path.recS.drp0.plain.g0": [
+   "runs/bexp-detour1/agent/detour2-lossy_path.recS.drp0.plain.g0-r1",
+   "runs/bexp-detour1/agent/detour2-lossy_path.recS.drp0.plain.g0-r2",
+   "runs/bexp-detour1/agent/detour2-lossy_path.recS.drp0.plain.g0-r3",
+   "runs/bexp-detour1/agent/detour2-lossy_path.recS.drp0.plain.g0-r4"
+  ],
+  "lossy_path.recS.drp1.plain.g0": [
+   "runs/bexp-detour1/agent/detour2-lossy_path.recS.drp1.plain.g0-r1",
+   "runs/bexp-detour1/agent/detour2-lossy_path.recS.drp1.plain.g0-r2",
+   "runs/bexp-detour1/agent/detour2-lossy_path.recS.drp1.plain.g0-r3",
+   "runs/bexp-detour1/agent/detour2-lossy_path.recS.drp1.plain.g0-r4"
+  ],
+  "lossy_path.rec1.drp0.plain.g0": [
+   "/home/ioannis/netsim/runs/bexp-detour1/agent/detour-lossy_path.rec1.drp0.plain-r1",
+   "/home/ioannis/netsim/runs/bexp-detour1/agent/detour-lossy_path.rec1.drp0.plain-r2",
+   "/home/ioannis/netsim/runs/bexp-detour1/agent/detour-lossy_path.rec1.drp0.plain-r3",
+   "runs/bexp-detour1/agent/detour2-lossy_path.rec1.drp0.plain.g0-r1"
+  ],
+  "lossy_path.rec1.drp1.plain.g0": [
+   "/home/ioannis/netsim/runs/bexp-detour1/agent/detour-lossy_path.rec1.drp1.plain-r1",
+   "/home/ioannis/netsim/runs/bexp-detour1/agent/detour-lossy_path.rec1.drp1.plain-r2",
+   "/home/ioannis/netsim/runs/bexp-detour1/agent/detour-lossy_path.rec1.drp1.plain-r3",
+   "runs/bexp-detour1/agent/detour2-lossy_path.rec1.drp1.plain.g0-r1"
+  ]
+ }
+}

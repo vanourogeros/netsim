@@ -82,6 +82,17 @@ DIMENSIONS = {
         "status": "one experiment",
         "observed": "Size limit: 7 of 8 with hint and path on record, 1 of 8 with the hint alone.",
     },
+    "agent_guidance": {
+        "question": "Was the agent given working notes that bear on this kind of mistake?",
+        "definition": "A treatment of the agent, not a property of the task: generic notes appended to its instructions.",
+        "set_by": ["guidance"],
+        "measure": "playbook file given or not",
+        "expectation": "Written 18 Dec 2026 before running: generic notes on path evidence cut 'record taken as proof' and "
+                       "'never raised the mechanism' on the size limit, and help less on packet loss, where the agent "
+                       "already suspects loss and puts it in the wrong place.",
+        "status": "untested",
+        "observed": "",
+    },
 }
 
 

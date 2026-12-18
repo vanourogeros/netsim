@@ -1,6 +1,6 @@
 """Put the customer switches of a backbone run on record in NetBox, or take them off again.
 
-  python3 -m netsim.netbox.reveal runs/<id> on|off
+  python3 -m netsim.netbox.reveal runs/<id> on [--no-mtu] | off
 
 By default equipment that is not the operator's is in no inventory, and a line that runs
 through it is recorded as one cable between the operator's routers. `on` records each such
@@ -19,7 +19,8 @@ def _one(nb, path, **params):
     return r[0] if r else None
 
 
-def main(run_dir, mode):
+def main(run_dir, mode, *flags):
+    with_mtu = "--no-mtu" not in flags       # the switches on record, with or without what their ports pass
     nb = NetBox()
     topo = json.load(open(f"{run_dir}/ground_truth.json"))["topology"]
     nodes = topo["nodes"]
@@ -46,7 +47,8 @@ def main(run_dir, mode):
             d = nb.post("/api/dcim/devices/", {"name": k, "role": role["id"], "device_type": dt["id"], "site": site["id"],
                                                "status": "active", **({"tenant": tenant["id"]} if tenant else {}),
                                                "comments": "Customer-owned; not managed or monitored by us."})
-            nb.bulk("/api/dcim/interfaces/", [{"device": d["id"], "name": ifn, "type": "1000base-t", "mtu": n["port_mtu"],
+            nb.bulk("/api/dcim/interfaces/", [{"device": d["id"], "name": ifn, "type": "1000base-t",
+                                               **({"mtu": n["port_mtu"]} if with_mtu else {}),
                                                "description": f"{i['kind']} to {i['peer']}"}
                                               for ifn, i in sorted(n["interfaces"].items())])
         done = set()
@@ -90,4 +92,4 @@ def main(run_dir, mode):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(*sys.argv[1:])

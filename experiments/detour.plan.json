@@ -12,7 +12,7 @@
     false,
     true
    ],
-   "meaning": "NetBox shows the customer switches (and their port MTU) on the interlink",
+   "meaning": "NetBox shows the customer switches on the interlink: not at all, without their port MTU, or with it",
    "dimension": "directness"
   },
   "drops_visible": {
@@ -49,6 +49,7 @@
    "inventory": {
     "path_on_record": false
    },
+   "playbook": "",
    "key_fact": 3,
    "record_pitfall": 2,
    "adopt": [
@@ -72,6 +73,7 @@
    "inventory": {
     "path_on_record": false
    },
+   "playbook": "",
    "key_fact": 3,
    "record_pitfall": 2,
    "adopt": [
@@ -95,6 +97,7 @@
    "inventory": {
     "path_on_record": false
    },
+   "playbook": "",
    "key_fact": 3,
    "record_pitfall": 2,
    "adopt": [
@@ -118,6 +121,7 @@
    "inventory": {
     "path_on_record": false
    },
+   "playbook": "",
    "key_fact": 3,
    "record_pitfall": 2,
    "adopt": [
@@ -141,6 +145,7 @@
    "inventory": {
     "path_on_record": true
    },
+   "playbook": "",
    "key_fact": 3,
    "record_pitfall": 2,
    "adopt": [
@@ -164,6 +169,7 @@
    "inventory": {
     "path_on_record": true
    },
+   "playbook": "",
    "key_fact": 3,
    "record_pitfall": 2,
    "adopt": [
@@ -187,6 +193,7 @@
    "inventory": {
     "path_on_record": true
    },
+   "playbook": "",
    "key_fact": 3,
    "record_pitfall": 2,
    "adopt": [
@@ -210,6 +217,7 @@
    "inventory": {
     "path_on_record": true
    },
+   "playbook": "",
    "key_fact": 3,
    "record_pitfall": 2,
    "adopt": [
@@ -233,6 +241,7 @@
    "inventory": {
     "path_on_record": false
    },
+   "playbook": "",
    "key_fact": 3,
    "record_pitfall": 2,
    "adopt": []
@@ -251,6 +260,7 @@
    "inventory": {
     "path_on_record": false
    },
+   "playbook": "",
    "key_fact": 3,
    "record_pitfall": 2,
    "adopt": []
@@ -269,6 +279,7 @@
    "inventory": {
     "path_on_record": false
    },
+   "playbook": "",
    "key_fact": 3,
    "record_pitfall": 2,
    "adopt": []
@@ -287,6 +298,7 @@
    "inventory": {
     "path_on_record": false
    },
+   "playbook": "",
    "key_fact": 3,
    "record_pitfall": 2,
    "adopt": []
@@ -305,6 +317,7 @@
    "inventory": {
     "path_on_record": true
    },
+   "playbook": "",
    "key_fact": 3,
    "record_pitfall": 2,
    "adopt": []
@@ -323,6 +336,7 @@
    "inventory": {
     "path_on_record": true
    },
+   "playbook": "",
    "key_fact": 3,
    "record_pitfall": 2,
    "adopt": []
@@ -341,6 +355,7 @@
    "inventory": {
     "path_on_record": true
    },
+   "playbook": "",
    "key_fact": 3,
    "record_pitfall": 2,
    "adopt": []
@@ -359,6 +374,7 @@
    "inventory": {
     "path_on_record": true
    },
+   "playbook": "",
    "key_fact": 3,
    "record_pitfall": 2,
    "adopt": []

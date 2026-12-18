@@ -58,14 +58,18 @@ def main(argv):
 
     def one(job):
         c, name = job
-        env = dict(os.environ, PROFILE=c["profile"], INCIDENT=str(c["incident"]), TICKET=c["ticket"])
+        env = dict(os.environ, PROFILE=c["profile"], INCIDENT=str(c["incident"]), TICKET=c["ticket"],
+                   PLAYBOOK=c.get("playbook", ""))
         with open(f"{run_dir}/.{name}.log", "w") as log:
             return name, subprocess.run([f"{ROOT}/scripts/run_agent.sh", run_dir, plan["model"], name], env=env,
                                         stdout=log, stderr=subprocess.STDOUT, cwd=ROOT).returncode
-    reveal = lambda mode: subprocess.run([sys.executable, "-m", "netsim.netbox.reveal", run_dir, mode], cwd=ROOT, check=True)
+    reveal = lambda *mode: subprocess.run([sys.executable, "-m", "netsim.netbox.reveal", run_dir, *mode], cwd=ROOT, check=True)
     try:
         for state, group in sorted(jobs.items()):
-            reveal("on" if json.loads(state).get("path_on_record") else "off")
+            level = json.loads(state).get("path_on_record")
+            reveal("off")                           # start each inventory state from the default
+            if level:
+                reveal("on", *(["--no-mtu"] if level == "no_mtu" else []))
             with concurrent.futures.ThreadPoolExecutor(par) as ex:
                 for name, rc in ex.map(one, group):
                     print(f"  {name}: {'ok' if rc == 0 else 'FAILED rc=' + str(rc)}", flush=True)
