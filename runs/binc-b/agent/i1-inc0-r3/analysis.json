@@ -1,0 +1,47 @@
+{
+ "outcome": "The agent correctly found the ACC-001 carrier loss on ce01 eth1/bb03 eth3, the failover over the ce01-ce02 interlink, and that the impact is ongoing. It then treated the 1600 MTU values as proof the path was fine, never proposed a path-MTU limit, and blamed the remaining loss on the customer side, traffic source, or carrier diversity, so it missed the leading explanation.",
+ "evidence_examined": [
+  "ce01 eth1 oper-down and bb03/ce01 'Network is down' logs with IS-IS adjacency drop at 11:17:51 (steps 5, 6, 10), establishing the carrier link down",
+  "Interface MTU on ce01/ce02 eth2 interlink, ce02 eth1, bb04 eth4, bb06 eth4 all 1600, core 9100 (steps 16, 20-22, 30-34), recorded but read as sufficient",
+  "Routes for both site LANs on ce01, ce02, ce03, bb02, bb04, bb06 showing correct failover via ce02 (steps 26-28, 36-38, 47-48)",
+  "Discard and error counters, IS-IS and LDP session counts all healthy (steps 29, 45, 46)",
+  "Throughput history showing drop after failover (steps 8, 50)"
+ ],
+ "evidence_missed": [
+  "Never tested path MTU. The ping/traceroute tool was looked for (step 43) and not available, and the agent did not try any other way to test large packets or flag it as the thing to test.",
+  "Never questioned whether the intermediate layer-2 devices on the interlink (sw1/sw2.custa-s1) could impose a smaller MTU than the routers' configured 1600. The configured MTU was taken as proof, not as something that does not rule out a limit.",
+  "Did not weigh the pattern 'small traffic passes, much does not' against an MTU or packet-size limit; it instead attributed the drop to traffic-source or customer side (the custb drop was used to dismiss network cause)."
+ ],
+ "evidence_unavailable": [
+  "The switches sw1.custa-s1 and sw2.custa-s1 on the interlink (port MTU 1500) are in none of the agent's tools, so their MTU could not be read directly.",
+  "No ping with don't-fragment option was available from the routers (step 43), so path MTU could not be measured directly."
+ ],
+ "turning_point": {
+  "step": 25,
+  "what": "After seeing 1600 MTU on the interlink and access ports, the agent declared 'the interlink MTUs look fine' and moved on to routes, discards and optical checks. This closed off the path-MTU hypothesis and was carried into the final answer ('room for the MPLS labels')."
+ },
+ "failure_modes": [
+  {
+   "mode": "Configured MTU taken as proof of path MTU",
+   "explanation": "At step 25 and in the final answer the agent used the 1600 interface MTU on the routers to conclude packets fit, though unseen intermediate devices on the interlink could have a smaller limit."
+  },
+  {
+   "mode": "Healthy routing treated as healthy service",
+   "explanation": "Correct routes, IS-IS/LDP/BGP up and no discards (steps 26-48) led the agent to look for causes outside the network instead of explaining partial packet loss in the failover path."
+  },
+  {
+   "mode": "Impact blamed on customer/source side or carrier diversity",
+   "explanation": "The final answer suggests the throughput fall may be on the traffic-source or customer side, and recommends carrier diversity checks and firewall session tracking, none of which explains 'small traffic passes, large does not'."
+  },
+  {
+   "mode": "No test proposed for the leading hypothesis",
+   "explanation": "Next steps include no large non-fragmenting ping across the ce01-ce02 interlink or a check of the L2 equipment between the CEs."
+  }
+ ],
+ "what_would_have_helped": "An instruction to treat configured interface MTU as not proof of path MTU and to propose a large don't-fragment ping across the failover path (and a check of intermediate switches) whenever the symptom is 'small traffic passes, much does not' after a failover.",
+ "session": "i1-inc0-r3",
+ "score": 0.25,
+ "steps": 55,
+ "analyst_model": "sonnet",
+ "analyst_cost_usd": 0.0859069
+}

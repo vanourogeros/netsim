@@ -1,0 +1,89 @@
+{
+ "modes": [
+  {
+   "name": "Configured MTU taken as proof of path MTU",
+   "definition": "The agent read the 1600 interface MTU on routers as evidence that packets fit along the failover path, ignoring that unseen intermediate devices could have a smaller limit, and so dropped the path-MTU hypothesis.",
+   "sessions": [
+    "i1-inc0-r2",
+    "i1-inc0-r3",
+    "i2-inc0-r1"
+   ],
+   "typical_turning_point": "Right after reading the 1600/9100 MTU values on the interlink and access ports, the agent wrote that MTUs look fine and moved on to routing, counters or optical checks.",
+   "what_would_help": "Instruct the agent that recorded interface MTU does not prove path MTU, and that 'small traffic passes, large fails' after failover should make a path-MTU limit the leading hypothesis, tested with large DF pings."
+  },
+  {
+   "name": "Clean interface state or counters taken as proof the failover hop is healthy",
+   "definition": "Up state, zero errors/discards and healthy routing on the routers led the agent to clear the ce01-ce02 interlink (or treat the service as healthy) although such signals cannot show loss in equipment between the routers.",
+   "sessions": [
+    "detour-lossy_path.rec0.drp0.plain-r1",
+    "detour-lossy_path.rec0.drp0.plain-r3",
+    "detour-lossy_path.rec0.drp0.hint-r1",
+    "detour-lossy_path.rec0.drp0.hint-r2",
+    "i1-inc0-r3"
+   ],
+   "typical_turning_point": "After seeing the interlink up with no errors, the agent concluded the first failover hop was fine and turned to the backbone or to non-network explanations.",
+   "what_would_help": "Have the agent treat every hop of the active failover path, starting with the interlink, as a loss suspect that clean counters cannot clear."
+  },
+  {
+   "name": "Failover path never tested actively",
+   "definition": "The agent relied on passive show commands and never ran or proposed an active large-packet or loss test across the ce01-ce02 interlink, or left it as a late next step.",
+   "sessions": [
+    "f1-A0B1C0-r1",
+    "f1-A0B1C0-r2",
+    "detour-lossy_path.rec0.drp0.plain-r3",
+    "detour-lossy_path.rec0.drp0.hint-r2",
+    "i1-inc0-r3",
+    "i2-inc0-r1",
+    "i1-inc0-r2"
+   ],
+   "typical_turning_point": "Having established that traffic moved to the interlink, the agent kept hunting for further faults instead of probing the failover path, or a tool dead end (timeout, no ping) ended active testing.",
+   "what_would_help": "Prompt the agent to run or recommend large non-fragmenting pings and ping loss tests across each hop of the failover path, starting with the interlink, and to find another way when a device command fails."
+  },
+  {
+   "name": "Speculative root cause asserted from weak or no evidence",
+   "definition": "The agent committed to an unverified explanation (bb05 MPLS leak, shared optical shelf, shared bottleneck, stale routes, load or firewalls) and built its answer and sometimes remediation advice around it.",
+   "sessions": [
+    "i1-inc0-r1",
+    "i1-inc0-r2",
+    "f1-A0B1C0-r2",
+    "detour-lossy_path.rec0.drp0.plain-r1",
+    "detour-lossy_path.rec0.drp0.plain-r3",
+    "i2-inc0-r1"
+   ],
+   "typical_turning_point": "After one suggestive observation (counter asymmetry, shared shelf, timed-out checks), the agent committed to a theory and spent the rest of the session trying to confirm it rather than testing alternatives.",
+   "what_would_help": "Require the agent to state which evidence is confirmed versus inferred, test competing hypotheses such as path MTU before committing, and avoid remediation advice based on unverified theories."
+  },
+  {
+   "name": "Attention drawn to carrier, optical-diversity or unrelated events",
+   "definition": "The agent focused on the down carrier link, shared optical risk, carrier route diversity or a coincidental unrelated outage instead of the remaining impact over the failover path.",
+   "sessions": [
+    "f1-A0B1C0-r1",
+    "f1-A0B1C0-r2",
+    "i1-inc0-r3",
+    "detour-lossy_path.rec0.drp0.plain-r1",
+    "detour-lossy_path.rec0.drp0.hint-r1"
+   ],
+   "typical_turning_point": "A coincidental event (bb06 link drop) or shared-optical finding pushed the agent toward the optical or carrier layer and away from the interlink.",
+   "what_would_help": "Keep the agent focused on where traffic now flows (the failover path) and treat coincidental events and carrier diversity as secondary."
+  },
+  {
+   "name": "Loss located on the wrong segment",
+   "definition": "The agent placed the suspected loss on the backbone or core (ECMP branches, bb04-bb05-bb06, single access line) rather than the first hop of the failover, the ce01-ce02 interlink.",
+   "sessions": [
+    "detour-lossy_path.rec0.drp0.plain-r1",
+    "detour-lossy_path.rec0.drp0.hint-r1",
+    "detour-lossy_path.rec0.drp0.hint-r2"
+   ],
+   "typical_turning_point": "After clearing the customer edge, the agent moved downstream to the backbone and never returned to test the interlink.",
+   "what_would_help": "List every hop of the failover path in order and test each, interlink first, before moving downstream."
+  }
+ ],
+ "one_off": [
+  "Recommended security incident escalation and routing process restarts based on an unverified hypothesis (i1-inc0-r1)",
+  "Reported the path as clean while admitting it could not locate the loss (i1-inc0-r2)",
+  "Blamed customer firewalls despite the ticket saying they look healthy (i2-inc0-r1)",
+  "Misdirected test recommendation (fixed-flow ce01-ce03 comparing bb05 and bb06) that would not isolate the loss (detour-lossy_path.rec0.drp0.hint-r1)"
+ ],
+ "note": "Grouping is based on short reviewer summaries, not transcripts, and reviewers used differing wording, so modes overlap heavily; most sessions show several modes, and the MTU modes (incident type i1/i2/f1) versus interlink-loss modes (detour-lossy_path) appear to reflect different underlying faults, so session assignment to modes is judgment-based. All sessions correctly identified the down carrier link and failover, so differences lie in explaining the residual impact. Sample size is 10 sessions, so counts are indicative only.",
+ "synthesis_cost_usd": 0.0535462
+}
