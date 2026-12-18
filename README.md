@@ -68,6 +68,55 @@ The workflow on top: describe a network and an incident (`networks/`, `incidents
 case on the registered difficulty dimensions (`python3 -m netsim.exp.dimensions`), generate an
 experiment that varies one thing at a time (`experiments/`), run it, and read the ledger.
 
+## Specifications
+
+A case enters the testbed as two files with fixed fields. Any field may be left `null`: the testbed
+then uses its default, and that default is something an experiment can vary. Full guides:
+`docs/network_description.md` and `docs/incident_intake.md`.
+
+### Network specification (`networks/<name>.json`, from `networks/template.json`)
+
+One per network. Check with `python3 -m netsim.exp.network networks/<name>.json`, which reports what
+is given, lists every open field with the difficulty dimension it affects, and verifies that the tool
+names match what the tool server offers. Filled examples: `networks/backbone.json`, `networks/sdwan.json`.
+
+| Section | Fields |
+|---|---|
+| `structure` | `kind`; `roles` (each with `role`, `count`, `emulated`); `sites`; `customers`; `connectivity` |
+| `ownership` | `managed_roles`; `unmanaged` (each with `what`, `where`, `visible_in`): equipment that carries traffic but is not the operator's |
+| `design` | `routing`; `services`; `redundancy` |
+| `tools` | One entry per system the agent can query: `name`, `product`, `backing` (real product or stand-in), `endpoint`, `auth`, `mcp_tools` (exact tool names), `knows`, `does_not_know`, `naming`, `staleness`, `time_behaviour` (cut at ticket time or not), `setting_applied_to` (the data or the answers), `external_agent` (can an agent's own connector be pointed at it), `limits` |
+| `access` | How an agent connects: `protocol`, `start_command`, `tool_profile`, `remote_access`, `auth`, `session_isolation`, `call_logging`, `ticket_in`, `answer_out` |
+| `background` | A quiet day: `alarms_opened_per_day`, `open_problems`, `chronic_flappers`, `share_down_normally`, `log_lines_per_day`, `history_available` |
+| `scale` | `devices_on_record`, `interfaces_on_record`, `part_emulated` |
+
+How an agent reaches the tools today (from the backbone specification): one tool server per session,
+speaking MCP over standard input and output, started with
+`python3 -m netsim.agent.mcp_server runs/<id> --session <name> --profile prod,belnet --incident <n>`.
+NetBox (`127.0.0.1:8085`) and ClickHouse (`127.0.0.1:8123`) are the real products and listen on
+localhost only; an agent's own NetBox and SQL connectors can be pointed at them. Monitoring, device
+commands and the optical controller are stand-ins inside the tool server. There is no remote
+(HTTP) access to the tool server yet.
+
+### Incident specification (`incidents/<name>.json`, from `incidents/template.json`)
+
+One per incident. Check with `python3 -m netsim.exp.intake incidents/<name>.json`, which reports what
+is missing and whether the incident can be replayed now, needs a new fault family, or depends on
+something the testbed cannot do. Filled example: `incidents/backbone-case01.json`.
+
+| Section | Fields |
+|---|---|
+| `mechanism` | `what_broke`, `where`, `why_symptom`, `kind` (one of the fault kinds the lab can inject), `confirmed` |
+| `topology` | `devices` (each with `name`, `role`, `managed`, `visible_in`); `links` (each with `a`, `b`, `via`); `needs` (anything the testbed does not support yet) |
+| `timeline` | `fault_start`, `ticket_raised`, `agent_looked`, `resolved_at`, `fault_present_when_agent_looked` |
+| `sources` | What each tool showed at the time: `inventory`, `monitoring`, `logs`, `device_commands`, `optical` |
+| `ticket` | `subject`, `text`, `notes_before_agent` |
+| `expected` | `right_answer`, `must_state`, `agent_error`, `failing_run_available` |
+| `difficulty` | One line per dimension: `direct_source`, `contradicting_record`, `ticket_named`, `in_scope_count`, `lookalikes`, `lookups_and_systems`, `fault_present`, `tool_obstacles`, `prior_hint` |
+
+The difficulty dimensions themselves are registered in `netsim/exp/dimensions.py`
+(`python3 -m netsim.exp.dimensions` prints them); an experiment may only vary a registered one.
+
 Sections below are reference, in the order the testbed grew: the lab, faults, the agent harness,
 the simulated estate, NetBox, replicated incidents, the backbone tool surface, multi-incident
 runs, the shared timeline, writing an incident, and experiments.
