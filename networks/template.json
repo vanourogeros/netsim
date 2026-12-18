@@ -1,0 +1,10 @@
+{
+ "id": "",
+ "structure": {"kind": null, "roles": [{"role": "", "count": null, "emulated": null}], "sites": null, "customers": null, "connectivity": null},
+ "ownership": {"managed_roles": null, "unmanaged": [{"what": "", "where": null, "visible_in": []}]},
+ "design": {"routing": null, "services": null, "redundancy": null},
+ "tools": [{"name": "", "product": null, "knows": null, "does_not_know": null, "naming": null, "staleness": null, "limits": null}],
+ "background": {"alarms_opened_per_day": null, "open_problems": null, "chronic_flappers": null, "share_down_normally": null,
+                "log_lines_per_day": null, "history_available": null},
+ "scale": {"devices_on_record": null, "interfaces_on_record": null, "part_emulated": null}
+}

@@ -1,0 +1,34 @@
+{
+ "id": "sdwan-overlay",
+ "structure": {
+  "kind": "managed SD-WAN overlay: gateway pairs at customer sites, tunnels to hubs",
+  "roles": [
+   {"role": "security gateway (in high-availability pairs)", "count": null, "emulated": "one customer's sites; the rest simulated"},
+   {"role": "internet lines per site", "count": null, "emulated": true}
+  ],
+  "sites": null,
+  "customers": null,
+  "connectivity": "each site has an active and a standby gateway; tunnels from the active gateway to hubs; a few gateways hold hundreds of tunnels, most hold tens"
+ },
+ "ownership": {
+  "managed_roles": ["security gateway"],
+  "unmanaged": [{"what": "internet provider lines", "where": "under every tunnel", "visible_in": ["monitoring (line probes only)"]}]
+ },
+ "design": {
+  "routing": "OSPF over the tunnels, run by the active gateway of a pair; BGP in places",
+  "services": "site-to-site connectivity over GRE or IPsec tunnels",
+  "redundancy": "gateway pairs with VRRP failover; several internet lines per site, some inactive"
+ },
+ "tools": [
+  {"name": "inventory", "product": "built-in inventory tools, or NetBox", "knows": "devices, interfaces, lines", "does_not_know": "running state", "naming": null,
+   "staleness": "records can be stale", "limits": null},
+  {"name": "metrics and alerts", "product": "metrics store", "knows": "tunnel state, loss and delay, OSPF neighbours, route counts, daemon state", "does_not_know": null,
+   "naming": null, "staleness": null, "limits": null},
+  {"name": "logs", "product": "central syslog", "knows": "gateway logs", "does_not_know": null, "naming": null, "staleness": null, "limits": null},
+  {"name": "device commands", "product": "read-only routing commands", "knows": "live state of a few devices", "does_not_know": "most of the estate", "naming": null,
+   "staleness": null, "limits": "a fixed list of commands; direct access to few devices"}
+ ],
+ "background": {"alarms_opened_per_day": null, "open_problems": null, "chronic_flappers": null, "share_down_normally": "about a tenth of tunnel ends",
+                "log_lines_per_day": null, "history_available": null},
+ "scale": {"devices_on_record": null, "interfaces_on_record": null, "part_emulated": "12 to 78 containers; hundreds of simulated gateways around them"}
+}

@@ -1,0 +1,48 @@
+{
+ "id": "research-backbone",
+ "structure": {
+  "kind": "label-switched research backbone with customer access",
+  "roles": [
+   {"role": "backbone router", "count": 44, "emulated": true},
+   {"role": "managed customer router", "count": 278, "emulated": "24 at full size, 5 in the small lab; the rest on record"},
+   {"role": "third-party customer equipment", "count": 253, "emulated": false},
+   {"role": "optical multiplexer", "count": 42, "emulated": false},
+   {"role": "exchange device", "count": 11, "emulated": false},
+   {"role": "patch panels and other infrastructure", "count": 286, "emulated": false}
+  ],
+  "sites": "27 backbone sites: 12 with one router, 13 with two, 2 with three",
+  "customers": "customer routers attach unevenly: a few backbone routers carry most of them",
+  "connectivity": "most backbone routers have two neighbours, a few are hubs; core links between sites run over the optical layer; customer sites attach by one or two carrier lines"
+ },
+ "ownership": {
+  "managed_roles": ["backbone router", "managed customer router", "optical multiplexer"],
+  "unmanaged": [
+   {"what": "customer switches between a site's two routers", "where": "on the interlink of dual-router customer sites", "visible_in": []},
+   {"what": "carrier access lines", "where": "between customer routers and the backbone", "visible_in": ["inventory (as a circuit)"]},
+   {"what": "third-party customer equipment", "where": "customer premises", "visible_in": ["inventory"]}
+  ]
+ },
+ "design": {
+  "routing": "IS-IS level 2 for reachability, LDP labels, internal BGP through three route reflectors",
+  "services": "customer traffic is label-switched between sites; multipoint Ethernet services on the optical layer",
+  "redundancy": "dual-router customer sites fail over across their interlink; optical rings protect Ethernet services"
+ },
+ "tools": [
+  {"name": "inventory", "product": "NetBox", "knows": "devices, interfaces with recorded MTU, cables, circuits, addresses, prefixes, tenants",
+   "does_not_know": "running state; unmanaged equipment; service membership on the optical layer", "naming": "short device names; ports as on the device",
+   "staleness": "one instance syncs nightly, a live one is incomplete", "limits": "full records unless fields are chosen; small pages"},
+  {"name": "monitoring", "product": "Zabbix", "knows": "interface state, traffic, discards, errors, BGP peers, IS-IS and LDP counts, ping, uptime, alarms",
+   "does_not_know": "anything inside unmanaged equipment", "naming": "long technical host names that differ from the inventory's", "staleness": "5 s polling in the lab", "limits": null},
+  {"name": "logs", "product": "ClickHouse, queried by SQL", "knows": "router syslog with mined message types", "does_not_know": null, "naming": "inventory device names",
+   "staleness": null, "limits": "read-only; 500 rows per query"},
+  {"name": "device commands", "product": "guarded command library", "knows": "live state of managed routers",
+   "does_not_know": "unmanaged equipment", "naming": "device names", "staleness": "live (in the lab: state at ticket time)",
+   "limits": "commands scoped to one interface, neighbour or destination are allowed; table dumps and configuration are denied; calls can time out"},
+  {"name": "optical controller", "product": "Ciena, mocked", "knows": "network elements, ports, bundles, services, rings and their references",
+   "does_not_know": "alarms and performance (in the lab)", "naming": "its own: shelf/slot/port and service labels, not the inventory's", "staleness": null,
+   "limits": "trail lookup fails"}
+ ],
+ "background": {"alarms_opened_per_day": 373, "open_problems": 369, "chronic_flappers": "about 30 triggers account for the openings",
+                "share_down_normally": null, "log_lines_per_day": 3139720, "history_available": null},
+ "scale": {"devices_on_record": 914, "interfaces_on_record": 7300, "part_emulated": "17 nodes (small lab) or 93 nodes (full size)"}
+}
