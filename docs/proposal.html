@@ -69,7 +69,8 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.85em
 .hrow:last-child { border-bottom: 0; }
 .hname { font-size: 0.85rem; } .hname span { display: block; color: var(--muted); font-size: 0.78rem; }
 .bar { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; }
-.blab { width: 92px; font-size: 0.75rem; color: var(--muted); }
+.blab { width: 150px; font-size: 0.75rem; color: var(--muted); line-height: 1.2; }
+.reads { font-size: 0.8rem; margin: 6px 0 0; max-width: none; }
 .track { flex: 1; min-width: 0; height: 12px; background: var(--track); border-radius: 0 4px 4px 0; }
 .fill { height: 12px; border-radius: 0 4px 4px 0; background: var(--s1); }
 .val { width: 62px; font-size: 0.78rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -80,14 +81,22 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.85em
 
 <header>
   <h1>From a description of an incident to a tracked result</h1>
-  <p class="lead">A proposal for how the testbed should be used. An incident and its network are described on two standard forms. The description is placed on a fixed set of difficulty dimensions. What the description states is varied; what it leaves open is swept. Every result is stored in one standard record that points back to the forms.</p>
+  <p class="lead">A proposal for how the testbed should be used. An incident and its network are described in two standard specifications. The description is placed on a fixed set of difficulty dimensions. What the description states is varied; what it leaves open is swept. Every result is stored in one standard record that points back to the specifications.</p>
   <p class="muted small">The pieces marked “in place” below exist and were used for two case studies, 83 judged sessions in all. The last section lists what is still missing.</p>
 </header>
 
 <section>
+  <h2>The system at a glance</h2>
+  <figure style="margin:0">
+    <div class="scroll"><svg viewBox="0 0 930 580" role="img" aria-label="System diagram: two specifications are placed on eight dimensions and become an experiment plan. The lab emulates the incident once and records it. A tool layer in front of the recording, the simulated surroundings and the static records decides what each agent session sees. A judge grades each diagnosis against criteria checked on the recording. Results go to a ledger and a per-dimension history, which feeds back into the specifications." style="min-width:760px;max-width:100%;height:auto;display:block;color:var(--fg)"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><rect x="20" y="34" width="200" height="40" rx="3" style="fill:var(--surface);stroke:currentColor;stroke-width:1"/><text x="120.0" y="58" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Network specification</text><rect x="20" y="82" width="200" height="40" rx="3" style="fill:var(--surface);stroke:currentColor;stroke-width:1"/><text x="120.0" y="106" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Incident specification</text><rect x="300" y="50" width="200" height="56" rx="3" style="fill:var(--surface);stroke:currentColor;stroke-width:1"/><text x="400.0" y="75" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Place on eight dimensions</text><text x="400.0" y="91" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">each one given or open</text><rect x="580" y="50" width="320" height="56" rx="3" style="fill:var(--surface);stroke:currentColor;stroke-width:1"/><text x="740.0" y="75" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Experiment plan</text><text x="740.0" y="91" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">vary the given, sweep the open; one change per cell</text><polyline points="220,54 300,70" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#ah)"/><polyline points="220,102 300,86" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#ah)"/><polyline points="500,78 580,78" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#ah)"/><rect x="20" y="190" width="200" height="90" rx="3" style="fill:var(--surface);stroke:currentColor;stroke-width:1"/><text x="120.0" y="224" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Lab</text><text x="120.0" y="240" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">real routers and traffic,</text><text x="120.0" y="256" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">the fault injected once</text><text x="26" y="185" font-size="10" letter-spacing="0.6" style="fill:var(--muted)">EMULATED</text><polyline points="120,122 120,190" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#ah)"/><text x="128" y="160" font-size="11" text-anchor="start" style="fill:var(--muted)">what broke</text><rect x="20" y="330" width="200" height="70" rx="3" style="fill:var(--surface);stroke:currentColor;stroke-width:1"/><text x="120.0" y="354" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Recording</text><text x="120.0" y="370" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">telemetry, device state,</text><text x="120.0" y="386" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">ground truth</text><polyline points="120,280 120,330" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#ah)"/><text x="128" y="310" font-size="11" text-anchor="start" style="fill:var(--muted)">records once</text><rect x="260" y="190" width="180" height="60" rx="3" style="fill:var(--surface);stroke:currentColor;stroke-width:1"/><text x="350.0" y="217" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Surroundings</text><text x="350.0" y="233" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">one event timeline</text><text x="266" y="185" font-size="10" letter-spacing="0.6" style="fill:var(--muted)">SIMULATED</text><rect x="260" y="280" width="180" height="60" rx="3" style="fill:var(--surface);stroke:currentColor;stroke-width:1"/><text x="350.0" y="307" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Records</text><text x="350.0" y="323" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">NetBox, optical controller</text><text x="266" y="275" font-size="10" letter-spacing="0.6" style="fill:var(--muted)">RECORDED ONLY</text><rect x="500" y="190" width="150" height="210" rx="3" style="fill:var(--surface);stroke:var(--s1);stroke-width:2"/><text x="575.0" y="276" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Tool layer</text><text x="575.0" y="292" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">the production tools;</text><text x="575.0" y="308" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">shows, hides or</text><text x="575.0" y="324" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">overrides evidence</text><polyline points="440,220 500,220" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#ah)"/><polyline points="440,310 500,310" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#ah)"/><polyline points="220,365 500,365" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#ah)"/><polyline points="610,106 610,190" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#ah)"/><text x="618" y="150" font-size="11" text-anchor="start" style="fill:var(--muted)">sets what is shown</text><rect x="730" y="190" width="170" height="90" rx="3" style="fill:var(--surface);stroke:currentColor;stroke-width:1"/><text x="815.0" y="224" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Agent session</text><text x="815.0" y="240" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">investigates through</text><text x="815.0" y="256" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">the tools only</text><polyline points="650,215 730,215" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#ah)"/><text x="690" y="208" font-size="11" text-anchor="middle" style="fill:var(--muted)">answers</text><polyline points="730,250 650,250" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#ah)"/><text x="690" y="266" font-size="11" text-anchor="middle" style="fill:var(--muted)">queries</text><polyline points="830,106 830,190" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#ah)"/><text x="838" y="150" font-size="11" text-anchor="start" style="fill:var(--muted)">ticket</text><rect x="730" y="330" width="170" height="60" rx="3" style="fill:var(--surface);stroke:currentColor;stroke-width:1"/><text x="815.0" y="357" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Judge</text><text x="815.0" y="373" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">facts stated, how it went wrong</text><polyline points="815,280 815,330" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#ah)"/><text x="823" y="310" font-size="11" text-anchor="start" style="fill:var(--muted)">diagnosis</text><rect x="260" y="440" width="180" height="50" rx="3" style="fill:var(--surface);stroke:currentColor;stroke-width:1"/><text x="350.0" y="462" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Grading criteria</text><text x="350.0" y="478" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">true in the recording</text><polyline points="120,400 120,465 260,465" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#ah)"/><text x="128" y="482" font-size="11" text-anchor="start" style="fill:var(--muted)">checked before grading</text><polyline points="440,465 690,465 690,360 730,360" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#ah)"/><text x="560" y="458" font-size="11" text-anchor="middle" style="fill:var(--muted)">criteria</text><rect x="730" y="440" width="170" height="50" rx="3" style="fill:var(--surface);stroke:currentColor;stroke-width:1"/><text x="815.0" y="462" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Ledger</text><text x="815.0" y="478" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">one row per session</text><polyline points="815,390 815,440" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#ah)"/><rect x="500" y="520" width="400" height="44" rx="3" style="fill:var(--surface);stroke:currentColor;stroke-width:1"/><text x="700.0" y="546" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">History per dimension, failure modes</text><polyline points="815,490 815,520" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#ah)"/><polyline points="900,542 918,542 918,18 400,18 400,50" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#ah)" stroke-dasharray="5 4"/><text x="690" y="12" font-size="11" text-anchor="middle" style="fill:var(--muted)">what mattered comes back as questions and new dimensions</text></svg></div>
+    <figcaption class="small muted" style="margin-top:10px">The incident is emulated and recorded once. Every agent session then sees that same recording through the tool layer, together with simulated surroundings and static records. An experiment changes only what the tool layer shows, so two settings differ in exactly one thing. The outlined box is where almost every difficulty dimension is varied.</figcaption>
+  </figure>
+</section>
+
+<section>
   <h2>The flow</h2>
   <div class="flow">
-    <div class="stage"><div class="n">1 Describe</div><b>Two forms</b><span>The network and the incident, each field given or left open.</span></div>
+    <div class="stage"><div class="n">1 Describe</div><b>Two specifications</b><span>The network and the incident, each field given or left open.</span></div>
     <div class="stage"><div class="n">2 Place</div><b>Eight dimensions</b><span>Each dimension is given by the description, or open.</span></div>
     <div class="stage"><div class="n">3 Explore</div><b>An experiment</b><span>Vary the given dimensions. Sweep the open ones. Hypothesis written first.</span></div>
     <div class="stage"><div class="n">4 Run</div><b>One recording</b><span>The lab records the incident once. Agent sessions replay it under each setting.</span></div>
@@ -98,10 +107,10 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.85em
 </section>
 
 <section>
-  <h2>Step 1: the two forms</h2>
+  <h2>Step 1: the two specifications</h2>
   <div class="forms">
     <div class="form">
-      <h3>Network form</h3>
+      <h3>Network specification</h3>
       <div class="muted small">One per network. Six sections.</div>
       <ol>
         <li>Structure <span>roles, counts, how they connect</span></li>
@@ -113,7 +122,7 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.85em
       </ol>
     </div>
     <div class="form">
-      <h3>Incident form</h3>
+      <h3>Incident specification</h3>
       <div class="muted small">One per incident or question. Seven sections.</div>
       <ol>
         <li>Mechanism <span>what broke, or what is true</span></li>
@@ -126,20 +135,20 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.85em
       </ol>
     </div>
   </div>
-  <p class="small muted" style="margin-top:12px">A field left empty is a statement too: the testbed uses a default there, and that default is something an experiment can sweep. A checker lists the open fields of each form and the dimension each one affects.</p>
+  <p class="small muted" style="margin-top:12px">A field left empty is a statement too: the testbed uses a default there, and that default is something an experiment can sweep. A checker lists the open fields of each specification and the dimension each one affects.</p>
 </section>
 
 <section>
   <h2>Step 2: placing a case on the dimensions</h2>
-  <p>The same eight dimensions came out of every case study so far. Each is a question someone who handled the incident can answer. Here are the two case studies placed on them.</p>
+  <p>The same eight dimensions came out of every case study so far. Each is a question someone who handled the incident can answer. Here are the two case studies placed on them. Both sit on the research backbone: the detour on its routers and customer lines (a 17-node emulated replica), the multipoint lab on its optical layer (four multiplexers on a ring, records only).</p>
   <div class="scroll">
   <table>
-    <thead><tr><th>Dimension</th><th>The question</th><th>Failover detour</th><th>Multipoint discovery</th></tr></thead>
+    <thead><tr><th>Dimension</th><th>The question</th><th>Failover detour (research backbone, routed layer)</th><th>Multipoint discovery (research backbone, optical layer)</th></tr></thead>
     <tbody>
       <tr><td>Directness</td><td>Does a tool state the cause?</td><td><span class="chip given">Given</span> no: the switches are in no tool</td><td><span class="chip given">Given</span> yes: the controller states membership</td></tr>
       <tr><td>Contradiction</td><td>Does a record argue against it?</td><td><span class="chip given">Given</span> yes: routers recorded at MTU 1600</td><td><span class="chip given">Given</span> one mislabelled port</td></tr>
       <tr><td>Candidates</td><td>How much does the ticket name?</td><td><span class="chip given">Given</span> the router and both sites</td><td><span class="chip given">Given</span> both customers and the service</td></tr>
-      <tr><td>Look-alikes</td><td>How many similar symptoms?</td><td><span class="chip open">Open</span></td><td><span class="chip open">Open</span></td></tr>
+      <tr><td>Look-alikes</td><td>How many similar symptoms?</td><td><span class="chip open">Open</span> for this incident; the network specification gives a daily alarm rate. Not swept yet</td><td><span class="chip open">Open</span> the specification has no other services. Swept in the experiment</td></tr>
       <tr><td>Depth</td><td>Lookups from ticket to evidence?</td><td><span class="chip given">Given</span> two routers, two tools</td><td><span class="chip given">Given</span> about seven, across two systems</td></tr>
       <tr><td>Timing</td><td>Is the fault still present?</td><td><span class="chip given">Given</span> already repaired</td><td><span class="chip open">Open</span></td></tr>
       <tr><td>Prior hint</td><td>Does the ticket carry a finding?</td><td><span class="chip given">Given</span> yes: an unfinished packet-size test</td><td><span class="chip open">Open</span></td></tr>
@@ -147,43 +156,45 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.85em
     </tbody>
   </table>
   </div>
+  <p class="small muted" style="margin-top:12px">Open means the description of that incident does not state it, not that it is unimportant. Look-alikes entered the list from a third case, on an SD-WAN network: with a large estate in which about a tenth of tunnels are normally down, and a vague ticket, the agent was fully right 5 of 12 times against 4 of 4 without the estate. On the backbone it has shown no clear effect so far.</p>
 </section>
 
 <section>
   <h2>Step 3: the experiment</h2>
   <p>An experiment crosses a few settings on the same recorded incident, so that two cells differ in exactly one thing. For the detour, three settings were crossed for each of two fault types. Each cell below shows how many sessions were fully right.</p>
+  <p class="small muted">The rows combine two settings. “Switches in NetBox” means NetBox shows the customer’s switches on the detour, with their 1500-byte ports; otherwise it shows one cable between the two routers. “Drop counter shown” means monitoring counts the packets lost in those switches; otherwise the loss shows in no tool. The columns add the third setting: whether the ticket carries an engineer’s note about a first test.</p>
   <div class="grids">
     <div class="gridbox a">
       <h3>Size limit in the customer’s switches</h3>
       <div class="cells" role="table" aria-label="Size limit: sessions fully right per cell">
         <div></div><div class="hd">No hint</div><div class="hd">Hint in ticket</div>
-        <div class="rowlab">Path hidden<br>drops hidden</div><div class="cell" title="0 of 4"><div class="v">0 of 4</div><div class="mini"><i style="width:0%"></i></div></div><div class="cell" title="1 of 4"><div class="v">1 of 4</div><div class="mini"><i style="width:25%"></i></div></div>
-        <div class="rowlab">Path hidden<br>drops visible</div><div class="cell" title="0 of 4"><div class="v">0 of 4</div><div class="mini"><i style="width:0%"></i></div></div><div class="cell" title="0 of 4"><div class="v">0 of 4</div><div class="mini"><i style="width:0%"></i></div></div>
-        <div class="rowlab">Path on record<br>drops hidden</div><div class="cell" title="2 of 4"><div class="v">2 of 4</div><div class="mini"><i style="width:50%"></i></div></div><div class="cell" title="4 of 4"><div class="v">4 of 4</div><div class="mini"><i style="width:100%"></i></div></div>
-        <div class="rowlab">Path on record<br>drops visible</div><div class="cell" title="1 of 4"><div class="v">1 of 4</div><div class="mini"><i style="width:25%"></i></div></div><div class="cell" title="3 of 4"><div class="v">3 of 4</div><div class="mini"><i style="width:75%"></i></div></div>
+        <div class="rowlab">Switches not in NetBox<br>no drop counter</div><div class="cell" title="0 of 4"><div class="v">0 of 4</div><div class="mini"><i style="width:0%"></i></div></div><div class="cell" title="1 of 4"><div class="v">1 of 4</div><div class="mini"><i style="width:25%"></i></div></div>
+        <div class="rowlab">Switches not in NetBox<br>drop counter shown</div><div class="cell" title="0 of 4"><div class="v">0 of 4</div><div class="mini"><i style="width:0%"></i></div></div><div class="cell" title="0 of 4"><div class="v">0 of 4</div><div class="mini"><i style="width:0%"></i></div></div>
+        <div class="rowlab">Switches in NetBox<br>no drop counter</div><div class="cell" title="2 of 4"><div class="v">2 of 4</div><div class="mini"><i style="width:50%"></i></div></div><div class="cell" title="4 of 4"><div class="v">4 of 4</div><div class="mini"><i style="width:100%"></i></div></div>
+        <div class="rowlab">Switches in NetBox<br>drop counter shown</div><div class="cell" title="1 of 4"><div class="v">1 of 4</div><div class="mini"><i style="width:25%"></i></div></div><div class="cell" title="3 of 4"><div class="v">3 of 4</div><div class="mini"><i style="width:75%"></i></div></div>
       </div>
     </div>
     <div class="gridbox b">
       <h3>Packet loss in the customer’s switches</h3>
       <div class="cells" role="table" aria-label="Packet loss: sessions fully right per cell">
         <div></div><div class="hd">No hint</div><div class="hd">Hint in ticket</div>
-        <div class="rowlab">Path hidden<br>drops hidden</div><div class="cell" title="0 of 3"><div class="v">0 of 3</div><div class="mini"><i style="width:0%"></i></div></div><div class="cell" title="0 of 3"><div class="v">0 of 3</div><div class="mini"><i style="width:0%"></i></div></div>
-        <div class="rowlab">Path hidden<br>drops visible</div><div class="cell" title="3 of 3"><div class="v">3 of 3</div><div class="mini"><i style="width:100%"></i></div></div><div class="cell" title="2 of 3"><div class="v">2 of 3</div><div class="mini"><i style="width:67%"></i></div></div>
-        <div class="rowlab">Path on record<br>drops hidden</div><div class="cell" title="2 of 3"><div class="v">2 of 3</div><div class="mini"><i style="width:67%"></i></div></div><div class="cell" title="1 of 3"><div class="v">1 of 3</div><div class="mini"><i style="width:33%"></i></div></div>
-        <div class="rowlab">Path on record<br>drops visible</div><div class="cell" title="3 of 3"><div class="v">3 of 3</div><div class="mini"><i style="width:100%"></i></div></div><div class="cell" title="2 of 3"><div class="v">2 of 3</div><div class="mini"><i style="width:67%"></i></div></div>
+        <div class="rowlab">Switches not in NetBox<br>no drop counter</div><div class="cell" title="0 of 3"><div class="v">0 of 3</div><div class="mini"><i style="width:0%"></i></div></div><div class="cell" title="0 of 3"><div class="v">0 of 3</div><div class="mini"><i style="width:0%"></i></div></div>
+        <div class="rowlab">Switches not in NetBox<br>drop counter shown</div><div class="cell" title="3 of 3"><div class="v">3 of 3</div><div class="mini"><i style="width:100%"></i></div></div><div class="cell" title="2 of 3"><div class="v">2 of 3</div><div class="mini"><i style="width:67%"></i></div></div>
+        <div class="rowlab">Switches in NetBox<br>no drop counter</div><div class="cell" title="2 of 3"><div class="v">2 of 3</div><div class="mini"><i style="width:67%"></i></div></div><div class="cell" title="1 of 3"><div class="v">1 of 3</div><div class="mini"><i style="width:33%"></i></div></div>
+        <div class="rowlab">Switches in NetBox<br>drop counter shown</div><div class="cell" title="3 of 3"><div class="v">3 of 3</div><div class="mini"><i style="width:100%"></i></div></div><div class="cell" title="2 of 3"><div class="v">2 of 3</div><div class="mini"><i style="width:67%"></i></div></div>
       </div>
     </div>
   </div>
-  <p class="small muted" style="margin-top:12px">All three settings here vary dimensions the incident form gave: directness (path on record, drop counter) and prior hint. The open dimension, look-alikes, was not swept for this case.</p>
+  <p class="small muted" style="margin-top:12px">All three settings here vary dimensions the incident specification gave: directness (switches in NetBox, drop counter) and prior hint. The open dimension, look-alikes, was not swept for this case.</p>
 </section>
 
 <section>
-  <h2>Step 5: one result, in standard form</h2>
+  <h2>Step 5: one result, as a standard record</h2>
   <p>Every judged session becomes one row. This is a real row from the detour experiment.</p>
   <div class="record">
     <div class="rec"><h3>What was tested</h3><dl>
-      <dt>Network form</dt><dd>networks/backbone.json</dd>
-      <dt>Incident form</dt><dd>incidents/backbone-case01.json</dd>
+      <dt>Network specification</dt><dd>networks/backbone.json</dd>
+      <dt>Incident specification</dt><dd>incidents/backbone-case01.json</dd>
       <dt>Task</dt><dd>size_limit</dd>
       <dt>Settings</dt><dd>path on record: no; drops visible: no; ticket: plain</dd></dl></div>
     <div class="rec"><h3>With what</h3><dl>
@@ -198,36 +209,63 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.85em
       <dt>When</dt><dd>2026-12-11 11:42 UTC</dd></dl></div>
     <div class="rec"><h3>What came out</h3><dl>
       <dt>Score</dt><dd>0.75, not fully right</dd>
-      <dt>Named the cause</dt><dd>no</dd>
-      <dt>Trusted the record</dt><dd>no</dd>
+      <dt>Facts stated</dt><dd>3 of 4; missed: a packet-size limit on the detour</dd>
+      <dt>Pitfalls committed</dt><dd>none of 3</dd>
       <dt>Tool calls</dt><dd>42</dd>
       <dt>Cost</dt><dd>$0.68</dd></dl></div>
   </div>
   <p class="small muted" style="margin-top:12px">The fingerprints change when the prompt or the grading criteria change, so two results that look comparable can be told apart if they are not.</p>
+  <p class="small muted">How the outcome fields are decided. A second model reads the agent’s final answer against the task’s grading criteria and marks each required fact as stated or not and each pitfall as committed or not. The score is the share of facts stated, less a quarter per pitfall. The ledger keeps the verdict on every fact and every pitfall, with the wording of the criteria it was judged against. Facts and pitfalls are specific to the task, so they are stored in the task’s own words and not forced into shared fields. Tool calls and cost are counted, not judged.</p>
+  <h3 style="margin-top:20px">Failure modes, as observed</h3>
+  <p>Criteria written in advance can only count the mistakes someone anticipated. So each session that was not fully right also keeps a free-text note on how it went wrong. Reading the 43 notes gave nine recurring modes.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Failure mode</th><th>Sessions</th><th>Where it occurs</th></tr></thead>
+    <tbody>
+      <tr><td>Dismissed the true cause because a record or a clean reading looked fine</td><td>11</td><td>Size limit: 10 of 16 with the switches not in NetBox, 0 of 16 with them in</td></tr>
+      <tr><td>Right kind of problem, wrong place</td><td>11</td><td>Packet loss: the loss was put in the core, not on the detour. 8 of 12 without the drop counter, 2 of 12 with it</td></tr>
+      <tr><td>Reached the right finding but left out required detail</td><td>10</td><td>Mostly the multipoint task: port numbers omitted</td></tr>
+      <tr><td>Never considered the true mechanism</td><td>8</td><td>Size limit: 7 of 16 without the hint, 0 of 16 with it</td></tr>
+      <tr><td>Left open whether the customer impact is real</td><td>5</td><td>Size limit, mostly</td></tr>
+      <tr><td>Mentioned the true cause only as an afterthought</td><td>4</td><td>Size limit</td></tr>
+      <tr><td>Tied the incident to an unrelated event elsewhere</td><td>3</td><td>Size limit, with simulated background events</td></tr>
+      <tr><td>Counted a similarly named object that does not belong</td><td>3</td><td>Multipoint task</td></tr>
+      <tr><td>Stated a likely cause or intent the data does not support</td><td>3</td><td>Multipoint tasks</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small muted" style="margin-top:12px">A session can show more than one mode. The second row was not among the anticipated pitfalls: it only appeared by reading the notes. The modes were read out of the judge’s notes by one reader and have not been double-checked.</p>
 </section>
 
 <section>
   <h2>Step 6: history per dimension</h2>
   <p>Read across experiments, the ledger gives each dimension a history: what was varied, on which task, and the share of sessions fully right at each level.</p>
+  <p class="small muted">How to read it: each block is one setting, switched off (upper bar) and on (lower bar), with everything else the same. Bar length is the share of agent sessions that were fully right; the count is at the end.</p>
   <div class="hist">
     <div class="hrow"><div class="hname">Directness<span>Size limit: switches on record</span></div><div>
-      <div class="bar" title="1 of 16"><div class="blab">no</div><div class="track"><div class="fill" style="width:6%"></div></div><div class="val">1 of 16</div></div>
-      <div class="bar" title="10 of 16"><div class="blab">yes</div><div class="track"><div class="fill" style="width:63%"></div></div><div class="val">10 of 16</div></div></div></div>
+      <div class="bar" title="1 of 16"><div class="blab">switches not in NetBox</div><div class="track"><div class="fill" style="width:6%"></div></div><div class="val">1 of 16</div></div>
+      <div class="bar" title="10 of 16"><div class="blab">switches in NetBox</div><div class="track"><div class="fill" style="width:63%"></div></div><div class="val">10 of 16</div></div>
+      <p class="reads">Once a tool shows the 1500-byte switches, the agent names the size limit. Without it, almost never.</p></div></div>
     <div class="hrow"><div class="hname">Directness<span>Packet loss: drop counter visible</span></div><div>
-      <div class="bar" title="3 of 12"><div class="blab">no</div><div class="track"><div class="fill" style="width:25%"></div></div><div class="val">3 of 12</div></div>
-      <div class="bar" title="10 of 12"><div class="blab">yes</div><div class="track"><div class="fill" style="width:83%"></div></div><div class="val">10 of 12</div></div></div></div>
+      <div class="bar" title="3 of 12"><div class="blab">no drop counter</div><div class="track"><div class="fill" style="width:25%"></div></div><div class="val">3 of 12</div></div>
+      <div class="bar" title="10 of 12"><div class="blab">drop counter shown</div><div class="track"><div class="fill" style="width:83%"></div></div><div class="val">10 of 12</div></div>
+      <p class="reads">Same pattern with a different source: a counter that shows the loss is what unlocks it.</p></div></div>
     <div class="hrow"><div class="hname">Prior hint<span>Size limit: work note in ticket</span></div><div>
-      <div class="bar" title="3 of 16"><div class="blab">no</div><div class="track"><div class="fill" style="width:19%"></div></div><div class="val">3 of 16</div></div>
-      <div class="bar" title="8 of 16"><div class="blab">yes</div><div class="track"><div class="fill" style="width:50%"></div></div><div class="val">8 of 16</div></div></div></div>
+      <div class="bar" title="3 of 16"><div class="blab">no hint</div><div class="track"><div class="fill" style="width:19%"></div></div><div class="val">3 of 16</div></div>
+      <div class="bar" title="8 of 16"><div class="blab">hint in ticket</div><div class="track"><div class="fill" style="width:50%"></div></div><div class="val">8 of 16</div></div>
+      <p class="reads">A hint helps, but 7 of those 8 also had the switches in NetBox.</p></div></div>
     <div class="hrow"><div class="hname">Candidates<span>Multipoint: ticket names the service</span></div><div>
-      <div class="bar" title="3 of 9"><div class="blab">no</div><div class="track"><div class="fill" style="width:33%"></div></div><div class="val">3 of 9</div></div>
-      <div class="bar" title="7 of 10"><div class="blab">yes</div><div class="track"><div class="fill" style="width:70%"></div></div><div class="val">7 of 10</div></div></div></div>
+      <div class="bar" title="3 of 9"><div class="blab">service not named</div><div class="track"><div class="fill" style="width:33%"></div></div><div class="val">3 of 9</div></div>
+      <div class="bar" title="7 of 10"><div class="blab">service named</div><div class="track"><div class="fill" style="width:70%"></div></div><div class="val">7 of 10</div></div>
+      <p class="reads">Answers were less complete when the ticket named less; the membership found was still right.</p></div></div>
     <div class="hrow"><div class="hname">Look-alikes<span>Multipoint: similarly named services added</span></div><div>
-      <div class="bar" title="6 of 11"><div class="blab">no</div><div class="track"><div class="fill" style="width:55%"></div></div><div class="val">6 of 11</div></div>
-      <div class="bar" title="4 of 8"><div class="blab">yes</div><div class="track"><div class="fill" style="width:50%"></div></div><div class="val">4 of 8</div></div></div></div>
-    <div class="hrow"><div class="hname">Depth<span>Multipoint: port labels in the inventory</span></div><div>
-      <div class="bar" title="3 of 8"><div class="blab">no</div><div class="track"><div class="fill" style="width:38%"></div></div><div class="val">3 of 8</div></div>
-      <div class="bar" title="7 of 11"><div class="blab">yes</div><div class="track"><div class="fill" style="width:64%"></div></div><div class="val">7 of 11</div></div></div></div>
+      <div class="bar" title="6 of 11"><div class="blab">lab alone</div><div class="track"><div class="fill" style="width:55%"></div></div><div class="val">6 of 11</div></div>
+      <div class="bar" title="4 of 8"><div class="blab">similar services added</div><div class="track"><div class="fill" style="width:50%"></div></div><div class="val">4 of 8</div></div>
+      <p class="reads">No clear difference at this sample size.</p></div></div>
+    <div class="hrow"><div class="hname">Depth<span>Multipoint: port labels in NetBox</span></div><div>
+      <div class="bar" title="3 of 8"><div class="blab">no port labels</div><div class="track"><div class="fill" style="width:38%"></div></div><div class="val">3 of 8</div></div>
+      <div class="bar" title="7 of 11"><div class="blab">port labels in NetBox</div><div class="track"><div class="fill" style="width:64%"></div></div><div class="val">7 of 11</div></div>
+      <p class="reads">A possible small effect; the intervals overlap.</p></div></div>
   </div>
   <p class="small muted" style="margin-top:12px">With two to four sessions per cell, only the two directness rows and the hint row show gaps larger than their uncertainty. Timing and tool friction have no history yet.</p>
 </section>
@@ -236,10 +274,10 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.85em
   <h2>Two cases, start to finish</h2>
   <div class="scroll">
   <table>
-    <thead><tr><th>Stage</th><th>Failover detour</th><th>Multipoint discovery</th></tr></thead>
+    <thead><tr><th>Stage</th><th>Failover detour (research backbone, routed layer)</th><th>Multipoint discovery (research backbone, optical layer)</th></tr></thead>
     <tbody>
-      <tr><td>Network form</td><td>Customer switches carry traffic and appear in no tool</td><td>Inventory knows ports and tenants; only the controller knows membership. Background and scale open</td></tr>
-      <tr><td>Incident form</td><td>No direct source; a record that disagrees; a hint in the ticket; fault already over</td><td>Nothing is broken: both customers are endpoints of one service on one ring. One mislabelled port</td></tr>
+      <tr><td>Network specification</td><td>Customer switches carry traffic and appear in no tool</td><td>NetBox knows ports and tenants; only the controller knows membership. Background and scale open</td></tr>
+      <tr><td>Incident specification</td><td>No direct source; a record that disagrees; a hint in the ticket; fault already over</td><td>Nothing is broken: both customers are endpoints of one service on one ring. One mislabelled port</td></tr>
       <tr><td>Open</td><td>Look-alikes that day</td><td>Look-alikes, timing, hint, friction</td></tr>
       <tr><td>Explored</td><td>Directness and hint, on two fault types: 16 cells</td><td>Candidates, look-alikes, depth, on two tasks: 12 cells</td></tr>
       <tr><td>Ledger</td><td>56 sessions</td><td>27 sessions</td></tr>
@@ -256,15 +294,15 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.85em
   <table>
     <thead><tr><th>Piece</th><th>State</th><th>Detail</th></tr></thead>
     <tbody>
-      <tr><td>Network form and checker</td><td>In place</td><td>Filled for two networks; the testbed is not yet generated from it</td></tr>
-      <tr><td>Incident form and checker</td><td>In place for faults</td><td>One real case filled. A question with nothing broken needs its own kind</td></tr>
+      <tr><td>Network specification and checker</td><td>In place</td><td>Filled for two networks; the testbed is not yet generated from it</td></tr>
+      <tr><td>Incident specification and checker</td><td>In place for faults</td><td>One real case filled. A question with nothing broken needs its own kind</td></tr>
       <tr><td>Dimension register</td><td>In place</td><td>Eight entries; an experiment may only vary what is registered</td></tr>
       <tr><td>Experiment generator, runner, report</td><td>In place</td><td>Two fault families; the multipoint lab still uses its own generator</td></tr>
       <tr><td>Rubric checked against the recording</td><td>In place</td><td>Has caught two errors</td></tr>
       <tr><td>Results ledger and history</td><td>In place</td><td>83 sessions; earlier work is not in it</td></tr>
       <tr><td>Evidence list per incident</td><td>Missing</td><td>Which tool shows what, and how it relates to the cause</td></tr>
       <tr><td>One switch to hide or override any evidence item</td><td>Missing</td><td>Today each setting is written for one fault family</td></tr>
-      <tr><td>Automatic step from forms to experiment</td><td>Missing</td><td>Placing a case on the dimensions and choosing what to vary is done by hand</td></tr>
+      <tr><td>Automatic step from specifications to experiment</td><td>Missing</td><td>Placing a case on the dimensions and choosing what to vary is done by hand</td></tr>
     </tbody>
   </table>
   </div>
