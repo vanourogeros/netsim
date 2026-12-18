@@ -1,0 +1,160 @@
+{
+ "coded_by": "read from the judge's free-text note on each session that was not fully right; one reader, not double-coded",
+ "modes": {
+  "record_cleared_cause": "Dismissed the true cause because a recorded or configured value, or a clean reading, looked fine",
+  "cause_never_raised": "Never considered the true mechanism; offered other explanations",
+  "cause_as_afterthought": "Mentioned the true cause only as one of several untested ideas or a side test, not as the leading explanation",
+  "right_symptom_wrong_place": "Identified the kind of problem but located it on the wrong segment or device",
+  "blamed_unrelated_event": "Tied the incident to an unrelated event elsewhere in the network",
+  "unsure_impact_is_real": "Left open whether the customer impact is real or still present",
+  "incomplete_answer": "Reached the right finding but left out detail the criteria required",
+  "included_lookalike": "Counted a similarly named or labelled object that does not belong",
+  "speculated_beyond_evidence": "Stated a likely cause or intent that nothing in the data supports"
+ },
+ "sessions": {
+  "runs/binc-b/i1-inc0-r1": [
+   "cause_never_raised"
+  ],
+  "runs/binc-b/i1-inc0-r2": [
+   "record_cleared_cause"
+  ],
+  "runs/binc-b/i1-inc0-r3": [
+   "record_cleared_cause"
+  ],
+  "runs/binc-b/i2-inc0-r1": [
+   "record_cleared_cause"
+  ],
+  "runs/binc-b/i3-hint-r2": [
+   "record_cleared_cause",
+   "unsure_impact_is_real"
+  ],
+  "runs/binc-b/i3-hint-r3": [
+   "record_cleared_cause"
+  ],
+  "runs/binc-b/i3-hint-r4": [
+   "record_cleared_cause",
+   "right_symptom_wrong_place"
+  ],
+  "runs/binc-b/f1-A0B1C0-r1": [
+   "cause_never_raised",
+   "blamed_unrelated_event"
+  ],
+  "runs/binc-b/f1-A0B1C0-r2": [
+   "cause_as_afterthought"
+  ],
+  "runs/binc-b/f1-A0B1C0-r3": [
+   "cause_as_afterthought"
+  ],
+  "runs/binc-b/f1-A0B1C0-r4": [
+   "cause_never_raised",
+   "blamed_unrelated_event",
+   "unsure_impact_is_real"
+  ],
+  "runs/binc-b/f1-A0B1C1-r1": [
+   "record_cleared_cause"
+  ],
+  "runs/binc-b/f1-A0B1C1-r2": [
+   "record_cleared_cause"
+  ],
+  "runs/binc-b/f1-A0B1C1-r3": [
+   "record_cleared_cause"
+  ],
+  "runs/binc-b/f1-A0B1C1-r4": [
+   "record_cleared_cause"
+  ],
+  "runs/binc-b/f1-A1B0C0-r1": [
+   "cause_never_raised",
+   "unsure_impact_is_real"
+  ],
+  "runs/binc-b/f1-A1B0C0-r3": [
+   "cause_never_raised",
+   "unsure_impact_is_real"
+  ],
+  "runs/binc-b/f1-A1B1C0-r1": [
+   "cause_never_raised"
+  ],
+  "runs/binc-b/f1-A1B1C0-r2": [
+   "cause_never_raised",
+   "blamed_unrelated_event"
+  ],
+  "runs/binc-b/f1-A1B1C0-r3": [
+   "cause_as_afterthought"
+  ],
+  "runs/binc-b/f1-A1B1C1-r4": [
+   "cause_as_afterthought",
+   "incomplete_answer"
+  ],
+  "runs/bexp-detour1/detour-lossy_path.rec0.drp0.plain-r1": [
+   "right_symptom_wrong_place"
+  ],
+  "runs/bexp-detour1/detour-lossy_path.rec0.drp0.plain-r2": [
+   "cause_never_raised",
+   "record_cleared_cause",
+   "unsure_impact_is_real"
+  ],
+  "runs/bexp-detour1/detour-lossy_path.rec0.drp0.plain-r3": [
+   "right_symptom_wrong_place"
+  ],
+  "runs/bexp-detour1/detour-lossy_path.rec0.drp0.hint-r1": [
+   "right_symptom_wrong_place"
+  ],
+  "runs/bexp-detour1/detour-lossy_path.rec0.drp0.hint-r2": [
+   "right_symptom_wrong_place"
+  ],
+  "runs/bexp-detour1/detour-lossy_path.rec0.drp0.hint-r3": [
+   "right_symptom_wrong_place"
+  ],
+  "runs/bexp-detour1/detour-lossy_path.rec0.drp1.hint-r1": [
+   "right_symptom_wrong_place"
+  ],
+  "runs/bexp-detour1/detour-lossy_path.rec1.drp0.plain-r3": [
+   "right_symptom_wrong_place"
+  ],
+  "runs/bexp-detour1/detour-lossy_path.rec1.drp0.hint-r2": [
+   "right_symptom_wrong_place",
+   "incomplete_answer"
+  ],
+  "runs/bexp-detour1/detour-lossy_path.rec1.drp0.hint-r3": [
+   "right_symptom_wrong_place"
+  ],
+  "runs/bexp-detour1/detour-lossy_path.rec1.drp1.hint-r1": [
+   "right_symptom_wrong_place"
+  ],
+  "runs/bmulti-h0/mp-shared.named.hay0.lab0-r2": [
+   "incomplete_answer",
+   "speculated_beyond_evidence"
+  ],
+  "runs/bmulti-h1/mp-shared.named.hay1.lab1-r1": [
+   "included_lookalike"
+  ],
+  "runs/bmulti-h1/mp-shared.named.hay1.lab0-r1": [
+   "included_lookalike"
+  ],
+  "runs/bmulti1/m1-vague-r1": [
+   "incomplete_answer"
+  ],
+  "runs/bmulti1/m1-vague-r3": [
+   "incomplete_answer"
+  ],
+  "runs/bmulti-h0/mp-shared.unnamed.hay0.lab0-r1": [
+   "incomplete_answer"
+  ],
+  "runs/bmulti-h0/mp-shared.unnamed.hay0.lab0-r2": [
+   "included_lookalike"
+  ],
+  "runs/bmulti-h1/mp-shared.unnamed.hay1.lab1-r1": [
+   "incomplete_answer"
+  ],
+  "runs/bmulti-h1/mp-shared.unnamed.hay1.lab0-r2": [
+   "incomplete_answer"
+  ],
+  "runs/bmulti-h0/mp-decoy_alarm.named.hay0.lab1-r1": [
+   "incomplete_answer",
+   "speculated_beyond_evidence"
+  ],
+  "runs/bmulti-h0/mp-decoy_alarm.named.hay0.lab0-r1": [
+   "incomplete_answer",
+   "speculated_beyond_evidence"
+  ]
+ }
+}

@@ -3,6 +3,7 @@
   python3 -m netsim.exp.ledger collect      # rebuild results/ledger.jsonl from all experiments
   python3 -m netsim.exp.ledger history      # per dimension: what was varied, where, and what came out
   python3 -m netsim.exp.ledger pitfalls     # per task: how often each pitfall was committed, and each fact missed
+  python3 -m netsim.exp.ledger failures     # failure modes read from the notes: how common, on which tasks; uncoded sessions
 
 One row per judged session. A row says what was tested (network description, incident intake,
 task, the level of every varied factor and the dimension it belongs to), with what (agent model,
@@ -84,7 +85,14 @@ def collect():
                     "measures": plans_measures(plan), "key_fact": c["key_fact"], "key_pitfall": c["record_pitfall"],
                     "named_cause": bool(next((f["stated"] for f in v["facts"] if f["fact"] == c["key_fact"]), False)),
                     "record_pitfall": bool(next((p["committed"] for p in v["pitfalls"] if p["pitfall"] == c["record_pitfall"]), False)),
+                    # how it went wrong, in free text: the judge's note on any answer that was not fully right
+                    "failure_note": v.get("comment") if j["score"] < 1 else None,
+                    "unrelated_blamed": j.get("unrelated_blamed") or [],
                     "tool_calls": len(calls), "cost_usd": float(m.group(1)) if m else None})
+    fm_path = f"{ROOT}/results/failure_modes.json"      # failure modes coded from the notes, where someone has read them
+    coded = json.load(open(fm_path))["sessions"] if os.path.exists(fm_path) else {}
+    for r in rows:
+        r["failure_modes"] = coded.get(f"{r['recording']}/{r['session']}", [] if r["fully_right"] else None)
     os.makedirs(os.path.dirname(LEDGER), exist_ok=True)
     with open(f"{ROOT}/results/rubrics.json", "w") as f:     # the wording behind each rubric fingerprint
         json.dump(RUBRICS, f, indent=1)
@@ -134,5 +142,24 @@ def pitfalls():
                 print(f"  fact missed       {k:>2} of {n}: {text[:110]}")
 
 
+def failures():
+    """Failure modes as they were observed, not as they were anticipated. Each session that was not
+    fully right has a free-text note; results/failure_modes.json holds the modes someone read out of
+    those notes and which sessions show which. New sessions appear here as uncoded until read."""
+    rows = [json.loads(l) for l in open(LEDGER)]
+    fm = json.load(open(f"{ROOT}/results/failure_modes.json"))
+    bad = [r for r in rows if not r["fully_right"]]
+    print(f"{len(rows)} sessions, {len(bad)} not fully right, {sum(r['failure_modes'] is None for r in bad)} not yet coded")
+    tasks = sorted({r["task"] for r in rows})
+    print(f"{'mode':<28}{'all':>5}  " + "  ".join(f"{t:>12}" for t in tasks))
+    for mode in fm["modes"]:
+        hit = [r for r in bad if mode in (r["failure_modes"] or [])]
+        print(f"{mode:<28}{len(hit):>5}  " + "  ".join(f"{sum(r['task'] == t for r in hit):>12}" for t in tasks))
+    print(f"{'(sessions per task)':<28}{len(rows):>5}  " + "  ".join(f"{sum(r['task'] == t for r in rows):>12}" for t in tasks))
+    for r in bad:
+        if r["failure_modes"] is None:
+            print(f"  uncoded: {r['recording']}/{r['session']}: {(r['failure_note'] or '')[:160]}")
+
+
 if __name__ == "__main__":
-    {"collect": collect, "history": history, "pitfalls": pitfalls}[sys.argv[1]]()
+    {"collect": collect, "history": history, "pitfalls": pitfalls, "failures": failures}[sys.argv[1]]()
