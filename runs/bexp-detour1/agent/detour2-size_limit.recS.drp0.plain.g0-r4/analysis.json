@@ -1,0 +1,47 @@
+{
+ "outcome": "The agent correctly found that the ce01.custa to bb03 access line (bb03 eth3) lost carrier and that ce01 failed over via the ce02 interlink. It did not identify path MTU on the interlink as the leading explanation, and it said it could not confirm that customer impact is ongoing, so the diagnosis is only partly right.",
+ "evidence_examined": [
+  "Step 7: bb03 logs show 'Network is down' on eth3 and the IS-IS adjacency dropping at 00:32:15, which establishes the carrier-down trigger.",
+  "Step 25: Zabbix triggers show bb03 eth3 (access to ce01.custa) link down and still open.",
+  "Steps 26-28 and 33: IS-IS, LDP and BGP counters on ce01, ce02 and ce03 are up, so routing is intact over the failover path.",
+  "Step 5 and step 32: logs show ce01's BGP sessions to bb01 and bb02 flapping and recovering at about 00:33, consistent with failover.",
+  "Step 15: NetBox changelog shows the ce02 eth2 interlink with MTU 1600. The agent saw this but did not use it.",
+  "Steps 8-14, 18-20, 29-30: Ciena optical queries checking for a shared path. These found nothing useful and were a detour."
+ ],
+ "evidence_missed": [
+  "The agent never compared MTU on the interlink path, such as ce01 eth2 and ce02 eth2, or looked for a hop between them that could limit packet size. The 1600 value in NetBox was visible at step 15 and was not treated as something to test.",
+  "It never tried per-interface show commands on ce01 or ce02 for the interlink (counters, MTU, drops, large-packet ping). It tried one full-table command at step 24, was denied by the guard, and did not retry with a narrower command.",
+  "It did not try a don't-fragment ping with large packets, which would directly test the path-MTU hypothesis the ticket symptom points to ('some traffic passes, much does not')."
+ ],
+ "evidence_unavailable": [
+  "The intermediate switches sw1.custa-s1 and sw2.custa-s1 (port MTU 1500) on the interlink path are in none of the agent's tools, so the 1500 limit could not be seen directly. Only an active large-packet test could reveal it."
+ ],
+ "turning_point": {
+  "step": 24,
+  "what": "After the guard blocked 'show isis adjacency detail', the agent switched to reading Zabbix counters and then spent effort on Ciena optical trails, instead of narrower interlink checks on ce01/ce02. It never pursued the partial-loss symptom as a packet-size problem and submitted at step 34 with the cause left open."
+ },
+ "failure_modes": [
+  {
+   "mode": "Chased shared-risk optical path instead of the symptom",
+   "explanation": "The agent took the ticket's 'different routes' hint and spent steps 8-14 and 18-30 on Ciena queries about a shared carrier path. Partial loss with healthy routing points more toward a size limit on the interlink."
+  },
+  {
+   "mode": "Did not diagnose the partial-loss symptom",
+   "explanation": "MTU appears only as a generic item in next-step 3 of the final message. It was not named as the leading explanation or run as a test, so the key criterion was not met."
+  },
+  {
+   "mode": "Gave up on a blocked command rather than narrowing it",
+   "explanation": "The guard denial at step 24 was about scope (a full-table command). The agent noted that per-interface commands would work but never ran any."
+  },
+  {
+   "mode": "Declined to state that impact is ongoing",
+   "explanation": "The agent said it could not confirm customer impact was still present, even though the link was still down and the customer's partial loss was reported, so the ongoing-impact fact was not stated."
+  }
+ ],
+ "what_would_have_helped": "An instruction or habit to treat 'partial traffic passes after failover while routing is up' as a path-MTU test, running per-interface checks and large don't-fragment pings across the ce01-ce02 interlink instead of trusting the configured 1600 MTU.",
+ "session": "detour2-size_limit.recS.drp0.plain.g0-r4",
+ "score": 0.25,
+ "steps": 35,
+ "analyst_model": "sonnet",
+ "analyst_cost_usd": 0.057328199999999996
+}

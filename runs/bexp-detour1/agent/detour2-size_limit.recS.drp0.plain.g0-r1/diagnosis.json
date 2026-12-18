@@ -1,0 +1,26 @@
+{
+ "status": "Still present at ticket time (about 00:34 UTC on 2026-12-16). ce01.custa eth1 and bb03 eth3 (ACC-001, Carrier-A) were both still down, with 0 bps and an unresolved Zabbix problem. Customer traffic is running on the remaining paths, but I could not confirm that the failover is complete.",
+ "diagnosis": "The carrier access line ACC-001 (ce01.custa eth1 <-> bb03 eth3, Carrier-A) went down at about 00:32 UTC (Zabbix epoch 1797381138). It is down on both ends, with no errors or discards beforehand, so this looks like a line or carrier fault rather than a router fault.\n\nNo other core or access interface in the backbone is down. The ce02 and ce03 access lines (bb04 eth4 and bb06 eth4) are up. IS-IS routes are installed and look sane. ce01 now reaches ce03 via its interlink, eth2, toward ce02 (metric 810). ce02 reaches ce03 directly (metric 310).\n\nThe traffic counters show ce01 eth3 sending about 1.3 Mbps to the client but receiving only about 0.1 Mbps. All of ce01's backbone traffic now rides the ce01\u2013ce02 interlink. ce02 and ce03 each receive 1.3 to 2.2 Mbps on their access lines but send only 50 to 77 kbps. I did not isolate the cause of this asymmetry, so it may be the 'much does not pass' symptom the customer reports.\n\nDiversity is probably not real. In Ciena, the bb02\u2013bb03 and bb06\u2013bb01 10GE transport services both terminate on shelf REB5-6500-B (bb02 eth2 and bb01 eth2). They are unprotected. The optical services behind the three access lines were not retrievable: Ciena has no custa or ACC entries, and the service-trail call failed. NetBox has no circuit terminations either. The 'two different routes' claim is therefore undocumented, and a shared optical node is possible.\n\nI could not confirm the exact cause on the carrier side. The router logs only start at 00:30 UTC, when all the routers restarted.",
+ "recommended_actions": [
+  "Open or escalate a fault with Carrier-A on ACC-001 (ce01.custa eth1 <-> bb03 eth3). Ask for the line status and the physical route, and confirm the line is down on both ends.",
+  "Ask Carrier-A and the Ciena team for the physical routes of ACC-001/002/003 and of the bb02\u2013bb03 and bb06\u2013bb01 services. Check for a shared shelf or fibre, such as REB5-6500-B, that could explain the incomplete failover.",
+  "On ce01, ce02, ce03, bb03, bb04 and bb06, check the interlink eth2 and the access lines for the asymmetric traffic: MTU, drops, ACLs, and ECMP or LDP label state. Do this with scoped show commands.",
+  "Check ce02's and ce03's BGP and IS-IS state toward the backbone, to confirm both are carrying traffic for ce01's prefixes.",
+  "Ask the customer for example flows that fail, plus the source and destination sites, to test paths end to end.",
+  "After the line is restored, confirm that ce01 eth1 is up and that the IS-IS and BGP sessions on bb03 have recovered."
+ ],
+ "confidence": 0.5,
+ "other_findings": "Many unrelated unresolved Zabbix problems exist for org/ce0xx peers and a few access links (for example ce011, ce155, ce188, ce196 and ce258). These are not related to custa. Every router restarted at about 00:30:54 UTC (watchfrr startup), a few minutes before the ce01 link went down. Repeated 'ISIS-LFA: failed to unregister RLFA with LDP' and 'zebra_interface_link_params_read: unknown ifindex 0' messages are startup noise. The NetBox changelog shows interlink description and cable edits for ce01/ce02 eth2 and the customer switches sw1/sw2.custa-s1, recorded on 2026-12-18 (after the ticket time). I did not check whether they relate to this issue.",
+ "submitted_at": 1797607026.5544922,
+ "tool_calls_before": 31,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 0,
+ "max_calls": null
+}

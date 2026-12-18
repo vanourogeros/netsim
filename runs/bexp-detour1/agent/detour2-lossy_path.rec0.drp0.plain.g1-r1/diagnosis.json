@@ -1,0 +1,25 @@
+{
+ "status": "Probably still present. At 00:37Z ce01 had been on the failover path since 00:32Z. The primary line was still down, and ce01 eth2 was carrying traffic at about 1.7 Mbit/s out. I could not run a large-packet test, so the ongoing impact is inferred, not measured.",
+ "diagnosis": "Confirmed: the primary access line ce01.custa eth1 to bb03 eth3 (Carrier-A ACC-001) went down at about 00:32Z on 2026-12-16. IS-IS to bb03 flapped, BGP to bb01 and bb02 hit Hold Timer Expired, and the adjacency was lost again at 00:35Z. The Zabbix link-down problems on bb03 eth3 and ce01 eth1 are still open. ce01 traffic now takes the interlink eth2 to ce02.custa, then ce02 eth1 to bb04 eth4 (Carrier-A ACC-002), then the core to bb06, then bb06 eth4 to ce03.custa (ACC-003).\n\nEverything I can see on that path is clean. Interfaces are up, MTU is 1600 on the CE and access ports, the core is 9100, and error and discard counters are 0.\n\nInferred, not confirmed: the symptom fits a path-MTU or fragment black hole on a hop I cannot see. Small packets pass, bulk transfers stall, and the customer's firewalls are healthy.\n\nThe likeliest hop is the ce01 to ce02 interlink. NetBox changelogs show that the interface descriptions on both ends used to say the interlink went via customer switches (sw1.custa-s1 and sw2.custa-s1). Someone re-documented it as a direct cable, and ce01 eth2 and ce02 eth2 now show as directly connected. Those switches are not in the inventory and I cannot see them. Their MTU, VLAN or trunk settings could be dropping frames larger than about 1500 bytes. The 1600 MTU on ce01 and ce02 only describes those two devices.\n\nThe Carrier-A access lines (ACC-002 and ACC-003) are also unproven hops, because I can't see Carrier-A's equipment. The line believed to be diverse from ACC-001 now carries all the traffic.",
+ "recommended_actions": [
+  "Run a don't-fragment ping with increasing sizes (1400, 1472, 1500, 1572) from ce01 to ce02 across the interlink, then from ce02 to bb04 and from ce01 to ce03. This is the test that would confirm or rule out a path-MTU black hole and show which hop it is.",
+  "Ask the customer what is physically between ce01 eth2 and ce02 eth2. If sw1 or sw2.custa-s1 are in the path, check their MTU and jumbo-frame settings, and VLAN or trunk configuration.",
+  "Open a ticket with Carrier-A for the ACC-001 outage at ce01 eth1 to bb03 eth3 (since about 00:32Z on 2026-12-16). Ask for a path and MTU check on ACC-002 and ACC-003, and for confirmation that ACC-001 and ACC-002 are really diverse.",
+  "Once an MTU limit is found, align it across the path or lower the TCP MSS on the CE client ports as a workaround. Restore the ACC-001 line.",
+  "Correct the NetBox documentation of the interlink so it reflects the real physical path."
+ ],
+ "confidence": 0.45,
+ "other_findings": "Many unrelated BGP-peer-down problems for other CEs (ce006, ce087, ce134, ce045 and others) are open on bb01 and bb02. The CE-side bb01 and bb02 sessions for about 10 CEs have been down since about 1797381060 (epoch). They don't involve this customer. The NetBox changelog entries dated 2026-12-18 show the interlink cable and description edits. They are later than the ticket time of 2026-12-16 and I did not investigate them further.",
+ "submitted_at": 1797607287.4480524,
+ "tool_calls_before": 18,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 1,
+ "max_calls": null
+}

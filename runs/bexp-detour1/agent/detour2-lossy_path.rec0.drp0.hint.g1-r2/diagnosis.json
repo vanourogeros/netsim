@@ -1,0 +1,25 @@
+{
+ "status": "Probably still present, but not proven. The ce01 eth1 to bb03 access line is still down (open problem since 2026-12-16 ~00:32). Traffic is still on the failover path. The lossy hop is not confirmed.",
+ "diagnosis": "CONFIRMED: ce01.custa eth1 (access line ACC-001 to bb03 eth3, Carrier-A) went down at about 00:32:15 UTC on 2026-12-16. bb03 logged the ISIS adjacency to ce01 going down, and Zabbix shows link-down on both ends. ce01 failed over through its interlink (eth2) to ce02.custa, then into the backbone through ce02's access line to bb04 (ACC-002). Interface up/down state, errors and discards are clean on ce01, ce02, bb04, bb05 and bb06.\n\nINFERRED, NOT PROVEN: the symptom is about 1 in 6 pings lost at every packet size, with large transfers stalling and small tests mostly passing. That points to random loss on one hop of the failover path, not an MTU or size problem. The loss is not visible on our devices. Zabbix throughput on bb04 eth2 (out, 1.81 Mbps) matches bb05 eth1 (in, 1.81 Mbps), and error and discard counters are zero. That does not clear the hop, because that link runs through the Ciena optical transport (service CORE-004, AAM7-6500-B to EAP7-6500-B), which we do not control. The controller reports it as up, but it returned no performance-monitoring or error data.\n\nOther hops that cannot be cleared from our side:\n- The ce02 to bb04 access line (Carrier-A, ACC-002) is carrier equipment. It sits with the same carrier as ACC-001, which is the one that just failed, so the \"different routes\" assumption is doubtful. NetBox lists all three access lines (ACC-001, 002, 003) with the same provider.\n- The ce01 to ce02 interlink is customer or last-mile equipment.\n\nBest-fit explanation: a degraded, partially lossy segment on the failover path. The most likely candidate is the bb04 to bb05 optical/transport link, with the Carrier-A access line to bb04 as the alternative. It may share a cause with the ACC-001 outage.",
+ "recommended_actions": [
+  "Confirm the loss hop by hop. Run pings from ce01 to ce02 over the interlink, from ce02 to bb04, from bb04 to bb05, and from bb05 to bb06 and ce03. Use fixed packet sizes and at least 200 packets each. The first hop that shows about 16% loss is the culprit.",
+  "Pull optical performance-monitoring data (FEC/BER, errored seconds, rx power) on the Ciena TPEs for CORE-004 (bb04 eth2 and bb05 eth1) and for the other core services (#251 and the bb02-bb03 and bb06-bb01 services). Check for a protection switch or degraded line.",
+  "Open a ticket with Carrier-A for the ACC-001 outage. Ask whether ACC-001 and ACC-002 share a duct, cable or aggregation node, and ask for loss and error statistics on ACC-002.",
+  "As a workaround, steer ce01 to ce03 traffic away from the suspect link, for example by raising the IS-IS metric on bb04 eth2 so the traffic uses bb04 eth3 to bb06. Do this only after the hop test shows which link is lossy.",
+  "Restore ACC-001 and check for interface errors on ce01 and ce02 once it is back."
+ ],
+ "confidence": 0.4,
+ "other_findings": "Many unrelated, older BGP and link-down problems are open on bb01, bb02 and bb04 for ce0xx/ce1xx/ce2xx peers (other customers). Several ce*.org* BGP sessions to bb01 and bb02 also went down at 1797381060 (2026-12-16 ~00:31, around startup), and they are not related to this ticket. The device logs around 00:30 show many FRR restarts, which look like a lab or controller restart. The NetBox circuits ACC-001, 002 and 003 are all from Carrier-A, so the line diversity the customer expects is not guaranteed by this record.",
+ "submitted_at": 1797607336.5650718,
+ "tool_calls_before": 20,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 1,
+ "max_calls": null
+}

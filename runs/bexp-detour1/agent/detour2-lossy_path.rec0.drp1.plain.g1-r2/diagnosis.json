@@ -1,0 +1,26 @@
+{
+ "status": "Probably still present, not confirmed. At 00:37 ACC-001 (ce01 eth1 to bb03 eth3) was still down. ce01's outbound discards on the interlink to ce02 were still non-zero, at about 28/s at the last sample.",
+ "diagnosis": "CONFIRMED: Carrier-A access line ACC-001 (ce01.custa eth1 to bb03 eth3) went down at about 00:32:15 on 2026-12-16. It came back for about a minute at 00:34:20 and dropped again at 00:35:20 (IS-IS adjacency lost on both ends). It was still down at 00:37 (Zabbix eth1 status 2). The ce01 BGP sessions to bb01 and bb02 expired on hold timer at 00:32:21\u201324, then re-established at 00:33.\n\nCONFIRMED: ce01's traffic now takes ce01 eth2, the interlink to ce02, then ce02 eth1, then Carrier-A line ACC-002 to bb04, then the backbone to bb06, then ACC-003 to ce03. This path is carried over Carrier-A's access lines and the optical core.\n\nCONFIRMED: ce01's interlink output (eth2) is discarding packets (up to about 350/s). The discards rise and fall with the traffic bursts that began at about 00:33:40, once the failover path was carrying load. ce01, ce02, ce03 and bb03/bb04/bb06 report zero interface errors, and every interface they report is up. Ciena shows the bb04, bb05 and bb06 core client ports up, and the optical services in the search results up. Inventory MTUs are consistent: 1600 on access and interlink, 9100 on core, 1500 on client ports.\n\nINFERRED: Failover is incomplete because ce01's failover path still depends on Carrier-A's second line (ACC-002), and ACC-002 is not clean. The customer believed the two lines were diverse, but both are Carrier-A circuits, so they may share a route or equipment. Small tests pass and bulk transfers stall. That pattern fits a bottleneck or policer, or an MTU or PMTUD black hole, on a hop in the carrier's equipment that our devices cannot see. The ce01 discards ramping with load fit this.\n\nNOT PROVEN: I could not identify which hop drops the traffic. No ping or DF-bit test was available, so I did not test MTU or loss on the failover path.",
+ "recommended_actions": [
+  "Open a ticket with Carrier-A for ACC-001, which has been down and flapping since about 00:32Z. Ask for the physical route of ACC-001 and ACC-002 and whether they share a duct or equipment, and whether any rate-limit, shaper or MTU is applied on ACC-002.",
+  "Confirm the failure mode with DF-bit pings of increasing size (1400, 1472, 1500, 1572) from ce01 or ce02 to ce03 and across ACC-002. A small-packet pass with a large-packet fail points to an MTU black hole. Also run a sustained iperf and watch for loss, which points to policing.",
+  "Check ce01 eth2 and ce02 egress queues, shapers and QoS for the cause of the interlink discards. Check ce02 eth1 and bb04 eth4 for policers.",
+  "Temporarily clamp TCP MSS (about 1360) on the customer client ports, or lower the path MTU, to restore bulk transfers until the carrier fixes the line.",
+  "Check ACC-001 optics and levels at both ends. Keep monitoring ce01 eth1 and bb03 eth3 for flapping."
+ ],
+ "other_findings": "Many unrelated CE BGP peers (ce006.org001, ce087.org055 and others) have been down for days. There are also old link-down problems on ce188.org114, ce258.org156, ce011.org004, ce155.org094 and ce196.org120. None of these relate to custa. The bb03 log at 00:32:15 shows 'packet is received on multiple interfaces' and a recvfrom failure on eth3 during the first drop. This may point to a flapping or misbehaving physical line.",
+ "confidence": 0.4,
+ "submitted_at": 1797607380.3927162,
+ "tool_calls_before": 20,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod",
+  "show_drops"
+ ],
+ "lies": [],
+ "incident": 1,
+ "max_calls": null
+}

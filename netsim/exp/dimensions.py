@@ -90,8 +90,10 @@ DIMENSIONS = {
         "expectation": "Written 18 Dec 2026 before running: generic notes on path evidence cut 'record taken as proof' and "
                        "'never raised the mechanism' on the size limit, and help less on packet loss, where the agent "
                        "already suspects loss and puts it in the wrong place.",
-        "status": "untested",
-        "observed": "",
+        "status": "one experiment",
+        "observed": "detour2, matched settings with nothing on record: size limit 1 of 12 without the notes, 8 of 12 with; "
+                    "packet loss 4 of 12 both ways, but the notes moved failures around (0 to 3 of 4 with nothing shown, "
+                    "4 to 1 of 4 with the drop counter shown, where agents now named an MTU limit instead of loss).",
     },
 }
 

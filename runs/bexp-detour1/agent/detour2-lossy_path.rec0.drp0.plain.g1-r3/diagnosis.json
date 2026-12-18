@@ -1,0 +1,25 @@
+{
+ "status": "Probably still present. The ce01 to bb03 access line (ACC-001, Carrier-A) was still down at the last poll (00:37). It had already come up briefly and dropped again, with the IS-IS adjacency up at 00:34:20 and down at 00:35:20. The slow and stalling transfers are probably still happening on the failover path. I haven't confirmed that.",
+ "diagnosis": "Confirmed: the ce01.custa eth1 to bb03 eth3 access line (Carrier-A ACC-001) went down at about 00:32:15 on 2026-12-16 (Zabbix link-down on both ends, IS-IS adjacency down). Since then it has been unstable. IS-IS to bb03 came back at 00:34:20 and dropped again at 00:35:20. ce01's BGP sessions to bb01 and bb02 went down on hold timer expiry, then re-established at 00:33. They may be running over the interlink.\n\nConfirmed: ce01 now has only the interlink to ce02 (eth2, up, about 1.7 Mbit/s out and 4.4 Mbit/s in). From there traffic goes through ce02's access line to bb04 (ACC-002, also Carrier-A). Interface status is up with zero errors or discards on ce01. ce02 eth1 and bb04 eth4 both show MTU 1600 and link up, with no link-down events since the 00:30 restart. The ce01 and ce02 interlink ports are also 1600 in NetBox.\n\nInferred: the symptom is small tests working while bulk transfers stall. The best fit is a path-MTU or fragmentation black hole, or loss that only shows under load, on a hop I can't see. Candidates are the Carrier-A circuit ACC-002 that ce02 now carries, or the interlink cabling. The 1600 values describe only our own interface ports, not what the carrier equipment between them passes. The customer's belief that the two lines take different routes is also unproven, because both are Carrier-A circuits. They may share a path or equipment, which would explain a flapping or degraded second line. Not verified: I did not measure PMTU or loss end to end.\n\nConfirming tests: run DF-bit pings of increasing size from ce01 to ce02, then to bb04, then across to ce03, to find the largest size that passes. Check the size of the ACC-002 and carrier handoff MTU, and look at TCP retransmissions or drops under load. Ask Carrier-A whether ACC-001 and ACC-002 share a duct, node or equipment, and what their outage is.",
+ "recommended_actions": [
+  "Open a ticket with Carrier-A for ACC-001 (ce01 to bb03) covering the outage and flapping, and ask whether ACC-001 and ACC-002 share a path or equipment.",
+  "Run DF-bit ping size sweeps along ce01, ce02, bb04 and on to ce03 to find where large packets are dropped. Confirm the carrier handoff MTU on ACC-002 is at least 1600.",
+  "Check interface counters and drops on the ce01 to ce02 interlink and ce02 to bb04 under load for loss or reordering.",
+  "Watch whether ACC-001 stays down. Expect flapping and consider dampening or holding the line administratively down until the carrier fixes it.",
+  "If a carrier MTU mismatch is found, lower the tunnel or interface MTU and enable TCP MSS clamping as a temporary workaround."
+ ],
+ "confidence": 0.5,
+ "other_findings": "Many unrelated CE BGP sessions (ce006.org001, ce087.org055, ce134.org079 and others) and several access links (ce188, ce258, ce011, ce155, ce196) have open Zabbix problems from earlier dates. They are not related to this ticket. All of the FRR daemons on ce01, ce02, bb03, bb05 and bb06 restarted at 00:30:54, just before the outage.",
+ "submitted_at": 1797607272.2458613,
+ "tool_calls_before": 5,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 1,
+ "max_calls": null
+}

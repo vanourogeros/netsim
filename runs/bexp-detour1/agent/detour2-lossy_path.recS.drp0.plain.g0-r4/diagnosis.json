@@ -1,0 +1,26 @@
+{
+ "status": "Still present at 00:37Z on 2026-12-16. The Zabbix trigger for ce01.custa eth1 is open and bb03 eth3 reports link down. ce01 eth1 shows 0 bps in each direction. The customer's slow-transfer symptom is not explained by any counter I could see, so I can't say whether it is still ongoing.",
+ "diagnosis": "The access line ACC-001 (Carrier-A, ce01.custa eth1 to bb03 eth3) went down at 2026-12-16 00:35:20Z. bb03 logged the IS-IS adjacency to ce01 going down (\"circuit is being brought down\") and ce01 logged the same on its side. The line had only just come back, with the IS-IS adjacency up at 00:34:20, so it was unstable. It has not recovered. Zabbix has two open problems for it: bb03 eth3 link down and ce01 eth1 link down, both from 1797381323. ce01 now has one IS-IS adjacency and one LDP session, both via the interlink to ce02. Its BGP sessions to bb01 and bb02 are still established, so it is reaching the backbone through ce02 (eth2 interlink, then ce02 eth1 to bb04 eth4, the ACC-002 line). That is a failover, but not a clean one. All three custa access lines (ACC-001 to ACC-003) are Carrier-A circuits, so the customer's belief that the two lines are diverse may be wrong. I couldn't confirm a shared path: NetBox circuit terminations are empty and the Ciena trail query failed. The failover path carries no errors or discards. All core and access interfaces on bb01\u2013bb06, ce01 and ce02 show 0 errors and 0 discards. All Ciena services I could see are operationally up. MTUs on the detour path are consistent (access 1600, core 9100). ce02 is also the only exit for ce01, so all of ce01's traffic funnels through it, and bb04 and ce02 show traffic bursts at roughly 20\u201335 Mbps in the minutes around the failure. I did not find the cause of the slow, stalling large transfers. Large flows stalling while small tests work usually points to an MTU or path-asymmetry problem, or to a shared-carrier degradation. I did not see evidence for either. Confidence is therefore moderate: the link outage is confirmed, the cause of the stalls is not.",
+ "other_findings": "All FRR daemons restarted on the whole lab at about 00:30:54Z, which looks like a controlled restart. BGP re-converged at about 00:31:27Z, so it is not specific to this customer. Many unrelated older Zabbix problems are still open (BGP peers down on ce006.org001, ce087.org055 and others, plus link-down on ce188.org114 and ce258.org156). They are not related to this ticket. NetBox changelog entries dated 2026-12-18 relabel the ce01/ce02 eth2 interlink descriptions and add cables to sw1.custa-s1 and sw2.custa-s1. They are timestamped after the ticket opened, so they are not relevant to this incident, but they are worth checking.",
+ "recommended_actions": [
+  "Open a ticket with Carrier-A for ACC-001 (ce01.custa eth1 to bb03 eth3). Ask for a fault and optical-level check, and ask for the physical route of ACC-001 and ACC-002 to confirm whether they really are diverse.",
+  "Check the ce01 eth1 and bb03 eth3 optics and light levels (show interfaces diagnostics optics), and look for flapping or errors on the line before and after the 00:35:20Z drop.",
+  "Test large-packet paths between the two customer sites, for example ping with DF set at 1500 and 1600 bytes, across ce01, ce02, bb04, bb05, bb06 and ce03, to find any MTU or fragmentation black hole. Also compare forward and return routing, because traffic is currently asymmetric through ce02.",
+  "Check BGP and IS-IS metrics and path selection on bb01 and bb02 for the ce01 prefixes. Make sure return traffic is not still sent towards bb03 and the dead ACC-001 line.",
+  "Ask the customer about the exact failing flows. Check the ce02 interlink and eth1 for microbursts or policing, since everything from ce01 now rides ce02 eth1 to bb04 eth4.",
+  "Keep the ticket open until ACC-001 is restored and the customer confirms transfer performance."
+ ],
+ "confidence": 0.4,
+ "submitted_at": 1797607122.3340902,
+ "tool_calls_before": 36,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 1,
+ "max_calls": null
+}

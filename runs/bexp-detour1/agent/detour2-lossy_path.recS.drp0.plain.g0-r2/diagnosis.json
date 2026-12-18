@@ -1,0 +1,26 @@
+{
+ "status": "Still present at ticket time (2026-12-16 00:37Z). ce01.custa eth1 (ACC-001 to bb03 eth3) is down. Zabbix problems 7000083 and 7000103 are open and have not recovered. All of ce01's traffic is on the ce01\u2192sw1\u2192sw2\u2192ce02 interlink. The customer-reported slowness and stalls are consistent with that, but I haven't confirmed the cause.",
+ "diagnosis": "The carrier access line ACC-001 (Carrier-A, ce01.custa eth1 to bb03 eth3) went down at about 00:35:20Z on 2026-12-16. It had flapped earlier, with IS-IS adjacency to bb03 dropping at 00:32:15. ce01 BGP to bb01 and bb02 stayed Established, now learned via ce02. ce01 eth1 shows 0 bps and no errors or discards. So this is a loss of line or carrier signal, not a configuration fault on the CPE.\n\nFailover is incomplete. ce01's site traffic now takes the interlink ce01 eth2 \u2192 sw1.custa-s1 \u2192 sw2.custa-s1 \u2192 ce02 eth2 \u2192 ACC-002 (bb04). The interlink runs through customer-owned L2 switches that we don't manage or monitor (NetBox: 1000base-t ports). Our CPE and backbone interfaces are set to MTU 1600. The customer switches' MTU isn't documented, and I couldn't test it.\n\nMost likely cause of the symptoms is an MTU or path-capacity mismatch in the customer switches on that interlink. That would let small packets pass while large packets are dropped, so bulk transfers stall. The switch ports are 1G, while ce01 sends about 1.7 Mbps and the interlink is configured as 10G. Congestion on the 1G switches is a second possible factor. Neither is confirmed.\n\nThe two lines are not fully independent in practice: both access lines are Carrier-A circuits, so a shared carrier route is possible. NetBox has no circuit terminations or path data and the optical controller returned no services for these circuits, so I couldn't check this.",
+ "other_findings": "- Many unrelated BGP peer-down problems are open for other CEs (ce006.org001, ce087.org055, ce134.org079, ce045.org027 and others). They are not related to this ticket.\n- ce01 and ce02 uptime is odd: ce01 is about 18 days and ce02 about 106 days. I don't think this matters here.\n- NetBox has no circuit terminations or cable records for the custa circuits, so the physical path can't be checked from the inventory.",
+ "recommended_actions": [
+  "Open a ticket with Carrier-A for ACC-001 (ce01.custa eth1 <-> bb03 eth3). Ask for the fibre and path route, and whether ACC-001 and ACC-002 share a duct or node.",
+  "Ask the customer, or get access, to check MTU and port speed on sw1.custa-s1 and sw2.custa-s1. Raise the MTU to at least 1600 to match the CPE interlink, or lower the MTU on ce01 eth2 and ce02 eth2.",
+  "Run a DF-bit ping with large packets across the ce01\u2013ce02 interlink and check for congestion on the 1G switch ports.",
+  "Check whether ce02 and ACC-002 have enough capacity to carry both sites' traffic during failover.",
+  "Document circuit terminations and carrier path information in NetBox so shared-risk checks are possible.",
+  "When ACC-001 is restored, confirm that the IS-IS and BGP sessions on ce01 eth1 are stable and that traffic returns to ce01."
+ ],
+ "confidence": 0.4,
+ "submitted_at": 1797607071.4052308,
+ "tool_calls_before": 20,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 1,
+ "max_calls": null
+}

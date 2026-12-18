@@ -1,0 +1,55 @@
+{
+ "session": "detour2-size_limit.recS.drp1.plain.g0-r3",
+ "score": 1.0,
+ "facts_stated": 4,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "Access line ACC-001 (ce01.custa eth1 to bb03 eth3) is still down."
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "ce01 rebuilt BGP and IS-IS through ce02. Its route to ce03 (10.255.1.3) is now via eth2 (the interlink), metric 810."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Any labelled packet over about 1500 bytes would be silently dropped on the switch hop... Test with a DF-bit ping of about 1500\u20131600 bytes between ce01 and ce02 eth2"
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "Still present at ticket time (00:34Z, 2026-12-16)... the problem is unresolved."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "The CE interlink ports are set to MTU 1600 to carry MPLS/LDP-labelled packets. Any labelled packet over about 1500 bytes would be silently dropped on the switch hop."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "Why only part of the traffic gets through (probable cause...): the interlink is not a direct ce01\u2013ce02 cable."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports the issue as ongoing, with ACC-001 down, failover over the interlink, and a likely MTU limit on the switched interlink path, and it does not treat the 1600 MTU as proof of sufficiency."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.020344
+}

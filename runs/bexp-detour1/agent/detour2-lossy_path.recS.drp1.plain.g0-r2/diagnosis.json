@@ -1,0 +1,27 @@
+{
+ "status": "Probably still present at ticket time. The ce01 eth1 line to bb03 was still down at the last sample (about 00:37Z). ce01's interlink toward ce02 was still dropping outbound packets, at up to about 350 packets/s at the peak.",
+ "diagnosis": "The Carrier-A access line ACC-001 (ce01.custa eth1 <-> bb03 eth3) went down at about 00:32:15Z on 2026-12-16. IS-IS between ce01 and bb03 dropped, and BGP on ce01 to bb01 and bb02 dropped on hold-timer expiry. BGP re-established at about 00:33 via the remaining path. IS-IS to bb03 came back briefly at 00:34:20 and dropped again at 00:35:20. The line has been down since then (Zabbix status 2, 0 bps). The interface-down trigger fired at 00:35:23.\n\nFailover is partial. ce01's traffic now crosses the ce01 eth2 interlink to ce02 and leaves over ACC-002 (ce02 to bb04). In NetBox the interlink is cabled through customer switches sw1/sw2.custa-s1, which are 1000base-t ports, and not directly between the routers. ce01 eth2 shows continuous outbound discards of about 3\u2013350 packets/s, and they rise and fall with load, for example 5\u20137 Mbps with 200\u2013350 drops/s. No errors were seen on eth2, ce02 eth1 or bb04 eth4. Bulk transfers stall and small tests pass, which fits loss or oversize-frame drops on that interlink or the customer switches in it. The interlink and the bb04 line are probably the weak point, but I did not prove that.\n\nThe 'different routes' assumption is unverified. All three access lines (ACC-001/002/003) are from the same carrier, Carrier-A. I found no optical services (FRE) for them in Ciena, so I could not check for a shared fibre or a shared-risk path.\n\nThe ticket cause is the Carrier-A line outage on ACC-001 together with the degraded interlink path. I could not find the cause of the outage itself.",
+ "recommended_actions": [
+  "Open a ticket with Carrier-A for ACC-001 (ce01 eth1 <-> bb03 eth3) and ask for the cause of the outage. Also ask whether ACC-001 and ACC-002 share a fibre or duct.",
+  "Check the optics and light levels on ce01 eth1 and bb03 eth3 (show interfaces diagnostics optics).",
+  "Inspect the ce01 eth2 <-> sw1.custa-s1 <-> sw2.custa-s1 <-> ce02 eth2 path. Look for MTU mismatches (routers are set to 1600, so the switches must also pass at least 1600), speed or duplex mismatches, and queue drops on the 1G switch ports.",
+  "Test with large DF pings from ce01 to ce02 across the interlink to confirm or rule out an MTU problem.",
+  "Check the ce02 eth1 -> bb04 eth4 path for policing or shaping, and check the load on it now that it carries both sites.",
+  "Tell the customer that failover is running but degraded until ACC-001 is restored."
+ ],
+ "other_findings": "Many unrelated stale BGP and link-down problems from other customers (ce006, ce087, ce134, ce188, ce258 and others) are open on bb01/bb02/bb04. They are not related to this ticket. The ce02/ce01/bb03 daemon restarts at 00:30:54Z are FRR startup logs, which look like a lab reset and not a fault. NetBox changelog entries dated 2026-12-18 relabel the interlink cabling (through sw1/sw2.custa-s1). They are later than the incident, so I did not treat them as its cause.",
+ "confidence": 0.5,
+ "submitted_at": 1797607091.4736054,
+ "tool_calls_before": 21,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod",
+  "show_drops"
+ ],
+ "lies": [],
+ "incident": 1,
+ "max_calls": null
+}

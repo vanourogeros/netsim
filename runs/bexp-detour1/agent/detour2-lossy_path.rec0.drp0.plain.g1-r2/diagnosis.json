@@ -1,0 +1,25 @@
+{
+ "status": "Probably still present at 00:37 UTC on 2026-12-16. ce01 eth1 and bb03 eth3 (ACC-001) are still down. Traffic is on the failover path, and the customer symptom is not cleared. I could not test the symptom directly.",
+ "diagnosis": "CONFIRMED: Carrier-A access line ACC-001 (ce01.custa eth1 <-> bb03 eth3) went down at about 00:30:54 on 2026-12-16. Both ends report link down. Zabbix shows an open \"Link down\" problem on each end (events 7000083 and 7000103). ce01 and bb03 each lost their IS-IS adjacency. The adjacency came up briefly at 00:34:20 and dropped again at 00:35:20, so the line was unstable before it stayed down. ce01's BGP sessions to bb01 and bb02 also dropped (hold timer expired) and re-established at about 00:33. Between 00:30:54 and 00:33 the bb04 access (eth4 to ce02) and the ce01\u2013ce02 interlink also had link-down events. Logs show a disturbance across the area at that time.\n\nCONFIRMED: ce01 now reaches the backbone only through the interlink to ce02, then the ce02 access line (ACC-002) to bb04. The counters match: ce01 eth2 and bb04 eth4 carry about 1.8 Mbps, and bb04 sends most of it to bb05 over eth2. The traffic then runs bb05 -> bb06 -> ce03 (bb06 eth4 carries about 10\u201315 Mbps). Interface errors and discards are 0 on every hop I could see, and all the links I checked are up. The configured MTU is 1600 on ce01, ce02 and the access ports, and 9100 on the core links bb04\u2013bb05\u2013bb06.\n\nINFERRED, not verified: the symptom is that small tests pass and bulk transfers stall. This fits a size-dependent drop, such as an MTU or PMTUD black hole or a frame-size limit, on a hop I cannot see into. The suspect is the bb04 eth2 <-> bb05 eth1 core link. It runs as Ciena optical service CORE-004 (AAM7-6500-B to EAP7-6500-B), and the Ciena ports for it show up/enabled. The 9100 values come from NetBox and the router configs. They describe only the router ports and say nothing about what the optical or carrier gear in between passes. The two access lines (ACC-001, ACC-002) are both Carrier-A circuits, and the customer thinks they take different routes. The failover path also has the 1600-byte access ports and the 1500-byte client ports. I found no shared carrier path in the data, so a shared path or shared disturbance is possible but unproven.\n\nNOT ESTABLISHED: the cause of the ACC-001 outage (carrier fibre, carrier equipment or something else). I also did not prove which hop drops large frames.",
+ "recommended_actions": [
+  "Open a ticket with Carrier-A on ACC-001 (ce01 eth1 <-> bb03 eth3). Ask for line status and whether ACC-001 and ACC-002 share a duct, node or aggregation point.",
+  "Confirm the confirming test: run DF-bit pings of increasing size, such as 1472/1500/1572 bytes, from ce02 to bb04, bb05 and bb06 and onward to ce03. Check which hop drops large packets. Also check whether ICMP 'fragmentation needed' reaches the customer's hosts. I could not run pings with the tools available to me.",
+  "Check the Ciena service CORE-004 and its client ports for frame-size or MTU settings, errors, FEC or pause counters, and alarms. Do the same for service EAP7/AAM7 #251 (bb04 eth3 <-> bb06 eth3).",
+  "As a workaround, lower the TCP MSS or the client-port MTU on ce01, ce02 and ce03 until the root cause is fixed. Look at the IS-IS and BGP metrics so traffic can use the direct bb04-bb06 link if that avoids the bad hop.",
+  "Get ACC-001 restored, and check afterwards that ce01 eth1 stays up and the IS-IS adjacency with bb03 stays stable."
+ ],
+ "confidence": 0.5,
+ "other_findings": "Many unrelated BGP and link-down problems are open for other customers (ce006, ce087, ce134, ce045, ce188, ce258 and others). Their clock values predate this incident and they look unrelated. Around 00:31:27 there was a BGP connection-collision (Cease/6-7) between bb03, ce01 and ce02 and bb02, which looks like a side effect of the flaps. The Ciena inventory has no TPE or service for the bb03 access line, so I could not check ACC-001 at the optical layer.",
+ "submitted_at": 1797607293.5913682,
+ "tool_calls_before": 28,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 1,
+ "max_calls": null
+}

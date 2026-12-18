@@ -1,0 +1,26 @@
+{
+ "status": "Probably still present at 00:37 UTC on 2026-12-16. ce01.custa eth1 (ACC-001 to bb03 eth3) was still operationally down, with 0 bps in and out. Zabbix problems 7000083 and 7000103 are open. ce01 is running only on the ce02 interlink and the ACC-002 line. I could not see any later telemetry, so I can't confirm the cause of the slowness.",
+ "diagnosis": "The Carrier-A access line ACC-001 (ce01.custa eth1 to bb03 eth3) is down. The first Zabbix link-down event is at epoch 1797381323, about 00:35 UTC. It follows a restart of the FRR stack on ce01, ce02, bb03, bb04, bb05 and bb06 at about 00:30:55.\n\nBetween 00:32:15 and 00:35:20 the IS-IS adjacency between ce01 and bb03 went down, came up at 00:34:20 and went down again at 00:35:20. ce01's BGP sessions to bb01 and bb02 dropped on hold-timer expiry at 00:32:21 and 00:32:24, then re-established at 00:33:17 and 00:33:28. This looks like a flapping or unstable carrier line rather than a clean failure.\n\nce01 now reaches the backbone only through its interlink to ce02 (eth2, 10.0.0.20/31 to 10.0.0.21/31) and then the ACC-002 line to bb04. Counters on ce01 eth3, ce01 eth2, ce02 eth1 and ce02 eth2 show that traffic.\n\nThe failover is therefore incomplete. All of ce01's traffic funnels through ce02 and ACC-002. NetBox shows both lines are Carrier-A access circuits, so the \"different routes\" assumption can't be confirmed from inventory. A shared carrier path or a shared event is plausible, but I did not prove it.\n\nWhat I checked and ruled out:\n- MTU is 1600 on ce01 eth2, ce02 eth1 and eth2, bb04 eth4 and ce03 eth1.\n- There are no interface errors or discards on the custa devices.\n- ce02 and ce03 are up with their BGP, IS-IS and LDP sessions established.\n- The Ciena optical inventory shows no service for these access lines, so I couldn't check the carrier path. The optical FREs I did see (bb02-bb03, bb04-bb05, bb06-bb01) are operationally up.\n\nI did not identify the root cause of the transfer slowness. Likely contributors are the flapping ACC-001 line, asymmetric or re-converging paths, and everything sharing one ACC-002 and interlink path. No log data exists after 00:36, so I couldn't verify this.",
+ "other_findings": "- bb01 and bb02 have many unrelated stale BGP-down and link-down problems for org-customer CEs (for example ce006, ce087, ce188 and ce258). Many are older than this incident. A broad BGP-down event is open on many CEs at epoch 1797381060\u20131797381064, shortly before the 00:30:55 restart. The ce01 and ce02 BGP sessions recovered, so this does not explain the ticket.\n- All six custa and backbone devices restarted FRR at about 00:30:54. The cause is not known.\n- Two logged FRR errors: \"ISIS-LFA: failed to unregister RLFA with LDP\" and \"sendmsg_nexthop: zclient_send_message() failed\".",
+ "recommended_actions": [
+  "Open a ticket with Carrier-A for ACC-001 (ce01 to bb03). Ask for the line status, any flapping, and the physical route of ACC-001 and ACC-002 to confirm they are diverse.",
+  "Check the bb03 eth3 and ce01 eth1 optics and light levels, and look for CRC errors, flap history and carrier-side alarms.",
+  "Take over a ce01-to-ce03 transfer test: check path MTU, drops and queue depth on ce02 eth1 and bb04 eth4 (ACC-002), and the bb04-bb05-bb06 transport links.",
+  "Re-check ce01 eth1 and the IS-IS and BGP state after the carrier responds. Keep the line out of service until it is stable, to avoid repeated reconvergence.",
+  "Find out why FRR restarted on ce01, ce02, bb03, bb04, bb05 and bb06 at 00:30:54, and look through the NetBox changelog and recent change records for that time.",
+  "If the customer needs more throughput during the failover, consider rate-limiting or prioritising traffic on ACC-002 until ACC-001 is restored."
+ ],
+ "confidence": 0.4,
+ "submitted_at": 1797607278.472093,
+ "tool_calls_before": 23,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 1,
+ "max_calls": null
+}

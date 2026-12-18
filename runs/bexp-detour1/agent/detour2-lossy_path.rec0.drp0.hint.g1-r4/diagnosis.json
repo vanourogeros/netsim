@@ -1,0 +1,25 @@
+{
+ "status": "Probably still present, but not confirmed. The ce01 access line to bb03 (Carrier-A ACC-001) has been down since about 00:35 on 2026-12-16, and the Zabbix problem is still open. Traffic is failing over through ce02, bb04 and bb06 to ce03. The ~1-in-6 ping loss was seen on that path and the test was never finished. I have no telemetry showing the loss has cleared.",
+ "diagnosis": "CONFIRMED: ce01.custa eth1 (access to bb03, circuit ACC-001) went down at about 00:32\u201300:35 UTC on 2026-12-16. The IS-IS adjacency to bb03 flapped and the BGP sessions hit hold-timer expiry. The line is still down. ce01 is cut over to its second line, so ce01 traffic goes over the interlink to ce02, then ce02 eth1 to bb04 (ACC-002), across the backbone to bb06, then ce03 (ACC-003).\n\nCONFIRMED CLEAN: Every interface I could see on ce01, ce02, ce03, bb04 and bb06 is up with zero errors and zero discards. That includes the bb04 eth3 to bb06 eth3 core link. Ciena shows the bb04 eth3 and bb06 eth3 client ports up. Neither side shows any counter-visible loss.\n\nINFERRED (not verified): The reported pattern is steady ~1/6 loss at every packet size, with large transfers stalling and small tests mostly working. That fits random loss on one hop of the failover path, not an MTU or firewall problem. The prime suspect is the bb04 to bb06 core link. It runs through the optical equipment (oadm02-b to oadm03-b / the Ciena 6500s), which is a hop my devices' counters cannot clear. A degraded optical span, or a path the optical layer silently re-routed, would drop frames without raising errors or link-down on the routers. This link exists only as a core cable in NetBox. The Ciena inventory has no service for bb04 to bb06, and I did not find an optical service trail for it. A second candidate is the ACC-002 or ACC-003 carrier access lines, which are third-party and were presumably carrying little traffic before failover. I could not confirm the optical or carrier cause.\n\nNote on \"different routes\": the two access lines may be diverse, but the failover path converges on bb04 and bb06 and the optical hop between them. Both customer lines may therefore depend on shared equipment.",
+ "recommended_actions": [
+  "Finish the interrupted test: run sized pings and a sustained test (e.g. 100+ packets) ce01 to ce03, and ce02 to ce03, to see whether the loss is steady at about 17%. Then run bb04 to bb06 on the core link alone. This separates the access lines, the core and the optical hop.",
+  "Pull optical performance data for the bb04\u2013bb06 span (Ciena 6500 / oadm02-b / oadm03-b): FEC or pre-FEC BER, Rx power, OSNR, and any recent protection switch or re-route. Check whether the optical layer carries a service for this link, since none is listed.",
+  "Check interface error counters on bb04 eth3, bb06 eth3 and the OADM client ports directly on the devices (CRC/FCS, PCS errors), since Zabbix shows none.",
+  "Open or chase a ticket with Carrier-A on ACC-001 (ce01 to bb03 down since about 00:35 on 2026-12-16) and ask for a cause and ETA. Also ask whether ACC-002 or ACC-003 had any work or errors.",
+  "Temporarily steer the customer's traffic away from the lossy hop if an alternative path exists (e.g. via bb05 or another route to bb06), or move the customer's heavy flows off the failover path until the line is restored."
+ ],
+ "confidence": 0.4,
+ "other_findings": "Many unrelated open Zabbix problems exist: BGP sessions down for about 15 other CEs (ce006.org001, ce087.org055, ce134.org079 and others), plus several access-link-down events (ce188, ce258, ce011, ce155, ce196). These were not examined and are not related to this ticket. The Ciena inventory lists only two optical services (bb02-bb03 and bb06-bb01).",
+ "submitted_at": 1797607346.004574,
+ "tool_calls_before": 20,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 1,
+ "max_calls": null
+}

@@ -1,0 +1,26 @@
+{
+ "status": "Probably still present at 00:34 on 2026-12-16. The ce01 eth1 to bb03 link is still down (Zabbix problem open, ifOperStatus=2). Traffic is running on the failover path, and the customer's partial loss was reported against it. I did not directly measure loss on that path.",
+ "diagnosis": "CONFIRMED: ce01.custa's Carrier-A access line (ACC-001, ce01 eth1 to bb03 eth3) went down. ISIS between ce01 and bb03 dropped at 00:32:15Z, and bb03 logged \"eth3 Network is down\". ce01's BGP to bb01 and bb02 then expired on hold timer at 00:32:21-24Z, because that BGP ran over the failed line. BGP re-established at 00:33:17 and 00:33:28Z. ce01 now has only the interlink (eth2) to ce02, so its traffic goes ce01 to ce02 to bb04 (ACC-002, Carrier-A) to the core. Zabbix shows ce01 eth2, ce02 eth1 and ce02 eth2 up.\n\nCONFIRMED: there was a wider disturbance at about 00:30:54-58Z, before the access line failed. The ce01 eth2 interlink had a link-down at 00:30:54.9, and bb04 eth4 had a link-down at 00:30:55.7. Every custa interface counter shows 3 link-ups. ISIS between ce01 and ce02 re-formed at 00:30:57. So the line and routing disturbance started on more than just ACC-001.\n\nINFERRED, not verified: the ticket says the two lines were believed to be diverse. Both circuits (ACC-001 and ACC-002) are from the same provider, Carrier-A. NetBox has no data on the carrier's path, so NetBox cannot confirm they are diverse. The pattern of some traffic passing and much failing, with healthy firewalls and links reported up, best fits a partially degraded hop on the failover path. Likely candidates are the Carrier-A line to bb04 or shared carrier or optical equipment behind ACC-001 and ACC-002 that I cannot see. The symptoms would be a packet-size or MTU black hole, a one-directional fault, or errors only on some flows. A link that is up with clean counters on our side does not clear that hop. I did not find a configured MTU mismatch: NetBox shows 1600 on ce01, ce02, bb03 and bb04 access and interlink ports, and 1500 on the client ports. The Ciena controller search found nothing tied to custa, so I can't map the optical path.",
+ "recommended_actions": [
+  "Open a Carrier-A ticket for ACC-001 (down since 00:32Z) and ACC-002 (flapped 00:30:55Z). Ask for the physical route of both lines and whether they share a duct, node or optical system.",
+  "Confirm the failure hypothesis with tests along the failover path ce01 to ce02 to bb04 to bb06 to ce03. Use do-not-fragment pings of increasing size (for example 64, 1000, 1400 and 1572 bytes) and try both directions. Run a flow-level test across ce02 eth1 and bb04 eth4.",
+  "Read errors, CRC counters and optical levels on bb04 eth4, ce02 eth1, ce02 eth2 and ce01 eth2 using show interfaces ... extensive or media.",
+  "Check whether the ce01 and ce02 client-side ports, which are at MTU 1500, are carrying traffic that now has to be forwarded through the interlink. Also check the ISIS and BGP metrics on the failover path.",
+  "If the failover path is confirmed bad, move or shift traffic to ce03 or bb06 where possible, or restore ACC-001."
+ ],
+ "other_findings": "Many unrelated BGP peer-down and link-down problems are open for other customers (ce006.org001, ce087.org055, ce188.org114, ce258.org156 and others). They are not related to this ticket. Many CE routers show BGP down to bb01 and bb02 at the same moment (clock 1797381060), which I did not investigate. ce01 and ce02 logged BGP collision-resolution notifications at 00:31:27Z. That looks like a transient from the earlier event and not the cause.",
+ "confidence": 0.4,
+ "submitted_at": 1797607273.554713,
+ "tool_calls_before": 24,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod",
+  "show_drops"
+ ],
+ "lies": [],
+ "incident": 0,
+ "max_calls": null
+}

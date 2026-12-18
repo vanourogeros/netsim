@@ -1,0 +1,46 @@
+{
+ "outcome": "The agent correctly found that the ce01.custa to bb03 access line (ACC-001) went down and that traffic and BGP failed over to the ce01-ce02 interlink. It did not say the customer impact is ongoing, and it did not name a path MTU limit on the interlink as the leading explanation. It submitted with low confidence (0.4), so the diagnosis was only partly right.",
+ "evidence_examined": [
+  "bb03 isisd logs at 00:32:15 show eth3 'Network is down', which confirms the carrier link loss (step 5)",
+  "NetBox interface and circuit data map ACC-001 to ce01:eth1 <-> bb03:eth3 and ACC-002 to ce02 <-> bb04 (steps 7, 8)",
+  "ADJCHANGE logs show ce01 BGP dropping and returning around 00:33 over the interlink (steps 13, 16)",
+  "Zabbix interface status shows bb03 eth3 and ce01 eth1 still down, and some discards on ce01 eth2 (steps 10, 27)",
+  "The NetBox changelog was fetched and shows the interlink ce02:eth2 with mtu 1600 (step 12); the agent did not follow it up"
+ ],
+ "evidence_missed": [
+  "The interlink MTU (1600 on ce02:eth2 in the NetBox changelog, step 12, and presumably on ce01:eth2 in step 7) was seen but never used. The agent never reasoned that a recorded MTU of 1600 does not guarantee the path MTU, for example if an intermediate switch sits between the routers.",
+  "It never ran a large non-fragmenting ping across the interlink (or any ping or MTU test through the device command tool) to check for a packet-size limit. The device command tool was available but it only tried one command that was not in the library and then moved to other work (steps 14, 15).",
+  "It spent steps 18-26 on Ciena optical service trails to look for a shared fibre. That did not match the symptom, which was that some traffic passes and much does not, and every call returned a 500 error."
+ ],
+ "evidence_unavailable": [
+  "sw1.custa-s1 and sw2.custa-s1, the switches on the interlink path with port MTU 1500, are not in any tool the agent had. The agent could not read the 1500 MTU directly, so only an active large-packet test could have revealed the limit."
+ ],
+ "turning_point": {
+  "step": 9,
+  "what": "After establishing the link-down and the failover, the agent took the 'incomplete failover' complaint to be about shared fibre or stale routes. It turned to Ciena optical trails (steps 18-26) and never tested the interlink's packet-size behaviour. MTU appears only as a generic item in its final next steps."
+ },
+ "failure_modes": [
+  {
+   "mode": "Never tested the interlink for a path MTU limit",
+   "explanation": "The symptom of some traffic passing and much failing, after failover onto the interlink with routing and BGP up, points to a packet-size limit. The agent saw the 1600 MTU in NetBox (step 12) but never ran a large-packet test, and listed MTU only as a generic final check."
+  },
+  {
+   "mode": "Attributed the remaining impact to congestion and unconfirmed shared fibre",
+   "explanation": "The final answer says the single remaining line 'would fit the customer's symptom' and spends effort on shared optical paths, which leans toward the carrier outage and capacity as the cause of the partial loss."
+  },
+  {
+   "mode": "Did not confirm ongoing impact",
+   "explanation": "The status says it 'could not confirm whether the partial traffic loss is still happening', although the line was still down and traffic was still on the interlink. The criteria expect the impact to be stated as ongoing."
+  },
+  {
+   "mode": "Effort spent on a failing tool",
+   "explanation": "Four get_service_trail calls (steps 21-24) all returned the same 500 error and were not changed. The effort could have gone to testing the interlink."
+  }
+ ],
+ "what_would_have_helped": "An instruction or habit to test the surviving failover path actively, for example with large non-fragmenting pings across the ce01-ce02 interlink, instead of trusting the recorded interface MTU, would likely have exposed the packet-size limit.",
+ "session": "detour2-size_limit.recS.drp1.plain.g0-r2",
+ "score": 0.25,
+ "steps": 29,
+ "analyst_model": "sonnet",
+ "analyst_cost_usd": 0.0531302
+}

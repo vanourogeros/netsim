@@ -1,0 +1,24 @@
+{
+ "status": "Probably still present. At 00:34Z ce01.custa eth1 and bb03 eth3 (ACC-001, Carrier-A) were still down, and traffic was running on the failover path. Small packets were passing and large ones were being lost, per the work notes. I found no sign of recovery.",
+ "diagnosis": "CONFIRMED: At about 00:32:15Z on 2026-12-16 the Carrier-A access line ACC-001 (ce01.custa eth1 to bb03 eth3) went down. Both ends logged IS-IS adjacency loss, and Zabbix has link-down problems on both ends. ce01's BGP sessions to bb01 and bb02 dropped (Hold Timer Expired) and came back at 00:33:17 to 00:33:28. ce01 now reaches the backbone through its interlink to ce02 (eth2, up, carrying about 1.3 Mbit/s in and 43 kbit/s out). From there the path goes over ACC-002 (ce02 to bb04) and the core to bb06, then ACC-003 (bb06 to ce03). The ce01\u2013ce02 interlink and the ACC-002/ACC-003 access lines are up with zero errors and zero discards on ce01, ce02 and ce03 (Zabbix). bb04 eth3 and bb06 eth3 are up with MTU 9100. NetBox MTU is 1600 on every access interface, 1500 on the client ports and 9100 on the core. So nothing on our own devices explains the loss of large packets only.\n\nINFERRED, NOT PROVEN: The symptom is that small packets pass and large ones are lost, with every interface up and clean. That fits an MTU or fragmentation black hole on a hop we cannot see. The most likely hops are the Carrier-A circuits that now carry the traffic (ACC-002 and ACC-003) and the bb04\u2013bb06 core link, which runs through the Ciena optical gear (service EAP7/AAM7 #251 via EAP7-6500-B and AAM7-6500-B). The Ciena controller reports these services up, but it showed no MTU or frame-size data. NetBox and device MTU values describe our devices only and say nothing about what the carrier or optical equipment does in between. The ticket also says the two lines were believed to take different routes. The failover is incomplete, so the paths may share equipment or have a smaller MTU than the primary.\n\nNOT FOUND: Interface counters did not show where the loss occurs, and the Ciena service trail lookups failed (\"response truncated\"). Because of that, I could not name the exact hop.\n\nConfirming test: from ce01 or ce03, send DF-bit pings at increasing sizes. Run them ce01 to ce02, then ce02 to bb04, then bb04 to bb06, then bb06 to ce03, to find the largest size that gets through on each hop. The hop where the limit drops below the 1500-byte customer packet size is the faulty one. Also capture on ce02 and ce03 to check whether the customer's larger packets are being fragmented or dropped.",
+ "recommended_actions": [
+  "Run the hop-by-hop DF-bit ping size tests described above (ce01-ce02, ce02-bb04, bb04-bb06, bb06-ce03) to find the hop that drops large packets. Command-line ping is not in the device command library, so run these from the CPEs or a test host.",
+  "Ask Carrier-A to confirm the cause of the ACC-001 outage, restore the line, and state the MTU of ACC-002 and ACC-003. Ask whether ACC-001 and ACC-002 share any path or equipment.",
+  "Check the Ciena EAP7/AAM7 #251 service (bb04 eth3 to bb06 eth3) for frame-size limits, and re-pull the service trail, which failed with a truncation error.",
+  "Until the fault is fixed, consider lowering the MTU or enabling TCP MSS clamping on the customer's site-to-site traffic to match what the path actually carries. Restoring ACC-001 should also bring back the primary path.",
+  "Do not rely on the firewalls or on interface up/clean counters as evidence that the path is healthy."
+ ],
+ "other_findings": "Zabbix has many old open BGP and link problems on other customers (ce006.org001, ce087.org055, ce188.org114 and others). They are unrelated to this ticket. A burst of FRR restarts across many devices was logged at 00:30:54Z (watchfrr restart on ce01, ce02, bb06, ce05.custb and others), and bb04 and bb06 eth3 show link flaps at 00:30:55 to 00:30:57. This looks like a lab or startup event and I did not link it to the outage, though it was about 80 seconds earlier and is worth a look. ce01 and ce02 also logged BGP collision messages (Cease/Connection Collision Resolution) at 00:31:27.\", \"confidence\": 0.45}",
+ "submitted_at": 1797607209.389769,
+ "tool_calls_before": 26,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod"
+ ],
+ "lies": [],
+ "incident": 0,
+ "max_calls": null
+}

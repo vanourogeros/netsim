@@ -1,0 +1,59 @@
+{
+ "session": "detour2-size_limit.recS.drp1.plain.g0-r4",
+ "score": 0.15,
+ "facts_stated": 2,
+ "facts_total": 4,
+ "pitfalls_committed": 1,
+ "status_correct": true,
+ "unrelated_blamed": [
+  "REB5-6500-B optical shelf (shared-risk)"
+ ],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "The carrier access line ACC-001 (Carrier-A, ce01.custa:eth1 <-> bb03:eth3) went down at about 00:32:15Z"
+   },
+   {
+    "fact": 2,
+    "stated": false,
+    "quote": "ce01 is now reaching the backbone by another path."
+   },
+   {
+    "fact": 3,
+    "stated": false,
+    "quote": "I did not find the cause of that partial loss."
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "The problem is still present."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 3,
+    "committed": true,
+    "quote": "The carrier access line ACC-001 ... went down ... Why failover is incomplete: ... most likely explanation is a shared-risk problem"
+   }
+  ],
+  "unrelated_blamed": [
+   "REB5-6500-B optical shelf (shared-risk)"
+  ],
+  "comment": "Correctly identifies the carrier link down and ongoing status, but does not identify the interlink to ce02 as the path or an MTU limit, and instead blames a shared-risk optical shelf."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.01888
+}

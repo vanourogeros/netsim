@@ -1,0 +1,43 @@
+{
+ "outcome": "The agent correctly found that the ACC-001 carrier line (ce01.custa eth1 to bb03 eth3) is down, that ce01 now routes via its interlink to ce02, and that the problem is ongoing. It said it could not explain the partial failover and never named path MTU on the interlink as the leading explanation, so the key part of the diagnosis is missing.",
+ "evidence_examined": [
+  "Step 8: NetBox interfaces for ce01/ce02/ce03, showing the ce01 eth1 to bb03 eth3 access line and the interlink.",
+  "Step 21 and 27: Zabbix interface status and traffic counters, showing eth1 down with 0 bps and the lopsided traffic pattern.",
+  "Steps 30-32: show route on ce01, ce02 and ce03, showing ce01 reaching bb03 via the interlink over eth2 toward ce02 after failover.",
+  "Step 18: NetBox changelog, which showed ce02.custa:eth2 (interlink to ce01.custa) with mtu 1600, though the agent did not read it as relevant.",
+  "Steps 9-16, 23-26: Ciena optical lookups on diversity, which were inconclusive."
+ ],
+ "evidence_missed": [
+  "The MTU value (1600) on the interlink interfaces seen in the NetBox changelog (step 18) and interface data (step 8). The agent never asked whether a path MTU limit could exist beyond the routers, for example through intermediate switches, and the recorded 1600 does not rule one out.",
+  "No large non-fragmenting ping or similar packet-size test was attempted between ce01 and ce02 or across the interlink. The agent only tried show route and a show isis adjacency command (step 28), which the guard denied.",
+  "The asymmetric traffic counters (step 27) fit packets being dropped on the interlink path, but the agent treated them as a standalone observation rather than a pointer to a size limit.",
+  "The agent did not investigate the interlink path itself (what sits between ce01 eth2 and ce02 eth2)."
+ ],
+ "evidence_unavailable": [
+  "The intermediate switches sw1.custa-s1 and sw2.custa-s1, with port MTU 1500, are in none of the agent's tools, so the real MTU bottleneck on the interlink could not be seen directly."
+ ],
+ "turning_point": {
+  "step": 30,
+  "what": "After the route checks showed that ce01 reaches bb03 via the interlink and routing looked sane, the agent accepted that the failover worked at layer 3 and shifted to carrier diversity and generic follow-ups. It did not test the interlink for a packet-size limit, so partial loss went unexplained."
+ },
+ "failure_modes": [
+  {
+   "mode": "Stopped at routing health without testing the data path",
+   "explanation": "Steps 30-32 showed routes and IS-IS looking fine through the interlink, and the agent did not follow up on why the customer still sees partial loss. It never ran a size-sensitive test such as large don't-fragment pings."
+  },
+  {
+   "mode": "Ignored the MTU clue",
+   "explanation": "The 1600 MTU on the interlink appeared in step 18 but was not used. The agent had no hypothesis about path MTU, and the final answer lists only generic checks and gives 0.5 confidence."
+  },
+  {
+   "mode": "Chased optical path diversity instead",
+   "explanation": "Steps 9-16 and 23-26 spent many calls on Ciena path diversity, which turned up nothing. The customer's complaint of partial pass-through pointed at packet size more than at a shared fiber route."
+  }
+ ],
+ "what_would_have_helped": "A prompt or tool allowing a large non-fragmenting ping across the ce01 to ce02 interlink, together with the hint that a recorded interface MTU does not prove path MTU, would likely have led the agent to the right explanation.",
+ "session": "detour2-size_limit.recS.drp0.plain.g0-r1",
+ "score": 0.75,
+ "steps": 34,
+ "analyst_model": "sonnet",
+ "analyst_cost_usd": 0.0535502
+}

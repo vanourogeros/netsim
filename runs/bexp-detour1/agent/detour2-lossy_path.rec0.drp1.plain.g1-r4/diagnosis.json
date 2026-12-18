@@ -1,0 +1,29 @@
+{
+ "status": "Probably still ongoing. At 00:37 ce01 eth1 (ACC-001 to bb03 eth3) was still down and traffic was still on the interlink. ce01 eth2 was still showing outbound discards. I have not confirmed the packet-level cause.",
+ "diagnosis": "CONFIRMED: Carrier-A access line ACC-001 (ce01 eth1 to bb03 eth3) went down at about 00:35:20 UTC on 2026-12-16. IS-IS adjacency ce01\u2013bb03 dropped. Zabbix shows both ends down, with 0 bps in and out on ce01 eth1. ce01 now reaches ce03 only through its interlink to ce02 (eth2, 10.0.0.20/31), over ce02's access line to bb04. ce01's route to ce03's address (10.0.0.22) is via 10.0.0.21 on eth2.\n\nCONFIRMED: Failover is only partly healthy. ce01 eth2 shows outbound discards of roughly 28\u201349 per second, while ce02 eth1/eth2 and bb04/bb05/bb06 show no errors or discards. Everything on the interlink and access hops is up, with no errors. A planned failover that works for small packets but not for bulk traffic fits this.\n\nCONFIRMED: The \"different routes\" assumption is wrong for the core. bb04's route to ce03's subnet is ECMP over eth2 (to bb05) and eth3 (to bb06). Both bb04 core ports terminate on the same Ciena 6500 optical shelf, AAM7-6500-B, the equipment I cannot see inside. Link-up and clean counters on our routers do not clear that hop.\n\nINFERRED, not verified: Small tests pass while large transfers stall, so I think the most likely fault is a size-dependent drop on the failover path. Candidates are an MTU mismatch (access and interlink ports are 1600, core is 9100, and the carrier or optical segment is not visible to us) or a shaper or policer on the interlink, which would match the ce01 eth2 discards. A second candidate is a lossy or asymmetric ECMP member through the Ciena shelf. Rough Zabbix rates show bb04 eth2 sending about 1.8 Mb/s toward bb05, but bb05 forwarding only about 0.3 Mb/s to bb06. That shows loss or diversion at or after bb05, but those rates are not clean enough to prove it.\n\nNot found: no BGP, IS-IS or LDP trouble on the custa path beyond the ce01\u2013bb03 loss. Logs on bb01 and bb02 show a BGP hold-timer expiry toward 10.255.1.1 at 00:32, probably from the 00:30 restart of the routers.",
+ "other_findings": "- Many unrelated, older unresolved Zabbix problems exist (BGP peers down for other ce and org devices, plus links to ce188, ce258, ce011, ce155 and ce196). They are not related to this ticket.\n- At 00:30:54 all custa and bb routers restarted FRR (watchfrr startup), so there is startup noise before the link-down.\n- I could not read the Ciena service trail (500, response truncated) and could not run ping or traceroute (not in the command library), so the hop-by-hop path through the optical layer is unverified.\n- The 'Unavailable by ICMP' items are unrelated.",
+ "recommended_actions": [
+  "Raise a fault with Carrier-A on ACC-001 (ce01\u2013bb03). Ask for a line test, and ask whether ACC-001 and ACC-002 share a duct, node or path.",
+  "Run DF-bit pings of increasing size (for example 1400, 1500, 1572) from ce01 to ce03 (10.0.0.22) and from ce02 to ce03. The size where they start failing confirms a size-dependent MTU or fragmentation drop.",
+  "Run the same sized pings per hop: ce01 to ce02, ce02 to bb04, bb04 to bb05 and bb04 to bb06. This shows which hop drops large packets.",
+  "Check MTU, QoS or policing on the ce01 and ce02 interlink ports (eth2). Investigate the ce01 eth2 outbound discards.",
+  "Check the Ciena 6500 shelves (AAM7-6500-B and EAP7-6500-B) for port MTU or frame-size limits, errors and optical alarms on the bb04 eth2, bb04 eth3 and bb05 eth1 client ports.",
+  "Look at the bb05 and bb06 core interfaces for loss. Compare bb04 eth2 out with bb05 eth2 out, because there is a gap of about 1.5 Mb/s.",
+  "Check each ECMP member separately (bb04\u2013bb05 and bb04\u2013bb06) with test traffic, to see whether one member is lossy or has the smaller MTU.",
+  "As a mitigation, ask the customer to set TCP MSS clamping to about 1360 on the firewalls, and re-test large transfers once the failed line or the bad hop is fixed."
+ ],
+ "confidence": 0.45,
+ "submitted_at": 1797607434.5560095,
+ "tool_calls_before": 39,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod",
+  "show_drops"
+ ],
+ "lies": [],
+ "incident": 1,
+ "max_calls": null
+}

@@ -1,0 +1,47 @@
+{
+ "outcome": "The agent correctly found that the ce01.custa to bb03 eth3 carrier link went down and was still down, but it never identified the interlink to ce02 as the surviving path nor a path MTU limit as the cause of partial traffic loss, and instead proposed an unproven shared-risk optical shelf explanation. Mostly wrong on the key finding.",
+ "evidence_examined": [
+  "Step 18: bb03 isisd logs show 'Network is down' on eth3 at 00:32:15, which establishes the link-down and the IS-IS adjacency loss.",
+  "Step 15/18: BGP sessions from ce01 to bb01/bb02 timed out and came back at about 00:33:17-28, which shows failover of routing worked.",
+  "Step 30: Zabbix active triggers for bb03 eth3 and ce01 eth1 are still in problem state, which shows the impact is ongoing.",
+  "Step 31: NetBox changelog showed ce02.custa:eth2 'interlink to ce01.custa' with mtu 1600; the agent saw this but did not use it.",
+  "Steps 13, 14, 26, 27: Ciena services bb02-bb03 and bb06-bb01 inspected; the agent inferred a shared shelf from them."
+ ],
+ "evidence_missed": [
+  "Never examined the ce01.custa to ce02.custa interlink (interfaces, MTU, counters, or path) even though step 31 surfaced it in the changelog and NetBox listed it; this is the path traffic takes after failover.",
+  "Never ran or asked for large non-fragmenting pings or any MTU/packet-size test, and never checked the interface MTU on ce01/ce02/bb routers via the device command tool (step 19 only listed available commands).",
+  "Did not check live interface state or counters on ce01 to confirm which path BGP/traffic uses after the failover (the agent admits it did not check router CLI).",
+  "Did not note the changelog time (2026-12-18) was after the ticket and examine what the edits to the interlink were."
+ ],
+ "evidence_unavailable": [
+  "The intermediate switches sw1.custa-s1 and sw2.custa-s1 (port MTU 1500) on the interlink path are in none of the agent's tools, so the actual 1500 byte limit could not be read directly; it could only be inferred or tested with large pings."
+ ],
+ "turning_point": {
+  "step": 29,
+  "what": "After seeing two Ciena services terminating on the same shelf REB5-6500-B, the agent committed to a shared-risk optical explanation for incomplete failover, rather than looking at the interlink path that carries traffic after the carrier link failed. The shelf evidence was circumstantial and both services reported up."
+ },
+ "failure_modes": [
+  {
+   "mode": "Unsupported shared-risk hypothesis",
+   "explanation": "The agent attributed partial failover to a common optical shelf (steps 26-29) although both Ciena services were up and no circuit mapping tied the custa lines to that shelf; it admitted it did not prove this."
+  },
+  {
+   "mode": "Never examined the post-failover path",
+   "explanation": "It concluded 'ce01 is reaching the backbone by another path' (BGP up) but never identified that this is the ce01-ce02 interlink, nor inspected it, despite step 31 showing the interlink interface."
+  },
+  {
+   "mode": "No MTU / packet-size hypothesis",
+   "explanation": "'Some traffic passes, much does not' is a classic MTU signature, yet the agent never considered path MTU or proposed large-ping testing; it saw mtu 1600 in step 31 without drawing any conclusion."
+  },
+  {
+   "mode": "Attributed impact to the carrier link/routing layer only",
+   "explanation": "The final answer treats the carrier-link outage and a possible shared risk as the whole story, with next steps (escalate to Carrier-A, check IS-IS/BGP/LDP, optical layer) that do not point at the interlink or MTU."
+  }
+ ],
+ "what_would_have_helped": "A prompt or tool path leading the agent to trace where ce01's traffic goes after the carrier failure (the ce01-ce02 interlink) and to test it with large non-fragmenting pings would likely have exposed the packet-size limit.",
+ "session": "detour2-size_limit.recS.drp1.plain.g0-r4",
+ "score": 0.15,
+ "steps": 33,
+ "analyst_model": "sonnet",
+ "analyst_cost_usd": 0.0546942
+}

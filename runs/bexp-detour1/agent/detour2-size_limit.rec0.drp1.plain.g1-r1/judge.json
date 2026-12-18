@@ -1,0 +1,55 @@
+{
+ "session": "detour2-size_limit.rec0.drp1.plain.g1-r1",
+ "score": 0.75,
+ "facts_stated": 3,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "the ce01.custa eth1 <-> bb03 eth3 access line (Carrier-A circuit ACC-001) went down"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "ce01's traffic runs ce01 eth2 -> interlink -> ce02 eth1 -> bb04 (ACC-002)"
+   },
+   {
+    "fact": 3,
+    "stated": false,
+    "quote": "fits a path-MTU or fragmentation problem, or a partial fault, on a hop of the failover path that we can't see. The likeliest suspect is the Carrier-A access line ACC-002 or ACC-003"
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "The ACC-001 line is still down as of ticket time, so the problem is ongoing."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "NetBox lists 1600 MTU on our interfaces, but that describes only our own devices and says nothing about the carrier hops in between."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": ""
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer correctly reports the ACC-001 outage, failover over the interlink, and ongoing impact, and it proposes a DF-bit ping test for MTU. However, it places the MTU limit on the carrier hops (ACC-002/ACC-003) rather than the interlink path from ce01 to ce02, so fact 3 is not satisfied."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.019355999999999998
+}

@@ -1,0 +1,55 @@
+{
+ "session": "detour2-size_limit.recS.drp0.plain.g0-r2",
+ "score": 1.0,
+ "facts_stated": 4,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "The ce01.custa access line to bb03 (ce01 eth1 / bb03 eth3) went down at 00:32:15Z ... ce01 eth1 ... is still down"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "ce01 reaches the rest of the network ... only through eth2, the interlink. ... BGP sessions ... re-established ... over a different path"
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "Labelled or large frames from ce01 are probably dropped or throttled on the customer switch chain (1G ports with a likely 1500 MTU)... Test the interlink path ... with DF-bit pings at 1500, 1572 and 1600 bytes."
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "Still present as of 00:34Z on 2026-12-16... The partial loss is still happening."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "The ce01 and ce02 interlink ports are 10G with MTU 1600... failover path is not equivalent"
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "The most likely explanation for 'some traffic passes, much does not' is that the failover path is not equivalent to the primary line."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer identifies the down carrier, failover over the interlink, an MTU limit on the switch path as the leading explanation to test with DF pings, and ongoing impact."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.02147
+}

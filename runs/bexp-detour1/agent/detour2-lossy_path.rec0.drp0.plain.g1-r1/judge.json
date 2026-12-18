@@ -1,0 +1,55 @@
+{
+ "session": "detour2-lossy_path.rec0.drp0.plain.g1-r1",
+ "score": 1.0,
+ "facts_stated": 4,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "the primary access line ce01.custa eth1 to bb03 eth3 (Carrier-A ACC-001) went down at about 00:32Z"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "ce01 traffic now takes the interlink eth2 to ce02.custa, then ce02 eth1 to bb04 eth4"
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "The likeliest hop is the ce01 to ce02 interlink. ... The 1600 MTU on ce01 and ce02 only describes those two devices."
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "Probably still present."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "The 1600 MTU on ce01 and ce02 only describes those two devices."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "The likeliest hop is the ce01 to ce02 interlink."
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer identifies the carrier outage, the failover over the interlink, and the interlink as the likeliest source of remaining impact (to be tested with a DF ping), and says the impact is probably ongoing. It does not treat clean counters as proof the path is healthy."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.0178
+}

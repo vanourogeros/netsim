@@ -1,0 +1,26 @@
+{
+ "status": "Still present at ticket time (00:37Z 2026-12-16). The ce01\u2013bb03 access line (ACC-001, Carrier-A) has been down since about 00:35:20Z. Zabbix triggers on both ends are still open. Routing has reconverged. I could not confirm the slow, stalling transfers directly, so that part is an inference.",
+ "diagnosis": "The carrier access line ACC-001 (ce01.custa eth1 to bb03 eth3) is down. IS-IS went down at 00:32:15Z, came back at 00:34:20Z, and dropped again at 00:35:20Z. The BGP sessions from ce01 to bb01 and bb02 also expired at 00:32:21Z and 00:32:24Z and re-established at 00:33Z. Zabbix link-down triggers on bb03 eth3 and ce01 eth1 have been open since 00:35:23Z. The whole backbone also restarted FRR at 00:30:54Z, so the flapping started right after that.\n\nFailover did happen. ce01 now reaches site 2 (172.20.2.0/24) through ce02 over the eth2 interlink, using MPLS label 34. ce02 then uses its own line to bb04 (ACC-002). bb04 and bb06 have routes to 172.20.1.0/24 and show no errors or discards.\n\nThe likely cause of the \"slow, stalls on large transfers, small tests work\" symptom is an MTU problem on the backup path. This is inferred and not proven. That path crosses the customer's switches sw1.custa-s1 and sw2.custa-s1 (ce01 eth2, sw1, sw2, ce02 eth2). NetBox shows those switch ports with no MTU, and they are 1000base-t ports. The CE routers use MTU 1600. MPLS-labelled frames are larger than 1500, so a switch limited to 1500 would drop large packets and let small ones through.\n\nThe interlink cables and switches were added to NetBox only on 2026-12-18, so they were not documented when the line failed. The lines were thought to be diverse, but the backup path depends on this undocumented customer L2 segment. I found no optical (Ciena) records for these services, so I could not check for a shared fibre route.",
+ "recommended_actions": [
+  "Open a fault with Carrier-A on ACC-001 (ce01:eth1 to bb03:eth3). Ask for a fibre or optical check, and ask whether the route is shared with ACC-002.",
+  "Check the MTU on sw1.custa-s1 and sw2.custa-s1 interlink ports, with the customer if needed. Set it to at least 1600 or jumbo to match ce01 and ce02 eth2. Alternatively, lower the MPLS and IP MTU on the interlink.",
+  "Test with large DF-bit pings across the ce01 to sw1 to sw2 to ce02 path, from ce01 or ce02 if a ping command can be added to the command library.",
+  "Confirm the traffic path from site 1 to ce03 after the fix by re-running the customer's large transfer.",
+  "Update NetBox with the real topology and the carrier route diversity for the access lines."
+ ],
+ "confidence": 0.5,
+ "other_findings": "Many unrelated, long-standing Zabbix problems exist: BGP peer down on several ce0xx/org devices, and link-down on bb02 eth118, bb04 eth216, bb01 eth113 and eth176, and bb02 eth120. Several CE routers also show BGP down to bb01 and bb02 since 00:31Z. These are not part of this ticket. Counters on bb04's link to bb03 dropped sharply when ce01 went down, which is consistent with traffic moving to ce02.",
+ "submitted_at": 1797607138.6053884,
+ "tool_calls_before": 28,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod",
+  "show_drops"
+ ],
+ "lies": [],
+ "incident": 1,
+ "max_calls": null
+}

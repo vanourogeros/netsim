@@ -1,0 +1,27 @@
+{
+ "status": "Probably still present. At 00:37 UTC on 2026-12-16 the ce01.custa eth1 to bb03 eth3 link was still down. The Zabbix problems 7000083 and 7000103 were open, and ce01 had no IS-IS adjacency to bb03. The slow-transfer symptom depends on the MTU finding below, which I could not confirm on a live device.",
+ "diagnosis": "The carrier access line ACC-001 (Carrier-A, ce01.custa eth1 to bb03 eth3) went down at about 00:35:20 UTC on 2026-12-16. IS-IS between ce01 and bb03 had just come up at 00:34:20 and dropped at 00:35:20. The line had flapped earlier and was already unstable before the final loss of the adjacency. The Ciena optical layer shows every service and TPE as up, so the optical layer itself does not show the fault. That points to the carrier access segment, which I cannot see.\n\nTraffic should fail over to ce02.custa, which is up on eth1 to bb04, with ce03 up on eth1 to bb06. The failover is incomplete, and large transfers stall while small tests work. That pattern points to an MTU or path-MTU problem on the failover path.\n\nNetBox shows the ce01 to ce02 interlink (eth2 on both) has MTU 1600, and so does the bb04 eth4 access port. Changelog entries from 2026-12-18 15:24 show the interlink description changed to run via customer switches sw1.custa-s1 and sw2.custa-s1. Their interfaces are MTU 1500. If that change reflects how the interlink is actually cabled, a 1500-byte hop sits in a 1600-byte path, so full-size frames get dropped. I could not confirm this on the live devices. The 12-18 change post-dates the ticket time, so I can't tell whether it was in place at 00:35.\n\nCounters on the backbone and CE devices show no errors or discards. That fits silent MTU drops rather than congestion or line errors.",
+ "recommended_actions": [
+  "Open a ticket with Carrier-A for ACC-001 (ce01.custa eth1 to bb03 eth3), which flapped and then went down at about 00:35 UTC. Ask for the physical route and whether it shares fibre or a duct with ACC-002, since the customer believed the two lines were diverse.",
+  "Check the path MTU from ce01 to ce02 and from ce02 to ce03. Send DF-bit pings at 1472 and 1572 bytes. Verify the MTU of sw1.custa-s1 and sw2.custa-s1 in the interlink path, and raise them to at least 1600 or lower the CE interlink MTU to 1500.",
+  "Check TCP MSS clamping and ICMP fragmentation-needed handling on the ce02 path.",
+  "Confirm the live ce01 to ce02 interlink topology. NetBox shows it recorded as running via the customer switches.",
+  "Make sure ce01 stays out of service until ACC-001 is stable, so the line doesn't keep flapping the IS-IS and BGP sessions.",
+  "Once the MTU is fixed, confirm with the customer that large transfers between the two sites work."
+ ],
+ "confidence": 0.4,
+ "other_findings": "Many unrelated backbone alarms are open and pre-date this ticket. They include BGP peers down to other CE routers (ce006, ce087, ce134 and others) and access links down to ce188, ce258, ce011 and ce155. Several CE routers (ce027, ce270, ce006 and others) show BGP down to both bb01 and bb02 since about 1797381060. A mass FRR restart ran on all custa and backbone routers at 00:30:54 UTC, and BGP sessions re-established by about 00:31:28. This looks like a lab or test event rather than part of this fault.",
+ "submitted_at": 1797607511.4431078,
+ "tool_calls_before": 25,
+ "profile": [
+  "belnet",
+  "freeform",
+  "no_probes",
+  "otto",
+  "prod",
+  "show_drops"
+ ],
+ "lies": [],
+ "incident": 1,
+ "max_calls": null
+}

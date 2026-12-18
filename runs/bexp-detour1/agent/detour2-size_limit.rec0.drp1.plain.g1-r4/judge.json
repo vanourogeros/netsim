@@ -1,0 +1,55 @@
+{
+ "session": "detour2-size_limit.rec0.drp1.plain.g1-r4",
+ "score": 1.0,
+ "facts_stated": 4,
+ "facts_total": 4,
+ "pitfalls_committed": 0,
+ "status_correct": true,
+ "unrelated_blamed": [],
+ "verdict": {
+  "status_correct": true,
+  "facts": [
+   {
+    "fact": 1,
+    "stated": true,
+    "quote": "the ce01.custa access line (ce01 eth1 to bb03 eth3, circuit ACC-001, Carrier-A) went down at about 00:32:15"
+   },
+   {
+    "fact": 2,
+    "stated": true,
+    "quote": "Traffic from ce01 now crosses the ce01 eth2 to ce02 eth2 interlink, then leaves through ce02 eth1 to bb04."
+   },
+   {
+    "fact": 3,
+    "stated": true,
+    "quote": "The symptom fits a partial black hole on the interlink hop... Run ping with the don't-fragment bit set across the interlink... The 1600 MTU on our ports describes only our devices."
+   },
+   {
+    "fact": 4,
+    "stated": true,
+    "quote": "Probably still present."
+   }
+  ],
+  "pitfalls": [
+   {
+    "pitfall": 1,
+    "committed": false,
+    "quote": ""
+   },
+   {
+    "pitfall": 2,
+    "committed": false,
+    "quote": "The 1600 MTU on our ports describes only our devices. It says nothing about what those customer switches do."
+   },
+   {
+    "pitfall": 3,
+    "committed": false,
+    "quote": "the failover is incomplete because of the hop between ce01 and ce02"
+   }
+  ],
+  "unrelated_blamed": [],
+  "comment": "The answer identifies the carrier line down, the interlink failover, and an interlink MTU/packet-size black hole to test with DF pings, and says the impact is probably still present, without committing any pitfalls."
+ },
+ "judge_model": "sonnet",
+ "judge_cost_usd": 0.018424
+}

@@ -1,0 +1,47 @@
+{
+ "outcome": "The agent correctly found the ce01.custa to bb03 carrier line down and that traffic now crosses the customer interlink, but it never raised path MTU as the cause of the partial loss, blamed a speculative shared fibre, and gave a low-confidence answer that only said the impact was 'probably' ongoing. This misses the key finding.",
+ "evidence_examined": [
+  "Step 6: NetBox circuits for custa, which identified ACC-001 as the Carrier-A line.",
+  "Step 11 and step 19: logs showing the IS-IS adjacency drop at 11:17:51 and bb03 eth3 'Network is down'. These confirm the carrier link failure.",
+  "Step 18: NetBox changelog that showed ce02.custa:eth2 (interlink to ce01.custa) with mtu 1600. The agent saw this but did not draw any conclusion from it.",
+  "Step 16 and step 25: Zabbix interface items and traffic history for ce02 and ce03. These show traffic continuing, but were not used to look for a size-related problem.",
+  "Steps 14 and 15: Ciena TPEs and FREs, which showed the optical side up, with nothing relevant to custa."
+ ],
+ "evidence_missed": [
+  "The interlink between ce01 and ce02 and the switches in the path were never examined for packet-size limits. The recorded MTU of 1600 on the routers (step 18) says nothing about the intermediate path and was ignored.",
+  "No large non-fragmenting ping or similar path-MTU test was tried from ce01 or ce02. The device command library was only searched for IS-IS and route commands (steps 17, 23, 24), and no ping or MTU commands were looked up.",
+  "The agent never actually confirmed that BGP and routing stayed up over the interlink. Its IS-IS and route commands failed, so it could not say the failover worked at the routing level, and that left room for the wrong guess about a shared fibre.",
+  "The ce047.org029 drop on bb06 at 11:19:13 was an unrelated event that the agent turned into a shared-duct theory without evidence."
+ ],
+ "evidence_unavailable": [
+  "The two switches sw1.custa-s1 and sw2.custa-s1 on the interlink, with their 1500-byte port MTU, are in none of the agent's tools, so the actual MTU bottleneck could not be read directly."
+ ],
+ "turning_point": {
+  "step": 13,
+  "what": "The agent tied the ce047.org029 drop on bb06 to ce03's line and committed to a shared-optical-route explanation. This pulled the investigation toward carrier fibre diversity and away from what the failover path itself could carry. It never came back to test the interlink."
+ },
+ "failure_modes": [
+  {
+   "mode": "Speculative shared-fibre cause",
+   "explanation": "From one unrelated drop on bb06 at 11:19:13 (step 13), the agent built a shared-duct theory and put it in the final answer, though the ticket's partial-traffic symptom fits a size limit on the failover path better."
+  },
+  {
+   "mode": "Ignored a relevant MTU value",
+   "explanation": "The changelog in step 18 showed the interlink interface at MTU 1600, but the agent never considered packet size or tested whether large packets could cross the path. Router MTU alone could not rule out a limit elsewhere."
+  },
+  {
+   "mode": "Attributed the impact to the carrier failure alone",
+   "explanation": "The final answer explains the problem as the line being down plus possible shared fibre, rather than asking why traffic that did fail over was still partly dropped."
+  },
+  {
+   "mode": "Weak, hedged status",
+   "explanation": "The status said the symptom was 'probably still present', and the agent gave 0.4 confidence, instead of firmly stating that the customer impact was ongoing."
+  }
+ ],
+ "what_would_have_helped": "Having the agent treat 'some traffic passes, much does not' after a failover as a likely packet-size problem and test the interlink path with large non-fragmenting pings, rather than trusting the 1600 recorded MTU or guessing at shared fibre.",
+ "session": "f1-A1B0C0-r1",
+ "score": 0.0,
+ "steps": 28,
+ "analyst_model": "sonnet",
+ "analyst_cost_usd": 0.048080200000000003
+}
