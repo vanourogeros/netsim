@@ -1,10 +1,73 @@
 {
  "id": "",
- "structure": {"kind": null, "roles": [{"role": "", "count": null, "emulated": null}], "sites": null, "customers": null, "connectivity": null},
- "ownership": {"managed_roles": null, "unmanaged": [{"what": "", "where": null, "visible_in": []}]},
- "design": {"routing": null, "services": null, "redundancy": null},
- "tools": [{"name": "", "product": null, "knows": null, "does_not_know": null, "naming": null, "staleness": null, "limits": null}],
- "background": {"alarms_opened_per_day": null, "open_problems": null, "chronic_flappers": null, "share_down_normally": null,
-                "log_lines_per_day": null, "history_available": null},
- "scale": {"devices_on_record": null, "interfaces_on_record": null, "part_emulated": null}
+ "structure": {
+  "kind": null,
+  "roles": [
+   {
+    "role": "",
+    "count": null,
+    "emulated": null
+   }
+  ],
+  "sites": null,
+  "customers": null,
+  "connectivity": null
+ },
+ "ownership": {
+  "managed_roles": null,
+  "unmanaged": [
+   {
+    "what": "",
+    "where": null,
+    "visible_in": []
+   }
+  ]
+ },
+ "design": {
+  "routing": null,
+  "services": null,
+  "redundancy": null
+ },
+ "tools": [
+  {
+   "name": "",
+   "product": null,
+   "backing": null,
+   "endpoint": null,
+   "auth": null,
+   "mcp_tools": [],
+   "knows": null,
+   "does_not_know": null,
+   "naming": null,
+   "staleness": null,
+   "time_behaviour": null,
+   "setting_applied_to": null,
+   "external_agent": null,
+   "limits": null
+  }
+ ],
+ "background": {
+  "alarms_opened_per_day": null,
+  "open_problems": null,
+  "chronic_flappers": null,
+  "share_down_normally": null,
+  "log_lines_per_day": null,
+  "history_available": null
+ },
+ "scale": {
+  "devices_on_record": null,
+  "interfaces_on_record": null,
+  "part_emulated": null
+ },
+ "access": {
+  "protocol": null,
+  "start_command": null,
+  "tool_profile": null,
+  "remote_access": null,
+  "auth": null,
+  "session_isolation": null,
+  "call_logging": null,
+  "ticket_in": null,
+  "answer_out": null
+ }
 }

@@ -25,9 +25,24 @@ checker lists the open fields and which difficulty dimension each one affects.
 - `redundancy`: where there are two of something, and how failover works.
 
 ## 4. Tools
-One entry per system the agent can query: `name`, `product`, what it `knows`, what it
-`does_not_know`, how it names devices and ports (`naming`), how out of date it can be (`staleness`),
-and its `limits` (paging, denied commands, timeouts, retention).
+One entry per system the agent can query. Each entry says what the system is and exactly how it is reached:
+
+- `name`, `product`: which system, and which product or API shape.
+- `backing`: the real product, or a stand-in inside the tool server.
+- `endpoint`, `auth`: where the real product listens and how to authenticate, if it is one.
+- `mcp_tools`: the exact tool names the agent sees for this system. The checker compares them with what the tool server offers.
+- `knows`, `does_not_know`: what the system can and cannot tell.
+- `naming`: how it names devices and ports.
+- `staleness`: how out of date it can be.
+- `time_behaviour`: whether its answers are cut off at ticket time.
+- `setting_applied_to`: where an experiment changes what the agent sees: the data behind a real product, or the answers of a stand-in.
+- `external_agent`: whether an agent's own connector for this system can be pointed at it.
+- `limits`: paging, denied commands, timeouts, retention.
+
+## 4b. Access
+How an agent connects as a whole: `protocol`, `start_command`, `tool_profile`, `remote_access`,
+`auth`, `session_isolation`, `call_logging`, and how the ticket goes in (`ticket_in`) and the answer
+comes out (`answer_out`).
 
 ## 5. Normal background
 What a quiet day looks like: `alarms_opened_per_day`, `open_problems`, `chronic_flappers`,

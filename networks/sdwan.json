@@ -3,16 +3,34 @@
  "structure": {
   "kind": "managed SD-WAN overlay: gateway pairs at customer sites, tunnels to hubs",
   "roles": [
-   {"role": "security gateway (in high-availability pairs)", "count": null, "emulated": "one customer's sites; the rest simulated"},
-   {"role": "internet lines per site", "count": null, "emulated": true}
+   {
+    "role": "security gateway (in high-availability pairs)",
+    "count": null,
+    "emulated": "one customer's sites; the rest simulated"
+   },
+   {
+    "role": "internet lines per site",
+    "count": null,
+    "emulated": true
+   }
   ],
   "sites": null,
   "customers": null,
   "connectivity": "each site has an active and a standby gateway; tunnels from the active gateway to hubs; a few gateways hold hundreds of tunnels, most hold tens"
  },
  "ownership": {
-  "managed_roles": ["security gateway"],
-  "unmanaged": [{"what": "internet provider lines", "where": "under every tunnel", "visible_in": ["monitoring (line probes only)"]}]
+  "managed_roles": [
+   "security gateway"
+  ],
+  "unmanaged": [
+   {
+    "what": "internet provider lines",
+    "where": "under every tunnel",
+    "visible_in": [
+     "monitoring (line probes only)"
+    ]
+   }
+  ]
  },
  "design": {
   "routing": "OSPF over the tunnels, run by the active gateway of a pair; BGP in places",
@@ -20,15 +38,98 @@
   "redundancy": "gateway pairs with VRRP failover; several internet lines per site, some inactive"
  },
  "tools": [
-  {"name": "inventory", "product": "built-in inventory tools, or NetBox", "knows": "devices, interfaces, lines", "does_not_know": "running state", "naming": null,
-   "staleness": "records can be stale", "limits": null},
-  {"name": "metrics and alerts", "product": "metrics store", "knows": "tunnel state, loss and delay, OSPF neighbours, route counts, daemon state", "does_not_know": null,
-   "naming": null, "staleness": null, "limits": null},
-  {"name": "logs", "product": "central syslog", "knows": "gateway logs", "does_not_know": null, "naming": null, "staleness": null, "limits": null},
-  {"name": "device commands", "product": "read-only routing commands", "knows": "live state of a few devices", "does_not_know": "most of the estate", "naming": null,
-   "staleness": null, "limits": "a fixed list of commands; direct access to few devices"}
+  {
+   "name": "inventory",
+   "product": "built-in inventory tools, or NetBox",
+   "knows": "devices, interfaces, lines",
+   "does_not_know": "running state",
+   "naming": null,
+   "staleness": "records can be stale",
+   "limits": null,
+   "backing": "built into the tool server, or the real NetBox with profile netbox",
+   "endpoint": null,
+   "auth": null,
+   "mcp_tools": [
+    "list_devices",
+    "get_device_interfaces",
+    "get_hosts_by_ip",
+    "get_isp_lines"
+   ],
+   "time_behaviour": null,
+   "setting_applied_to": null,
+   "external_agent": null
+  },
+  {
+   "name": "metrics and alerts",
+   "product": "metrics store",
+   "knows": "tunnel state, loss and delay, OSPF neighbours, route counts, daemon state",
+   "does_not_know": null,
+   "naming": null,
+   "staleness": null,
+   "limits": null,
+   "backing": null,
+   "endpoint": null,
+   "auth": null,
+   "mcp_tools": [],
+   "time_behaviour": null,
+   "setting_applied_to": null,
+   "external_agent": null
+  },
+  {
+   "name": "logs",
+   "product": "central syslog",
+   "knows": "gateway logs",
+   "does_not_know": null,
+   "naming": null,
+   "staleness": null,
+   "limits": null,
+   "backing": null,
+   "endpoint": null,
+   "auth": null,
+   "mcp_tools": [],
+   "time_behaviour": null,
+   "setting_applied_to": null,
+   "external_agent": null
+  },
+  {
+   "name": "device commands",
+   "product": "read-only routing commands",
+   "knows": "live state of a few devices",
+   "does_not_know": "most of the estate",
+   "naming": null,
+   "staleness": null,
+   "limits": "a fixed list of commands; direct access to few devices",
+   "backing": null,
+   "endpoint": null,
+   "auth": null,
+   "mcp_tools": [],
+   "time_behaviour": null,
+   "setting_applied_to": null,
+   "external_agent": null
+  }
  ],
- "background": {"alarms_opened_per_day": null, "open_problems": null, "chronic_flappers": null, "share_down_normally": "about a tenth of tunnel ends",
-                "log_lines_per_day": null, "history_available": null},
- "scale": {"devices_on_record": null, "interfaces_on_record": null, "part_emulated": "12 to 78 containers; hundreds of simulated gateways around them"}
+ "background": {
+  "alarms_opened_per_day": null,
+  "open_problems": null,
+  "chronic_flappers": null,
+  "share_down_normally": "about a tenth of tunnel ends",
+  "log_lines_per_day": null,
+  "history_available": null
+ },
+ "scale": {
+  "devices_on_record": null,
+  "interfaces_on_record": null,
+  "part_emulated": "12 to 78 containers; hundreds of simulated gateways around them"
+ },
+ "access": {
+  "protocol": "MCP over standard input and output; one tool server process per agent session",
+  "start_command": "python3 -m netsim.agent.mcp_server runs/<id> --session <name> --profile prod[,estate][,netbox]",
+  "tool_profile": "prod",
+  "remote_access": null,
+  "auth": null,
+  "session_isolation": null,
+  "call_logging": "runs/<id>/agent/<session>/calls.jsonl",
+  "ticket_in": "tool get_ticket",
+  "answer_out": "tool submit_diagnosis, then a final written answer"
+ }
 }

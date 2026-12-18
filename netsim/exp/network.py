@@ -13,13 +13,14 @@ import sys
 AFFECTS = {  # field -> dimension (netsim/exp/dimensions.py)
     "ownership.unmanaged": "directness", "tools.does_not_know": "directness",
     "tools.staleness": "contradiction", "tools.naming": "search_depth", "tools.limits": "tool_friction",
+    "tools.time_behaviour": "timing", "tools.setting_applied_to": "directness",
     "background.alarms_opened_per_day": "search_lookalikes", "background.open_problems": "search_lookalikes",
     "background.chronic_flappers": "search_lookalikes", "background.share_down_normally": "search_lookalikes",
     "background.log_lines_per_day": "search_lookalikes", "background.history_available": "timing",
     "scale.devices_on_record": "search_candidates", "scale.interfaces_on_record": "search_candidates",
     "structure.customers": "search_candidates", "structure.sites": "search_candidates",
 }
-SECTIONS = ("structure", "ownership", "design", "tools", "background", "scale")
+SECTIONS = ("structure", "ownership", "design", "tools", "access", "background", "scale")
 
 
 def fields(d):
@@ -33,7 +34,7 @@ def fields(d):
             for k, x in r.items():
                 keys.setdefault(k, []).append(x)
         for k, xs in keys.items():
-            if k in ("name", "role", "what"):
+            if k in ("name", "role", "what", "mcp_tools", "endpoint", "auth"):
                 continue
             given = [x for x in xs if x not in (None, "", [])]
             out.append((f"{sec}.{k}", len(given), len(xs)))
@@ -47,6 +48,26 @@ def main(path):
     for sec in SECTIONS:
         mine = [(n, g, t) for n, g, t in fs if n.startswith(sec + ".")]
         print(f"  {sec:<11} {sum(g for _, g, _ in mine)} of {sum(t for _, _, t in mine)} values given")
+    # the tools the specification names must be the tools the tool server really offers
+    prof = (d.get("access") or {}).get("tool_profile")
+    named = [t for tool in d.get("tools", []) for t in tool.get("mcp_tools") or []]
+    if prof and named:
+        import glob
+        import os
+        from ..agent.mcp_server import Server
+        root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        kind = "backbone" if "belnet" in prof else "sdwan"
+        run = next((os.path.dirname(g) for g in sorted(glob.glob(f"{root}/runs/*/ground_truth.json"))
+                    if json.load(open(g)).get("topology", {}).get("kind") == kind and os.path.isdir(os.path.dirname(g) + "/telemetry")), None)
+        if run:
+            import shutil
+            srv = Server(run, session="spec-check", now_s=1, profile=prof.split(","))
+            offered = {t[0] for t in srv.tools}
+            srv.calls.close()
+            shutil.rmtree(srv.out, ignore_errors=True)        # the scratch session this check created
+            missing, extra = sorted(set(named) - offered), sorted(offered - set(named))
+            print(f"  tool names  {len(named)} named, {len(offered)} offered by profile {prof}"
+                  + (f"; NOT OFFERED: {missing}" if missing else "") + (f"; offered but not in the specification: {extra}" if extra else "; they match"))
     opens = [(n, g, t) for n, g, t in fs if g < t]
     if opens:
         print("  open (the testbed's default applies; can be swept):")
